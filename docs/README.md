@@ -22,6 +22,22 @@ Tài liệu chung cho toàn bộ dự án.
 
 ---
 
+## API Documentation
+
+Tài liệu API — **bắt buộc đọc khi làm task chạm API, mobile app, hoặc tích hợp Expo**.
+
+| File | Mô tả |
+|------|-------|
+| **[API Overview (api/README.md)](api/README.md)** | Kiến trúc tổng thể, **phương án logic song song web + app** (tầng `Actions`/`Queries`/`Data`/`Resources` dùng chung), ma trận tác động, quy ước API, hiện trạng (0/16 endpoint dùng được) |
+| **[API Endpoints (api/ENDPOINTS.md)](api/ENDPOINTS.md)** | Chi tiết 16 endpoint hiện có: code, lỗi cụ thể, kết quả test HTTP thật, 5 vấn đề hạ tầng (auth, CORS, 401 JSON, rate limit, versioning) |
+| **[API Auth (api/AUTH.md)](api/AUTH.md)** | Thiết kế Sanctum personal access token cho app: luồng, code mẫu, bảo mật, checklist triển khai |
+| **[API Expo (api/EXPO.md)](api/EXPO.md)** | Tích hợp app **Expo (React Native)**: cấu hình CORS, `SecureStore` cho token, `apiFetch` wrapper, AuthContext, cấu trúc project, 10 bẫy thường gặp |
+| **[API Roadmap (api/ROADMAP.md)](api/ROADMAP.md)** | 54 endpoint cần xây dựng, chia 5 phase, mapping từng endpoint → SP gốc trong `simba-docs` |
+
+> **Quan trọng:** API hiện chưa dùng được (0/16 endpoint). Mọi task viết API phải đọc `api/README.md` §4 (kiến trúc) và `api/ROADMAP.md` (đặt tên) trước khi code. **Không tự đặt tên resource** — dùng tiếng Việt kebab-case theo nghiệp vụ SimbaERP (`doi-tuong`, `vat-tu`, `hoa-don-ban`), không dùng `products`/`categories`.
+
+---
+
 ## Package Documentation
 
 Tài liệu riêng cho từng package trong `diepxuan/`.

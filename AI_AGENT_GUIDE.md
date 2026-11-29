@@ -31,6 +31,7 @@
 5. `MEMORY.md` — long-term memory (5 sections: §0 quy tắc / §1 PRs / §2 Tasks / §3 lessons / §4 domain / §5 backlog).
 6. Nếu task chạm UI/Blade/Livewire/Alpine: `docs/DESIGN.md` — design tokens.
 7. Nếu task cần test/URL/dev server/browser/web research: §"Website Verification & Dev Server" và §"MCP Playwright" trong `TOOLS.md` (base URL Portal là `http://portal.diepxuan.corp`, các route nằm dưới prefix `/simba`).
+8. **Nếu task chạm API / mobile app / Expo: `docs/api/README.md`** — bắt buộc. Gồm kiến trúc logic song song web+app (`Actions`/`Queries`/`Data`/`Resources`), hiện trạng 16 endpoint (0 dùng được), chi tiết lỗi hạ tầng, thiết kế Sanctum token, 54 endpoint lộ trình, hướng dẫn Expo. Đọc thêm `docs/api/ROADMAP.md` trước khi đặt tên resource — **cấm dùng `products`/`categories`**, phải theo nghiệp vụ SimbaERP.
 
 ### 2.1. Ngữ cảnh nhanh
 
@@ -40,6 +41,7 @@
 - **Design tokens:** `docs/DESIGN.md` là nguồn sự thật duy nhất (chuẩn Google Labs `design.md` spec). Mọi sửa view/Blade/Livewire/Alpine phải map token → Tailwind class. Cần mở rộng → mở PR riêng cho `docs/DESIGN.md`.
 - **Simba docs:** `simba-docs/` mount readonly — nguồn sự thật về table/field/SP. Mọi thao tác Simba ưu tiên SP wrapper; Eloquent chỉ fallback khi không có SP phù hợp.
 - **Browser:** dùng MCP server `playwright` để duyệt web và verify UI; tuân theo policy mutation trong `TOOLS.md`.
+- **API:** toàn bộ tài liệu ở `docs/api/` (5 file: README kiến trúc, ENDPOINTS hiện trạng, AUTH Sanctum, EXPO tích hợp, ROADMAP 54 endpoint). Hiện **0/16 endpoint dùng được** — đọc trước khi viết API mới.
 - **Máy dev không kết nối trực tiếp DB:** môi trường được thiết kế như vậy, không phải thiếu driver cần cài. Không dùng `artisan tinker`/`db`/`migrate`/`sqlcmd` để đọc-ghi dữ liệu; làm việc với dữ liệu qua browser thật tại `http://portal.diepxuan.corp/simba` (web server có kết nối DB). `phpunit` chỉ cho unit test thuần logic.
 
 ---

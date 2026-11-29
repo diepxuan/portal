@@ -1081,13 +1081,6 @@ ngay sau icon**:
 - Mỗi nhóm menu `active = 0` có task riêng trong `docs/tasks/` (task 384–394, gom theo module)
   ghi danh sách menuid cần dựng màn hình khi được bật.
 
-## Liên quan
-
-- `docs/README.md` — documentation index
-- `docs/SIMBA-DOCS.md` — hướng dẫn simba-docs
-- `docs/DESIGN.md` — design tokens UI
-- `docs/DEVELOPMENT.md` — setup dev
-
 ## 11. Tailwind CSS — dùng bình thường, không cần build tay
 
 ### 11.1. Tailwind là CSS chính thức của dự án
@@ -1138,3 +1131,53 @@ sửa **13:58** — CSS cũ 4.5 giờ. Nguyên nhân là **CSS chưa rebuild**, 
 | Chạy `npm run build` thủ công | Tin service watch đã chạy |
 | Đổ lỗi cho CSS khi element vô hình | Kiểm tra `x-show` / `@disabled` / `@if` trước |
 
+## 12. API & Mobile App (Expo)
+
+### Bắt buộc đọc trước khi làm
+
+Task chạm **API, mobile app, hoặc tích hợp Expo** phải đọc `docs/api/` theo thứ tự:
+
+1. [`docs/api/README.md`](api/README.md) — **kiến trúc + quy ước**. Đặc biệt §4 (logic song song web+app) và §6 (quy ước đặt tên).
+2. [`docs/api/ENDPOINTS.md`](api/ENDPOINTS.md) — hiện trạng 16 endpoint. Biết cái gì đang hỏng, tránh sửa mò.
+3. [`docs/api/ROADMAP.md`](api/ROADMAP.md) — danh sách endpoint cần viết + mapping SP gốc.
+4. [`docs/api/AUTH.md`](api/AUTH.md) — Sanctum token.
+5. [`docs/api/EXPO.md`](api/EXPO.md) — tích hợp Expo cụ thể.
+
+### Hiện trạng (2026-11-28)
+
+| Mục | Trạng thái |
+|---|---|
+| Endpoint dùng được | **0 / 16** |
+| `/api/v1/SoPh3` | Hỏng — `SoPh3` không import, 4 property không khai báo, 4/5 method `void` |
+| `/api/v1/products`, `/api/v1/categories` | Stub trả 501 — tên **không khớp nghiệp vụ SimbaERP** |
+| Sanctum token | Chưa bật `HasApiTokens` |
+| `config/cors.php` | **Chưa tồn tại** |
+| Response khi thiếu token | `302 /login` (HTML) thay vì `401` JSON |
+| App | **Expo (React Native)** — xem `EXPO.md` |
+
+### Quy tắc bắt buộc
+
+- **Kiến trúc:** nghiệp vụ đặt trong `Actions/` (write) và `Queries/` (read), **không** viết trong API controller. Web (Livewire) và app (API) cùng gọi tầng này — 1 nguồn logic, 2 adapter.
+- **Không tự đặt tên resource.** Dùng tiếng Việt không dấu kebab-case theo nghiệp vụ SimbaERP: `doi-tuong`, `vat-tu`, `kho`, `hoa-don-ban`, `hoa-don-mua`, `phieu-thu`, `phieu-chi`. **Cấm** `products`/`categories`/`invoices`.
+- **Dữ liệu qua SP wrapper**, không query trực tiếp bằng Eloquent trong API (AGENTS.md §2). Eloquent chỉ fallback khi `simba-docs` không có SP phù hợp, phải ghi lý do.
+- **Guard nghiệp vụ không được bỏ qua trên API:** `KhoaSo` (khóa sổ), `ksd` (khóa sử dụng), đủ 35 cột NOT NULL của `ArDmKh`, tra cứu `firstExactMatch` (không prefix), cờ `iskh/isncc/isnv` lấy từ client.
+- **Response:** `{data: ...}` cho thành công, `{message, errors}` cho lỗi, ISO 8601 kèm offset cho ngày giờ, message tiếng Việt.
+- **Versioning:** breaking change → `/api/v2`, không sửa `/v1`.
+- **Không xoá/sửa route API cũ** khi chưa có PR riêng được duyệt — app đã phát hành có thể còn gọi.
+
+### Việc cần làm trước khi app dùng được (Phase 0)
+
+| # | Việc | File |
+|---|---|---|
+| 1 | Bật `HasApiTokens` trên `User` | `app/Models/User.php` |
+| 2 | Tạo `config/cors.php` (chưa tồn tại) | `config/cors.php` |
+| 3 | Render JSON cho `api/*` | `bootstrap/app.php` |
+| 4 | `POST /api/v1/auth/token`, `POST /auth/revoke`, `GET /me` | `Http/Api/V1/` |
+| 5 | Xoá `SoPh3Controller`, `CatalogController`, `CategoryController` | `Http/Api/`, `Http/Controllers/` |
+
+## Liên quan
+
+- `docs/README.md` — documentation index
+- `docs/SIMBA-DOCS.md` — hướng dẫn simba-docs
+- `docs/DESIGN.md` — design tokens UI
+- `docs/DEVELOPMENT.md` — setup dev

@@ -21,6 +21,13 @@ Portal là ứng dụng web cốt lõi cho hệ sinh thái Diepxuan, được x�
 - **[Serve:Dev Commands](docs/project/serve-dev-commands.md)**: Development server commands
 - **[Model Architecture](docs/project/model-architecture.md)**: Kiến trúc Model 3 lớp
 
+### API Documentation (trong `docs/api/`)
+- **[API Overview](docs/api/README.md)**: Kiến trúc API + **phương án logic song song web & app** (tầng Actions/Queries/Data/Resources dùng chung)
+- **[API Endpoints](docs/api/ENDPOINTS.md)**: 16 endpoint hiện có, lỗi cụ thể, kết quả test thật
+- **[API Auth](docs/api/AUTH.md)**: Sanctum token cho mobile app
+- **[API Expo](docs/api/EXPO.md)**: Tích hợp app Expo (React Native) — CORS, SecureStore, AuthContext
+- **[API Roadmap](docs/api/ROADMAP.md)**: 54 endpoint cần xây, mapping → SP gốc
+
 ### Core Identity (OpenClaw)
 - **[SOUL.md](SOUL.md)**: Core operating identity
 - **[IDENTITY.md](IDENTITY.md)**: Role definition & capabilities
