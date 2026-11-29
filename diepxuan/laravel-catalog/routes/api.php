@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 
 use Diepxuan\Catalog\Http\Api\V1\AuthController;
+use Diepxuan\Catalog\Http\Api\V1\KhoController;
 use Diepxuan\Catalog\Http\Api\V1\MeController;
 use Illuminate\Support\Facades\Route;
 
@@ -60,5 +61,9 @@ Route::prefix('v1')->group(static function (): void {
 
         // Ngữ cảnh user: công ty, danh sách công ty, năm làm việc.
         Route::get('me', MeController::class)->name('api.me');
+
+        // Danh mục — dùng chung Query với web (xem Queries/In/Dict/KhoQuery).
+        Route::get('kho', [KhoController::class, 'index'])->name('api.kho.index');
+        Route::get('kho/{ma_kho}', [KhoController::class, 'show'])->name('api.kho.show');
     });
 });
