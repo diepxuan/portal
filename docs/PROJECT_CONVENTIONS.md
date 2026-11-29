@@ -182,6 +182,104 @@ private function syncTimer(): void
 **Không dùng `now()` trực tiếp** — `pNgay2` sẽ là *hôm nay* thay vì *cuối kỳ*
 → lệch số liệu so với SimbaERP.
 
+### 2.7.12. Chia nhóm filter — bắt buộc cho báo cáo nhiều field
+
+**Vấn đề:** bảng kê có 15-20 field lọc. Để phẳng thành 1 danh sách dài → khó tìm, dễ sót.
+
+**Chuẩn tham chiếu:** `/simba/so/rpt/sorptbk01` (Bảng kê bán hàng).
+
+#### a) Cấu trúc chuẩn
+
+```
+Kỳ báo cáo        [ Tháng 11 ▼ ] [ 11/01/2026 ] - [ 11/30/2026 ]   ← luôn đầu, không nhóm
+
+─── Chứng từ ──────────────────────────────────────────────────────
+Chứng từ số       [ ____ ] - Đến số [ ____ ]
+Loại phiếu        [ Hoá đơn mua hàng trong nước            ▼ ]
+Trạng thái        [ ____ ]
+
+─── Khách hàng ─────────────────────────────────────────────────────
+Mã khách hàng     [ Chọn khách hàng...                    🔍 ]
+Nhóm khách hàng   [ ____ ]
+Phân loại KH 1    [ ____ ]
+Phân loại KH 2    [ ____ ]
+Phân loại KH 3    [ ____ ]
+...
+```
+
+**Header nhóm** dùng `<h4>`, **KHÔNG** dùng `<fieldset>/<legend>`:
+
+```blade
+<h4 class="border-t border-gray-200 pt-2 text-sm font-semibold text-gray-800">Chứng từ</h4>
+```
+
+- `border-t` — đường kẻ phân cách phía trên
+- `pt-2` — khoảng cách sau đường kẻ
+- `text-sm font-semibold text-gray-800` — cỡ chữ + đậm + màu
+
+#### b) Nhóm filter chuẩn — 5 nhóm theo nghiệp vụ
+
+| # | Nhóm | Field thường gặp |
+|---|---|---|
+| 1 | **Chứng từ** | Số chứng từ từ/đến, Loại phiếu, Trạng thái |
+| 2 | **Khách hàng** / **Nhà cung cấp** | Mã KH/NCC, Nhóm KH/NCC, Phân loại 1/2/3 |
+| 3 | **Hợp đồng** | Mã hợp đồng, Nhóm hợp đồng |
+| 4 | **Vật tư** | Mã vật tư, Nhóm vật tư, Phân loại VT 1/2/3, Mã SPCT |
+| 5 | **Kho và điều kiện khác** | Kho, Vị trí, Lô, Hình thức TT, Điều khoản TT, Bộ phận, NVKD, Mã phí, Ngoại tệ |
+
+**Quy tắc đặt tên nhóm:**
+
+- Nhóm 2 đổi tên theo đối tượng: mua hàng → **"Nhà cung cấp"**, bán hàng → **"Khách hàng"**
+- Nhóm 5 là nhóm "còn lại" — chứa mọi field không thuộc 4 nhóm trên
+- **Không** tự tạo nhóm mới nếu field đã khớp nhóm có sẵn
+
+#### c) Thứ tự field trong nhóm — theo form gốc SimbaERP
+
+Lấy từ `frm*.cs` (`Controls.SetChildIndex` hoặc thứ tự khai báo), **không tự sắp**.
+
+Nếu không có form decompiled: theo thứ tự `sysReportInfo` / màn hình SimbaERP thực tế.
+
+#### d) Vị trí "Kỳ báo cáo"
+
+Luôn **đầu tiên, không nằm trong nhóm nào** — vì áp dụng cho toàn báo cáo:
+
+```blade
+<div class="grid grid-cols-3 items-center gap-4">
+    <label class="text-right text-sm text-gray-700">Kỳ báo cáo</label>
+    <div class="col-span-2">
+        @livewire('catalog::component.timer', key('{slug}-timer'))
+        <x-input-error for="pNgay1" class="mt-1" />
+        <x-input-error for="pNgay2" class="mt-1" />
+    </div>
+</div>
+```
+
+#### e) Kết quả áp dụng — 3 bảng kê mua hàng
+
+**Trước:** 17 field để phẳng, không phân nhóm.
+
+**Sau:** 5 nhóm
+
+| Nhóm | Field |
+|---|---|
+| Chứng từ | Chứng từ số/Đến số, Loại phiếu |
+| Nhà cung cấp | Mã NCC, P loại NCC 1/2/3 |
+| Hợp đồng | Mã hợp đồng, Nhóm hợp đồng |
+| Vật tư | Mã vật tư, Mã nhóm vật tư, Mã SPCT |
+| Kho và điều kiện khác | Mã kho, Mã lô, Hình thức TT, Mã phí, Mã ngoại tệ |
+
+**Verify browser thật:** 5 nhóm hiển thị đúng thứ tự, 17 field, timer hoạt động.
+
+#### f) Checklist khi chia nhóm filter
+
+- [ ] "Kỳ báo cáo" ở đầu, ngoài nhóm
+- [ ] Đủ 5 nhóm (hoặc ít hơn nếu báo cáo ít field)
+- [ ] Nhóm 2 đặt tên đúng đối tượng (KH/NCC)
+- [ ] Field xếp theo form gốc, không tự sắp
+- [ ] Header dùng `<h4 class="border-t border-gray-200 pt-2 text-sm font-semibold text-gray-800">`
+- [ ] Không field nào bị mất khi tái cấu trúc
+- [ ] Verify browser: đếm số nhóm + số field
+
 ### 2.7.3. 🔴 Tham số rỗng PHẢI là `''`, KHÔNG được `null`
 
 **Đây là bug nghiêm trọng nhất của PR #428.**
