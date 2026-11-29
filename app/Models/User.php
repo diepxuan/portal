@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Diepxuan\Catalog\Models\Concerns\HasSimbaLink;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -16,6 +17,15 @@ class User extends Authenticatable
 
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
+
+    /**
+     * Liên kết tới user SimbaERP (simbaLink, getSimbaUser).
+     *
+     * Cần thiết vì CatalogService::resolveSimbaUser() gọi 2 method này trên
+     * Auth::user() — chính là model này. Thiếu trait thì mọi luồng cần công
+     * ty/năm (web + API `/me`) đều nhận null.
+     */
+    use HasSimbaLink;
     use HasProfilePhoto;
     use Notifiable;
     use TwoFactorAuthenticatable;
