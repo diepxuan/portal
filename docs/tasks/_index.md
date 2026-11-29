@@ -22,8 +22,8 @@ Task **hạ tầng/công cụ nội bộ Portal** (đăng nhập, dashboard, tas
 | PO — Đơn hàng mua | 19 | 7 | 10 | 1 | 1 |
 | SI — System Integration | 37 | 4 | 24 | 5 | 4 |
 | SO — Đơn hàng bán | 45 | 6 | 37 | 2 | 0 |
-| System — Framework & cross-link | 8 | 3 | 0 | 4 | 1 |
-| **Tổng** | **346** | **91** | **230** | **18** | **7** |
+| System — Framework & cross-link | 9 | 3 | 0 | 5 | 1 |
+| **Tổng** | **347** | **91** | **230** | **19** | **7** |
 
 > **SHELL_ONLY** = có route anchor/metadata shell nhưng **chưa có màn hình CRUD**, không tính là DONE.
 
@@ -427,4 +427,5 @@ Task **hạ tầng/công cụ nội bộ Portal** (đăng nhập, dashboard, tas
 | 391 | `391-mm-menu-dang-tat.md` |  | PENDING |
 | 433 | `433-SYSTEM-nhap-chuyen-so-du.md` |  | DONE |
 | 435 | `435-api-phase0-nen-tang.md` |  | PENDING |
+| 436 | `436-api-mau-doi-xung-indmkho.md` |  | PENDING |
 
