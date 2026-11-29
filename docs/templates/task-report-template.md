@@ -138,6 +138,33 @@ FROM sysReportInfo WHERE menuid = '{menuid}' AND isdefault = 1;
 | Cột SP | Label tiếng Việt | Nguồn |
 |---|---|---|
 
+
+## Filter — chia nhóm (§2.7.12)
+
+**Trang chuẩn:** `/simba/so/rpt/sorptbk01`
+
+| # | Nhóm | Field |
+|---|---|---|
+| — | **Kỳ báo cáo** (ngoài nhóm, đầu tiên) | `pNgay1`, `pNgay2` |
+| 1 | Chứng từ | |
+| 2 | Khách hàng / Nhà cung cấp | |
+| 3 | Hợp đồng | |
+| 4 | Vật tư | |
+| 5 | Kho và điều kiện khác | |
+
+Header nhóm:
+```blade
+<h4 class="border-t border-gray-200 pt-2 text-sm font-semibold text-gray-800">Tên nhóm</h4>
+```
+
+**Checklist:**
+- [ ] Kỳ báo cáo ở đầu, ngoài nhóm
+- [ ] Đủ 5 nhóm (hoặc ít hơn nếu ít field)
+- [ ] Nhóm 2 đặt tên đúng đối tượng (KH/NCC)
+- [ ] Field xếp theo form gốc
+- [ ] Không field nào bị mất
+- [ ] Verify: đếm số nhóm + số field trên browser
+
 ## Bug đã fix
 
 ### Bug 1: {tên}
