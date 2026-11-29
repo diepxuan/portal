@@ -302,5 +302,5 @@ App **không được** bypass các guard nghiệp vụ đã có trên web:
 
 - [`README.md`](README.md) — kiến trúc tổng thể
 - [`ENDPOINTS.md`](ENDPOINTS.md) — hiện trạng API
-- [`ROADMAP.md`](ROADMAP.md) — danh sách endpoint
+- [`ROADMAP.md`](ROADMAP.md) — mapping kiểm chứng + endpoint Phase 1
 - `config/sanctum.php`, `config/cors.php`, `bootstrap/app.php`

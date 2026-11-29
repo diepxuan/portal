@@ -26,7 +26,8 @@ Portal là ứng dụng web cốt lõi cho hệ sinh thái Diepxuan, được x�
 - **[API Endpoints](docs/api/ENDPOINTS.md)**: 16 endpoint hiện có, lỗi cụ thể, kết quả test thật
 - **[API Auth](docs/api/AUTH.md)**: Sanctum token cho mobile app
 - **[API Expo](docs/api/EXPO.md)**: Tích hợp app Expo (React Native) — CORS, SecureStore, AuthContext
-- **[API Roadmap](docs/api/ROADMAP.md)**: 54 endpoint cần xây, mapping → SP gốc
+- **[API Roadmap](docs/api/ROADMAP.md)**: Mapping kiểm chứng 89 màn ↔ SP/Eloquent, 404 shell chưa port
+- **[Mapping đầy đủ](docs/api/_mapping-full.md)**: Bảng 493 route kèm nguồn dữ liệu thật
 
 ### Core Identity (OpenClaw)
 - **[SOUL.md](SOUL.md)**: Core operating identity

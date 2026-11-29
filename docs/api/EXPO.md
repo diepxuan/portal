@@ -480,5 +480,5 @@ Với Expo, app cần **read trước, write sau**:
 - [`README.md`](README.md) — kiến trúc tổng thể
 - [`AUTH.md`](AUTH.md) — thiết kế auth chi tiết (Sanctum)
 - [`ENDPOINTS.md`](ENDPOINTS.md) — hiện trạng API + lỗi hạ tầng
-- [`ROADMAP.md`](ROADMAP.md) — 54 endpoint cần viết
+- [`ROADMAP.md`](ROADMAP.md) — mapping kiểm chứng màn hình ↔ SP, endpoint Phase 1
 - `config/cors.php` (cần tạo), `config/sanctum.php`, `bootstrap/app.php`

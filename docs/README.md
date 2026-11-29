@@ -32,7 +32,8 @@ Tài liệu API — **bắt buộc đọc khi làm task chạm API, mobile app, 
 | **[API Endpoints (api/ENDPOINTS.md)](api/ENDPOINTS.md)** | Chi tiết 16 endpoint hiện có: code, lỗi cụ thể, kết quả test HTTP thật, 5 vấn đề hạ tầng (auth, CORS, 401 JSON, rate limit, versioning) |
 | **[API Auth (api/AUTH.md)](api/AUTH.md)** | Thiết kế Sanctum personal access token cho app: luồng, code mẫu, bảo mật, checklist triển khai |
 | **[API Expo (api/EXPO.md)](api/EXPO.md)** | Tích hợp app **Expo (React Native)**: cấu hình CORS, `SecureStore` cho token, `apiFetch` wrapper, AuthContext, cấu trúc project, 10 bẫy thường gặp |
-| **[API Roadmap (api/ROADMAP.md)](api/ROADMAP.md)** | 54 endpoint cần xây dựng, chia 5 phase, mapping từng endpoint → SP gốc trong `simba-docs` |
+| **[API Roadmap (api/ROADMAP.md)](api/ROADMAP.md)** | **Mapping đã kiểm chứng**: 89 màn có component (85 dùng SP, 4 Eloquent) + 404 shell chưa port, đối chiếu `sysMenu` 100% khớp. Kèm endpoint Phase 1 đề xuất |
+| **[Mapping đầy đủ (api/_mapping-full.md)](api/_mapping-full.md)** | Bảng 493 route: menuid, route name, tên, kind, nguồn dữ liệu (SP/Eloquent), cờ active |
 
 > **Quan trọng:** API hiện chưa dùng được (0/16 endpoint). Mọi task viết API phải đọc `api/README.md` §4 (kiến trúc) và `api/ROADMAP.md` (đặt tên) trước khi code. **Không tự đặt tên resource** — dùng tiếng Việt kebab-case theo nghiệp vụ SimbaERP (`doi-tuong`, `vat-tu`, `hoa-don-ban`), không dùng `products`/`categories`.
 

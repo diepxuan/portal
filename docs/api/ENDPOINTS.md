@@ -310,5 +310,6 @@ Sau bước 7, API đã **sẵn sàng** để thêm resource mới theo pattern 
 ## Liên quan
 
 - [`README.md`](README.md) — kiến trúc tổng thể + lộ trình đầy đủ
-- [`ROADMAP.md`](ROADMAP.md) — danh sách endpoint chi tiết cần viết
+- [`ROADMAP.md`](ROADMAP.md) — mapping kiểm chứng + endpoint Phase 1
+- [`_mapping-full.md`](_mapping-full.md) — bảng đầy đủ 493 route
 - [`AUTH.md`](AUTH.md) — thiết kế authentication cho app
