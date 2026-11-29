@@ -1,9 +1,10 @@
 <?php
 
+use Diepxuan\Support\Http\Middleware\SessionDomain;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Diepxuan\Support\Http\Middleware\SessionDomain;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -19,5 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SessionDomain::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // API trả JSON thay vì redirect /login khi thiếu token.
+        // Không có dòng này, app mobile gọi /api/* sẽ nhận HTML trang login
+        // (HTTP 302) thay vì 401 JSON -> rất khó debug.
+        $exceptions->shouldRenderJsonWhen(
+            static fn (Request $request): bool => $request->is('api/*') || $request->expectsJson()
+        );
     })->create();
