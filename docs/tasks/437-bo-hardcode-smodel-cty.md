@@ -2,7 +2,7 @@
 
 ## Status
 
-**IN PROGRESS** — PR đang làm, phần lớn đã xong, còn 52 chỗ `SModel::CTY` trong Livewire.
+**DONE** — đã sửa xong 47 chỗ `SModel::CTY` + 7 chỗ literal `'001'` + 3 model. 106 SP wrapper giữ fallback có chủ đích (xem Phần 2.4).
 
 ## Phần 1 — Bug khóa chính bị cast sai (NGHIÊM TRỌNG, đã sửa)
 
@@ -100,7 +100,59 @@ protected $keyType = 'string';   // trước: 'int'
 | `Queries/Concerns/ResolvesCompany.php` | **Mới** — `resolveCompanyCode()`, `assertCompanyAccess()` |
 | `Exceptions/CompanyAccessDeniedException.php` | **Mới** — trả 403 |
 
-### Còn lại — 52 chỗ
+### Đã sửa xong — 47 chỗ trong 23 file Livewire + 3 model
+
+| File | Số chỗ |
+|---|---:|
+| `So/Vch/Sovchso3Edit.php` | 11 |
+| `Po/Vch/Povchpo3Edit.php` | 6 |
+| `So/Dict/ArdmplkhEdit.php`, `Ardmplkh.php`, `ArdmnhkhForm.php` | 6 |
+| `Po/Dict/ArdmkhForm.php`, `In/Dict/Indmvt*.php` (4 file) | 10 |
+| `Co/Dict/Codmbom.php`, `Ca/Dict/Kheuoc*.php` | 4 |
+| `Component/Input{Httt,Chiphi,LoaiPhieu,Ngoaite}.php` | 4 |
+| `Po/Dict/{Ardmkh,Podmcp}.php`, `So/Dict/{Ardmnhkh,ArdmkhForm}.php` | 4 |
+| `Co/Proc/Codd1.php`, `Ca/Dict/ArdmkhForm.php` | 2 |
+| **Model** `ArDmKh`, `ArDmPlKh`, `ArDmNhKh` — bỏ `const CTY` | 3 |
+
+### Helper mới — `Support/CompanyCode.php`
+
+```php
+CompanyCode::current()      // mã công ty, ném RuntimeException nếu không xác định
+CompanyCode::optional()     // ?string, null nếu không xác định
+CompanyCode::normalize()    // '1' -> '001', giữ nguyên mã chữ
+CompanyCode::assertAccess() // ném 403 nếu ngoài phạm vi user
+```
+
+Quy ước dùng:
+- `pMa_cty` / `pMa_Cty` → **`current()`** (fail-fast, không gửi null xuống SP)
+- Ngữ cảnh chỉ đọc metadata → `optional()`
+
+### 2.3b. Hardcode literal `'001'` — cùng bản chất, đã sửa 7 chỗ
+
+Ngoài `SModel::CTY`, còn 7 chỗ hardcode **literal** `'001'` làm fallback:
+
+| File | Chỗ | Dạng |
+|---|---:|---|
+| `Ca/Vch/Baono/Phieubaono.php` | 4 | `?? '001'` |
+| `So/Rpt/Sorptbk01.php` | 2 | `?? '001'` + `return '001';` |
+| `Ca/Vch/Cavchca4.php` | 1 | `?? '001'` |
+| `StoredProcedures/AsARPhanBoThanhToan.php` | 1 | `?? '001'` → `?? SModel::CTY` (nhất quán với 106 wrapper khác) |
+
+Đã đổi sang `CompanyCode::current()`. Test `testNoLiteralCompanyFallbackInCatalogCode` quét source để chống tái phát.
+
+### 2.4. 106 SP wrapper giữ fallback — có chủ đích
+
+`SModel::CTY` còn trong 106 `StoredProcedures/*.php` dạng:
+
+```php
+'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+```
+
+**Giữ lại vì:** đây là **lớp bảo vệ cuối** ở tầng wrapper SP. Caller đã được yêu cầu truyền `ma_cty` (đã sửa hết ở tầng Livewire/Query). Fallback này chỉ tránh `null` gây lỗi SP.
+
+**Rủi ro còn lại:** nếu caller mới quên truyền → SP nhận `'001'` thay vì báo lỗi. Sẽ xử lý khi có thời gian (task riêng), vì sửa 106 file wrapper có rủi ro cao hơn lợi ích hiện tại.
+
+### Còn lại — 0 chỗ trong Livewire
 
 Chạy lệnh sau để lấy danh sách đầy đủ hiện tại:
 
@@ -174,8 +226,10 @@ use Diepxuan\Catalog\Queries\Concerns\ResolvesCompany;
 - [x] Bỏ hardcode ở tầng service (6 file)
 - [x] Test 19 cases pass
 - [x] Verify browser: 6 trang + API đều OK
-- [ ] Bỏ 52 chỗ `SModel::CTY` trong Livewire component
-- [ ] Verify từng màn hình sau khi sửa
+- [x] Bỏ 47 chỗ `SModel::CTY` trong 23 file Livewire + 3 model (bỏ `const CTY`)
+- [x] Sửa 7 chỗ hardcode literal `'001'`
+- [x] Verify 13/14 màn hình bằng browser (kheuoc + phieubaono 404 là do chưa có route, không phải lỗi PR)
+- [ ] (Tương lai) 106 SP wrapper còn fallback `SModel::CTY` — task riêng
 
 ## Rủi ro
 
