@@ -23,7 +23,7 @@ use Illuminate\View\View;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-class Kheuoc extends Component
+class Cadmku extends Component
 {
     use WithPagination;
 
@@ -63,7 +63,7 @@ class Kheuoc extends Component
 
     protected function getItemsPaginated(): LengthAwarePaginatorContract
     {
-        $results = $this->normalizeRows(AsCAGetDMKU::call([]));
+        $results = $this->normalizeRows(AsCAGetDMKU::call(['pMa_cty' => \Diepxuan\Catalog\Support\CompanyCode::current()]));
 
         if ('' !== $this->search) {
             $results = $this->filterSearchResults($results);

@@ -11,7 +11,7 @@ declare(strict_types=1);
  * @lastupdate 2026-04-15 23:57:08
  */
 
-namespace Diepxuan\Catalog\Http\Livewire\Ca\Vch\Baono;
+namespace Diepxuan\Catalog\Http\Livewire\Ca\Vch;
 
 use Diepxuan\Catalog\Models\Simba\ArDmKh;
 use Diepxuan\Catalog\Models\Simba\CaCt2;
@@ -29,7 +29,7 @@ use Diepxuan\Simba\StoredProcedures\AsProcessCT;
 use Illuminate\Support\Collection;
 use Livewire\Component;
 
-class Phieubaono extends Component
+class Cavchca4Edit extends Component
 {
     // Constants cho cấu hình
     const MA_CT          = 'CA4';
@@ -125,6 +125,7 @@ class Phieubaono extends Component
 
         $this->pSo_Ct = AsGetSoCt::call([
             'pMa_ct'   => self::MA_CT,
+            'pMa_Cty'  => \Diepxuan\Catalog\Support\CompanyCode::current(),
             'pNgay_Ct' => $this->pNgay_Ct,
         ]);
 
@@ -132,7 +133,6 @@ class Phieubaono extends Component
         $this->pMa_Nt = \CatalogService::ma_Nt() ?: self::DEFAULT_MA_NT;
 
         // Nếu có stt_rec từ bên ngoài truyền vào, load phiếu để sửa
-        \Debugbar::info("Phieubaono mount - sttRec: {$this->sttRec}");
         if (!empty($this->sttRec)) {
             $this->pStt_Rec = $this->sttRec;
             $this->loadPhieu();
@@ -148,7 +148,6 @@ class Phieubaono extends Component
      */
     public function updatedSttRec($value): void
     {
-        \Debugbar::info('updatedSttRec called with value:', $value);
         if (!empty($value)) {
             $this->pStt_Rec = $value;
             $this->loadPhieu();
@@ -160,18 +159,15 @@ class Phieubaono extends Component
 
     public function loadPhieu(): void
     {
-        \Debugbar::info('loadPhieu called with pStt_Rec:', $this->pStt_Rec);
         if (empty($this->pStt_Rec)) {
             return;
         }
 
         // Load header từ stored procedure
-        \Debugbar::info('Calling AsCAGetPH2::call with pStt_rec:', $this->pStt_Rec);
         $result = AsCAGetPH2::call([
             'pStt_rec' => $this->pStt_Rec,
         ]);
         $caPh2 = $result->first();
-        \Debugbar::info('AsCAGetPH2 result:', $caPh2);
 
         if ($caPh2) {
             $this->pMode     = 'edit';
@@ -232,13 +228,11 @@ class Phieubaono extends Component
 
     public function updatedPMaKh($value): void
     {
-        \Debugbar::info(__METHOD__, $value);
         $this->updateKhachHang($value);
     }
 
     public function updated($property): void
     {
-        \Debugbar::info(__METHOD__, $property);
 
         if ('pDien_Giai' === $property) {
             // Auto-fill diễn giải mới vào tất cả các dòng chi tiết
@@ -341,13 +335,13 @@ class Phieubaono extends Component
         if (empty($this->pSo_Ct)) {
             $this->pSo_Ct = AsGetSoCt::call([
                 'pMa_ct'   => self::MA_CT,
+                'pMa_Cty'  => \Diepxuan\Catalog\Support\CompanyCode::current(),
                 'pNgay_Ct' => $this->pNgay_Ct,
             ]);
         }
 
         $maCty = \Diepxuan\Catalog\Support\CompanyCode::current();
         $user  = \CatalogService::simbaUser();
-        \Debugbar::info(__METHOD__, $user);
         $lUser = $user->username ?? '';
 
         // Xác định mode: create hoặc edit
@@ -384,7 +378,6 @@ class Phieubaono extends Component
 
                 // Lấy giá trị output parameter pRet
                 $deleteDetailsRet = $deleteDetailsResult->first()->pRet ?? null;
-                \Debugbar::info('AsCADelCT2 pRet:', $deleteDetailsRet);
 
                 if (0 !== $deleteDetailsRet) {
                     throw new \Exception('Không thể xóa chi tiết cũ. Lỗi SQL: ' . $deleteDetailsRet);
@@ -418,7 +411,6 @@ class Phieubaono extends Component
 
                 // Lấy giá trị output parameter pRet
                 $updateHeaderRet = $updateHeaderResult->first()->pRet ?? null;
-                \Debugbar::info('AsCAUpdPH2 pRet:', $updateHeaderRet);
 
                 if (0 !== $updateHeaderRet) {
                     throw new \Exception('Không thể cập nhật phiếu báo nợ. Lỗi SQL: ' . $updateHeaderRet);
@@ -431,13 +423,9 @@ class Phieubaono extends Component
                     'pMa_Ct'  => 'CA4',
                 ]);
 
-                \Debugbar::info('AsGetSttRec raw result:', $stt_rec_result);
-                \Debugbar::info('AsGetSttRec first():', $stt_rec_result->first());
-                \Debugbar::info('AsGetSttRec pStt_rec:', $stt_rec_result->first()->pStt_rec ?? 'NULL');
 
                 $stt_rec = $stt_rec_result->first()->pStt_rec ?? '';
 
-                \Debugbar::info('Final stt_rec:', $stt_rec);
 
                 if (empty($stt_rec)) {
                     throw new \Exception('Không thể lấy stt_rec từ AsGetSttRec. Vui lòng kiểm tra stored procedure.');
@@ -471,7 +459,6 @@ class Phieubaono extends Component
 
                 // Lấy giá trị output parameter pRet
                 $insertHeaderRet = (int) ($insertHeaderResult->first()->pRet ?? 0);
-                \Debugbar::info('AsCAInsPH2 pRet:', $insertHeaderRet);
 
                 if (0 !== $insertHeaderRet) {
                     throw new \Exception('Không thể lưu phiếu báo nợ. Lỗi SQL: ' . $insertHeaderRet);
@@ -507,7 +494,6 @@ class Phieubaono extends Component
 
                 // Lấy giá trị output parameter pRet
                 $insertDetailRet = $insertDetailResult->first()->pRet ?? null;
-                \Debugbar::info('AsCAInsCT2 pRet (dòng ' . ($index + 1) . '):', $insertDetailRet);
 
                 if (0 !== $insertDetailRet) {
                     throw new \Exception('Không thể lưu chi tiết dòng ' . ($index + 1) . '. Lỗi SQL: ' . $insertDetailRet);
@@ -563,7 +549,6 @@ class Phieubaono extends Component
             $this->pMa_Kh = $ma_kh;
         }
 
-        \Debugbar::info('Phieubaono/updateKhachHang/pMa_Kh:', $this->pMa_Kh);
 
         $this->pKh = ArDmKh::where('ma_kh', $this->pMa_Kh)->first();
         if ($this->pKh) {
@@ -618,7 +603,6 @@ class Phieubaono extends Component
             }
         } catch (\Exception $e) {
             $this->pSoDu = 0;
-            \Debugbar::error('Lỗi khi lấy số dư: ' . $e->getMessage());
         }
 
         // Cập nhật số dư cho từng dòng
@@ -653,7 +637,6 @@ class Phieubaono extends Component
                     $soDuValue = is_numeric($soDuResult) ? (float) $soDuResult : 0;
                 } catch (\Exception $e) {
                     $soDuValue = 0;
-                    \Debugbar::error('Lỗi khi lấy số dư dòng ' . $index . ': ' . $e->getMessage());
                 }
             }
 
@@ -747,7 +730,6 @@ class Phieubaono extends Component
 
                 // Lấy giá trị output parameter pRet
                 $deleteDetailsRet = $deleteDetailsResult->first()->pRet ?? null;
-                \Debugbar::info('AsCADelCT2 pRet (delete):', $deleteDetailsRet);
 
                 if (0 !== $deleteDetailsRet) {
                     throw new \Exception('Không thể xóa chi tiết phiếu báo nợ. Lỗi SQL: ' . $deleteDetailsRet);
@@ -781,6 +763,7 @@ class Phieubaono extends Component
         $this->pNgay_Ct   = now()->toDateString();
         $this->pSo_Ct     = AsGetSoCt::call([
             'pMa_ct'   => self::MA_CT,
+            'pMa_Cty'  => \Diepxuan\Catalog\Support\CompanyCode::current(),
             'pNgay_Ct' => $this->pNgay_Ct,
         ]);
         $this->pNgay_Lap   = now()->toDateString();
@@ -806,7 +789,7 @@ class Phieubaono extends Component
     public function render()
     {
         // diepxuan/laravel-catalog/resources/views/ca/vch/baono/phieubaono.blade.php
-        return view('catalog::ca.vch.baono.phieubaono', [
+        return view('catalog::ca.vch.cavchca4-edit', [
             'arDmKhs' => ArDmKh::all(),
         ]);
     }

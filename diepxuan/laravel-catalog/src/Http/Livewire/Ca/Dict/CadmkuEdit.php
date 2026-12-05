@@ -19,7 +19,7 @@ use Diepxuan\Simba\StoredProcedures\AsCAUpdDMKU;
 use Illuminate\View\View;
 use Livewire\Component;
 
-class KheuocEdit extends Component
+class CadmkuEdit extends Component
 {
     public ?string $pMa_ku      = null;
     public string $pTen_ku      = '';
@@ -59,7 +59,7 @@ class KheuocEdit extends Component
 
     public function loadItem(): void
     {
-        $row = AsCAGetDMKU::call([])->first(fn ($item) => ($item->ma_ku ?? $item->MA_KU ?? null) === $this->pMa_ku);
+        $row = AsCAGetDMKU::call(['pMa_cty' => \Diepxuan\Catalog\Support\CompanyCode::current()])->first(fn ($item) => ($item->ma_ku ?? $item->MA_KU ?? null) === $this->pMa_ku);
 
         if (!$row) {
             session()->flash('error', 'Không tìm thấy khế ước.');
