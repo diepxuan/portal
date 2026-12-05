@@ -1253,6 +1253,45 @@ Task chạm **API, mobile app, hoặc tích hợp Expo** phải đọc `docs/api
 | Response khi thiếu token | `302 /login` (HTML) thay vì `401` JSON |
 | App | **Expo (React Native)** — xem `EXPO.md` |
 
+### Đối xứng 1-1: web ↔ API
+
+Web và API **phải đối xứng 1-1** về đường dẫn, để ai đọc web biết ngay API ở đâu và ngược lại:
+
+| | Web | API |
+|---|---|---|
+| Component | `src/Http/Livewire/{Module}/{Kind}/{PascalSlug}.php` | `src/Http/Api/V1/{Module}/{Kind}/{PascalSlug}Controller.php` |
+| Class | `Http\Livewire\In\Dict\Indmkho` | `Http\Api\V1\In\Dict\IndmkhoController` |
+| Route name | `in.dict.indmkho` | `api.v1.in.dict.indmkho` |
+| URI | `/simba/in/dict/indmkho` | `/api/v1/in/dict/indmkho` |
+| Resource | view Blade | `Http/Resources/V1/{Module}/{Kind}/{PascalSlug}Resource.php` |
+| Logic | → `Queries/{Module}/{Kind}/{PascalSlug}Query.php` | → **cùng** `Queries/.../{PascalSlug}Query.php` |
+
+**Quy tắc đặt tên:** mọi thành phần mang **cùng** tên `{PascalSlug}` — không đặt tên nghiệp vụ khác:
+
+| Thành phần | Tên |
+|---|---|
+| Component web | `{PascalSlug}` |
+| Controller API | `{PascalSlug}Controller` |
+| Resource | `{PascalSlug}Resource` |
+| **Query** | **`{PascalSlug}Query`** |
+
+Ví dụ SAI: `Indmkho` (web) + `KhoQuery` (query) — tên lệch, khó tra.
+Ví dụ ĐÚNG: `Indmkho` + `IndmkhoController` + `IndmkhoResource` + `IndmkhoQuery`.
+
+**Ví dụ mẫu (đã triển khai):** `In\Dict\Indmkho` (web) ↔ `Api\V1\In\Dict\IndmkhoController` (API), cả hai gọi `Queries\In\Dict\IndmkhoQuery`.
+
+### Tự động đăng ký route
+
+**KHÔNG sửa `routes/api.php`** khi thêm màn mới — route tự sinh theo convention (giống `routes/web.php`):
+
+```
+src/Http/Api/V1/{Module}/{Kind}/{PascalSlug}Controller.php
+  -> route api.v1.{module}.{kind}.{slug}        GET /api/v1/{module}/{kind}/{slug}
+  -> route api.v1.{module}.{kind}.{slug}.show   GET /api/v1/{module}/{kind}/{slug}/{id}  (nếu có method show)
+```
+
+Chỉ cần **thêm file** controller → route xuất hiện. Nhiều PR song song không conflict ở file dùng chung.
+
 ### Quy tắc bắt buộc
 
 - **Kiến trúc:** nghiệp vụ đặt trong `Actions/` (write) và `Queries/` (read), **không** viết trong API controller. Web (Livewire) và app (API) cùng gọi tầng này — 1 nguồn logic, 2 adapter.
