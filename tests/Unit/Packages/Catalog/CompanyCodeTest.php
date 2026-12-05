@@ -164,6 +164,62 @@ final class CompanyCodeTest extends TestCase
         }
     }
 
+    /**
+     * Cùng bản chất với `SModel::CTY`: hardcode literal `'001'` làm fallback
+     * cũng che giấu trường hợp không xác định được công ty.
+     *
+     * Quét tầng nghiệp vụ (Livewire + Queries + Services), bỏ qua comment.
+     */
+    public function testNoLiteralCompanyFallbackInCatalogCode(): void
+    {
+        $root = __DIR__ . '/../../../../diepxuan/laravel-catalog/src';
+
+        $dirs = ['Http/Livewire', 'Queries', 'Services'];
+
+        $offenders = [];
+
+        foreach ($dirs as $dir) {
+            $path = "{$root}/{$dir}";
+
+            if (!is_dir($path)) {
+                continue;
+            }
+
+            $iterator = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS)
+            );
+
+            foreach ($iterator as $file) {
+                if (!$file->isFile() || 'php' !== $file->getExtension()) {
+                    continue;
+                }
+
+                $lineNumber = 0;
+
+                foreach (file($file->getPathname()) ?: [] as $line) {
+                    ++$lineNumber;
+                    $trimmed = ltrim($line);
+
+                    if (str_starts_with($trimmed, '*') || str_starts_with($trimmed, '//')) {
+                        continue;
+                    }
+
+                    // Fallback kiểu `?? '001'` hoặc `return '001';`
+                    if (preg_match("/\\?\\?\s*'001'|return\s+'001'\s*;/", $line)) {
+                        $offenders[] = "{$file->getPathname()}:{$lineNumber}";
+                    }
+                }
+            }
+        }
+
+        self::assertSame(
+            [],
+            $offenders,
+            "Không được hardcode '001' làm fallback mã công ty. Dùng CompanyCode::current()/optional().\n"
+            . implode("\n", $offenders)
+        );
+    }
+
     public function testCompanyAccessDeniedExceptionIs403(): void
     {
         $exception = CompanyAccessDeniedException::forCompany('999');

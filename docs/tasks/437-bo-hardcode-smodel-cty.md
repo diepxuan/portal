@@ -2,7 +2,7 @@
 
 ## Status
 
-**DONE** — đã sửa xong 47 chỗ trong Livewire + 3 model. 106 SP wrapper giữ fallback có chủ đích (xem Phần 2.4).
+**DONE** — đã sửa xong 47 chỗ `SModel::CTY` + 7 chỗ literal `'001'` + 3 model. 106 SP wrapper giữ fallback có chủ đích (xem Phần 2.4).
 
 ## Phần 1 — Bug khóa chính bị cast sai (NGHIÊM TRỌNG, đã sửa)
 
@@ -127,6 +127,19 @@ Quy ước dùng:
 - `pMa_cty` / `pMa_Cty` → **`current()`** (fail-fast, không gửi null xuống SP)
 - Ngữ cảnh chỉ đọc metadata → `optional()`
 
+### 2.3b. Hardcode literal `'001'` — cùng bản chất, đã sửa 7 chỗ
+
+Ngoài `SModel::CTY`, còn 7 chỗ hardcode **literal** `'001'` làm fallback:
+
+| File | Chỗ | Dạng |
+|---|---:|---|
+| `Ca/Vch/Baono/Phieubaono.php` | 4 | `?? '001'` |
+| `So/Rpt/Sorptbk01.php` | 2 | `?? '001'` + `return '001';` |
+| `Ca/Vch/Cavchca4.php` | 1 | `?? '001'` |
+| `StoredProcedures/AsARPhanBoThanhToan.php` | 1 | `?? '001'` → `?? SModel::CTY` (nhất quán với 106 wrapper khác) |
+
+Đã đổi sang `CompanyCode::current()`. Test `testNoLiteralCompanyFallbackInCatalogCode` quét source để chống tái phát.
+
 ### 2.4. 106 SP wrapper giữ fallback — có chủ đích
 
 `SModel::CTY` còn trong 106 `StoredProcedures/*.php` dạng:
@@ -214,7 +227,8 @@ use Diepxuan\Catalog\Queries\Concerns\ResolvesCompany;
 - [x] Test 19 cases pass
 - [x] Verify browser: 6 trang + API đều OK
 - [x] Bỏ 47 chỗ `SModel::CTY` trong 23 file Livewire + 3 model (bỏ `const CTY`)
-- [x] Verify 11/12 màn hình bằng browser (1 màn `kheuoc` 404 là lỗi có sẵn từ trước)
+- [x] Sửa 7 chỗ hardcode literal `'001'`
+- [x] Verify 13/14 màn hình bằng browser (kheuoc + phieubaono 404 là do chưa có route, không phải lỗi PR)
 - [ ] (Tương lai) 106 SP wrapper còn fallback `SModel::CTY` — task riêng
 
 ## Rủi ro

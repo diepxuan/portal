@@ -25,7 +25,7 @@ class AsARPhanBoThanhToan
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asARPhanBoThanhToan', [
-            'pMa_cty'   => $paramObj->pMa_cty ?? '001',
+            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
             'pTk_pt'    => $paramObj->pTk_pt ?? '131',
             'pMa_kh'    => $paramObj->pMa_kh ?? '',
             'pNgay_ct1' => $paramObj->pNgay_ct1 ?? '20150401',
