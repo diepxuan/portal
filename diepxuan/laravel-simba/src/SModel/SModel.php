@@ -50,9 +50,20 @@ class SModel extends Model
      * Indicates if the IDs are auto-incrementing.
      * Overwrites legacy auto-increment handling.
      *
+     * SimbaERP KHÔNG dùng IDENTITY cho bất kỳ bảng nào (đã rà toàn bộ
+     * simba-docs/tables: 0 kết quả cho IDENTITY). Khóa chính luôn là mã
+     * nghiệp vụ kiểu NVARCHAR (stt_rec, ma_cty, ma_kho, ma_vt, code_name...).
+     *
+     * Đặt true (giá trị cũ) khiến Laravel cast khóa chính theo `$keyType`,
+     * mà `$keyType` lại là 'int' -> mã chuỗi bị đổi thành 0 hoặc mất leading
+     * zero ('001' -> 1, 'K2' -> 0). Đây là bug gốc của PR #440 (ma_cty).
+     *
+     * Đặt false để tắt cơ chế cast khóa chính; từng SModel vẫn có thể bật lại
+     * nếu thực sự cần (hiện không có bảng nào như vậy).
+     *
      * @var bool
      */
-    public $incrementing = true;
+    public $incrementing = false;
 
     /**
      * The connection name for the model.
@@ -74,9 +85,12 @@ class SModel extends Model
      * The "type" of the primary key ID.
      * Overwrites legacy ID type handling.
      *
+     * Khóa chính SimbaERP là NVARCHAR -> phải giữ dạng chuỗi để bảo toàn
+     * leading zero ('001') và mã chữ ('K2', 'stt_rec dạng chuỗi').
+     *
      * @var string
      */
-    protected $keyType = 'int';
+    protected $keyType = 'string';
 
     /**
      * The attributes that are mass assignable.

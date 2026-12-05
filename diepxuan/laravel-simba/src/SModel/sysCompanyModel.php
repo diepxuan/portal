@@ -22,6 +22,28 @@ class sysCompanyModel extends SModel
     protected $primaryKey = 'ma_cty';
 
     /**
+     * Indicates if the IDs are auto-incrementing.
+     *
+     * `ma_cty` là NVARCHAR(3) trong sysCompany (simba-docs/tables/sysCompany.md),
+     * KHÔNG phải identity. SModel cha mặc định `incrementing = true` nên Laravel
+     * tự cast khóa chính theo `$keyType = 'int'` -> '001' bị đổi thành 1, mất
+     * leading zero và sai mã công ty. Đặt false để tắt cơ chế cast này.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * The "type" of the primary key ID.
+     *
+     * Giữ nguyên chuỗi để bảo toàn mã '001'. Thiếu dòng này, mọi truy cập
+     * `$company->ma_cty` sẽ trả int 1 thay vì '001'.
+     *
+     * @var string
+     */
+    protected $keyType = 'string';
+
+    /**
      * Indicates if the model should be timestamped.
      *
      * @var bool
