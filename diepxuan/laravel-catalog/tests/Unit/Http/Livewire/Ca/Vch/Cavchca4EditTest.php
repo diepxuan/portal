@@ -10,9 +10,9 @@ declare(strict_types=1);
  * @lastupdate 2026-03-03
  */
 
-namespace Diepxuan\Catalog\Tests\Unit\Http\Livewire\Cash\Nganhang\Baono;
+namespace Diepxuan\Catalog\Tests\Unit\Http\Livewire\Ca\Vch;
 
-use Diepxuan\Catalog\Http\Livewire\Cash\Nganhang\Baono\Phieubaono;
+use Diepxuan\Catalog\Http\Livewire\Ca\Vch\Cavchca4Edit;
 use Diepxuan\Catalog\Models\Simba\ArDmKh;
 use Diepxuan\Catalog\Models\Simba\CaCt3;
 use Diepxuan\Catalog\Models\Simba\CaPh3;
@@ -25,11 +25,11 @@ use Tests\TestCase;
 /**
  * Class PhieubaonoTest
  *
- * Unit tests cho component Phieubaono
+ * Unit tests cho component Cavchca4Edit
  *
  * @package Diepxuan\Catalog\Tests\Unit\Http\Livewire\Cash\Nganhang\Baono
  */
-class PhieubaonoTest extends TestCase
+class Cavchca4EditTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -47,7 +47,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_component_mounts_successfully(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->assertSet('pMa_Nt', 'VND')
             ->assertSet('pTy_Gia', 1)
             ->assertSet('pTk_Co', Phieubaono::DEFAULT_TK_CO)
@@ -70,7 +70,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_add_row(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->call('addRow')
             ->assertSet('pCts', function ($cts) {
                 return $cts->count() === 2; // 1 dòng mặc định + 1 dòng thêm
@@ -82,7 +82,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_remove_row(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->call('addRow')
             ->call('removeRow', 0)
             ->assertSet('pCts', function ($cts) {
@@ -95,7 +95,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_calculate_total(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pCts', collect([
                 ['ma_tk' => '641', 'ps_no' => 1000000, 'ps_co' => 0],
                 ['ma_tk' => '642', 'ps_no' => 500000, 'ps_co' => 0],
@@ -109,7 +109,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_calculate_foreign_currency(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pTy_Gia', 23000)
             ->set('pCts', collect([
                 ['ma_tk' => '641', 'ps_no' => 100, 'ps_co' => 0, 'ps_no_nt' => 0, 'ps_co_nt' => 0],
@@ -123,7 +123,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_handle_enter_adds_row(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->call('handleEnter', 0) // Nhấn Enter ở dòng cuối
             ->assertSet('pCts', function ($cts) {
                 return $cts->count() === 2;
@@ -135,7 +135,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_remove_empty_rows(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pCts', collect([
                 ['ma_tk' => '641', 'ps_no' => 1000000, 'ps_co' => 0],
                 ['ma_tk' => '642', 'ps_no' => 0, 'ps_co' => 0], // Dòng rỗng
@@ -152,7 +152,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_validation_requires_customer(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pMa_Kh', '')
             ->call('submit')
             ->assertHasErrors(['pMa_Kh' => 'required']);
@@ -163,7 +163,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_validation_requires_account(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pTk_Co', '')
             ->call('submit')
             ->assertHasErrors(['pTk_Co' => 'required']);
@@ -174,7 +174,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_validation_rejects_zero_total(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pMa_Kh', 'KH001')
             ->set('pTk_Co', '11217')
             ->set('pCts', collect([
@@ -197,7 +197,7 @@ class PhieubaonoTest extends TestCase
             'nguoi_gd' => 'Nguyễn Văn A',
         ]);
 
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pMa_Kh', 'KH_TEST')
             ->call('updateKhachHang')
             ->assertSet('pDia_Chi', 'Hà Nội')
@@ -210,11 +210,11 @@ class PhieubaonoTest extends TestCase
     public function test_create_and_edit_modes(): void
     {
         // Test mode create (mặc định)
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->assertSet('pMode', 'create');
 
         // Test mode edit (khi có stt_rec)
-        Livewire::test(Phieubaono::class, ['pStt_Rec' => 'TEST123'])
+        Livewire::test(Cavchca4Edit::class, ['pStt_Rec' => 'TEST123'])
             ->assertSet('pMode', 'edit');
     }
 
@@ -223,7 +223,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_vietnamese_validation_messages(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pMa_Kh', '')
             ->call('submit')
             ->assertHasErrors(['pMa_Kh' => 'required']);
@@ -238,7 +238,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_sodu_updates_on_date_change(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pNgay_Ct', '2026-03-01')
             ->call('updateSoDu')
             ->assertOk(); // Không throw exception
@@ -249,7 +249,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_auto_calculate_on_property_change(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->set('pCts.0.ps_no', 1000000)
             ->assertSet('pTong_Ps_No', 1000000);
     }
@@ -259,7 +259,7 @@ class PhieubaonoTest extends TestCase
      */
     public function test_render(): void
     {
-        Livewire::test(Phieubaono::class)
+        Livewire::test(Cavchca4Edit::class)
             ->assertViewIs('catalog::ca.vch.baono.phieubaono')
             ->assertViewHas('arDmKhs');
     }
