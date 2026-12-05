@@ -86,6 +86,90 @@ final class TaskRepositoryTest extends TestCase
         self::assertSame('Custom Task Title', $task['title']);
     }
 
+    // -----------------------------------------------------------------
+    // API docs ref (task 438)
+    // -----------------------------------------------------------------
+
+    /**
+     * Task có khai báo `**API docs:**` + file tồn tại → parse ra checklist API.
+     */
+    public function testParsesApiRefWithChecklist(): void
+    {
+        mkdir($this->fixtureDir . '/api', 0777, true);
+
+        $this->write('100-IN-kho.md', <<<'MD'
+            # Task 100: IN - Danh muc kho
+
+            - **Status:** DONE
+            - **API docs:** api/100.md
+            MD);
+
+        $this->write('api/100.md', <<<'MD'
+            # API — Task 100
+
+            - [x] GET /api/v1/in/dict/indmkho
+            - [x] GET /api/v1/in/dict/indmkho/{ma_kho}
+            - [ ] POST /api/v1/in/dict/indmkho
+            MD);
+
+        $task = $this->repo()->find('100');
+
+        self::assertNotNull($task['api']);
+        self::assertTrue($task['api']['exists']);
+        self::assertSame(3, $task['api']['total']);
+        self::assertSame(2, $task['api']['done']);
+        self::assertSame(67, $task['api']['progress']);
+    }
+
+    /**
+     * Dạng bảng markdown: | **API docs** | [api/438.md](api/438.md) |
+     */
+    public function testParsesApiRefFromMarkdownTableWithLink(): void
+    {
+        mkdir($this->fixtureDir . '/api', 0777, true);
+
+        $this->write('438-menu.md', <<<'MD'
+            # Task 438: Menu API
+
+            | Thuoc tinh | Gia tri |
+            |---|---|
+            | **API docs** | [api/438.md](api/438.md) |
+            MD);
+
+        $this->write('api/438.md', "- [x] GET /api/v1/system/menu\n");
+
+        $task = $this->repo()->find('438');
+
+        self::assertNotNull($task['api']);
+        self::assertTrue($task['api']['exists']);
+        self::assertSame('api/438.md', $task['api']['ref']);
+        self::assertSame(1, $task['api']['total']);
+    }
+
+    /**
+     * Khai báo nhưng thiếu file → exists=false, không ném lỗi.
+     */
+    public function testApiRefWithoutFileIsReportedMissing(): void
+    {
+        $this->write('200-x.md', "# Task 200: X\n\n- **API docs:** api/200.md\n");
+
+        $task = $this->repo()->find('200');
+
+        self::assertNotNull($task['api']);
+        self::assertFalse($task['api']['exists']);
+        self::assertSame(0, $task['api']['total']);
+    }
+
+    /**
+     * Task không khai báo API → api = null (không có tag `[api]`).
+     */
+    public function testTaskWithoutApiRefHasNullApi(): void
+    {
+        $this->write('201-y.md', "# Task 201: Y\n\n- **Status:** PENDING\n");
+
+        self::assertNull($this->repo()->find('201')['api']);
+    }
+
     /**
      * @dataProvider columnProvider
      */

@@ -324,6 +324,7 @@ class TaskRepository
             'check_total'   => $checkTotal,
             'progress'      => $checkTotal > 0 ? (int) round($checkDone * 100 / $checkTotal) : null,
             'checklist'     => $this->parseChecklist($content),
+            'api'           => $this->parseApiRef($content, $id),
             'sort_key'      => $this->sortKey($id, $file),
         ];
     }
@@ -381,6 +382,77 @@ class TaskRepository
         }
 
         return [$id, pathinfo($file, PATHINFO_FILENAME)];
+    }
+
+    /**
+     * Đọc thông tin API của task từ `docs/tasks/api/{id}.md`.
+     *
+     * Task gốc khai báo `**API docs:** api/{id}.md` (hoặc đường dẫn tương tự).
+     * Nếu có khai báo và file tồn tại → task được gắn tag `[api]` màu xanh
+     * trên Kanban, và panel chi tiết hiển thị thêm khối checklist API.
+     *
+     * @return null|array{ref:string, path:string, exists:bool, done:int, total:int, progress:?int, checklist:array<int, array{line:int,done:bool,text:string}>}
+     */
+    public function parseApiRef(string $content, string $id): ?array
+    {
+        // Dang bang markdown: | **API docs** | [api/100.md](api/100.md) |
+        // Dang dong: **API docs:** api/100.md
+        $ref = null;
+
+        if (preg_match('/\|\s*\*\*API docs\*\*\s*\|\s*\[?([^\]|]+)/u', $content, $m)) {
+            $ref = trim($m[1]);
+        } elseif (preg_match('/\*\*API docs:\*\*\s*([^\s|]+)/u', $content, $m)) {
+            $ref = trim($m[1]);
+        }
+
+        if (null === $ref || '' === $ref) {
+            return null;
+        }
+
+        // Chuan hoa ve ten file trong docs/tasks/api/.
+        // Ho tro ca 3 dang khai bao:
+        //   **API docs:** api/100.md
+        //   **API docs:** [api/438.md](api/438.md)
+        //   | **API docs** | [api/100.md](api/100.md) |
+        if (preg_match('/\(([^)]+\.md)\)/u', $ref, $link)) {
+            $ref = $link[1];
+        }
+
+        $ref  = trim($ref, " \t\n\r\0\x0B*[]");
+        $file = basename(str_replace(['\\', '/'], '/', $ref));
+
+        if ('' === $file) {
+            return null;
+        }
+
+        $path = $this->tasksPath . '/api/' . $file;
+
+        if (!is_file($path)) {
+            return [
+                'ref'       => $ref,
+                'path'      => $path,
+                'exists'    => false,
+                'done'      => 0,
+                'total'     => 0,
+                'progress'  => null,
+                'checklist' => [],
+            ];
+        }
+
+        $apiContent = (string) file_get_contents($path);
+        $checklist  = $this->parseChecklist($apiContent);
+        $done       = \count(array_filter($checklist, static fn (array $i): bool => $i['done']));
+        $total      = \count($checklist);
+
+        return [
+            'ref'       => $ref,
+            'path'      => $path,
+            'exists'    => true,
+            'done'      => $done,
+            'total'     => $total,
+            'progress'  => $total > 0 ? (int) round($done * 100 / $total) : null,
+            'checklist' => $checklist,
+        ];
     }
 
     protected function parseStatus(string $content): string

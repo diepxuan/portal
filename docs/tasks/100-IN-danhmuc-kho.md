@@ -8,6 +8,7 @@
 | **Module** | IN (Inventory) |
 | **Loai** | Danh muc (DM) |
 | **Trang thai** | Da phan tich |
+| **API docs** | [api/100.md](api/100.md) |
 
 ## Muc tieu
 Chuyen doi chuc nang danh muc kho tu .NET sang PHP Laravel.

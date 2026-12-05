@@ -1312,6 +1312,44 @@ Chỉ cần **thêm file** controller → route xuất hiện. Nhiều PR song s
 | 4 | `POST /api/v1/auth/token`, `POST /auth/revoke`, `GET /me` | `Http/Api/V1/` |
 | 5 | Xoá `SoPh3Controller`, `CatalogController`, `CategoryController` | `Http/Api/`, `Http/Controllers/` |
 
+## 13. Task API docs — `docs/tasks/api/{id}.md`
+
+### Quy ước
+
+Khi làm API cho một task đã có (task port màn hình web), phải tạo **`docs/tasks/api/{id}.md`** và khai báo ref trong task gốc.
+
+| Vị trí | Nội dung |
+|---|---|
+| `docs/tasks/api/{id}.md` | Endpoint đã xuất: method, URL, mô tả, trạng thái, bằng chứng kiểm chứng |
+| `docs/tasks/{id}-*.md` | Dòng khai báo `**API docs:** api/{id}.md` (hoặc dạng bảng `| **API docs** | [api/{id}.md](api/{id}.md) |`) |
+
+### Task Manager hiển thị gì
+
+`TaskRepository::parseApiRef()` đọc ref, sau đó:
+
+1. **Tag `api` màu xanh** trên Kanban card và cột API trong view Danh sách
+2. **Khối "API đã làm"** trong panel chi tiết, gồm:
+   - `{done}/{total}` và `%` hoàn thành
+   - Progress bar
+   - Checklist từng endpoint với ✓ / ○
+   - Ref file (vd `api/100.md`)
+
+### Định dạng checklist API
+
+Trong `api/{id}.md`, dùng checklist chuẩn markdown — Task Manager parse và tính %:
+
+```markdown
+- [x] GET /api/v1/in/dict/indmkho — danh sách kho
+- [ ] POST /api/v1/in/dict/indmkho — tạo kho (chưa làm)
+```
+
+### Bắt buộc
+
+- **Một task chỉ có một file** `api/{id}.md` — gom hết endpoint của task đó.
+- % hoàn thành API **tách riêng** khỏi checklist task gốc (không trộn).
+- Task chưa có API thì **không** tạo file, không khai báo ref — tránh nhiễu.
+- Task API thuần (không có màn hình web, vd task 438 menu API) vẫn dùng cùng convention.
+
 ## Liên quan
 
 - `docs/README.md` — documentation index

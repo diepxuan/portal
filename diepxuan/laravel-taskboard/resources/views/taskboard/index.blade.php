@@ -122,9 +122,17 @@
                                     <span class="font-mono text-xs font-semibold text-gray-500">
                                         {{ $task['id'] !== '' ? $task['id'] : '—' }}
                                     </span>
-                                    <span class="shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gray-600">
-                                        {{ $task['module'] }}
-                                    </span>
+                                    <div class="flex shrink-0 items-center gap-1">
+                                        @if (($task['api']['exists'] ?? false))
+                                            <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700"
+                                                title="Task này đã có API — {{ $task['api']['done'] }}/{{ $task['api']['total'] }} mục">
+                                                api
+                                            </span>
+                                        @endif
+                                        <span class="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gray-600">
+                                            {{ $task['module'] }}
+                                        </span>
+                                    </div>
                                 </div>
 
                                 <p class="mt-1 line-clamp-2 text-sm font-medium text-gray-800">{{ $task['title'] }}</p>
@@ -165,6 +173,7 @@
                             <th class="border-b border-gray-200 px-3 py-2 font-medium">ID</th>
                             <th class="border-b border-gray-200 px-3 py-2 font-medium">Task</th>
                             <th class="border-b border-gray-200 px-3 py-2 font-medium">Module</th>
+                            <th class="border-b border-gray-200 px-3 py-2 font-medium">API</th>
                             <th class="border-b border-gray-200 px-3 py-2 font-medium">Phase</th>
                             <th class="border-b border-gray-200 px-3 py-2 font-medium">Trạng thái</th>
                             <th class="border-b border-gray-200 px-3 py-2 font-medium">Checklist</th>
@@ -182,6 +191,16 @@
                                     <span class="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-gray-600">
                                         {{ $task['module'] }}
                                     </span>
+                                </td>
+                                <td class="px-3 py-1.5">
+                                    @if (($task['api']['exists'] ?? false))
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-700"
+                                            title="{{ $task['api']['done'] }}/{{ $task['api']['total'] }} mục API">
+                                            api {{ $task['api']['done'] }}/{{ $task['api']['total'] }}
+                                        </span>
+                                    @else
+                                        <span class="text-gray-300">—</span>
+                                    @endif
                                 </td>
                                 <td class="px-3 py-1.5 text-gray-600">{{ $task['phase'] === 'root' ? 'Hiện tại' : $task['phase'] }}</td>
                                 <td class="px-3 py-1.5">
@@ -205,7 +224,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-3 py-6 text-center text-gray-400">Không có task khớp điều kiện</td>
+                                <td colspan="7" class="px-3 py-6 text-center text-gray-400">Không có task khớp điều kiện</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -291,6 +310,54 @@
                         </ul>
                     @else
                         <p class="text-xs text-gray-400">Task này không có checklist.</p>
+                    @endif
+
+                    {{-- ===== KHOI API ===== --}}
+                    @if (($selectedTask['api'] ?? null) !== null)
+                        @php($api = $selectedTask['api'])
+                        <div class="mt-4 rounded-md border border-emerald-200 bg-emerald-50/40 p-3">
+                            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-xs font-semibold text-emerald-800">
+                                    API đã làm
+                                    @if ($api['exists'])
+                                        <span class="font-normal text-emerald-700">
+                                            ({{ $api['done'] }}/{{ $api['total'] }}
+                                            @if ($api['progress'] !== null)
+                                                · {{ $api['progress'] }}%
+                                            @endif)
+                                        </span>
+                                    @endif
+                                </h4>
+                                <span class="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700">
+                                    {{ $api['ref'] }}
+                                </span>
+                            </div>
+
+                            @if (!$api['exists'])
+                                <p class="text-xs text-amber-700">
+                                    Có khai báo API nhưng <strong>không tìm thấy file</strong>
+                                    <code class="rounded bg-white px-1">{{ $api['path'] }}</code>.
+                                </p>
+                            @elseif ($api['total'] > 0)
+                                <div class="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200">
+                                    <div class="h-full rounded-full bg-emerald-500" style="width: {{ $api['progress'] }}%"></div>
+                                </div>
+                                <ul class="max-h-56 space-y-1 overflow-y-auto text-xs">
+                                    @foreach ($api['checklist'] as $item)
+                                        <li class="flex items-start gap-1.5">
+                                            <span class="mt-0.5 shrink-0 {{ $item['done'] ? 'text-emerald-600' : 'text-gray-300' }}">
+                                                {{ $item['done'] ? '✓' : '○' }}
+                                            </span>
+                                            <span class="{{ $item['done'] ? 'text-gray-400 line-through' : 'text-gray-700' }}">
+                                                {{ $item['text'] }}
+                                            </span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                <p class="text-xs text-gray-500">File API chưa có checklist.</p>
+                            @endif
+                        </div>
                     @endif
                 </div>
             </div>
