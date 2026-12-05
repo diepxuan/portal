@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Diepxuan\Catalog\Http\Api\V1\In\Dict;
 
 use Diepxuan\Catalog\Http\Resources\V1\In\Dict\IndmkhoResource;
-use Diepxuan\Catalog\Queries\In\Dict\KhoQuery;
+use Diepxuan\Catalog\Queries\In\Dict\IndmkhoQuery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -27,10 +27,10 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  * | `In\Dict\Indmkho` (component)        | `Api\V1\In\Dict\IndmkhoController`         |
  * | route `in.dict.indmkho`              | route `api.v1.in.dict.indmkho`             |
  * | uri `/simba/in/dict/indmkho`         | uri `/api/v1/in/dict/indmkho`              |
- * | Cùng gọi `Queries\In\Dict\KhoQuery`  | Cùng gọi `Queries\In\Dict\KhoQuery`        |
+ * | Cùng gọi `Queries\In\Dict\IndmkhoQuery`  | Cùng gọi `Queries\In\Dict\IndmkhoQuery`        |
  *
  * Controller MỎNG có chủ đích: validate → Query → Resource.
- * KHÔNG chứa nghiệp vụ — nghiệp vụ nằm trong `KhoQuery` để web và app dùng
+ * KHÔNG chứa nghiệp vụ — nghiệp vụ nằm trong `IndmkhoQuery` để web và app dùng
  * chung, không lệch nhau.
  */
 final class IndmkhoController
@@ -38,7 +38,7 @@ final class IndmkhoController
     /**
      * GET /api/v1/in/dict/indmkho
      */
-    public function index(Request $request, KhoQuery $query): AnonymousResourceCollection
+    public function index(Request $request, IndmkhoQuery $query): AnonymousResourceCollection
     {
         $validated = $request->validate([
             'ma_kho' => ['nullable', 'string', 'max:20'],
@@ -52,7 +52,7 @@ final class IndmkhoController
     /**
      * GET /api/v1/in/dict/indmkho/{ma_kho}
      */
-    public function show(string $maKho, KhoQuery $query): JsonResponse|IndmkhoResource
+    public function show(string $maKho, IndmkhoQuery $query): JsonResponse|IndmkhoResource
     {
         $row = $query->findByCode($maKho);
 

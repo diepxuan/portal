@@ -26,12 +26,12 @@ use Illuminate\Support\Collection;
  * Đối xứng với web:
  *   Web:  Diepxuan\Catalog\Http\Livewire\In\Dict\Indmkho          (route in.dict.indmkho)
  *   API:  Diepxuan\Catalog\Http\Api\V1\In\Dict\IndmkhoController  (route api.v1.in.dict.indmkho)
- *   Cả hai cùng gọi: Diepxuan\Catalog\Queries\In\Dict\KhoQuery
+ *   Cả hai cùng gọi: Diepxuan\Catalog\Queries\In\Dict\IndmkhoQuery
  *
  * Nguồn dữ liệu: SP `asINGetDMKHO` (simba-docs/asia/SP_INDEX.md).
  * Không query Eloquent trực tiếp — AGENTS.md §2.
  */
-final class KhoQuery
+final class IndmkhoQuery
 {
     /**
      * @param null|string $maKho Lọc theo mã kho (null = tất cả)

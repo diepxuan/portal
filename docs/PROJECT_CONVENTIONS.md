@@ -1266,7 +1266,19 @@ Web và API **phải đối xứng 1-1** về đường dẫn, để ai đọc w
 | Resource | view Blade | `Http/Resources/V1/{Module}/{Kind}/{PascalSlug}Resource.php` |
 | Logic | → `Queries/{Module}/{Kind}/{PascalSlug}Query.php` | → **cùng** `Queries/.../{PascalSlug}Query.php` |
 
-**Ví dụ mẫu (đã triển khai):** `In\Dict\Indmkho` (web) ↔ `Api\V1\In\Dict\IndmkhoController` (API), cả hai gọi `Queries\In\Dict\KhoQuery`.
+**Quy tắc đặt tên:** mọi thành phần mang **cùng** tên `{PascalSlug}` — không đặt tên nghiệp vụ khác:
+
+| Thành phần | Tên |
+|---|---|
+| Component web | `{PascalSlug}` |
+| Controller API | `{PascalSlug}Controller` |
+| Resource | `{PascalSlug}Resource` |
+| **Query** | **`{PascalSlug}Query`** |
+
+Ví dụ SAI: `Indmkho` (web) + `KhoQuery` (query) — tên lệch, khó tra.
+Ví dụ ĐÚNG: `Indmkho` + `IndmkhoController` + `IndmkhoResource` + `IndmkhoQuery`.
+
+**Ví dụ mẫu (đã triển khai):** `In\Dict\Indmkho` (web) ↔ `Api\V1\In\Dict\IndmkhoController` (API), cả hai gọi `Queries\In\Dict\IndmkhoQuery`.
 
 ### Tự động đăng ký route
 

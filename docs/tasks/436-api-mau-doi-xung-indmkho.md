@@ -19,7 +19,7 @@
 | Route name | `in.dict.indmkho` | `api.v1.in.dict.indmkho` |
 | URI | `/simba/in/dict/indmkho` | `/api/v1/in/dict/indmkho` |
 | Resource | view Blade | `Http/Resources/V1/In/Dict/IndmkhoResource.php` |
-| Logic | → `Queries/In/Dict/KhoQuery` | → **cùng** `Queries/In/Dict/KhoQuery` |
+| Logic | → `Queries/In/Dict/IndmkhoQuery` | → **cùng** `Queries/In/Dict/IndmkhoQuery` |
 
 ## Files
 
@@ -27,7 +27,7 @@
 
 | File | Vai trò |
 |---|---|
-| `Queries/In/Dict/KhoQuery.php` | **Nghiệp vụ** — `list()`, `findByCode()`. Gọi SP `asINGetDMKHO`. 1 nơi duy nhất. |
+| `Queries/In/Dict/IndmkhoQuery.php` | **Nghiệp vụ** — `list()`, `findByCode()`. Gọi SP `asINGetDMKHO`. 1 nơi duy nhất. |
 | `Http/Api/V1/In/Dict/IndmkhoController.php` | Controller API — mỏng: validate → Query → Resource |
 | `Http/Resources/V1/In/Dict/IndmkhoResource.php` | Hợp đồng JSON — đổi tên cột SQL thành field ổn định, ép `ksd` → bool, ẩn cột nội bộ |
 
@@ -35,7 +35,7 @@
 
 | File | Thay đổi |
 |---|---|
-| `Http/Livewire/In/Dict/Indmkho.php` | Bỏ `AsINGetDMKHO::call()` trực tiếp → inject `KhoQuery` |
+| `Http/Livewire/In/Dict/Indmkho.php` | Bỏ `AsINGetDMKHO::call()` trực tiếp → inject `IndmkhoQuery` |
 | `routes/api.php` | Thêm **auto-registration** theo convention (giống `routes/web.php`) |
 | `docs/PROJECT_CONVENTIONS.md` §12 | Thêm mục "Đối xứng 1-1: web ↔ API" + "Tự động đăng ký route" |
 
@@ -83,7 +83,7 @@ GET /api/v1/in/dict/indmkho   (không token)
   0 console error
 ```
 
-Xác nhận web chuyển sang dùng `KhoQuery` mà **không đổi hành vi**.
+Xác nhận web chuyển sang dùng `IndmkhoQuery` mà **không đổi hành vi**.
 
 ## Bài học áp dụng
 
