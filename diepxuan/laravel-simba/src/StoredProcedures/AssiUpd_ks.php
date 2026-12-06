@@ -37,7 +37,7 @@ class AssiUpd_ks
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('assiUpd_ks', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AssiUpd_ks'),
             'pNgay_ks' => $paramObj->pNgay_ks ?? null,
             'pRet'     => ['type' => 'INT', 'output' => true],
         ], $connection);

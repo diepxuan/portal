@@ -51,7 +51,7 @@ class AsInDelDMBarcode
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelDMBarcode', [
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelDMBarcode'),
             'pMa_vt'    => $paramObj->pMa_vt ?? null,
             'pMa_vach'  => $paramObj->pMa_vach ?? null,
             // pRet là output parameter, không truyền vào.

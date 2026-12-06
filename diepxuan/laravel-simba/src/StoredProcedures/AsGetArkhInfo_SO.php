@@ -94,7 +94,7 @@ class AsGetArkhInfo_SO
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetArkhInfo_SO', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGetArkhInfo_SO'),
             'pMa_kh'  => $paramObj->pMa_kh ?? null,
             'pThang'  => $paramObj->pThang ?? null,
             'pNam'    => $paramObj->pNam ?? null,

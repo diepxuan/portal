@@ -22,8 +22,8 @@ Task **hạ tầng/công cụ nội bộ Portal** (đăng nhập, dashboard, tas
 | PO — Đơn hàng mua | 19 | 7 | 10 | 1 | 1 |
 | SI — System Integration | 37 | 4 | 24 | 5 | 4 |
 | SO — Đơn hàng bán | 45 | 6 | 37 | 2 | 0 |
-| System — Framework & cross-link | 12 | 3 | 0 | 8 | 1 |
-| **Tổng** | **350** | **91** | **230** | **22** | **7** |
+| System — Framework & cross-link | 13 | 3 | 0 | 9 | 1 |
+| **Tổng** | **351** | **91** | **230** | **23** | **7** |
 
 > **SHELL_ONLY** = có route anchor/metadata shell nhưng **chưa có màn hình CRUD**, không tính là DONE.
 
@@ -431,4 +431,5 @@ Task **hạ tầng/công cụ nội bộ Portal** (đăng nhập, dashboard, tas
 | 437 | `437-bo-hardcode-smodel-cty.md` |  | PENDING |
 | 438 | `438-api-menu-simbaerp.md` |  | PENDING |
 | 439 | `439-fix-macty-kheuoc-baono.md` |  | PENDING |
+| 440 | `440-bo-hoan-toan-smodel-cty.md` |  | PENDING |
 

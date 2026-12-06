@@ -25,7 +25,7 @@ class AsGLDelDGTG
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLDelDGTG', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelDGTG'),
             'pMa_ct'  => $paramObj->pMa_ct ?? null,
             'pngay1'  => $paramObj->pngay1 ?? null,
             'pngay2'  => $paramObj->pngay2 ?? null,

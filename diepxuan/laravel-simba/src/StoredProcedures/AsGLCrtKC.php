@@ -100,7 +100,7 @@ class AsGLCrtKC
         $pNgay2 = $paramObj->pNgay2 ?? date('Y-m-t');
 
         return ProcedureCaller::call('asGLCrtKC', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLCrtKC'),
             'pMa_ct'  => $paramObj->pMa_ct ?? null,
             'pNgay1'  => $pNgay1,
             'pNgay2'  => $pNgay2,

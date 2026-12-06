@@ -63,7 +63,7 @@ class AsGLDelKC
         $pngay2 = $paramObj->pngay2 ?? date('Y-m-t');
 
         return ProcedureCaller::call('asGLDelKC', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelKC'),
             'pMa_ct'  => $paramObj->pMa_ct ?? null,
             'pngay1'  => $pngay1,
             'pngay2'  => $pngay2,

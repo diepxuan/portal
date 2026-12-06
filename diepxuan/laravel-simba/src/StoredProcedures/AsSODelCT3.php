@@ -31,7 +31,7 @@ class AsSODelCT3
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asSODelCT3', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsSODelCT3'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
             'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);

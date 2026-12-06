@@ -51,7 +51,7 @@ class AsInDelDMBOM
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelDMBOM', [
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelDMBOM'),
             'pMa_vt'    => $paramObj->pMa_vt ?? null,
             'pMa_lk'    => $paramObj->pMa_lk ?? null,
             // pRet là output parameter, không truyền vào.

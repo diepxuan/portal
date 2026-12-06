@@ -52,7 +52,7 @@ class AsGLDelCdTk
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLDelCdTk', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelCdTk'),
             'pTk'     => $paramObj->pTk ?? null,
             'pNam'    => $paramObj->pNam ?? (int) date('Y'),
             // pRet là output parameter, không truyền vào.

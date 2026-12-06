@@ -51,7 +51,7 @@ class AsGLGetCt1
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLGetCt1', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLGetCt1'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
             'pStruct'  => $paramObj->pStruct ?? '0',
         ], $connection);

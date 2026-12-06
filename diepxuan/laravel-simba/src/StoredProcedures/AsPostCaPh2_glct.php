@@ -34,7 +34,7 @@ class AsPostCaPh2_glct
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPostCaPh2_glct', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPostCaPh2_glct'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
         ], $connection);
     }

@@ -388,6 +388,10 @@ public function toArray(Request $request): array
 
 ## 5. Lộ trình đề xuất
 
+> ⚠️ **Thuật ngữ:** các "Phase" trong mục này là **lộ trình API** (0 → 1 → 2 → 3),
+> KHÔNG liên quan tới **"Phase 1" của task board** (`docs/tasks/phase 1/` — giai đoạn
+> mở rộng chức năng Portal sau khi port xong). Hai khái niệm độc lập, đừng gộp.
+
 ### Phase 0 — Sửa nền tảng API (bắt buộc trước mọi thứ)
 
 | # | Việc | Ghi chú |

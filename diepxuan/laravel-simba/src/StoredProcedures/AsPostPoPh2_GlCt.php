@@ -25,7 +25,7 @@ class AsPostPoPh2_GlCt
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPostPoPh2_GlCt', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPostPoPh2_GlCt'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
         ], $connection);
     }

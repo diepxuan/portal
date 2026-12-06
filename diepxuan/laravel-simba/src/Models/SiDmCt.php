@@ -32,10 +32,12 @@ class SiDmCt extends SModel
     /**
      * Scope: tìm voucher metadata theo mã công ty + mã chứng từ.
      *
+     * `$maCty` phải do caller truyền — không còn default '001' (task 440).
+     *
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeVoucher($query, string $maCt, string $maCty = SModel::CTY)
+    public function scopeVoucher($query, string $maCt, string $maCty = '')
     {
         return $query->where('ma_cty', $maCty)->where('ma_ct', $maCt);
     }

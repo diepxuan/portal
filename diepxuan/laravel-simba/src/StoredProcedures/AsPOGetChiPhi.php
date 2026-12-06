@@ -31,7 +31,7 @@ class AsPOGetChiPhi
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPOGetChiPhi', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetChiPhi'),
         ], $connection);
     }
 }

@@ -31,7 +31,7 @@ class AsPOGetDmVt
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPOGetDmVt', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetDmVt'),
             'pSearch' => $paramObj->pSearch ?? null,
         ], $connection);
     }

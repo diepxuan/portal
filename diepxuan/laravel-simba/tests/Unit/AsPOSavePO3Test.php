@@ -30,7 +30,9 @@ final class AsPOSavePO3Test extends TestCase
                     break;
                 }
                 // Pattern 1: param tu $paramObj (co ?? default)
-                if (preg_match("/=>\s*\\\$paramObj->(p\w+)\s*\?\?\s*(.+),/", $line, $m)) {
+                // Ho tro 2 dang: RequiredCompany::from(...) va $paramObj->x ?? default
+                if (preg_match("/'(p\w+)'\s*=>\s*[\w\\\\]*RequiredCompany::from\(\\\$paramObj->\w+\s*\?\?\s*([^,)]*)/", $line, $m)
+                    || preg_match("/'(p\w+)'\s*=>\s*\\\$paramObj->\w+\s*\?\?\s*([^),]*),?\s*$/", $line, $m)) {
                     $params[$m[1]] = [
                         'key' => $m[1],
                         'default' => trim($m[2], ' ,'),
