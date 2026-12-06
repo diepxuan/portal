@@ -72,7 +72,7 @@ class AsGLCopyMauBs
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLCopyMauBs', [
-            'pMa_cty1' => $paramObj->pMa_cty1 ?? SModel::CTY,
+            'pMa_cty1' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty1 ?? null, 'AsGLCopyMauBs'),
             'pMa_cty2' => $paramObj->pMa_cty2 ?? null,
             'pMau'     => $paramObj->pMau ?? null,
             // pRet là output parameter, không truyền vào.

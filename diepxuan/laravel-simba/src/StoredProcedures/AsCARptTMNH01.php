@@ -65,7 +65,7 @@ class AsCARptTMNH01
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCARptTMNH01', [
-            'pMa_Cty'   => $paramObj->pMa_Cty ?? SModel::CTY,
+            'pMa_Cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_Cty ?? null, 'AsCARptTMNH01'),
             'pTk'       => $paramObj->pTk ?? '111',
             'pNgay_Ct1' => $paramObj->pNgay_Ct1 ?? '2015-10-01',
             'pNgay_ct2' => $paramObj->pNgay_ct2 ?? '2015-10-31',

@@ -49,7 +49,7 @@ class AsInDelCt5
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelCt5', [
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelCt5'),
             'pStt_rec'  => $paramObj->pStt_rec ?? null,
             // pRet là output parameter, không truyền vào.
         ], $connection);

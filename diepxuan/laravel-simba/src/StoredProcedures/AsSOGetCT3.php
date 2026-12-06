@@ -39,7 +39,7 @@ class AsSOGetCT3
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asSOGetCT3', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsSOGetCT3'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
             'pStruct' => $paramObj->pStruct ?? '0',
         ], $connection);

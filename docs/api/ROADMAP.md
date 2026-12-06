@@ -66,7 +66,13 @@ Trong đó: **172 đang bật** (`active=1`), **232 đang tắt** (`active=0`).
 
 ---
 
-## 2. Danh mục đã có component — 11 (ưu tiên API Phase 1)
+## 2. Danh mục đã có component — 11 (ưu tiên cho **API Phase 1**, tức bước đọc dữ liệu)
+
+> ⚠️ **Phân biệt thuật ngữ:** "API Phase 1" ở đây thuộc **lộ trình API**
+> trong [`README.md`](README.md) §5 (Phase 0 nền tảng → **Phase 1 đọc** →
+> Phase 2 ghi → Phase 3 offline sync). **Khác hoàn toàn** với **"Phase 1"
+> của task board** (`docs/tasks/phase 1/`) — đó là giai đoạn *mở rộng chức
+> năng Portal* sau khi port xong. Xem `docs/tasks/phase 1/_index.md`.
 
 Đây là **nguồn thật** cho các endpoint danh mục. Cột "Nguồn" là những gì component **thực tế gọi**, không phải suy đoán.
 

@@ -49,7 +49,7 @@ class AsInDelDMNHVT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelDMNHVT', [
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelDMNHVT'),
             'pMa_nhvt'  => $paramObj->pMa_nhvt ?? null,
             // pRet là output parameter, không truyền vào.
         ], $connection);

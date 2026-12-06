@@ -25,7 +25,7 @@ class AsGLDelMAUBCTCTMVI10
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLDelMAUBCTCTMVI10', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelMAUBCTCTMVI10'),
             'pMau'    => $paramObj->pMau ?? null,
             'pMa_so'  => $paramObj->pMa_so ?? null,
         ], $connection);

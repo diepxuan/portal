@@ -79,7 +79,7 @@ class AsInsDMCT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asSIInsDMCT', [
-            'pMa_cty'            => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'            => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInsDMCT'),
             'pMa_ct'             => $paramObj->pMa_ct ?? null,
             'pPhan_he'           => $paramObj->pPhan_he ?? null,
             'pMa_ct_me'          => $paramObj->pMa_ct_me ?? null,

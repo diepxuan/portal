@@ -53,7 +53,7 @@ class AsDelDMNT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asSIDelDMNT', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsDelDMNT'),
             'pMa_nt'  => $paramObj->pMa_nt ?? null,
             // pRet là output parameter, không truyền vào.
         ], $connection);

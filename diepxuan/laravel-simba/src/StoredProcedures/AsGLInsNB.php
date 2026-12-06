@@ -25,7 +25,7 @@ class AsGLInsNB
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLInsNB', [
-            'pMa_cty'     => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'     => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLInsNB'),
             'pMa_ct'      => $paramObj->pMa_ct ?? null,
             'pStt_rec'    => $paramObj->pStt_rec ?? null,
             'pSo_ct'      => $paramObj->pSo_ct ?? null,

@@ -51,7 +51,7 @@ class AsInDelCT9
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelCT9', [
-            'pMa_cty'     => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'     => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelCT9'),
             'pStt_rec'    => $paramObj->pStt_rec ?? null,
             'pStt_rec0'   => $paramObj->pStt_rec0 ?? null,
             // pRet là output parameter, không truyền vào.

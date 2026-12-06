@@ -61,7 +61,7 @@ class AsInDelCDVT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelCDVT', [
-            'pMa_cty'    => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'    => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelCDVT'),
             'pNam'       => $paramObj->pNam ?? null,
             'pMa_vt'     => $paramObj->pMa_vt ?? null,
             'pMa_kho'    => $paramObj->pMa_kho ?? null,

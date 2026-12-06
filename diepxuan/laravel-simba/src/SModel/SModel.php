@@ -30,13 +30,23 @@ class SModel extends Model
 {
     use HasSimbaConnection;
 
-    /**
-     * Default company code constant.
-     * Used as default value for pMa_cty parameters in stored procedures.
+    /*
+     * Hằng số `CTY = '001'` đã được XOÁ (task 440).
      *
-     * @var string
+     * Lý do: nó là fallback hardcode cho `pMa_cty` ở mọi Stored Procedure
+     * wrapper. Khi caller quên truyền mã công ty, wrapper lặng lẽ dùng '001'
+     * -> đọc/ghi nhầm công ty mà không cảnh báo. Với dữ liệu kế toán đa công
+     * ty đây là lỗi nghiêm trọng.
+     *
+     * Thay thế:
+     * - SP wrapper: `Support\RequiredCompany::from($value, 'spName')` — ném
+     *   InvalidArgumentException khi thiếu mã công ty (fail-fast).
+     * - Tầng ứng dụng: `Catalog\Support\CompanyCode::current()` — đọc từ
+     *   session/user, chuẩn hoá leading zero.
+     *
+     * `ma_cty` là NVARCHAR(3) (simba-docs/tables/sysCompany.md), luôn dùng
+     * CHUỖI để bảo toàn '001'.
      */
-    public const CTY = '001';
 
     /**
      * Indicates if the model should be timestamped.
@@ -290,10 +300,14 @@ class SModel extends Model
             }
 
             $column = $tableName ? $tableName . '.ma_cty' : 'ma_cty';
-            $maCty  = static::CTY;
+
+            // KHONG fallback hang so '001': chi them where khi xac dinh duoc
+            // cong ty hien tai. Thieu cong ty -> khong loc (caller tu chiu
+            // trach nhiem), thay vi am tham loc theo cong ty 001.
+            $maCty = null;
 
             if (class_exists(\CatalogService::class) && method_exists(\CatalogService::class, 'company')) {
-                $maCty = \CatalogService::company()?->ma_cty ?? $maCty;
+                $maCty = \CatalogService::company()?->ma_cty;
             }
 
             if (null !== $maCty) {

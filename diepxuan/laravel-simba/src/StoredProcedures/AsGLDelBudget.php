@@ -49,7 +49,7 @@ class AsGLDelBudget
 
         return ProcedureCaller::call('asGLDelBudget', [
             'pStt_rec' => $paramObj->pStt_rec ?? null,
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelBudget'),
         ], $connection);
     }
 }

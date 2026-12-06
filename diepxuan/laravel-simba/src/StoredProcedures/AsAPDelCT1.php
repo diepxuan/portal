@@ -68,7 +68,7 @@ class AsAPDelCT1
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asAPDelCT1', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsAPDelCT1'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
             'pRet'     => $paramObj->pRet ?? null,
         ], $connection);
