@@ -52,7 +52,12 @@ return [
 
     'allowed_headers' => ['*'],
 
-    'exposed_headers' => [],
+    // Cho client web (Expo Web) đọc được ngữ cảnh server trả về.
+    // App native không bị CORS nên không cần, nhưng khai báo để đồng nhất.
+    'exposed_headers' => [
+        'X-Company-Id',
+        'X-Year',
+    ],
 
     'max_age' => 0,
 
