@@ -33,7 +33,7 @@ class AsPOGetPO3
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPOGetPO3', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetPO3'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
         ], $connection);
     }
@@ -50,7 +50,7 @@ class AsPOGetPO3
 
         $pdo = DB::connection($connection)->getPdo();
         $stmt = $pdo->prepare(self::callSql([
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetPO3'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
         ]));
         $stmt->execute();

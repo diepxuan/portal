@@ -1312,7 +1312,27 @@ Chỉ cần **thêm file** controller → route xuất hiện. Nhiều PR song s
 | 4 | `POST /api/v1/auth/token`, `POST /auth/revoke`, `GET /me` | `Http/Api/V1/` |
 | 5 | Xoá `SoPh3Controller`, `CatalogController`, `CategoryController` | `Http/Api/`, `Http/Controllers/` |
 
-## 13. Task API docs — `docs/tasks/api/{id}.md`
+## 13. Phân biệt "Phase" — task board vs lộ trình API
+
+Dự án có **hai hệ "Phase" độc lập**, không được gộp:
+
+| Hệ | Vị trí | Ý nghĩa |
+|---|---|---|
+| **Phase của task board** | `docs/tasks/*.md` (phase hiện tại) và `docs/tasks/phase 1/*.md` (phase 1) | Giai đoạn phát triển: **port** từ SimbaERP .NET → **mở rộng** chức năng Portal |
+| **Phase của lộ trình API** | `docs/api/README.md` §5 | Bước triển khai API: **0** nền tảng auth → **1** đọc → **2** ghi → **3** offline sync |
+
+### Cách gọi đúng
+
+| Đúng | Sai |
+|---|---|
+| "API Phase 1" (bước đọc dữ liệu) | "Phase 1 API" |
+| "Phase 1 của task board" | "Phase 1" khi ngụ ý lộ trình API |
+
+**Khi viết docs:** luôn ghi rõ "API Phase N" hoặc "task board Phase 1". Không viết
+"Phase 1" trần vì sẽ gây nhầm giữa 18 task mở rộng (`docs/tasks/phase 1/`) với
+bước thứ 2 của lộ trình API.
+
+## 14. Task API docs — `docs/tasks/api/{id}.md`
 
 ### Quy ước
 

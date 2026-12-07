@@ -25,7 +25,7 @@ class AsGLRptNKC01
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLRptNKC01', [
-            'pMa_Cty'        => $paramObj->pMa_Cty ?? SModel::CTY,
+            'pMa_Cty'        => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_Cty ?? null, 'AsGLRptNKC01'),
             'pNgay_Ct1'      => $paramObj->pNgay_Ct1 ?? null,
             'pNgay_Ct2'      => $paramObj->pNgay_Ct2 ?? null,
             'pTk'            => $paramObj->pTk ?? null,

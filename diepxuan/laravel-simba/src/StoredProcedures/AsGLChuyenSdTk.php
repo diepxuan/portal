@@ -76,7 +76,7 @@ class AsGLChuyenSdTk extends StoredProcedure
         $paramObj = ParamHelper::fromArray($params);
 
         $params = [
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLChuyenSdTk'),
             'pNgay_cnt' => $paramObj->pNgay_cnt ?? now()->endOfYear(),
             'pRet'      => ['output' => true, 'type' => 'INT'],
             ...$params,

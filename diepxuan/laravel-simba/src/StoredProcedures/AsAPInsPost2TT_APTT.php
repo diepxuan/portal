@@ -25,7 +25,7 @@ class AsAPInsPost2TT_APTT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asAPInsPost2TT_APTT', [
-            'pMa_cty'     => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'     => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsAPInsPost2TT_APTT'),
             'pStt_rec'    => $paramObj->pStt_rec ?? null,
             'pStt_rec_hd' => $paramObj->pStt_rec_hd ?? null,
             'pMa_ct'      => $paramObj->pMa_ct ?? null,

@@ -31,7 +31,9 @@ final class AsPOGetPO3Test extends TestCase
                     break;
                 }
                 // Lay cac param: 'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
-                if (preg_match("/=>\s*\\\$paramObj->(p\w+)\s*\?\?\s*(.+),/", $line, $m)) {
+                // Ho tro 2 dang: RequiredCompany::from(...) va $paramObj->x ?? default
+                if (preg_match("/'(p\w+)'\s*=>\s*[\w\\\\]*RequiredCompany::from\(\\\$paramObj->\w+\s*\?\?\s*([^,)]*)/", $line, $m)
+                    || preg_match("/'(p\w+)'\s*=>\s*\\\$paramObj->\w+\s*\?\?\s*([^),]*),?\s*$/", $line, $m)) {
                     $params[$m[1]] = [
                         'key' => $m[1],
                         'default' => trim($m[2], ' ,'),
@@ -47,12 +49,18 @@ final class AsPOGetPO3Test extends TestCase
         self::assertCount(2, self::$procParams ?: []);
     }
 
-    public function testCallHasPmaCtyParamWithDefault(): void
+    /**
+     * Task 440: `pMa_cty` resolve qua RequiredCompany — KHONG con fallback
+     * hang so '001'. Thieu ma cong ty thi nem exception (fail-fast).
+     */
+    public function testPmaCtyUsesRequiredCompanyNotFallback(): void
     {
-        self::assertArrayHasKey('pMa_cty', self::$procParams ?: []);
-        if (isset(self::$procParams['pMa_cty'])) {
-            self::assertStringContainsString('SModel::CTY', self::$procParams['pMa_cty']['default']);
-        }
+        $source = (string) file_get_contents(
+            (new \ReflectionMethod(AsPOGetPO3::class, 'call'))->getFileName()
+        );
+
+        self::assertStringContainsString('RequiredCompany::from', $source);
+        self::assertStringNotContainsString('SModel::CTY', $source);
     }
 
     public function testCallHasPsttRecParam(): void

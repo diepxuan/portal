@@ -25,7 +25,7 @@ class ZasSOUpdCT3
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('zasSOUpdCT3', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'ZasSOUpdCT3'),
             'pStt_rec'  => $paramObj->pStt_rec ?? null,
             'pStt_rec0'  => $paramObj->pStt_rec0 ?? null,
             'pStt_rec_dh'  => $paramObj->pStt_rec_dh ?? null,

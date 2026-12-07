@@ -24,7 +24,7 @@ class AsGetSoCt
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetSoCt', [
-            'pMa_Cty'  => $paramObj->pMa_Cty ?? SModel::CTY,
+            'pMa_Cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_Cty ?? null, 'AsGetSoCt'),
             'pMa_ct'   => $paramObj->pMa_ct ?? null,
             'pNgay_Ct' => $paramObj->pNgay_Ct ?? now()->toDateString(),
             'pSo_Ct'   => $paramObj->pSo_Ct ?? null,

@@ -51,7 +51,7 @@ class AsInDelDMVITRI
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelDMVITRI', [
-            'pMa_cty'     => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'     => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelDMVITRI'),
             'pMa_kho'     => $paramObj->pMa_kho ?? null,
             'pMa_vitri'   => $paramObj->pMa_vitri ?? null,
             // pRet là output parameter, không truyền vào.

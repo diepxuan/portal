@@ -135,7 +135,7 @@ class AsGLCrtDGTG1
         $pngay2 = $paramObj->pngay2 ?? date('Y-m-t');
 
         return ProcedureCaller::call('asGLCrtDGTG1', [
-            'pma_cty'      => $paramObj->pma_cty ?? SModel::CTY,
+            'pma_cty'      => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pma_cty ?? null, 'AsGLCrtDGTG1'),
             'pstt'         => $paramObj->pstt ?? 1,
             'pma_nt'       => $paramObj->pma_nt ?? 'USD',
             'ptk_dgtg'     => $paramObj->ptk_dgtg ?? '11221',

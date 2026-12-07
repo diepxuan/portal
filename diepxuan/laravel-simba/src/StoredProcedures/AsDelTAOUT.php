@@ -72,7 +72,7 @@ class AsDelTAOUT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelTAOUT', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsDelTAOUT'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
         ], $connection);
     }

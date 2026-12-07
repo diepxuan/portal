@@ -50,7 +50,7 @@ class AsInDelCDFIFO
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINDelCDFIFO', [
-            'pMa_cty'      => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'      => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelCDFIFO'),
             'pStt_rec_nt'  => $paramObj->pStt_rec_nt ?? null,
             'pStt_rec0'    => $paramObj->pStt_rec0 ?? null,
         ], $connection);

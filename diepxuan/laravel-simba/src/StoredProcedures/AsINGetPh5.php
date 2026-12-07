@@ -25,7 +25,7 @@ class AsINGetPh5
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINGetPh5', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsINGetPh5'),
             'pStt_rec' => $paramObj->pStt_rec ?? '%',
             'pMa_ct'   => $paramObj->pMa_ct ?? '',
             'pStruct'  => $paramObj->pStruct ?? '0',

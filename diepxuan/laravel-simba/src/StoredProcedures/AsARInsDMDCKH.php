@@ -66,7 +66,7 @@ class AsARInsDMDCKH
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asARInsDMDCKH', [
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsARInsDMDCKH'),
             'pMa_kh'    => $paramObj->pMa_kh ?? null,
             'pMa_dckh'  => $paramObj->pMa_dckh ?? null,
             'pTen_kh'   => $paramObj->pTen_kh ?? null,

@@ -25,7 +25,7 @@ class AsFAGetDMLK
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asFAGetDMLK', [
-            'pMa_cty'  => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsFAGetDMLK'),
             'pMa_ts'   => $paramObj->pMa_ts ?? null,
             'pStruct'  => $paramObj->pStruct ?? '0',
         ], $connection);

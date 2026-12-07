@@ -52,7 +52,7 @@ class AsInChuyenTonKho
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asINChuyenTonKho', [
-            'pma_cty'   => $paramObj->pma_cty ?? SModel::CTY,
+            'pma_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pma_cty ?? null, 'AsInChuyenTonKho'),
             'pngay_cnt' => $paramObj->pngay_cnt ?? null,
             'pma_kho'   => $paramObj->pma_kho ?? '',
             // pRet là output parameter, không truyền vào.

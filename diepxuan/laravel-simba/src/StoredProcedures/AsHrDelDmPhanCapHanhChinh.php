@@ -25,7 +25,7 @@ class AsHrDelDmPhanCapHanhChinh
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asHrDelDmPhanCapHanhChinh', [
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsHrDelDmPhanCapHanhChinh'),
             'pMa_pchc'  => $paramObj->pMa_pchc ?? '',
         ], $connection);
     }

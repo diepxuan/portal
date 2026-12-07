@@ -51,7 +51,7 @@ class AsARGetDMKH
     public static function getCustomers(?string $maCty = null, ?string $search = null): Collection
     {
         return self::call([
-            'pMa_cty'   => $maCty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($maCty ?? null, 'AsARGetDMKH'),
             'pMa_kh'    => $search,
             'pStruct'   => '0',
             'pModuleId' => 'AR',
@@ -67,7 +67,7 @@ class AsARGetDMKH
     public static function getSuppliers(?string $maCty = null, ?string $search = null): Collection
     {
         return self::call([
-            'pMa_cty'   => $maCty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($maCty ?? null, 'AsARGetDMKH'),
             'pMa_kh'    => $search,
             'pStruct'   => '0',
             'pModuleId' => 'AP',
@@ -83,7 +83,7 @@ class AsARGetDMKH
     public static function getEmployees(?string $maCty = null, ?string $search = null): Collection
     {
         return self::call([
-            'pMa_cty'   => $maCty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($maCty ?? null, 'AsARGetDMKH'),
             'pMa_kh'    => $search,
             'pStruct'   => '0',
             'pModuleId' => 'CA',

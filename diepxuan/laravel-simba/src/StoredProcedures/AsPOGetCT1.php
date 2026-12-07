@@ -68,7 +68,7 @@ class AsPOGetCT1 extends StoredProcedure
     public static function call(array $params): Collection
     {
         return parent::call(array_merge([
-            'pMa_cty'   => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetCT1'),
             'pStt_rec'  => $paramObj->pStt_rec ?? null,
             'pStt_rec0' => $paramObj->pStt_rec0 ?? null,
             'pStruct'   => $paramObj->pStruct ?? null,

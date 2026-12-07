@@ -80,7 +80,7 @@ class AsPostApPh4_glct extends StoredProcedure
     public static function call(array $params): Collection
     {
         return parent::call(array_merge([
-            'pma_cty'  => $paramObj->pma_cty ?? SModel::CTY,
+            'pma_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pma_cty ?? null, 'AsPostApPh4_glct'),
             'pstt_rec' => $paramObj->pstt_rec ?? null,
         ], $params));
     }

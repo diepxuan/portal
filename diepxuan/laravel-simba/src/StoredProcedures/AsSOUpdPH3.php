@@ -31,7 +31,7 @@ class AsSOUpdPH3
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asSOUpdPH3', [
-            'pMa_cty' => $paramObj->pMa_cty ?? SModel::CTY,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsSOUpdPH3'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
             'pMa_ct' => $paramObj->pMa_ct ?? null,
             'pMa_gd' => $paramObj->pMa_gd ?? null,
