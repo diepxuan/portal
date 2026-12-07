@@ -439,6 +439,69 @@ public function toArray(Request $request): array
 
 ---
 
+## 5b. Ngữ cảnh công ty và năm — header `X-Company-Id` / `X-Year`
+
+### Cách hoạt động
+
+Client gửi 2 header ở **mỗi request** để chỉ định ngữ cảnh làm việc:
+
+| Header | Giá trị | Ghi chú |
+|---|---|---|
+| `X-Company-Id` | mã công ty `NVARCHAR(3)`, vd `001` | Gửi `1` cũng được — server chuẩn hoá thành `001` |
+| `X-Year` | năm làm việc, 2006–2100 | |
+
+**Không bắt buộc.** Thiếu header thì server rơi về session/năm hiện tại (giống web).
+
+**Response luôn trả lại 2 header** để client đối chiếu ngữ cảnh đang dùng.
+
+### Ví dụ
+
+```bash
+curl http://portal.diepxuan.corp/api/v1/in/dict/indmkho   -H "Authorization: Bearer <token>"   -H "X-Company-Id: 001"   -H "X-Year: 2026"
+```
+
+```
+HTTP/1.1 200 OK
+X-Company-Id: 001
+X-Year: 2026
+```
+
+### Xử lý lỗi
+
+| Trường hợp | HTTP | `error` |
+|---|---|---|
+| `X-Year` ngoài 2006–2100 | **422** | `invalid_context_header` |
+| `X-Year` không phải số | **422** | `invalid_context_header` |
+| `X-Company-Id` dài hơn 3 ký tự | **422** | `invalid_context_header` |
+| `X-Company-Id` ngoài quyền user | **403** | `company_forbidden` |
+
+### Luồng dành cho app
+
+```
+1. POST /api/v1/auth/token          → nhận token
+2. GET  /api/v1/me                  → nhận company + companies + year
+3. Lưu company/year vào storage (SecureStore/AsyncStorage)
+4. Mỗi request sau: gửi X-Company-Id + X-Year
+```
+
+### Thiết kế stateless
+
+API **không ghi session** — client tự nhớ company/year. Nhờ vậy:
+- 1 token dùng được nhiều công ty (miễn user có quyền)
+- Không phụ thuộc cookie
+- Client đổi công ty chỉ cần đổi header, không cần gọi API đổi
+
+### Kiến trúc
+
+| Thành phần | Vai trò |
+|---|---|
+| `Support\RequestContext` | Đọc header → validate → cache theo request |
+| `Http\Middleware\ResolveApiContext` | Áp context cho route API, trả lại header trong response |
+| `Support\CompanyCode::current()` | Đọc qua `RequestContext` (nên tự nhận header) |
+| `CatalogService::year()` | Đọc `X-Year` khi request là `api/*` |
+
+---
+
 ## 6. Quy ước API (đề xuất, áp dụng khi implement)
 
 | Quy ước | Giá trị |
