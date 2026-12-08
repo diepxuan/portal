@@ -19,12 +19,6 @@ use Illuminate\Contracts\View\View;
  */
 class Carpttmnh02 extends AbstractReport
 {
-    /** Mẫu báo cáo — sysReportInfo.ma_mau (chỉ có 01). */
-    public string $pMau = '01';
-
-    /** Tiêu đề in trên báo cáo (SimbaERP cho sửa). */
-    public string $pTitle = 'SỔ TIỀN GỬI NGÂN HÀNG';
-
     public string $pTk = '331';
 
     public ?string $pNgay1 = null;

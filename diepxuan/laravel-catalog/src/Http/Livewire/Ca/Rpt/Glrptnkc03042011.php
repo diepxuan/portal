@@ -26,12 +26,6 @@ use Illuminate\Contracts\View\View;
  */
 class Glrptnkc03042011 extends AbstractReport
 {
-    /** Mẫu báo cáo — sysReportInfo.ma_mau (chỉ có 01). */
-    public string $pMau = '01';
-
-    /** Tiêu đề in trên báo cáo. */
-    public string $pTitle = 'SỔ NHẬT KÝ CHI TIỀN';
-
     public ?string $pNgay1 = null;
 
     public ?string $pNgay2 = null;
