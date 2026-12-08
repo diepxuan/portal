@@ -27,18 +27,20 @@
     </div>
 </div>
 
-<div class="grid grid-cols-3 items-center gap-4">
-    <label class="text-right text-sm text-gray-700">Ds tài khoản nợ</label>
+<div class="grid grid-cols-3 items-start gap-4">
+    <label class="pt-1 text-right text-sm text-gray-700">Ds tài khoản nợ</label>
     <div class="col-span-2">
-        <input type="text" class="w-full max-w-[300px] rounded-md border-gray-300 px-2 py-1 text-sm" wire:model="pTk_List" />
+        <livewire:catalog::component.input-taikhoan wire:model="pTk_List" multiple
+            placeholder="Chọn một hoặc nhiều tài khoản nợ..." />
         <x-input-error for="pTk_List" class="mt-1" />
     </div>
 </div>
 
-<div class="grid grid-cols-3 items-center gap-4">
-    <label class="text-right text-sm text-gray-700">Ds tài khoản có</label>
+<div class="grid grid-cols-3 items-start gap-4">
+    <label class="pt-1 text-right text-sm text-gray-700">Ds tài khoản có</label>
     <div class="col-span-2">
-        <input type="text" class="w-full max-w-[300px] rounded-md border-gray-300 px-2 py-1 text-sm" wire:model="pTkdu_List" />
+        <livewire:catalog::component.input-taikhoan wire:model="pTkdu_List" multiple
+            placeholder="Chọn một hoặc nhiều tài khoản có..." />
         <x-input-error for="pTkdu_List" class="mt-1" />
     </div>
 </div>
