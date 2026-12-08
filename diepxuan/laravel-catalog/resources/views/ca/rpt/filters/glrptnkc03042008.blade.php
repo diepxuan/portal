@@ -11,8 +11,8 @@
     </div>
 </div>
 
-<div class="grid grid-cols-3 items-start gap-4">
-    <label class="pt-1 text-right text-sm text-gray-700">Ds tài khoản nợ</label>
+<div class="grid grid-cols-3 items-center gap-4">
+    <label class="text-right text-sm text-gray-700">Ds tài khoản nợ</label>
     <div class="col-span-2">
         <livewire:catalog::component.input-taikhoan wire:model="pTk_List" multiple
             placeholder="Chọn một hoặc nhiều tài khoản nợ..." />
@@ -20,8 +20,8 @@
     </div>
 </div>
 
-<div class="grid grid-cols-3 items-start gap-4">
-    <label class="pt-1 text-right text-sm text-gray-700">Ds tài khoản có</label>
+<div class="grid grid-cols-3 items-center gap-4">
+    <label class="text-right text-sm text-gray-700">Ds tài khoản có</label>
     <div class="col-span-2">
         <livewire:catalog::component.input-taikhoan wire:model="pTkdu_List" multiple
             placeholder="Chọn một hoặc nhiều tài khoản có..." />

@@ -25,12 +25,14 @@
 
     <!-- Chips (chỉ ở chế độ multiple) + Input field -->
     <div @class([
-        'flex flex-wrap items-center gap-1 rounded-md border border-gray-300 bg-white px-1 py-1 shadow-sm focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500' => $multiple,
+        // Chieu cao co dinh 30px (= input single) de khong vo layout so voi
+        // cac field khac. Chips wrap xuong dong khi qua nhieu -> min-h giu san.
+        'flex min-h-[30px] flex-wrap items-center gap-1 rounded-md border border-gray-300 bg-white px-1 py-0 shadow-sm focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500' => $multiple,
         'relative' => !$multiple,
     ])>
         <template x-if="isMultiple">
             <template x-for="code in selectedCodes" :key="code">
-                <span class="inline-flex items-center gap-1 rounded bg-indigo-50 px-2 py-0.5 font-mono text-xs font-medium text-indigo-700">
+                <span class="inline-flex h-[22px] items-center gap-1 rounded bg-indigo-50 px-1.5 font-mono text-xs font-medium leading-none text-indigo-700">
                     <span x-text="code"></span>
                     <button type="button" @click.prevent="removeCode(code)"
                         class="text-indigo-500 hover:text-indigo-800" title="Bỏ chọn">&times;</button>
@@ -42,7 +44,7 @@
             <input {{ $disabled ? 'disabled' : '' }} type="text" placeholder="{{ $placeholder }}" x-model="search"
                 @focus="openDropdown()" @click="openDropdown()" @change="commitSearch()"
                 @keydown="handleKeydown($event)"
-                class="{{ $multiple ? 'block w-full min-w-[120px] rounded border-0 py-1 pr-8 text-sm focus:ring-0' : $class . ' block w-full rounded-md border-gray-300 py-1 pr-8 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500' }}"
+                class="{{ $multiple ? 'block h-[28px] w-full min-w-[100px] flex-1 rounded-none border-0 bg-transparent px-1 pr-8 text-sm leading-5 focus:ring-0' : $class . ' block w-full rounded-md border-gray-300 py-1 pr-8 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500' }}"
                 role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-autocomplete="list" />
 
             <!-- Search icon -->
