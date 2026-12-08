@@ -32,7 +32,7 @@
 <div class="grid grid-cols-3 items-center gap-4">
     <label class="text-right text-sm text-gray-700">Mã bộ phận</label>
     <div class="col-span-2">
-        <input type="text" class="w-full max-w-[200px] rounded-md border-gray-300 px-2 py-1 text-sm" wire:model="pMa_Bp" />
+        <livewire:catalog::component.input-bophan wire:model="pMa_Bp" />
         <x-input-error for="pMa_Bp" class="mt-1" />
     </div>
 </div>

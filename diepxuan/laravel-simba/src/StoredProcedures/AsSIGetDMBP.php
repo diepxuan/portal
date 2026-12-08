@@ -47,7 +47,7 @@ class AsSIGetDMBP
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asSIGetDMBP', [
-            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsSIGetDMBP'),
             'pMa_bp' => $paramObj->pMa_bp ?? null,
             'pStruct' => $paramObj->pStruct ?? null,
         ], $connection);
