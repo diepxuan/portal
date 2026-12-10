@@ -165,6 +165,29 @@ Header nhóm:
 - [ ] Không field nào bị mất
 - [ ] Verify: đếm số nhóm + số field trên browser
 
+
+## Trang kết quả — checklist (§2.9.11)
+
+| # | Kiểm | Cách phát hiện lỗi |
+|---|---|---|
+| 1 | Nhãn cột 100% tiếng Việt | Có `Tien_nt`, `ma_xxx`, `#KEY` = lỗi |
+| 2 | Format số có dấu cách ngăn nghìn | Có `46040008.0000` = lỗi |
+| 3 | Format ngày `dd/MM/yyyy` | Có `2025-01-03 00:00:00` = lỗi |
+| 4 | Dòng tổng in đậm + nền xám | `bold=1` mà chữ thường = lỗi |
+| 5 | Không còn resource key thô | `#GLRpt_TPS` = lỗi |
+
+**Đo bằng Playwright:**
+```js
+const w = window.Livewire.all().find(x => x.$wire.get('rows') !== undefined);
+const t = document.querySelector('table');
+return { headers: [...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()),
+         rows: (w.$wire.get('rows')||[]).length, err: w.$wire.get('errorMessage') };
+```
+
+**Đối chiếu** với `/simba/po/rpt/porptbk01102002` (đã đạt chuẩn).
+
+**Cấm:** dùng `mb_strcasecmp()` — hàm không tồn tại, gây fatal 500.
+
 ## Bug đã fix
 
 ### Bug 1: {tên}

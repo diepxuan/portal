@@ -972,6 +972,101 @@ Giá trị thực trong DB (cty `001`):
 - Cột không có `F=` → giữ nguyên giá trị gốc (không tự đoán định dạng).
 - `CatalogServiceTimerTest` có **9 error có sẵn trên `main`** — không liên quan module báo cáo.
 
+### 2.9.11. Trang kết quả — 4 lỗi thường gặp (bài học #447)
+
+Đối chiếu `/simba/ca/rpt/glrptnkc03042008` với `/simba/po/rpt/porptbk01102002`
+(đã đạt chuẩn) phát hiện **4 lỗi**. Task sau phải tự kiểm 4 điểm này.
+
+#### a) 4 lỗi và cách phát hiện
+
+| # | Triệu chứng trên màn hình | Nguyên nhân thật | Cách sửa |
+|---|---|---|---|
+| 1 | Số hiện `46040008.0000` thay vì `46 040 008` | `displayValue()` tra format bằng tên cột **nguyên gốc** (`Tien`), trong khi map key là `tien` (lowercase) → không khớp | Tra **cả 2 dạng**: exact + `mb_strtolower` |
+| 2 | Nhãn cột hiện `Tien_nt` thay vì `Phát sinh NT` | `sysReportResx` ghi `tien_nt → 'Tien_nt'` — SimbaERP **chưa đặt nhãn**, chỉ chép lại tên cột | Nếu nhãn resx **trùng tên cột** → fallback `allLabels()` |
+| 3 | Dòng tổng hiện `#GLRpt_TPS` | SP trả `bold=1`, `has_sysmsg=1`, `dien_giai` là **resource key** chưa dịch | `AbstractReport::translateSysMessages()` + const `SYS_MESSAGES` |
+| 4 | Dòng tổng không in đậm | `report-shell` bỏ qua cột `bold` | `$row['bold'] == 1` → `bg-gray-100 font-semibold text-gray-900` |
+
+#### b) ⚠️ `mb_strcasecmp()` KHÔNG tồn tại trong PHP
+
+Lần đầu sửa lỗi #2 dùng `mb_strcasecmp()` → **fatal 500 toàn trang**.
+
+```php
+function_exists('mb_strcasecmp');  // false — PHP chỉ có strcasecmp()
+```
+
+**Đúng:**
+```php
+if (null !== $fromMenu && mb_strtolower($fromMenu) !== mb_strtolower($column)) {
+```
+
+**Bài học:** trước khi dùng hàm `mb_*`, kiểm `function_exists()` — PHP không có
+đủ họ `mb_*` như tài liệu hay ngụ ý.
+
+#### c) Contract của SP SimbaERP — cột tổng hợp
+
+SP báo cáo SimbaERP đánh dấu dòng tổng bằng **2 cột kỹ thuật**:
+
+| Cột | Giá trị | Ý nghĩa |
+|---|---|---|
+| `bold` | `1` / `0` | `1` = dòng tổng, phải in đậm |
+| `has_sysmsg` | `1` / `0` | `1` = `dien_giai` là **resource key** (`#...`) |
+
+**Quy tắc:** dòng có `bold=1` **không phải dữ liệu nghiệp vụ** — không tính vào
+tổng, không cho click chọn chi tiết (hoặc xử lý riêng).
+
+Mapping resource key đồng bộ với `GlCt::dienGiai()`:
+
+```php
+protected const SYS_MESSAGES = [
+    '#CARptTMNH_DDK' => 'Dư đầu kỳ',
+    '#CARptTMNH_DCK' => 'Dư cuối kỳ',
+    '#CARptTMNH_TPS' => 'Tổng phát sinh trong kỳ',
+    '#GLRpt_TPS'     => 'Tổng phát sinh',
+];
+```
+
+Gặp key mới → **bổ sung vào đây**, không hardcode trong blade.
+
+#### d) Format `FA` — số 0 ra `0.0` là ĐÚNG
+
+`SiSetup.FCAmount_Input_Format = '### ### ### ##0.#0'`
+→ `0` → **`0.0`** (pattern `#0` buộc 1 số thập phân).
+
+**Không sửa** thành rỗng. Đây là hành vi .NET đúng, khớp SimbaERP.
+
+| Code | Pattern | `0` | `1234.5` |
+|---|---|---|---|
+| `QT` | `### ### ###.##` | `0` | `1 234.5` |
+| `OA` | `### ### ### ### ###` | `0` | `1 234` |
+| `FA` | `### ### ### ##0.#0` | **`0.0`** | `1 234.5` |
+
+#### e) Checklist kiểm trang kết quả (bắt buộc trước khi báo DONE)
+
+- [ ] **Nhãn cột** — 100% tiếng Việt, không có `ma_xxx`, `Tien_nt`, `#KEY`
+- [ ] **Format số** — có dấu cách ngăn nghìn (`1 234 567`), không `1234567.0000`
+- [ ] **Format ngày** — `dd/MM/yyyy`, không `2025-01-03 00:00:00`
+- [ ] **Dòng tổng** — in đậm + nền xám + diễn giải tiếng Việt
+- [ ] **Đếm cột** khớp `formated_col_list` của `sysReportResx`
+- [ ] Đối chiếu **cùng kỳ, cùng công ty** với 1 báo cáo đã đạt chuẩn
+- [ ] **0 console error**, `errorMessage = null`
+
+#### f) Cách đo bằng Playwright (không đoán bằng mắt)
+
+```js
+const w = window.Livewire.all().find(x => x.$wire.get('rows') !== undefined);
+const t = document.querySelector('table');
+return {
+  headers: [...t.querySelectorAll('thead th')].map(x => x.textContent.trim()),
+  row1: [...t.querySelectorAll('tbody tr')[0].querySelectorAll('td')].map(x => x.textContent.trim()),
+  rows: (w.$wire.get('rows') || []).length,
+  err: w.$wire.get('errorMessage'),
+};
+```
+
+**Cảnh báo:** gọi `$wire.set()` + `$wire.call('submit')` trong **cùng 1
+`page.evaluate`** có thể bị *"promise was garbage collected"* → phải tách
+thành nhiều `evaluate` hoặc bấm nút thật.
+
 ## 3. ARDMKH Save: default không được `NULL`
 
 Theo `simba-docs/tables/ArDmKh.md`, hầu hết cột `NOT NULL` có default:
