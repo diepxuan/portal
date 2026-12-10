@@ -31,7 +31,117 @@
 
 **Chọn Sanctum** — đã cài, đúng use case (app first-party của chính công ty), không cần OAuth2 flow phức tạp.
 
-### 2.2. Luồng xác thực
+### 2.2b. Bắt buộc 2FA (task 442)
+
+**Nguyên tắc: API KHÔNG được yếu hơn web.** Nếu user đã bật 2FA trên web thì API cũng phải yêu cầu.
+
+#### Phân loại trạng thái
+
+| `two_factor_secret` | `two_factor_confirmed_at` | Trạng thái | API hành vi |
+|---|---|---|---|
+| `null` | `null` | Chưa bật | **Cấp token luôn** |
+| có | `null` | Đã tạo, chưa confirm | **Cấp token luôn** (Fortify `confirm => true` coi là chưa bật) |
+| có | có | **Đã bật** | **Yêu cầu 2FA** |
+
+#### Luồng 2 bước
+
+**Bước 1 — `POST /api/v1/auth/token`**
+
+User chưa bật 2FA → cấp token như cũ.
+
+User đã bật 2FA → **không cấp token**, trả:
+
+```json
+{
+  "two_factor_required": true,
+  "challenge_token": "0hWWeVGGf1dZuLCS8xQk...",
+  "expires_at": "2026-12-07T05:30:00+07:00",
+  "ttl": 300,
+  "methods": ["totp", "recovery_code"]
+}
+```
+
+HTTP **200** (không phải lỗi — đây là bước xác thực bổ sung).
+
+**Bước 2 — `POST /api/v1/auth/two-factor`**
+
+```json
+{ "challenge_token": "...", "code": "123456" }
+```
+
+hoặc:
+
+```json
+{ "challenge_token": "...", "recovery_code": "abc123def4-xyz789ghi0" }
+```
+
+Thành công → cấp token:
+
+```json
+{
+  "token": "9|yyyyy",
+  "abilities": ["*"],
+  "expires_at": "...",
+  "user": { ... },
+  "two_factor_confirmed": true
+}
+```
+
+#### Xử lý lỗi
+
+| Trường hợp | HTTP | Message |
+|---|---|---|
+| Mã sai, còn lượt | **422** | "Mã xác thực không đúng. Còn N lần thử." |
+| Hết 5 lượt | **429** | "Quá nhiều lần thử. Vui lòng đăng nhập lại." |
+| Challenge không tồn tại / hết hạn | **422** | "Phiên xác thực đã hết hạn. Vui lòng đăng nhập lại." |
+| Recovery code đã dùng | **422** | (như mã sai) |
+
+#### Chống brute force — 4 lớp
+
+| Lớp | Thông số |
+|---|---|
+| Rate limit route | `throttle:5,1` (5 lần/phút/IP) |
+| Đếm số lần sai theo challenge | **5 lần** → huỷ challenge |
+| TTL challenge | **5 phút** |
+| Log | `Log::warning` mọi lần thất bại (không log mã/challenge) |
+
+Tổng: 5 challenge × 5 lần = 25 lần / 5 phút. Xác suất đoán mã 6 số (1/1.000.000) không đáng kể.
+
+#### Lưu trữ challenge — Cache
+
+```
+Cache key : api:2fa:challenge:{64 ký tự random}
+TTL       : 5 phút
+Nội dung  : user_id, device, attempts, started
+Dùng 1 lần: xoá sau khi xác thực thành công
+```
+
+**Lưu ý hạ tầng:** hiện `CACHE_DRIVER=file` — chạy tốt trên 1 server. Nếu scale nhiều server phải đổi sang `redis`/`memcached`.
+
+#### Thu hồi token cũ — bắt buộc sau khi deploy
+
+Token cấp trước task 442 **không qua 2FA** và còn sống tới 30 ngày.
+
+```bash
+php artisan api:revoke-tokens --dry-run     # đếm trước
+php artisan api:revoke-tokens               # thu hồi tất cả
+php artisan api:revoke-tokens --user=9      # chỉ 1 user
+php artisan api:revoke-tokens --expired-only
+```
+
+**Hành vi client:** request kế tiếp nhận **401** → app **tự logout**, không cần thông báo riêng.
+
+#### Tương thích ngược
+
+| Tình huống | Trước | Sau |
+|---|---|---|
+| User chưa bật 2FA + app cũ | OK | **OK** (không đổi) |
+| User đã bật 2FA + app cũ | OK (lỗ hổng) | Nhận `two_factor_required` → **phải cập nhật app** |
+| Token cũ | Sống 30 ngày | **Thu hồi** khi chạy command |
+
+---
+
+### 2.3. Luồng xác thực
 
 ```
 ┌─────────┐                                    ┌──────────┐

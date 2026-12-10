@@ -22,8 +22,8 @@ Task **hạ tầng/công cụ nội bộ Portal** (đăng nhập, dashboard, tas
 | PO — Đơn hàng mua | 19 | 7 | 10 | 1 | 1 |
 | SI — System Integration | 37 | 4 | 24 | 5 | 4 |
 | SO — Đơn hàng bán | 45 | 6 | 37 | 2 | 0 |
-| System — Framework & cross-link | 14 | 3 | 0 | 10 | 1 |
-| **Tổng** | **352** | **91** | **230** | **24** | **7** |
+| System — Framework & cross-link | 15 | 3 | 0 | 11 | 1 |
+| **Tổng** | **353** | **91** | **230** | **25** | **7** |
 
 > **SHELL_ONLY** = có route anchor/metadata shell nhưng **chưa có màn hình CRUD**, không tính là DONE.
 
@@ -433,4 +433,5 @@ Task **hạ tầng/công cụ nội bộ Portal** (đăng nhập, dashboard, tas
 | 439 | `439-fix-macty-kheuoc-baono.md` |  | PENDING |
 | 440 | `440-bo-hoan-toan-smodel-cty.md` |  | PENDING |
 | 441 | `441-api-header-company-year.md` |  | PENDING |
+| 442 | `442-api-bat-buoc-2fa.md` |  | PENDING |
 
