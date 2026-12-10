@@ -89,13 +89,27 @@
                                 </thead>
                                 <tbody>
                                     @foreach ($rows as $index => $row)
+                                        @php
+                                            // SP SimbaERP danh dau dong tong hop bang cot `bold`
+                                            // (thuong di kem has_sysmsg=1, dien_giai da duoc dich
+                                            // sang "Tong phat sinh"...). In dam + nen xam nhe de
+                                            // nguoi dung phan biet dong tong voi dong du lieu.
+                                            $isSummaryRow = in_array((string) ($row['bold'] ?? '0'), ['1', 'true'], true);
+                                        @endphp
                                         <tr @class([
                                             'cursor-pointer hover:bg-sky-50',
                                             'bg-sky-50' => ($selectedRowIndex ?? null) === $index,
+                                            'bg-gray-100 font-semibold text-gray-900' => $isSummaryRow,
                                         ]) wire:click="selectRow({{ $index }})">
                                             <td class="border-b px-3 py-1 text-right text-xs text-gray-400">{{ $index + 1 }}</td>
                                             @foreach ($columns as $column)
-                                                <td class="border-b px-3 py-1 text-xs text-gray-700 {{ $this->isNumericColumn($column) ? 'text-right font-mono' : 'text-left' }}">
+                                                <td @class([
+                                                    'border-b px-3 py-1 text-xs',
+                                                    'text-gray-700' => !$isSummaryRow,
+                                                    'text-gray-900' => $isSummaryRow,
+                                                    'text-right font-mono' => $this->isNumericColumn($column),
+                                                    'text-left' => !$this->isNumericColumn($column),
+                                                ])>
                                                     {{ $this->displayValue($row[$column] ?? null, $column) }}
                                                 </td>
                                             @endforeach

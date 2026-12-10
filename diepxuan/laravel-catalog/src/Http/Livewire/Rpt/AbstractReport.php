@@ -43,6 +43,21 @@ abstract class AbstractReport extends Component
     public ?string $errorMessage = null;
 
     /** @var list<array<string,mixed>> */
+    /**
+     * Resource key -> nhan tieng Viet, cho dong tong hop cua SP SimbaERP.
+     *
+     * Nguon: Model GlCt::dienGiai() (giu 1 nguon duy nhat cho key -> nhan).
+     * Bo sung key moi o day khi gap bao cao khac tra ve.
+     *
+     * @var array<string,string>
+     */
+    protected const SYS_MESSAGES = [
+        '#CARptTMNH_DDK' => 'Dư đầu kỳ',
+        '#CARptTMNH_DCK' => 'Dư cuối kỳ',
+        '#CARptTMNH_TPS' => 'Tổng phát sinh trong kỳ',
+        '#GLRpt_TPS' => 'Tổng phát sinh',
+    ];
+
     public array $rows = [];
 
     /** @var list<string> */
@@ -498,8 +513,20 @@ abstract class AbstractReport extends Component
             return $manual[$lower];
         }
 
-        return $this->columnLabelMap()[$lower]
-            ?? ReportColumnLabels::allLabels()[$lower]
+        $fromMenu = $this->columnLabelMap()[$lower] ?? null;
+
+        // sysReportResx doi khi ghi nhan chinh ten cot lam nhan (vd
+        // tien_nt -> 'Tien_nt') — do la du lieu SimbaERP chua dat nhan,
+        // KHONG phai nhan that. Khi gap truong hop do, uu tien nhan chung
+        // tu allLabels() de man hinh doc duoc.
+        // mb_strcasecmp() KHONG ton tai trong PHP (chi co strcasecmp) ->
+        // dung so sanh sau khi lowercase de an toan voi tieng Viet.
+        if (null !== $fromMenu && mb_strtolower($fromMenu) !== $lower) {
+            return $fromMenu;
+        }
+
+        return ReportColumnLabels::allLabels()[$lower]
+            ?? $fromMenu
             ?? $column;
     }
 
@@ -543,7 +570,15 @@ abstract class AbstractReport extends Component
             return self::csvValue($value);
         }
 
-        return $this->formatCellValue($value, $this->columnFormatMap()[$column] ?? null);
+        // SP SimbaERP tra ve ten cot KHONG nhat quan ve hoa/thuong
+        // (vd `Tien`, `Tien_nt`) trong khi sysReportResx dung chu thuong
+        // (`tien`, `tien_nt`). Phai tra ca 2 dang, neu khong cot se khong
+        // duoc format va hien so tho (vd 46040008.0000 thay vi 46 040 008.0000).
+        $format = $this->columnFormatMap()[$column]
+            ?? $this->columnFormatMap()[mb_strtolower($column)]
+            ?? null;
+
+        return $this->formatCellValue($value, $format);
     }
 
     /**
@@ -650,20 +685,57 @@ abstract class AbstractReport extends Component
     protected function rowToArray(mixed $row): array
     {
         if (\is_array($row)) {
-            return $row;
+            return $this->translateSysMessages($row);
         }
 
         if ($row instanceof \JsonSerializable) {
             $data = $row->jsonSerialize();
 
-            return \is_array($data) ? $data : [];
+            return \is_array($data) ? $this->translateSysMessages($data) : [];
         }
 
         if ($row instanceof \stdClass) {
-            return get_object_vars($row);
+            return $this->translateSysMessages(get_object_vars($row));
         }
 
-        return (array) $row;
+        return $this->translateSysMessages((array) $row);
+    }
+
+    /**
+     * Dich cac dong tong hop cua SP SimbaERP.
+     *
+     * SP tra them cot `bold` (1 = in dam) va `has_sysmsg` (1 = dien_giai la
+     * resource key), vd dong tong phat sinh co dien_giai = '#GLRpt_TPS'.
+     * Neu khong dich, nguoi dung thay chuoi '#GLRpt_TPS' vo nghia.
+     *
+     * Mapping lay tu Model GlCt::dienGiai() — cung nguon voi cac bao cao
+     * dung Eloquent, de 1 key chi dinh nghia 1 noi.
+     *
+     * @param array<string,mixed> $row
+     *
+     * @return array<string,mixed>
+     */
+    protected function translateSysMessages(array $row): array
+    {
+        $message = (string) ($row['dien_giai'] ?? $row['Dien_giai'] ?? '');
+
+        if ('' === $message || !str_starts_with($message, '#')) {
+            return $row;
+        }
+
+        $translated = self::SYS_MESSAGES[$message] ?? null;
+
+        if (null === $translated) {
+            return $row;
+        }
+
+        if (\array_key_exists('dien_giai', $row)) {
+            $row['dien_giai'] = $translated;
+        } elseif (\array_key_exists('Dien_giai', $row)) {
+            $row['Dien_giai'] = $translated;
+        }
+
+        return $row;
     }
 
     protected function spShortName(): string
