@@ -84,6 +84,7 @@ class AsUpdUserObjectRight
             'pViewRight'  => $paramObj->pViewRight ?? null,
             'pEditRight'  => $paramObj->pEditRight ?? null,
             'pAddRight'   => $paramObj->pAddRight ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 

@@ -68,6 +68,7 @@ class AsHrUpdDmPhanCapHanhChinh
             'pStt' => $paramObj->pStt ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
             'pLuser' => $paramObj->pLuser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

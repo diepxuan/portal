@@ -79,6 +79,7 @@ class AsUpdGroupInfo
             'pGrand'     => $paramObj->pGrand ?? null,
             'pKSD'       => $paramObj->pKSD ?? null,
             'pUser'      => $paramObj->pUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 

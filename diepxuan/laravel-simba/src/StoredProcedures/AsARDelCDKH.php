@@ -33,6 +33,7 @@ class AsARDelCDKH
             'pMa_hd'   => $paramObj->pMa_hd ?? null,
             'pMa_Bp'   => $paramObj->pMa_Bp ?? null,
             'pNam'     => $paramObj->pNam ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

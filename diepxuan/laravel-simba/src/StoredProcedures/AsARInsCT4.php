@@ -43,6 +43,7 @@ class AsARInsCT4
             'pMa_hd'        => $paramObj->pMa_hd ?? null,
             'pMa_spct'      => $paramObj->pMa_spct ?? null,
             'pMa_lo'        => $paramObj->pMa_lo ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

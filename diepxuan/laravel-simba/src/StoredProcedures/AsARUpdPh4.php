@@ -38,6 +38,7 @@ class AsARUpdPh4
             'pT_tien_nt' => $paramObj->pT_tien_nt ?? null,
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

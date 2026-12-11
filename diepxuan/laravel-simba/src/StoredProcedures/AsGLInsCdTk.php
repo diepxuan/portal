@@ -71,6 +71,7 @@ class AsGLInsCdTk
             'pDu_no' => $paramObj->pDu_no ?? 0.0,
             'pDu_co' => $paramObj->pDu_co ?? 0.0,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -45,7 +45,8 @@ class AsGLInsMauBs
             'pTien' => $paramObj->pTien ?? null,
             'pTien_nt0' => $paramObj->pTien_nt0 ?? null,
             'pTien_nt' => $paramObj->pTien_nt ?? null,
-            'pTm' => $paramObj->pTm ?? null
+            'pTm' => $paramObj->pTm ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -27,6 +27,7 @@ class AsGLDelDMTK
         return ProcedureCaller::call('asGLDelDMTK', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pTk' => $paramObj->pTk ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

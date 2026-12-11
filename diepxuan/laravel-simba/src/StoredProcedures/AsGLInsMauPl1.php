@@ -37,7 +37,8 @@ class AsGLInsMauPl1
             'pTk_no' => $paramObj->pTk_no ?? null,
             'pTk_co' => $paramObj->pTk_co ?? null,
             'pGiam_tru' => $paramObj->pGiam_tru ?? null,
-            'pTm' => $paramObj->pTm ?? null
+            'pTm' => $paramObj->pTm ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

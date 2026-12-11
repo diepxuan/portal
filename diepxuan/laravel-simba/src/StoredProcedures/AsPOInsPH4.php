@@ -113,6 +113,7 @@ class AsPOInsPH4
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
             'pKht_tain' => $paramObj->pKht_tain ?? false,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

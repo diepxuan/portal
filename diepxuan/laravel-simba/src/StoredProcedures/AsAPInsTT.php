@@ -57,6 +57,7 @@ class AsAPInsTT
             'pDu_hd'         => $paramObj->pDu_hd ?? 0.0,
             'pDu_hd_nt'      => $paramObj->pDu_hd_nt ?? 0.0,
             'pLUser'         => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

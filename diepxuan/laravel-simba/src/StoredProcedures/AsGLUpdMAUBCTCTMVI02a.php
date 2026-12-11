@@ -74,6 +74,7 @@ class AsGLUpdMAUBCTCTMVI02a
             'pIsItalic' => $paramObj->pIsItalic ?? null,
             'pTk_01' => $paramObj->pTk_01 ?? null,
             'pBold' => $paramObj->pBold ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

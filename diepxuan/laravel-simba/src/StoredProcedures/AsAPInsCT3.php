@@ -45,6 +45,7 @@ class AsAPInsCT3
             'pMa_hd'      => $paramObj->pMa_hd ?? '',
             'pMa_phi'     => $paramObj->pMa_phi ?? '',
             'pMa_spct'    => $paramObj->pMa_spct ?? '',
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

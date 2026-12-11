@@ -58,7 +58,8 @@ class AsDelDMTGNT
             'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsDelDMTGNT'),
             'pMa_nt'    => $paramObj->pMa_nt ?? null,
             'pNgay_tg'  => $paramObj->pNgay_tg ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

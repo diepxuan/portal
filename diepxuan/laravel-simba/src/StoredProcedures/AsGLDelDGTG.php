@@ -30,6 +30,7 @@ class AsGLDelDGTG
             'pngay1'  => $paramObj->pngay1 ?? null,
             'pngay2'  => $paramObj->pngay2 ?? null,
             'pstt'    => $paramObj->pstt ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

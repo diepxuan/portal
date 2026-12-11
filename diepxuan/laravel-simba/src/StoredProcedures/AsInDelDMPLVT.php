@@ -54,7 +54,8 @@ class AsInDelDMPLVT
             'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelDMPLVT'),
             'pMa_plvt'  => $paramObj->pMa_plvt ?? null,
             'pLoai'     => $paramObj->pLoai ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

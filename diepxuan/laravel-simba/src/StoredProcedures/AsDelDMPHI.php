@@ -55,7 +55,8 @@ class AsDelDMPHI
         return ProcedureCaller::call('asSIDelDMPHI', [
             'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsDelDMPHI'),
             'pMa_phi'  => $paramObj->pMa_phi ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

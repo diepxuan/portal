@@ -55,6 +55,7 @@ class AsHrInsDmNhomDanhGiaCT
             'pMa_tcdg' => $paramObj->pMa_tcdg ?? null,
             'pTen_tcdg' => $paramObj->pTen_tcdg ?? null,
             'pDiem_toi_da' => $paramObj->pDiem_toi_da ?? 0.0,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
