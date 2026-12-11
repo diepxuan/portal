@@ -181,7 +181,7 @@ final class ArdmkhQuery
             throw new InvalidArgumentException("Không tìm thấy đối tượng '{$maKh}'.");
         }
 
-        if ($this->hasTransactions($maKh)) {
+        if ($this->hasTransactions($maKh, $maCty)) {
             throw new InvalidArgumentException(
                 "Không thể xoá '{$maKh}' vì đã phát sinh giao dịch."
             );
@@ -202,19 +202,32 @@ final class ArdmkhQuery
      *
      * Dùng Eloquent vì SimbaERP không có SP riêng cho việc kiểm tra này —
      * ghi rõ nguồn theo AGENTS.md §2 (Eloquent là fallback có ghi chú).
+     *
+     * ## BUG ĐÃ FIX — phải lọc `ma_cty`
+     *
+     * `ArDmKh::withoutGlobalScopes()` bỏ **toàn bộ** global scope, trong đó có
+     * `onlyFirstCompany` của `SModel` (scope lọc `ma_cty`). Kết quả: hàm này
+     * kiểm tra giao dịch của **mọi công ty** có cùng `ma_kh`.
+     *
+     * Bằng chứng thật: `ma_kh = '0812112156'` ("Ocean Hotel") tồn tại ở CẢ
+     * công ty `001` và `002`. Nếu 001 có giao dịch thì 002 **không xoá được**
+     * dù 002 chưa phát sinh gì.
+     *
+     * Fix: chỉ bỏ scope `orderByMaKh` (không ảnh hưởng logic), GIỮ scope lọc
+     * `ma_cty`, và luôn thêm điều kiện `ma_cty` tường minh.
      */
-    public function hasTransactions(string $maKh): bool
+    public function hasTransactions(string $maKh, ?string $maCty = null): bool
     {
-        $model = \Diepxuan\Catalog\Models\Simba\ArDmKh::withoutGlobalScopes()
+        $companyCode = $this->resolveCompanyCode($maCty);
+
+        // KHONG dung `$model->hasTransactions()`: relation `glCts()` chi join
+        // theo `ma_kh`, KHONG loc `ma_cty` -> dem giao dich cua MOI cong ty.
+        // Phai query thang GlCt voi du 2 dieu kien.
+        return \Diepxuan\Catalog\Models\Simba\GlCt::query()
+            ->where('ma_cty', $companyCode)
             ->where('ma_kh', strtoupper(trim($maKh)))
-            ->first()
+            ->exists()
         ;
-
-        if (null === $model) {
-            return false;
-        }
-
-        return (bool) $model->hasTransactions();
     }
 
     /**
