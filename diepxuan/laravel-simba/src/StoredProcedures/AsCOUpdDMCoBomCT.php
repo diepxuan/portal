@@ -84,6 +84,13 @@ class AsCOUpdDMCoBomCT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOUpdDMCoBomCT', [
+            'pMa_cty'   => $paramObj->pMa_cty ?? null,
+            'pMa_spct'  => $paramObj->pMa_spct ?? null,
+            'pMa_vt'    => $paramObj->pMa_vt ?? null,
+            'pvt_chinh' => $paramObj->pvt_chinh ?? null,
+            'pso_luong' => $paramObj->pso_luong ?? null,
+            'pUser'     => $paramObj->pUser ?? null,
+            'pRet'      => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

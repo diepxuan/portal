@@ -116,13 +116,14 @@ class AsCOUpdDMCoBomPH
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOUpdDMCoBomPH', [
-            'pMa_cty'        => $paramObj->pMa_cty ?? null,
-            'pMa_spct'       => $paramObj->pMa_spct ?? null,
-            'pNgay1'         => $paramObj->pNgay1 ?? null,
-            'pNgay2'         => $paramObj->pNgay2 ?? null,
-            'pDon_gia_luong' => $paramObj->pDon_gia_luong ?? 0.0,
-            'pGhi_chu'       => $paramObj->pGhi_chu ?? null,
-            'pUser'          => $paramObj->pUser ?? null,
+            'pUser' => $paramObj->pUser ?? null,
+            'pGhi_chu' => $paramObj->pGhi_chu ?? null,
+            'pDon_gia_luong' => $paramObj->pDon_gia_luong ?? null,
+            'pNgay2' => $paramObj->pNgay2 ?? null,
+            'pNgay1' => $paramObj->pNgay1 ?? null,
+            'pMa_spct' => $paramObj->pMa_spct ?? null,
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
