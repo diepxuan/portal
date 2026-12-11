@@ -11,6 +11,7 @@ Hoàn thiện danh mục nhân viên phục vụ nghiệp vụ CA, dùng chung b
 ## Trạng thái
 
 - **Status:** DONE (form + route + SP wrapper hoạt động; blocker cũ đã đóng ngày 2026-11-17). Còn 1 bug riêng cần task mới: `loadDoiTuong()` khớp tiền tố thay vì khớp chính xác mã — xem mục *Bug thật phát hiện khi đối chiếu*.
+- **API docs:** [api/375.md](../api/375.md) — CRUD 5 endpoint (2026-12-10)
 - **Fix 2026-11-17 (PR #296):** dùng chung helper `firstExactMatch()` cho tra cứu khớp chính xác;
   CA form vốn đã đọc đúng 3 checkbox `isKh`/`isNcc`/`isNv` (PO/SO mới được sửa cùng đợt),
   và đã gửi `pHome_page`. Quy tắc cờ loại đối tượng ghi tại `docs/PROJECT_CONVENTIONS.md` §9.
