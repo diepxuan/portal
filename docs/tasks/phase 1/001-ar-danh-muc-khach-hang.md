@@ -1,6 +1,7 @@
 # Task 001: ARDMKH
 
 - **Status:** ✅ DONE — verify browser 2026-11-18
+- **API docs:** [api/001.md](../api/001.md) — CRUD 5 endpoint (2026-12-10)
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
 
