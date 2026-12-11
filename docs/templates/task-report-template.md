@@ -188,6 +188,32 @@ return { headers: [...t.querySelectorAll('thead th')].map(x=>x.textContent.trim(
 
 **Cấm:** dùng `mb_strcasecmp()` — hàm không tồn tại, gây fatal 500.
 
+
+## Trang kết quả — chuẩn `sorptbk01` (§2.9.12)
+
+| # | Kiểm | Sai khi |
+|---|---|---|
+| 1 | Panel header `"Danh sách phiếu"` | không có header |
+| 2 | Footer `"N dòng dữ liệu"` + Xuất Excel | đặt trên bảng |
+| 3 | Số `tabular-nums` | `font-mono` |
+| 4 | Bảng `min-w-max` | `w-full` |
+| 5 | `tbody divide-y divide-gray-100` | `border-b` từng td |
+| 6 | Dòng tổng in đậm (cột `bold=1`) | chữ thường |
+| 7 | Nút "Mở chứng từ" `target="_blank"` | điều hướng trang hiện tại |
+| 8 | Nút chỉ hiện khi `ma_ct` có trong `VOUCHER_EDIT_ROUTES` | hiện cho CA1/CA2 → 404 |
+
+**Đối chiếu:** `/simba/so/rpt/sorptbk01`
+
+**Map chứng từ đã có form:** `CA4`, `PO3`, `SO3` — thêm vào `AbstractReport::VOUCHER_EDIT_ROUTES` khi port form mới.
+
+**Verify mở tab mới:**
+```js
+const tabsBefore = ctx.pages().length;
+await p.click('a:has-text("Mở chứng từ")');
+await p.waitForTimeout(6000);
+const tabsAfter = ctx.pages().length;   // = tabsBefore + 1
+```
+
 ## Bug đã fix
 
 ### Bug 1: {tên}

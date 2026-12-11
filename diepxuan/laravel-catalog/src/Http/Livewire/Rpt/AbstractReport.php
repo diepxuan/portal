@@ -58,6 +58,21 @@ abstract class AbstractReport extends Component
         '#GLRpt_TPS' => 'Tổng phát sinh',
     ];
 
+    /**
+     * Map `ma_ct` -> route name form sửa chứng từ.
+     *
+     * CHỈ khai báo loại chứng từ ĐÃ CÓ form edit trong Portal. Loại chưa port
+     * (CA1 Phiếu thu, CA2 Phiếu chi...) không có ở đây -> nút "Mở chứng từ"
+     * tự ẩn. Khi port thêm form, thêm 1 dòng vào map này.
+     *
+     * @var array<string,string>
+     */
+    protected const VOUCHER_EDIT_ROUTES = [
+        'CA4' => 'ca.vch.cavchca4.edit',
+        'PO3' => 'po.vch.povchpo3.edit',
+        'SO3' => 'so.vch.sovchso3.edit',
+    ];
+
     public array $rows = [];
 
     /** @var list<string> */
@@ -255,6 +270,48 @@ abstract class AbstractReport extends Component
     {
         $this->selectedRowIndex = null;
         $this->selectedRow = [];
+    }
+
+    /**
+     * URL form sửa của chứng từ đang chọn — dùng cho nút "Mở chứng từ".
+     *
+     * Trả `null` khi:
+     *   - dòng không có `ma_ct` hoặc `stt_rec` (dòng tổng, dòng trống)
+     *   - loại chứng từ CHƯA có form edit trong Portal (vd CA1, CA2)
+     *
+     * Nhờ vậy nút chỉ hiện với chứng từ mở được — không bao giờ dẫn tới 404.
+     *
+     * Map `ma_ct` -> route name. Cập nhật khi port thêm form chứng từ:
+     *
+     * | ma_ct | Chứng từ       | Route                     |
+     * |-------|----------------|---------------------------|
+     * | CA4   | Báo nợ NH      | ca.vch.cavchca4.edit      |
+     * | PO3   | Hoá đơn mua    | po.vch.povchpo3.edit      |
+     * | SO3   | Hoá đơn bán    | so.vch.sovchso3.edit      |
+     *
+     * @param array<string,mixed> $row
+     */
+    public function voucherEditUrl(array $row): ?string
+    {
+        $maCt = trim((string) ($row['ma_ct'] ?? ''));
+        $sttRec = trim((string) ($row['stt_rec'] ?? ''));
+
+        if ('' === $maCt || '' === $sttRec) {
+            return null;
+        }
+
+        $routeName = self::VOUCHER_EDIT_ROUTES[$maCt] ?? null;
+
+        if (null === $routeName || !\Illuminate\Support\Facades\Route::has($routeName)) {
+            return null;
+        }
+
+        // Route edit dùng tham số {id} (không phải {stt_rec}) — truyền id.
+        //
+        // absolute = false: metadata SimbaERP chứa host riêng (portaldev...),
+        // KHÔNG phải host đang chạy -> phải lấy path tương đối để link đúng
+        // domain hiện tại của người dùng.
+        return simbaroute($routeName, ['id' => $sttRec], false);
     }
 
     public function exportCsv(): ?StreamedResponse

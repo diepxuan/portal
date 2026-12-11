@@ -1067,6 +1067,140 @@ return {
 `page.evaluate`** có thể bị *"promise was garbage collected"* → phải tách
 thành nhiều `evaluate` hoặc bấm nút thật.
 
+### 2.9.12. Chuẩn trang kết quả — đối chiếu `/simba/so/rpt/sorptbk01`
+
+**Trang chuẩn:** `/simba/so/rpt/sorptbk01` — mọi màn báo cáo **phải giống**.
+
+#### a) Panel danh sách — cấu trúc 3 phần
+
+```
+┌─────────────────────────────────────────────────┐
+│ Danh sách phiếu            ← header bg-gray-50  │
+├─────────────────────────────────────────────────┤
+│  #  │ Ngày CT │ Số CT │ ...     ← thead sticky  │
+│  1  │ ...                                  ← tbody divide-y
+├─────────────────────────────────────────────────┤
+│ 17 dòng dữ liệu            [Xuất Excel] ← footer│
+└─────────────────────────────────────────────────┘
+```
+
+```blade
+<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="border-b border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700">
+        Danh sách phiếu
+    </div>
+    <div class="max-h-[calc(100vh-320px)] overflow-x-auto overflow-y-auto">
+        <table class="min-w-max text-left text-xs">
+            <thead class="sticky top-0 z-10 bg-gray-50 text-gray-500">
+                <tr><th class="border-b border-gray-200 px-2 py-2 text-right font-medium">#</th>...</tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                <tr class="cursor-pointer hover:bg-sky-50">...</tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="flex items-center justify-between border-t border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-500">
+        <span>{{ number_format(count($rows)) }} dòng dữ liệu</span>
+        <x-button-loading ... wire:click="exportCsv">Xuất Excel</x-button-loading>
+    </div>
+</div>
+```
+
+#### b) Bảng 5 tiêu chí style
+
+| # | Tiêu chí | Chuẩn | Sai |
+|---|---|---|---|
+| 1 | Header panel | `"Danh sách phiếu"` `bg-gray-50` | không có header |
+| 2 | Footer panel | `"N dòng dữ liệu"` + nút Xuất Excel | không có / đặt trên bảng |
+| 3 | Số | `tabular-nums` (thẳng cột) | `font-mono` |
+| 4 | Độ rộng bảng | `min-w-max` (rộng theo nội dung) | `w-full` |
+| 5 | Kẻ dòng | `divide-y divide-gray-100` trên `tbody` | `border-b` từng `td` |
+
+#### c) Dòng tổng hợp — `bold` + `has_sysmsg`
+
+| Cột | Giá trị | Xử lý |
+|---|---|---|
+| `bold` | `1` | **in đậm** + `bg-gray-100 font-semibold text-gray-900` |
+| `has_sysmsg` | `1` | `dien_giai` là **resource key** → dịch qua `SYS_MESSAGES` |
+| `bold` | `0` | dòng dữ liệu thường |
+
+Mapping key đồng bộ với `GlCt::dienGiai()`, khai báo tại `AbstractReport::SYS_MESSAGES`.
+
+#### d) Nút "Mở chứng từ" — MỞ TAB MỚI
+
+**Yêu cầu Sếp:** mở tab mới, **không** điều hướng trang hiện tại (**giữ kết quả báo cáo**), **không** dùng drawer.
+
+```blade
+@php($voucherUrl = $this->voucherEditUrl($selectedRow))
+@if (null !== $voucherUrl)
+    <a href="{{ $voucherUrl }}" target="_blank" rel="noopener noreferrer"
+        class="rounded bg-yellow-100 px-2 py-1 text-xs text-yellow-700 hover:bg-yellow-200"
+        title="Mở chứng từ trong tab mới">
+        Mở chứng từ
+    </a>
+@endif
+```
+
+`target="_blank"` + `rel="noopener noreferrer"` (bắt buộc — chống tabnabbing).
+
+#### e) Map `ma_ct` → route edit chứng từ
+
+```php
+protected const VOUCHER_EDIT_ROUTES = [
+    'CA4' => 'ca.vch.cavchca4.edit',
+    'PO3' => 'po.vch.povchpo3.edit',
+    'SO3' => 'so.vch.sovchso3.edit',
+];
+```
+
+**Quy tắc:**
+
+1. **CHỈ** khai báo loại chứng từ **đã có form edit** trong Portal
+2. Chứng từ chưa port → **không** có trong map → `voucherEditUrl()` trả `null` → **nút tự ẩn**
+3. **Cấm** hiện nút cho chứng từ chưa có form (dẫn tới 404)
+4. Port form mới → **thêm 1 dòng** vào map
+
+**Hiện trạng chứng từ trong báo cáo CA:**
+
+| Báo cáo | `ma_ct` | Form edit |
+|---|---|---|
+| Sổ NK thu tiền | `CA1` | ❌ chưa port |
+| Sổ NK chi tiền | `CA4`, `CA2` | CA4 ✅ / CA2 ❌ |
+| Sổ tiền gửi NH | `PO3`, `CA4`, `CA2` | PO3 ✅ / CA4 ✅ / CA2 ❌ |
+
+#### f) URL phải là **tương đối**
+
+```php
+return simbaroute($routeName, ['id' => $sttRec], false);  // absolute = false
+```
+
+**Lý do:** metadata SimbaERP chứa host riêng (`portaldev.diepxuan.io.vn`), **không phải**
+host đang chạy → `absolute = true` sinh link sai domain.
+
+#### g) Checklist kiểm trang kết quả
+
+- [ ] Panel có header `"Danh sách phiếu"`
+- [ ] Panel có footer `"N dòng dữ liệu"` + nút Xuất Excel
+- [ ] Số dùng `tabular-nums`, có dấu cách ngăn nghìn
+- [ ] Bảng `min-w-max`, `tbody divide-y`
+- [ ] Dòng tổng **in đậm** + diễn giải tiếng Việt
+- [ ] Nhãn cột 100% tiếng Việt
+- [ ] Nút "Mở chứng từ" chỉ hiện với chứng từ có form
+- [ ] Bấm nút → **tab mới**, trang báo cáo **giữ nguyên**
+- [ ] `0 console error`, `errorMessage = null`
+
+#### h) Verify bằng Playwright — mở tab mới
+
+```js
+const ctx = await b.newContext();
+const p = await ctx.newPage();
+// ... submit + selectRow ...
+const tabsBefore = ctx.pages().length;
+await p.click('a:has-text("Mở chứng từ")');
+await p.waitForTimeout(6000);
+const tabsAfter = ctx.pages().length;   // phải = tabsBefore + 1
+```
+
 ## 3. ARDMKH Save: default không được `NULL`
 
 Theo `simba-docs/tables/ArDmKh.md`, hầu hết cột `NOT NULL` có default:
