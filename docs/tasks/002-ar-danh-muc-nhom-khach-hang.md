@@ -8,6 +8,7 @@ Chuyen doi chuc nang danh muc nhom khach hang tu .NET sang PHP Laravel, dat ket 
 ## Chi tiet
 - **DLL:** ARDMNHKH.dll
 - **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell; chua port Livewire component
+- **API docs:** [api/002.md](../api/002.md) — CRUD 5 endpoint (2026-12-11)
 - **Chuc nang:** Quan ly danh muc nhom khach hang
 - **Loai:** Danh muc (DM)
 - **Assembly Title:** Asia Enterprise
