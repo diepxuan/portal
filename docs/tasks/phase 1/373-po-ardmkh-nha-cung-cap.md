@@ -11,6 +11,7 @@ Hoàn thiện danh mục nhà cung cấp dùng chung bảng Simba `ARDMKH` / for
 ## Trạng thái hiện tại
 
 - **Status:** DONE — code merged qua các PR #214, #230, #255
+- **API docs:** [api/373.md](../api/373.md) — CRUD 5 endpoint (2026-12-10)
 - **Fix 2026-11-17 (PR #296) — cờ loại đối tượng:** form nhà cung cấp trước đây **hardcode**
   `pIskh`/`pIsncc`/`pIsnv` trong payload SP, nên mỗi lần bấm Lưu là **xoá cờ** của các loại
   khác. Ví dụ thật: đối tượng `2VANQT` vừa là khách hàng vừa là nhà cung cấp; form PO gửi
