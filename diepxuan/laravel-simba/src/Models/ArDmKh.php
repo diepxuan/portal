@@ -41,10 +41,23 @@ class ArDmKh extends Model
     {
         parent::booted();
 
-        // Global scope: mặc định chỉ lấy các bản ghi đang sử dụng (ksd = true)
-        static::addGlobalScope('ksd', static function (Builder $query): void {
-            $query->where('ksd', true);
-        });
+        /*
+         * KHÔNG còn global scope `ksd` (đã bỏ).
+         *
+         * `ksd = 1` nghĩa là **KHÔNG sử dụng** (khoá sử dụng) —
+         * xem docs/PROJECT_CONVENTIONS.md §1. Scope cũ lọc `where('ksd', true)`
+         * tức là **lấy bản ghi BỊ KHOÁ và bỏ sót bản ghi đang dùng** — ngược
+         * hoàn toàn với ý nghĩa trường.
+         *
+         * Chính sách: KHÔNG lọc ngầm. Caller phải tự thêm điều kiện `ksd`
+         * tường minh khi cần:
+         *   ->where('ksd', false)   // chỉ lấy bản ghi đang sử dụng
+         *   ->where('ksd', true)    // chỉ lấy bản ghi bị khoá
+         *
+         * Hiện dữ liệu danh mục đi qua Stored Procedure (`asARGetDMKH` v.v.)
+         * nên scope này không còn tác dụng — SP tự quyết định có trả `ksd`
+         * hay không.
+         */
     }
 
     /**

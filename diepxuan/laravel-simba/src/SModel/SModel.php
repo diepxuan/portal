@@ -286,33 +286,30 @@ class SModel extends Model
         ];
     }
 
-    /**
-     * The "booted" method of the model.
+    /*
+     * KHÔNG còn global scope `onlyFirstCompany` (đã bỏ).
+     *
+     * Lý do: scope này tự động thêm `where ma_cty = <công ty trong session>`
+     * vào MỌI truy vấn Eloquent trên 445 model kế thừa `SModel`. Hệ quả:
+     *
+     * 1. **Ẩn ngữ nghĩa**: người đọc code không thấy điều kiện lọc công ty —
+     *    truy vấn trông như lấy toàn bộ nhưng thực tế chỉ lấy 1 công ty.
+     * 2. **Sai khi cần đa công ty**: mọi chỗ muốn truy vấn nhiều công ty phải
+     *    gọi `withoutGlobalScope('onlyFirstCompany')` để bỏ — đã có 4 chỗ như
+     *    vậy, và mỗi lần quên là lỗi âm thầm.
+     * 3. **Không fallback mà cũng không báo lỗi**: thiếu công ty trong session
+     *    thì scope im lặng không thêm `where` → trả toàn bộ dữ liệu mọi công ty.
+     *    Đây là hành vi nguy hiểm hơn cả việc báo lỗi.
+     *
+     * CHÍNH SÁCH MỚI — **bắt buộc truyền mã công ty tường minh**:
+     *
+     * - Mọi truy vấn Eloquent phải tự thêm `->where('ma_cty', $maCty)`.
+     * - Mã công ty lấy từ `Support\CompanyCode::current()` (đọc header
+     *   `X-Company-Id` / session) hoặc từ tham số caller.
+     * - Tầng SP wrapper đã bắt buộc qua `Simba\Support\RequiredCompany` nên
+     *   không bị ảnh hưởng.
+     *
+     * Vì sao KHÔNG thêm `where` tự động ở đây thay vì bỏ hẳn: đó chính là
+     * global scope — cùng một vấn đề. Tường minh là lựa chọn có chủ đích.
      */
-    protected static function booted(): void
-    {
-        static::addGlobalScope('onlyFirstCompany', static function (Builder $builder): void {
-            $tableName  = (new static())->getTable();
-            $connection = (new static())->getSimbaConnectionName();
-
-            if (!Schema::connection($connection)->hasColumn($tableName, 'ma_cty')) {
-                return; // Không có cột ma_cty thì không thêm where
-            }
-
-            $column = $tableName ? $tableName . '.ma_cty' : 'ma_cty';
-
-            // KHONG fallback hang so '001': chi them where khi xac dinh duoc
-            // cong ty hien tai. Thieu cong ty -> khong loc (caller tu chiu
-            // trach nhiem), thay vi am tham loc theo cong ty 001.
-            $maCty = null;
-
-            if (class_exists(\CatalogService::class) && method_exists(\CatalogService::class, 'company')) {
-                $maCty = \CatalogService::company()?->ma_cty;
-            }
-
-            if (null !== $maCty) {
-                $builder->where($column, $maCty);
-            }
-        });
-    }
 }
