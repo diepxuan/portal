@@ -806,7 +806,7 @@ class Cavchca1Edit extends Component
     {
         // diepxuan/laravel-catalog/resources/views/ca/vch/baono/phieubaono.blade.php
         return view('catalog::ca.vch.cavchca1-edit', [
-            'arDmKhs' => ArDmKh::query()->where('ma_cty', \Diepxuan\Catalog\Support\CompanyCode::current())->get(),
+            'arDmKhs' => ArDmKh::query()->where('ma_cty', \Diepxuan\Catalog\Support\CompanyCode::current())->orderBy('ma_kh')->get(),
         ]);
     }
 

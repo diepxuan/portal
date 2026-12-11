@@ -58,12 +58,26 @@ Khi model có PK composite (`ma_cty` + `ma_kh`), **`find($maKh)` là SAI** —
 | `orderByMaKh` | `Catalog\Models\Simba\ArDmKh` | Chỉ sắp xếp — vô hại |
 | `ksd` | `Simba\Models\ArDmKh/ArDmPlKh/ArDmNhKh` | ⚠️ Xem cảnh báo bên dưới |
 
-> ⚠️ **CẢNH BÁO scope `ksd`** (chưa sửa, ngoài phạm vi task bỏ `onlyFirstCompany`):
-> `Simba\Models\{ArDmKh,ArDmPlKh,ArDmNhKh}` có global scope
-> `$query->where('ksd', true)`. Nhưng convention §1 ghi `ksd = 1` là **KHOÁ**
-> sử dụng, `ksd = 0` mới là đang dùng. Scope này đang **lọc ngược** — lấy bản
-> ghi bị khoá thay vì bản ghi đang dùng. Cần task riêng để xác định đúng
-> semantics và sửa.
+### Đã bỏ TẤT CẢ global scope — kể cả `ksd` và `orderByMaKh`
+
+Không còn global scope nào trong toàn hệ thống (`grep addGlobalScope` → 0, trừ comment).
+
+| Scope đã bỏ | Model | Nội dung cũ | Vì sao bỏ |
+|---|---|---|---|
+| `onlyFirstCompany` | 445 model (`SModel`) | `where ma_cty = <session>` | Ẩn ngữ nghĩa; thiếu công ty thì im lặng trả toàn bộ |
+| `ksd` | `Simba\Models\{ArDmKh,ArDmPlKh,ArDmNhKh}` | `where('ksd', true)` | **Lọc ngược**: `ksd = 1` là *không sử dụng*, nên scope này lấy bản ghi **bị khoá** và bỏ sót bản ghi đang dùng. Ngoài ra dữ liệu danh mục hiện đi qua SP nên scope vô tác dụng |
+| `orderByMaKh` | `Catalog\Models\Simba\ArDmKh` | `orderBy('ma_kh')` | Sắp xếp ngầm — caller tự thêm khi cần thứ tự ổn định |
+
+### Quy tắc với `ksd`
+
+`ksd = 1` = **KHÔNG sử dụng** (khoá). **Không lọc ngầm** — caller tự thêm điều kiện tường minh:
+
+```php
+->where('ksd', false)   // chỉ lấy bản ghi ĐANG sử dụng
+->where('ksd', true)    // chỉ lấy bản ghi BỊ KHOÁ
+```
+
+Xem thêm §1 (ý nghĩa trường `ksd`).
 
 ---
 

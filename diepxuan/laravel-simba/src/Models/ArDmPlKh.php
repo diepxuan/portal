@@ -66,8 +66,7 @@ class ArDmPlKh extends BaseModel
     {
         parent::booted();
 
-        static::addGlobalScope('ksd', static function ($query): void {
-            $query->where('ksd', true);
-        });
+        // KHÔNG còn global scope `ksd` — xem giải thích ở `ArDmKh::booted()`.
+        // `ksd = 1` là KHÔNG sử dụng; caller phải lọc tường minh khi cần.
     }
 }
