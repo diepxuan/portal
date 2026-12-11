@@ -69,6 +69,7 @@ abstract class AbstractReport extends Component
      */
     protected const VOUCHER_EDIT_ROUTES = [
         'CA1' => 'ca.vch.cavchca1.edit',
+        'CA2' => 'ca.vch.cavchca2.edit',
         'CA4' => 'ca.vch.cavchca4.edit',
         'PO3' => 'po.vch.povchpo3.edit',
         'SO3' => 'so.vch.sovchso3.edit',
