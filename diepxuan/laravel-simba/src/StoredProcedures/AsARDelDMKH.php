@@ -27,6 +27,10 @@ class AsARDelDMKH
         return ProcedureCaller::call('asARDelDMKH', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_kh'  => $paramObj->pMa_kh ?? null,
+            // SP khai bao @pRet la OUTPUT bat buoc (xem asAPDelCT1 cung pattern).
+            // simba-docs/procedures/AR/procedures.md ghi thieu tham so nay —
+            // SQL Server bao "expects parameter '@pRet', which was not supplied".
+            'pRet'    => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
