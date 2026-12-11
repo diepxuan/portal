@@ -165,6 +165,55 @@ Header nhóm:
 - [ ] Không field nào bị mất
 - [ ] Verify: đếm số nhóm + số field trên browser
 
+
+## Trang kết quả — checklist (§2.9.11)
+
+| # | Kiểm | Cách phát hiện lỗi |
+|---|---|---|
+| 1 | Nhãn cột 100% tiếng Việt | Có `Tien_nt`, `ma_xxx`, `#KEY` = lỗi |
+| 2 | Format số có dấu cách ngăn nghìn | Có `46040008.0000` = lỗi |
+| 3 | Format ngày `dd/MM/yyyy` | Có `2025-01-03 00:00:00` = lỗi |
+| 4 | Dòng tổng in đậm + nền xám | `bold=1` mà chữ thường = lỗi |
+| 5 | Không còn resource key thô | `#GLRpt_TPS` = lỗi |
+
+**Đo bằng Playwright:**
+```js
+const w = window.Livewire.all().find(x => x.$wire.get('rows') !== undefined);
+const t = document.querySelector('table');
+return { headers: [...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()),
+         rows: (w.$wire.get('rows')||[]).length, err: w.$wire.get('errorMessage') };
+```
+
+**Đối chiếu** với `/simba/po/rpt/porptbk01102002` (đã đạt chuẩn).
+
+**Cấm:** dùng `mb_strcasecmp()` — hàm không tồn tại, gây fatal 500.
+
+
+## Trang kết quả — chuẩn `sorptbk01` (§2.9.12)
+
+| # | Kiểm | Sai khi |
+|---|---|---|
+| 1 | Panel header `"Danh sách phiếu"` | không có header |
+| 2 | Footer `"N dòng dữ liệu"` + Xuất Excel | đặt trên bảng |
+| 3 | Số `tabular-nums` | `font-mono` |
+| 4 | Bảng `min-w-max` | `w-full` |
+| 5 | `tbody divide-y divide-gray-100` | `border-b` từng td |
+| 6 | Dòng tổng in đậm (cột `bold=1`) | chữ thường |
+| 7 | Nút "Mở chứng từ" `target="_blank"` | điều hướng trang hiện tại |
+| 8 | Nút chỉ hiện khi `ma_ct` có trong `VOUCHER_EDIT_ROUTES` | hiện cho CA1/CA2 → 404 |
+
+**Đối chiếu:** `/simba/so/rpt/sorptbk01`
+
+**Map chứng từ đã có form:** `CA4`, `PO3`, `SO3` — thêm vào `AbstractReport::VOUCHER_EDIT_ROUTES` khi port form mới.
+
+**Verify mở tab mới:**
+```js
+const tabsBefore = ctx.pages().length;
+await p.click('a:has-text("Mở chứng từ")');
+await p.waitForTimeout(6000);
+const tabsAfter = ctx.pages().length;   // = tabsBefore + 1
+```
+
 ## Bug đã fix
 
 ### Bug 1: {tên}
