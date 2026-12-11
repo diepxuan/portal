@@ -2,6 +2,71 @@
 
 Tài liệu quy ước dự án bắt buộc để các session sau không lặp lại lỗi kiến trúc/domain.
 
+## 0. Bắt buộc truyền `ma_cty` — KHÔNG có global scope
+
+### Quy tắc
+
+**Mọi truy vấn Eloquent trên model `SModel` phải tự thêm điều kiện `ma_cty` tường minh.**
+
+```php
+// ĐÚNG
+ArDmKh::query()
+    ->where('ma_cty', CompanyCode::current())
+    ->where('ma_kh', $maKh)
+    ->first();
+
+// SAI — trả dữ liệu MỌI công ty
+ArDmKh::where('ma_kh', $maKh)->first();
+```
+
+### Vì sao — global scope `onlyFirstCompany` đã bị bỏ
+
+Trước đây `SModel::booted()` có global scope tự thêm `where ma_cty = <session>`.
+Đã **bỏ hoàn toàn** vì 3 lý do:
+
+| Vấn đề | Chi tiết |
+|---|---|
+| **Ẩn ngữ nghĩa** | Người đọc code không thấy điều kiện lọc công ty — truy vấn trông như lấy toàn bộ nhưng thực tế chỉ 1 công ty |
+| **Sai khi cần đa công ty** | Muốn truy vấn nhiều công ty phải `withoutGlobalScope('onlyFirstCompany')` — đã có 4 chỗ, mỗi lần quên là lỗi âm thầm |
+| **Không fallback mà cũng không báo lỗi** | Thiếu công ty trong session → scope im lặng **không thêm `where`** → trả toàn bộ dữ liệu mọi công ty. Nguy hiểm hơn cả báo lỗi |
+
+### Nguồn mã công ty
+
+| Ngữ cảnh | Cách lấy |
+|---|---|
+| Web (Livewire) | `Support\CompanyCode::current()` — session |
+| API | `Support\CompanyCode::current()` — đọc header `X-Company-Id` qua `RequestContext` |
+| SP wrapper | `Simba\Support\RequiredCompany::from()` — ném lỗi nếu thiếu |
+| Query dùng chung | `Queries\Concerns\ResolvesCompany::resolveCompanyCode()` |
+
+### Trường hợp ngoại lệ
+
+Model **không có cột `ma_cty`** (metadata dùng chung) — không cần lọc:
+
+`SysMenu`, `SysReportInfo`, `ZSysReportInfo`, `sysReportResx`,
+`SysReportDrillDownInfo`, `SysDictionaryInfo`, `SysUserInfo`.
+
+### Lưu ý: khoá chính composite
+
+Khi model có PK composite (`ma_cty` + `ma_kh`), **`find($maKh)` là SAI** —
+`find()` chỉ dùng 1 cột. Phải dùng `where('ma_cty', ...)->where('ma_kh', ...)->first()`.
+
+### Các global scope khác vẫn giữ
+
+| Scope | Model | Ghi chú |
+|---|---|---|
+| `orderByMaKh` | `Catalog\Models\Simba\ArDmKh` | Chỉ sắp xếp — vô hại |
+| `ksd` | `Simba\Models\ArDmKh/ArDmPlKh/ArDmNhKh` | ⚠️ Xem cảnh báo bên dưới |
+
+> ⚠️ **CẢNH BÁO scope `ksd`** (chưa sửa, ngoài phạm vi task bỏ `onlyFirstCompany`):
+> `Simba\Models\{ArDmKh,ArDmPlKh,ArDmNhKh}` có global scope
+> `$query->where('ksd', true)`. Nhưng convention §1 ghi `ksd = 1` là **KHOÁ**
+> sử dụng, `ksd = 0` mới là đang dùng. Scope này đang **lọc ngược** — lấy bản
+> ghi bị khoá thay vì bản ghi đang dùng. Cần task riêng để xác định đúng
+> semantics và sửa.
+
+---
+
 ## 1. Field `ksd`
 
 - `ksd = 1` nghĩa là **không sử dụng / khóa sử dụng** (disabled).
