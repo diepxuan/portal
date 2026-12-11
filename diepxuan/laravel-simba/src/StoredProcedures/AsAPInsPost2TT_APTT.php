@@ -45,6 +45,7 @@ class AsAPInsPost2TT_APTT
             'pT_tien'     => $paramObj->pT_tien ?? null,
             'pT_tien_nt'  => $paramObj->pT_tien_nt ?? null,
             'pUser'       => $paramObj->pUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

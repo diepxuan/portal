@@ -38,6 +38,7 @@ class AsARInsNgHKh
             'pNguoi_gd'    => $paramObj->pNguoi_gd ?? null,
             'pKSd'         => $paramObj->pKSd ?? null,
             'pLUser'       => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -69,7 +69,8 @@ class AsGLDelKC
             'pngay2'  => $pngay2,
             'pTk'     => $paramObj->pTk ?? null,
             'pTk_du'  => $paramObj->pTk_du ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

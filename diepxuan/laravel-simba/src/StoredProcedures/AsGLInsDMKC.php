@@ -42,6 +42,7 @@ class AsGLInsDMKC
             'pKc_lo' => $paramObj->pKc_lo ?? null,
             'pkSd' => $paramObj->pkSd ?? null,
             'pCUser' => $paramObj->pCUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

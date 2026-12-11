@@ -36,7 +36,8 @@ class AsGLUpdmauBctc06
             'pCach_tinh' => $paramObj->pCach_tinh ?? null,
             'pTk' => $paramObj->pTk ?? null,
             'pIn_ck' => $paramObj->pIn_ck ?? null,
-            'pBold' => $paramObj->pBold ?? null
+            'pBold' => $paramObj->pBold ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

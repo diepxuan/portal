@@ -43,7 +43,8 @@ class AsGLUpdDMKC
             'pkSd' => $paramObj->pkSd ?? null,
             'pCUser' => $paramObj->pCUser ?? null,
             'pOld_Tk' => $paramObj->pOld_Tk ?? null,
-            'pOld_Tk_du' => $paramObj->pOld_Tk_du ?? null
+            'pOld_Tk_du' => $paramObj->pOld_Tk_du ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

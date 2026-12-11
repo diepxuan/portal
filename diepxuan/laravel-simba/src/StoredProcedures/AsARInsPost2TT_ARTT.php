@@ -104,7 +104,8 @@ class AsARInsPost2TT_ARTT
             'pT_tien'       => $paramObj->pT_tien ?? null,
             'pT_tien_nt'    => $paramObj->pT_tien_nt ?? null,
             'pUser'         => $paramObj->pUser ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

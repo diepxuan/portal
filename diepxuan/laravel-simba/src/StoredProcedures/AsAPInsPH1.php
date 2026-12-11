@@ -48,6 +48,7 @@ class AsAPInsPH1
             'pTrang_thai' => $paramObj->pTrang_thai ?? '',
             'pPost2gl'    => $paramObj->pPost2gl ?? '',
             'pLUser'      => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

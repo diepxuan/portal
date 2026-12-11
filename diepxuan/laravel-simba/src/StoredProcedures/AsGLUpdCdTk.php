@@ -36,7 +36,8 @@ class AsGLUpdCdTk
             'pDu_Co_Nt' => $paramObj->pDu_Co_Nt ?? null,
             'pDu_No' => $paramObj->pDu_No ?? null,
             'pDu_Co' => $paramObj->pDu_Co ?? null,
-            'pLUser' => $paramObj->pLUser ?? null
+            'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

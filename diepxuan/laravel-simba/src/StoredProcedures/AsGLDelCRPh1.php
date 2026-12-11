@@ -55,7 +55,8 @@ class AsGLDelCRPh1
             'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelCRPh1'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
             'pLUser'   => $paramObj->pLUser ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

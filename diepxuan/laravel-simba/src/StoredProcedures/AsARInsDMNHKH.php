@@ -30,6 +30,7 @@ class AsARInsDMNHKH
             'pTen_nhkh' => $paramObj->pTen_nhkh ?? null,
             'pKsd'      => $paramObj->pKsd ?? null,
             'pLUser'    => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

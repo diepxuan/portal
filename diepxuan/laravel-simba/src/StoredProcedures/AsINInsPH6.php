@@ -116,6 +116,7 @@ class AsINInsPH6
             'pPost2gl' => $paramObj->pPost2gl ?? null,
             'pPost2in' => $paramObj->pPost2in ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

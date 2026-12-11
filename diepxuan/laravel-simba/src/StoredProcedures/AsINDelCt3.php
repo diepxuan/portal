@@ -49,6 +49,7 @@ class AsINDelCt3
         return ProcedureCaller::call('asINDelCt3', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pStt_rec' => $paramObj->pStt_rec ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

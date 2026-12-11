@@ -83,7 +83,8 @@ class AsARInsCdKH
             'pDu_no_nt' => $paramObj->pDu_no_nt ?? null,
             'pDu_co_nt' => $paramObj->pDu_co_nt ?? null,
             'pUser'     => $paramObj->pUser ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

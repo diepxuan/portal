@@ -49,6 +49,7 @@ class AsPODelCT4
         return ProcedureCaller::call('asPODelCT4', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pStt_rec' => $paramObj->pStt_rec ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

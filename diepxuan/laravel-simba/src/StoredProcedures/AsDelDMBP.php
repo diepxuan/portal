@@ -55,7 +55,8 @@ class AsDelDMBP
         return ProcedureCaller::call('asSIDelDMBP', [
             'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsDelDMBP'),
             'pMa_bp'  => $paramObj->pMa_bp ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

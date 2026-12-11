@@ -51,7 +51,8 @@ class AsGLDelCt1
         return ProcedureCaller::call('asGLDelCt1', [
             'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelCt1'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

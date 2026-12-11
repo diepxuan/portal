@@ -42,7 +42,8 @@ class AsGLUpdDMTK
             'pMa_ngh' => $paramObj->pMa_ngh ?? null,
             'pSo_tk' => $paramObj->pSo_tk ?? null,
             'pTen_ngh' => $paramObj->pTen_ngh ?? null,
-            'pTinh_tp' => $paramObj->pTinh_tp ?? null
+            'pTinh_tp' => $paramObj->pTinh_tp ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -87,6 +87,7 @@ class AsGLInsMAUBCTCTMVI15a
             'pGhi_chu' => $paramObj->pGhi_chu ?? null,
             'pNgay1' => $paramObj->pNgay1 ?? null,
             'pNgay2' => $paramObj->pNgay2 ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

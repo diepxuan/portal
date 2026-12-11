@@ -69,7 +69,8 @@ class AsGLCalSumCdTk
             'pTk'     => $paramObj->pTk ?? null,
             'pNam'    => $paramObj->pNam ?? date('Y'),
             'pMa_nt'  => $paramObj->pMa_nt ?? 'VND',
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

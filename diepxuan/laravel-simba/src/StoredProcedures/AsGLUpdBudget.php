@@ -110,6 +110,7 @@ class AsGLUpdBudget
             'pT10' => $paramObj->pT10 ?? null,
             'pT11' => $paramObj->pT11 ?? null,
             'pT12' => $paramObj->pT12 ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

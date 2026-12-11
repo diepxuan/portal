@@ -69,7 +69,8 @@ class AsInDelCDVT
             'pMa_lo'     => $paramObj->pMa_lo ?? null,
             'pTk_vt'     => $paramObj->pTk_vt ?? null,
             'pMa_nt'     => $paramObj->pMa_nt ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

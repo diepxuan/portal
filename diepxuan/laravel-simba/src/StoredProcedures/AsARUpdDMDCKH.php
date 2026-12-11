@@ -77,6 +77,7 @@ class AsARUpdDMDCKH
             'pKsd' => $paramObj->pKsd ?? null,
             'pDc_md' => $paramObj->pDc_md ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

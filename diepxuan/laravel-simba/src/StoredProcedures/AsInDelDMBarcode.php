@@ -54,7 +54,8 @@ class AsInDelDMBarcode
             'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelDMBarcode'),
             'pMa_vt'    => $paramObj->pMa_vt ?? null,
             'pMa_vach'  => $paramObj->pMa_vach ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

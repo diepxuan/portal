@@ -55,7 +55,8 @@ class AsGLDelCdTk
             'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsGLDelCdTk'),
             'pTk'     => $paramObj->pTk ?? null,
             'pNam'    => $paramObj->pNam ?? (int) date('Y'),
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
