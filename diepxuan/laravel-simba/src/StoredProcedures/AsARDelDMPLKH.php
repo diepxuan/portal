@@ -28,6 +28,7 @@ class AsARDelDMPLKH
             'pMa_cty'  => $paramObj->pMa_cty ?? null,
             'pMa_plkh' => $paramObj->pMa_plkh ?? null,
             'pLoai'    => $paramObj->pLoai ?? null,
+            'pRet'     => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
