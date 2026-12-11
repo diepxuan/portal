@@ -500,4 +500,5 @@ Route::prefix('catalog/in/danhmuc')
 ## Portal implementation status
 
 - **Status:** SHELL_ONLY — route `task.355` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **API docs:** [api/355.md](../api/355.md) — CRUD 5 endpoint (2026-12-11)
 - **Route:** `task.355`
