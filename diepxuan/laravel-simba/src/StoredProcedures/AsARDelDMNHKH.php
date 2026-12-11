@@ -27,6 +27,7 @@ class AsARDelDMNHKH
         return ProcedureCaller::call('asARDelDMNHKH', [
             'pMa_cty'   => $paramObj->pMa_cty ?? null,
             'pMa_nhkh'  => $paramObj->pMa_nhkh ?? null,
+            'pRet'      => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
