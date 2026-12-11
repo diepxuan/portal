@@ -30,6 +30,7 @@ class AsARDelPost2TT_ARTT
             'pStt_rec_hd'   => $paramObj->pStt_rec_hd ?? null,
             'pTien_tt'      => $paramObj->pTien_tt ?? null,
             'pTien_tt_nt'   => $paramObj->pTien_tt_nt ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

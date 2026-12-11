@@ -29,7 +29,8 @@ class AsGLRptBCTCTMDel
             'pMau' => $paramObj->pMau ?? null,
             'pNgay1' => $paramObj->pNgay1 ?? null,
             'pNgay2' => $paramObj->pNgay2 ?? null,
-            'pTab_Name' => $paramObj->pTab_Name ?? null
+            'pTab_Name' => $paramObj->pTab_Name ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

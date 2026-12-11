@@ -31,6 +31,7 @@ class AsGLDelDMKC
             'pTk_du' => $paramObj->pTk_du ?? null,
             'pMa_ct' => $paramObj->pMa_ct ?? null,
             'pSTT' => $paramObj->pSTT ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

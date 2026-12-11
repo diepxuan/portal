@@ -39,6 +39,7 @@ class AsGLInsNB
             'pPs_no'      => $paramObj->pPs_no ?? null,
             'pPs_no_nt'   => $paramObj->pPs_no_nt ?? null,
             'pLUser'      => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

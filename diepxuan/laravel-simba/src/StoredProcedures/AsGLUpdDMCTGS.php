@@ -33,7 +33,8 @@ class AsGLUpdDMCTGS
             'pNgay' => $paramObj->pNgay ?? null,
             'pStt' => $paramObj->pStt ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
-            'pLUser' => $paramObj->pLUser ?? null
+            'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

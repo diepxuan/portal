@@ -59,6 +59,7 @@ class AsINUpdDMBARCODE
             'pMa_vach' => $paramObj->pMa_vach ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

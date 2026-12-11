@@ -41,7 +41,8 @@ class AsGLUpdMAUBCTCTMVI15a
             'pIsprint' => $paramObj->pIsprint ?? null,
             'pIsitalic' => $paramObj->pIsitalic ?? null,
             'pBold' => $paramObj->pBold ?? null,
-            'pModify' => $paramObj->pModify ?? null
+            'pModify' => $paramObj->pModify ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

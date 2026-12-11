@@ -45,7 +45,8 @@ class AsGLUpdCRPh1
             'pT_tt' => $paramObj->pT_tt ?? null,
             'pT_tt_nt' => $paramObj->pT_tt_nt ?? null,
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
-            'pLUser' => $paramObj->pLUser ?? null
+            'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

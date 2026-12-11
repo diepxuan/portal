@@ -93,6 +93,7 @@ class AsINInsPH1
             'pPost2in' => $paramObj->pPost2in ?? false,
             'pGia_thanh' => $paramObj->pGia_thanh ?? false,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

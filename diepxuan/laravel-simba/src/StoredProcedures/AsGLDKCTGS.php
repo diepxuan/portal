@@ -72,7 +72,8 @@ class AsGLDKCTGS
             'pTen_ctgs'  => $paramObj->pTen_ctgs ?? null,
             'pSo_hieu'   => $paramObj->pSo_hieu ?? null,
             'pNgay'      => $paramObj->pNgay ?? 30,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

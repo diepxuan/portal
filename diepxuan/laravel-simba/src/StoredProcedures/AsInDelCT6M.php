@@ -51,7 +51,8 @@ class AsInDelCT6M
         return ProcedureCaller::call('asINDelCT6M', [
             'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsInDelCT6M'),
             'pStt_rec'  => $paramObj->pStt_rec ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

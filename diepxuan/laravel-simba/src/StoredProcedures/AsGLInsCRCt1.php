@@ -45,7 +45,8 @@ class AsGLInsCRCt1
             'pMa_phi' => $paramObj->pMa_phi ?? null,
             'pMa_hd' => $paramObj->pMa_hd ?? null,
             'pMa_spct' => $paramObj->pMa_spct ?? null,
-            'pMa_ku' => $paramObj->pMa_ku ?? null
+            'pMa_ku' => $paramObj->pMa_ku ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

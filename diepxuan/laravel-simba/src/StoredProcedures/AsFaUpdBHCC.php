@@ -71,6 +71,7 @@ class AsFaUpdBHCC
             'ptk_cp' => $paramObj->ptk_cp ?? null,
             'pMa_bpsd' => $paramObj->pMa_bpsd ?? null,
             'pGt_da_Kh' => $paramObj->pGt_da_Kh ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

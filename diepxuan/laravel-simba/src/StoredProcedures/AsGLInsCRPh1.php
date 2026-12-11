@@ -47,6 +47,7 @@ class AsGLInsCRPh1
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
             'Post2gl' => $paramObj->Post2gl ?? null,
             'pUser' => $paramObj->pUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

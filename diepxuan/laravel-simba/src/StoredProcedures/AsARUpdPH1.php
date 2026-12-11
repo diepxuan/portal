@@ -48,6 +48,7 @@ class AsARUpdPH1
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
             'pPost2gl' => $paramObj->pPost2gl ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

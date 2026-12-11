@@ -108,7 +108,8 @@ class AsInsDMCT
             'pVn_pattern'        => $paramObj->pVn_pattern ?? null,
             'pVn_width'          => $paramObj->pVn_width ?? null,
             'pKieu_trung_so_ct'  => $paramObj->pKieu_trung_so_ct ?? null,
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -55,7 +55,8 @@ class AsInChuyenTonKho
             'pma_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pma_cty ?? null, 'AsInChuyenTonKho'),
             'pngay_cnt' => $paramObj->pngay_cnt ?? null,
             'pma_kho'   => $paramObj->pma_kho ?? '',
-            // pRet là output parameter, không truyền vào.
+            // pRet là output parameter, không truyền vào.,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

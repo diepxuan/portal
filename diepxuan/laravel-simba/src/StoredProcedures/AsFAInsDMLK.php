@@ -77,6 +77,7 @@ class AsFAInsDMLK
             'pGhi_chu' => $paramObj->pGhi_chu ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

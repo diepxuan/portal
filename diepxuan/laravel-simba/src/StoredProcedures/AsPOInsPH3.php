@@ -161,6 +161,7 @@ class AsPOInsPH3
             'pPost2gl' => $paramObj->pPost2gl ?? false,
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

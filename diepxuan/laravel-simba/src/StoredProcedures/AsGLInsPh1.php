@@ -45,7 +45,8 @@ class AsGLInsPh1
             'pT_tt' => $paramObj->pT_tt ?? null,
             'pT_tt_nt' => $paramObj->pT_tt_nt ?? null,
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
-            'pUser' => $paramObj->pUser ?? null
+            'pUser' => $paramObj->pUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

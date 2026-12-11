@@ -38,7 +38,8 @@ class AsGLUpdMauCf1
             'pTk_co' => $paramObj->pTk_co ?? null,
             'pDau' => $paramObj->pDau ?? null,
             'pTm' => $paramObj->pTm ?? null,
-            'pLoai_ps' => $paramObj->pLoai_ps ?? null
+            'pLoai_ps' => $paramObj->pLoai_ps ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
