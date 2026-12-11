@@ -1,6 +1,7 @@
 # Task 003: ARDMPLKH
 
 - **Status:** ✅ DONE — verify browser 2026-11-18 (đã fix lỗi 500 route)
+- **API docs:** [api/003.md](../api/003.md) — CRUD 5 endpoint (2026-12-11)
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
 
