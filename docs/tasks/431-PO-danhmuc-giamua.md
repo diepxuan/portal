@@ -5,6 +5,7 @@
 ## Trạng thái
 
 - **Status:** TODO — chưa có component
+- **API docs:** [api/431.md](../api/431.md) — CRUD 5 endpoint (2026-12-11)
 - **DLL:** `PODMGIAMUA.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `PODmGiaMua`
 - **Route:** `po.dict.podmgiamua` → menu `10.90.12`
