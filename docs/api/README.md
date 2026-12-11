@@ -502,6 +502,46 @@ API **không ghi session** — client tự nhớ company/year. Nhờ vậy:
 
 ---
 
+## 5c. Guard nghiệp vụ — `KhoaSo` và `ksd` với danh mục
+
+### `KhoaSo` (khoá sổ) — **KHÔNG áp cho danh mục**
+
+`KhoaSo` chỉ áp cho **chứng từ có ngày hạch toán** (`ngay_ct`, `ngay_lct`) — vì
+khoá sổ chặn việc ghi sổ kế toán, không liên quan tới sửa tên danh mục.
+
+**Bằng chứng:** web cũng không áp. Không có màn `{Module}/Dict/*` nào gọi `KhoaSo`:
+
+```bash
+grep -rln "KhoaSo" diepxuan/laravel-catalog/src/Http/Livewire/*/Dict/*.php   →  0
+```
+
+Nếu áp `KhoaSo` cho danh mục sẽ **chặn nhầm**: sửa tên khách hàng tháng 12 không
+được phép vì đã khoá sổ tháng 1 — vô lý về nghiệp vụ.
+
+`KhoaSo` sẽ áp ở API **chứng từ** (`/api/v1/{mod}/vch/*`) khi port nhóm đó.
+
+### `ksd` (khoá sử dụng) — **lưu và trả về, KHÔNG chặn**
+
+`ksd = 1` = không sử dụng. API:
+
+| Hành vi | Có làm |
+|---|---|
+| Nhận `ksd` từ client (POST/PUT) | ✅ |
+| Trả `ksd` dạng boolean trong resource | ✅ |
+| Cho phép lọc `?ksd=0` / `?ksd=1` | ✅ |
+| **Chặn** sửa/xoá bản ghi có `ksd=1` | ❌ |
+
+**Lý do không chặn:** web cũng không chặn — chỉ hiển thị. `ksd` là cờ để **lọc**
+khi lookup (form chứng từ chỉ hiện danh mục `ksd=0`), không phải cổng ghi.
+
+**Bằng chứng:** `grep -rn "ksd" .../Livewire/{Po,So}/Dict/*.php` → chỉ map dữ
+liệu để hiển thị, không có `throw` hay `abort`.
+
+Nếu sau này Sếp muốn chặn (`ksd=1` không cho sửa), đó là **quyết định nghiệp vụ
+mới** — cần sửa cả web lẫn API để đối xứng, không nên chỉ sửa API.
+
+---
+
 ## 6. Quy ước API (đề xuất, áp dụng khi implement)
 
 | Quy ước | Giá trị |
