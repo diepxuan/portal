@@ -254,7 +254,22 @@ Luôn **đầu tiên, không nằm trong nhóm nào** — vì áp dụng cho to�
 </div>
 ```
 
-#### e) Kết quả áp dụng — 3 bảng kê mua hàng
+#### e) Độ phủ toàn hệ (cập nhật 2026-12-11)
+
+```
+Tổng filter files : 74
+Đã chia nhóm      : 74 / 74
+Field bị mất      : 0
+```
+
+Làm **tự động bằng script** (PR #452), map tên field → nhóm, khớp **không phân
+biệt hoa/thường** vì SP SimbaERP đặt tên lung tung (`pMa_NhVT` / `PmA_Nhvt` /
+`pMa_Nhvt` đều là nhóm vật tư). Field không khớp nhóm nào → `"Điều kiện khác"`,
+**không bịa nhóm**.
+
+Script kiểm `wire:model` giữa bản cũ và mới cho cả 74 file → **0 field mất**.
+
+#### f) Kết quả áp dụng — 3 bảng kê mua hàng
 
 **Trước:** 17 field để phẳng, không phân nhóm.
 
@@ -270,7 +285,7 @@ Luôn **đầu tiên, không nằm trong nhóm nào** — vì áp dụng cho to�
 
 **Verify browser thật:** 5 nhóm hiển thị đúng thứ tự, 17 field, timer hoạt động.
 
-#### f) Checklist khi chia nhóm filter
+#### g) Checklist khi chia nhóm filter
 
 - [ ] "Kỳ báo cáo" ở đầu, ngoài nhóm
 - [ ] Đủ 5 nhóm (hoặc ít hơn nếu báo cáo ít field)
@@ -1147,6 +1162,8 @@ Mapping key đồng bộ với `GlCt::dienGiai()`, khai báo tại `AbstractRepo
 
 ```php
 protected const VOUCHER_EDIT_ROUTES = [
+    'CA1' => 'ca.vch.cavchca1.edit',
+    'CA2' => 'ca.vch.cavchca2.edit',
     'CA4' => 'ca.vch.cavchca4.edit',
     'PO3' => 'po.vch.povchpo3.edit',
     'SO3' => 'so.vch.sovchso3.edit',
@@ -1164,9 +1181,12 @@ protected const VOUCHER_EDIT_ROUTES = [
 
 | Báo cáo | `ma_ct` | Form edit |
 |---|---|---|
-| Sổ NK thu tiền | `CA1` | ❌ chưa port |
-| Sổ NK chi tiền | `CA4`, `CA2` | CA4 ✅ / CA2 ❌ |
-| Sổ tiền gửi NH | `PO3`, `CA4`, `CA2` | PO3 ✅ / CA4 ✅ / CA2 ❌ |
+| Sổ NK thu tiền | `CA1` | ✅ `ca.vch.cavchca1.edit` |
+| Sổ NK chi tiền | `CA4`, `CA2` | ✅ cả hai |
+| Sổ tiền gửi NH | `PO3`, `CA4`, `CA2` | ✅ cả ba |
+
+**Đã port đủ 5 loại chứng từ** (PR #450). Không còn chứng từ nào trong báo cáo CA
+bị ẩn nút "Mở chứng từ".
 
 #### f) URL phải là **tương đối**
 
@@ -1200,6 +1220,79 @@ await p.click('a:has-text("Mở chứng từ")');
 await p.waitForTimeout(6000);
 const tabsAfter = ctx.pages().length;   // phải = tabsBefore + 1
 ```
+
+### 2.9.13. Form chứng từ CA — 3 bug chặn `{id}/edit` (bài học #450)
+
+Khi port form chứng từ CA (hoặc bất kỳ form nào auto-register qua `/{id}/edit`),
+**phải kiểm 3 điểm sau** — nếu không form luôn trống hoặc 500.
+
+#### a) `mount()` PHẢI nhận tham số route
+
+Route auto-register sinh `/{id}/edit` và truyền `id` vào `mount()`. Nếu khai
+báo `mount(): void`, Livewire **bỏ qua** tham số → form luôn ở chế độ tạo mới.
+
+```php
+// SAI — /123/edit vẫn ra chế độ create
+public function mount(): void
+
+// ĐÚNG
+public function mount(?string $id = null): void
+{
+    if (null !== $id && '' !== trim($id)) {
+        $this->sttRec = trim($id);   // hoặc $this->pStt_Rec
+    }
+}
+```
+
+**Triệu chứng:** URL đúng `/.../{id}/edit`, HTTP 200, nhưng `pMode='create'`,
+`pStt_Rec=''`, form trống.
+
+#### b) `asCAGetPH1` / `asCAGetPH2` BẮT BUỘC `@pMa_ct`
+
+Đo thực tế trước khi sửa:
+
+```
+pMa_ct=CA2   → 1 dòng
+pMa_ct=null  → 0 dòng
+```
+
+Thiếu `pMa_ct` → SP trả **0 dòng** → `loadPhieu()` không tìm thấy header.
+
+```php
+$result = AsCAGetPH2::call([
+    'pMa_cty'  => CompanyCode::current(),
+    'pStt_rec' => $this->pStt_Rec,
+    'pMa_ct'   => self::MA_CT,      // ← BẮT BUỘC
+]);
+```
+
+#### c) Ngày từ SP có thể là **string**, không phải Carbon
+
+```php
+// SAI — HTTP 500 "Call to a member function toDateString() on string"
+$this->pNgay_Ct = $caPh2->ngay_ct->toDateString();
+
+// ĐÚNG — chuẩn hoá trước
+protected function toDate(mixed $value): ?string
+{
+    if (null === $value || '' === $value) return null;
+    if ($value instanceof \DateTimeInterface) return $value->format('Y-m-d');
+
+    $ts = strtotime((string) $value);
+
+    return false === $ts ? null : date('Y-m-d', $ts);
+}
+```
+
+#### d) Checklist port form chứng từ mới
+
+- [ ] `mount(?string $id = null)` — nhận và gán `sttRec`
+- [ ] SP `Get*` có đủ tham số bắt buộc (đối chiếu `INFORMATION_SCHEMA.PARAMETERS`)
+- [ ] Chuẩn hoá ngày từ SP (string **và** Carbon)
+- [ ] Đối chiếu header param CA1 vs CA4: CA1 dùng `@pTk_no` (không `@pTk_co`),
+      **không** có `pKht_tain` / `pT_Thue` / `pT_Tt_nt` / `pT_Tt`
+- [ ] Thêm vào `AbstractReport::VOUCHER_EDIT_ROUTES` để nút "Mở chứng từ" hiện
+- [ ] Verify **mở `/edit` thật** → `pMode='edit'`, `pSo_Ct` khớp DB, có dòng chi tiết
 
 ## 3. ARDMKH Save: default không được `NULL`
 

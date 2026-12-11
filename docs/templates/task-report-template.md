@@ -214,6 +214,19 @@ await p.waitForTimeout(6000);
 const tabsAfter = ctx.pages().length;   // = tabsBefore + 1
 ```
 
+
+## Form chứng từ — checklist (§2.9.13)
+
+| # | Kiểm | Sai khi |
+|---|---|---|
+| 1 | `mount(?string $id = null)` nhận route param | `mount(): void` → luôn chế độ create |
+| 2 | SP `Get*` có đủ tham số bắt buộc (`@pMa_ct`...) | thiếu → SP trả 0 dòng |
+| 3 | Chuẩn hoá ngày từ SP (string **và** Carbon) | `->toDateString()` trên string → 500 |
+| 4 | Đối chiếu param CA1 (`@pTk_no`) vs CA4 (`@pTk_co`) | copy nhầm → sai TK |
+| 5 | Thêm `ma_ct` vào `VOUCHER_EDIT_ROUTES` | nút "Mở chứng từ" bị ẩn |
+
+**Verify:** mở `/{id}/edit` thật → `pMode='edit'`, `pSo_Ct` khớp DB, có dòng chi tiết.
+
 ## Bug đã fix
 
 ### Bug 1: {tên}
