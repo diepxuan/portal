@@ -72,37 +72,3 @@
     </x-authentication-card>
 </x-guest-layout>
 
-@push('scripts')
-<script>
-    function passkeyLogin() {
-        return {
-            supported: false,
-            busy: false,
-            error: '',
-
-            init() {
-                this.supported = window.PortalPasskey?.isSupported() ?? false;
-            },
-
-            async login() {
-                this.busy = true;
-                this.error = '';
-
-                const result = await window.PortalPasskey.login(true);
-
-                this.busy = false;
-
-                if (result.ok) {
-                    window.location.href = result.redirect;
-
-                    return;
-                }
-
-                if (!result.cancelled) {
-                    this.error = result.error ?? '';
-                }
-            },
-        };
-    }
-</script>
-@endpush
