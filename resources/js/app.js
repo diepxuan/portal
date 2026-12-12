@@ -151,3 +151,6 @@ window.PortalGridAutofit = (() => {
 })();
 
 window.PortalGridAutofit.install();
+
+// Passkey / WebAuthn client (window.PortalPasskey)
+import "./passkeys";

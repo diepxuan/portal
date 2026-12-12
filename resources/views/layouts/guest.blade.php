@@ -23,5 +23,8 @@
         </div>
 
         @livewireScripts
+
+        {{-- Cho phép view con @push('scripts') (vd passkey login button). --}}
+        @stack('scripts')
     </body>
 </html>

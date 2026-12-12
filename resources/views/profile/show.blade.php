@@ -29,6 +29,14 @@
                 <x-section-border />
             @endif
 
+            {{-- Passkey / WebAuthn — cùng RP ID diepxuan.io.vn nên dùng chung
+                 được với portal-app và mọi subdomain. --}}
+            <div class="mt-10 sm:mt-0">
+                @livewire('profile.passkey-form')
+            </div>
+
+            <x-section-border />
+
             <div class="mt-10 sm:mt-0">
                 @livewire('profile.logout-other-browser-sessions-form')
             </div>

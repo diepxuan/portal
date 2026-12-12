@@ -127,6 +127,9 @@ return [
     'limiters' => [
         'login'      => 'login',
         'two-factor' => 'two-factor',
+        // Rate limit cho endpoint passkey (login/options, login, confirm...).
+        // Tham chieu RateLimiter 'passkeys' trong FortifyServiceProvider.
+        'passkeys'   => 'passkeys',
     ],
 
     /*
@@ -164,5 +167,40 @@ return [
             'confirmPassword' => true,
             // 'window' => 0,
         ]),
+        // Passkey / WebAuthn — Fortify tu tich hop laravel/passkeys.
+        // Bat feature nay -> Fortify dang ky 7 route:
+        //   GET  /passkeys/login/options      (guest)
+        //   POST /passkeys/login              (guest)
+        //   GET  /passkeys/confirm/options    (auth)
+        //   POST /passkeys/confirm            (auth)
+        //   GET  /user/passkeys/options       (auth)
+        //   POST /user/passkeys               (auth)
+        //   DELETE /user/passkeys/{passkey}   (auth)
+        Features::passkeys([
+            'confirmPassword' => true,
+        ]),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Passkeys (WebAuthn)
+    |--------------------------------------------------------------------------
+    |
+    | RP ID la registrable domain, passkey dung chung cho MOI subdomain cua no.
+    | `io.vn` la public suffix (PSL dong 6390) nen `diepxuan.io.vn` hop le
+    | lam RP ID -> passkey dung chung cho portal / portaldev / app.
+    |
+    | PHAI liet ke day du allowed_origins: thieu 1 origin = passkey fail o do.
+    |
+    */
+
+    'passkeys' => [
+        'relying_party_id' => env('PASSKEYS_RP_ID', 'diepxuan.io.vn'),
+        'allowed_origins' => array_values(array_unique(array_filter([
+            env('APP_URL'),
+            'https://portal.diepxuan.io.vn',
+            'https://portaldev.diepxuan.io.vn',
+            'https://app.diepxuan.io.vn',
+        ]))),
     ],
 ];
