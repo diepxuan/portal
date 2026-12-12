@@ -42,5 +42,11 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
+
+        // Passkey / WebAuthn endpoints. Key theo IP vi endpoint login la guest
+        // (chua co session user), va options la buoc dau cua ceremony.
+        RateLimiter::for('passkeys', function (Request $request) {
+            return Limit::perMinute(10)->by($request->ip());
+        });
     }
 }
