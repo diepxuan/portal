@@ -29,7 +29,24 @@ RUN printf '%s\n' \
 RUN apt-get update
 RUN mkdir -p /etc/apt/keyrings
 RUN apt-get install -y gnupg gosu curl ca-certificates zip unzip git supervisor sqlite3 libcap2-bin libpng-dev python3 dnsutils librsvg2-bin fswatch ffmpeg nano
-RUN apt-get install -y libgd3 php-cli php-dev php-pgsql php-sqlite3 php-gd php-imagick php-curl php-mongodb php-imap php-mysql php-mbstring php-xml php-zip php-bcmath php-soap php-intl php-readline
+
+# PPA ondrej/php: repo Ubuntu 24.04 (noble) đóng băng PHP 8.3 ở bản 8.3.6,
+# dính PHP2Shell (CVE-2026-109618 / CVE-2026-109619, công bố 2026-10-21,
+# đã vào CISA KEV). PPA này cung cấp bản vá 8.3.36+ cho noble.
+# PHẢI đặt trước bước cài php-* bên dưới để apt chọn đúng bản đã vá.
+RUN apt-get install -y software-properties-common \
+    && add-apt-repository -y ppa:ondrej/php \
+    && apt-get update
+
+# Pin tường minh php8.3-*: các gói meta không version (php-cli, php-curl, ...)
+# của PPA trỏ tới nhánh mới nhất (8.4), sẽ kéo PHP 8.4 vào image trong khi
+# php8.3-sqlsrv bên dưới vẫn là 8.3 -> extension sqlsrv không load được.
+RUN apt-get install -y libgd3 php8.3-cli php8.3-dev php8.3-pgsql php8.3-sqlite3 php8.3-gd php8.3-imagick php8.3-curl php8.3-mongodb php8.3-imap php8.3-mysql php8.3-mbstring php8.3-xml php8.3-zip php8.3-bcmath php8.3-soap php8.3-intl php8.3-readline
+
+# Chặn build nếu PHP thấp hơn bản vá PHP2Shell — tránh image "build thành công"
+# nhưng vẫn dính lỗ hổng sau khi đổi base/PPA.
+RUN php -r 'if (version_compare(PHP_VERSION, "8.3.36", "<")) { fwrite(STDERR, "FATAL: PHP " . PHP_VERSION . " < 8.3.36 - chua va PHP2Shell (CVE-2026-109618/109619)\n"); exit(1); }' \
+    && php -v | head -1
 RUN curl -sLS https://getcomposer.org/installer | php -- --install-dir=/usr/bin/ --filename=composer
 RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
     && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_$NODE_VERSION.x nodistro main" > /etc/apt/sources.list.d/nodesource.list \
