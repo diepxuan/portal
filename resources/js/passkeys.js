@@ -78,6 +78,19 @@ window.PortalPasskey = {
                 return { ok: false, cancelled: true };
             }
 
+            // Fortify yeu cau xac nhan mat khau truoc khi tao passkey
+            // (Features::passkeys(['confirmPassword' => true])).
+            // Tra ve co 'passwordRequired' de view redirect sang
+            // /user/confirm-password?redirect=... thay vi bao loi kho hieu.
+            const status = error?.status ?? error?.response?.status ?? null;
+
+            if (
+                423 === status ||
+                /password.?confirm/i.test(error?.message ?? "")
+            ) {
+                return { ok: false, passwordRequired: true };
+            }
+
             return {
                 ok: false,
                 error: error?.message ?? "Tạo passkey thất bại.",

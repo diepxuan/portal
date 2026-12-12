@@ -126,6 +126,16 @@
                 this.busy = false;
 
                 if (!result.ok) {
+                    // Fortify yeu cau xac nhan mat khau truoc khi tao passkey
+                    // -> chuyen sang /user/confirm-password, xong quay lai.
+                    if (result.passwordRequired) {
+                        window.location.href =
+                            '/user/confirm-password?redirect=' +
+                            encodeURIComponent(window.location.pathname);
+
+                        return;
+                    }
+
                     if (!result.cancelled) {
                         this.error = result.error ?? '';
                     }
