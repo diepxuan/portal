@@ -22,7 +22,7 @@
 
 ## 3. Context
 
-- Chỉ làm việc trong `/root/.openclaw/workspace/projects/portal/`
+- Chỉ làm việc trong `/data/portal/`
 
 ---
 

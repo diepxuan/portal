@@ -12,16 +12,16 @@ Sync toàn bộ docs từ source → destination.
 
 ```bash
 php artisan docs:sync \
-    --source=/root/.openclaw/workspace/projects/SimbaSql/docs \
-    --dest=/root/.openclaw/workspace/projects/portal/diepxuan/laravel-simba/docs
+    --source=/data/SimbaSql/docs \
+    --dest=/data/portal/diepxuan/laravel-simba/docs
 ```
 
 #### Options:
 
 | Option | Default | Mô tả |
 |--------|---------|-------|
-| `--source` | `/root/.openclaw/workspace/projects/SimbaSql/docs` | Source directory |
-| `--dest` | `/root/.openclaw/workspace/projects/portal/diepxuan/laravel-simba/docs` | Destination directory |
+| `--source` | `/data/SimbaSql/docs` | Source directory |
+| `--dest` | `/data/portal/diepxuan/laravel-simba/docs` | Destination directory |
 | `--dry-run` | `false` | Show what would be copied without copying |
 | `--delete` | `false` | Delete files in dest not in source |
 | `--verbose` | `false` | Show detailed output |
@@ -53,8 +53,8 @@ php artisan docs:watch
 
 | Option | Default | Mô tả |
 |--------|---------|-------|
-| `--source` | `/root/.openclaw/workspace/projects/SimbaSql/docs` | Source directory |
-| `--dest` | `/root/.openclaw/workspace/projects/portal/diepxuan/laravel-simba/docs` | Destination directory |
+| `--source` | `/data/SimbaSql/docs` | Source directory |
+| `--dest` | `/data/portal/diepxuan/laravel-simba/docs` | Destination directory |
 | `--foreground` | `false` | Run in foreground (cho systemd service) |
 | `--service` | `false` | Install as systemd service |
 | `--interval` | `5` | Debounce interval in seconds |
@@ -239,7 +239,7 @@ sudo systemctl restart portal-docs-watch.service
 
 ```bash
 # Check source directory
-ls -la /root/.openclaw/workspace/projects/SimbaSql/docs
+ls -la /data/SimbaSql/docs
 
 # Run manual sync
 php artisan docs:sync --verbose
@@ -252,8 +252,8 @@ tail -f storage/logs/docs-sync.log
 
 ```bash
 # Ensure proper permissions
-chmod -R 755 /root/.openclaw/workspace/projects/SimbaSql/docs
-chmod -R 755 /root/.openclaw/workspace/projects/portal/diepxuan/laravel-simba/docs
+chmod -R 755 /data/SimbaSql/docs
+chmod -R 755 /data/portal/diepxuan/laravel-simba/docs
 
 # Or run as root
 sudo php artisan docs:sync
