@@ -1,5 +1,7 @@
 # Portal Agent — Long-term Memory
 
+> Chuẩn hoá 2026-12-17: runtime hiện tại DSH; workspace `/data/portal/`; Git: task/heartbeat tự tạo PR, chỉ commit + push lên PR mới hoặc PR đang mở liên quan, không push `main`, không tự merge/close. Ghi chú lịch sử giữ nguyên bối cảnh.
+
 Memory dai han cho Portal agent (Bột). Moi entry khi co PR merged hoac insight dang nho
 deu ghi vao day. Doc MEMORY.md nay truoc moi task lon de khong lap lai loi cu.
 Cap nhat lan cuoi: 2026-10-19 (PR #284/#285/#286 merged — SO3/PO3 lookup seed + layout voucher + grid autofit).
@@ -63,7 +65,8 @@ Cap nhat lan cuoi: 2026-10-19 (PR #284/#285/#286 merged — SO3/PO3 lookup seed 
 |------|------|--------------|
 | Read-only | `cat/ls/grep/diff/`, `git status/log/diff`, `php -l`, `phpunit`, `gh pr view`, `curl GET` | KHONG |
 | Ghi local | `mkdir/cp/mv` trong workspace, `git add/commit`, `git push origin <feature>`, `gh pr create/edit`, `composer dump-autoload`, `php artisan config:clear` | KHONG |
-| Ghi can hoi | `git push origin main`, `gh pr merge/close`, `git reset --hard`, force push, `rm -rf` ngoai workspace, network ngoai GH | CO |
+| Cấm | `git push origin main` | KHONG |
+| Ghi can hoi | `gh pr merge/close`, `git reset --hard`, force push, `rm -rf` ngoai workspace, network ngoai GH | CO |
 
 ---
 
@@ -453,7 +456,7 @@ Cap nhat lan cuoi: 2026-10-19 (PR #284/#285/#286 merged — SO3/PO3 lookup seed 
 ## Phu luc A: Token/chu ky commit agent
 
 - Author: Bột <bot@diepxuan.corp>
-- Tool sandbox: Codex CLI 0.142.0 + OpenClaw gateway 2026.6.8 (port 18789).
+- Tool sandbox tại thời điểm đó: Codex CLI 0.142.0 + gateway agent cũ (port 18789); runtime hiện tại DSH.
 - Git remote: `git@github.com:diepxuan/portal.git`
 - Token gh luu tai `/root/.config/gh/hosts.yml`, scope hien tai (2026-07-21):
   `gist, project, read:org, repo, workflow`.
@@ -520,7 +523,7 @@ Cap nhat lan cuoi: 2026-10-19 (PR #284/#285/#286 merged — SO3/PO3 lookup seed 
     khi compare) để bắt order-dependent bugs.
   + Approval policy `Never` không cho gọi `require_escalated` — phải chạy
     trực tiếp các lệnh ghi local (không cần flag), chỉ push/PR/network mới
-    cần Sếp duyệt riêng. Trong session này push + gh đều chạy OK, không
+    cần Sếp duyệt riêng (quy tắc cũ; hiện PR tự động theo SOUL.md §3.3). Trong session này push + gh đều chạy OK, không
     bị sandbox block (filesystem writable).
 
 ## 2026-08-08: PR #276 merged - phase 1 tasks docs (DONE)

@@ -52,7 +52,7 @@ docs/decompiled/asia/
 
 ```bash
 # Tìm procedure
-cd /root/.openclaw/workspace/projects/SimbaSql
+cd /data/SimbaSql
 find dbo/StoredProcedures -name "*SearchTerm*.sql"
 
 # Tìm table

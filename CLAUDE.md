@@ -82,7 +82,7 @@ Nguyên tắc bắt buộc:
 - Trước khi code nghiệp vụ Simba, phải đọc `simba-docs/` để lấy đúng bảng, field, stored procedure, DataBinding.
 - Không tự đặt tên bảng/SP/field.
 - Không tạo/sửa SQL kiểu `CREATE`, `ALTER`, `INSERT` nếu Sếp không yêu cầu rõ.
-- Không tự push, tạo PR, merge.
+- Được tự tạo PR cho task/heartbeat; chỉ commit + push lên PR mới hoặc PR đang mở liên quan; không push main; không tự merge/close.
 
 ## 6. Task completion cycle
 

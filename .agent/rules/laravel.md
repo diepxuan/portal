@@ -1,7 +1,7 @@
 # Laravel PHP Framework Expert - Portal Project Rules
 
 **Cross-tool foundation** (AGENTS.md compatible)  
-Áp dụng cho: Antigravity, Cursor, Claude Code, OpenClaw
+Áp dụng cho: Antigravity, Cursor, Claude Code, DSH
 
 ---
 
@@ -318,4 +318,4 @@ diepxuan/laravel-catalog/
 
 ---
 
-*File này là cross-tool foundation, áp dụng cho Antigravity, Cursor, Claude Code, và OpenClaw.*
+*File này là cross-tool foundation, áp dụng cho Antigravity, Cursor, Claude Code, và DSH.*

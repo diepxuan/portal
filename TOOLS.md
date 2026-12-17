@@ -111,16 +111,16 @@ Mặc định agent chỉ được đọc/ghi trong workspace Portal và các th
 - `sed -i` in-place, `write` tool tạo/sửa file mới trong workspace Portal
 - `git checkout -b <new-branch>` — tạo branch mới (local)
 - `git add`, `git commit`, `git mv` — staging local
+- `git push` lên nhánh PR mới hoặc PR đang mở liên quan; `gh pr create/edit` cho PR mới/PR liên quan — được phép tự động theo SOUL.md §3.3
 - `composer dump-autoload`, `php artisan config:clear`, `php artisan cache:clear` — local dev
 - `vendor/bin/phpunit --testsuite=...` chạy test local
 - `npm run build`, `npm run dev` (chỉ khi task yêu cầu build asset local)
 
+Quy tắc tuyệt đối: không push trực tiếp lên `main`; commit + push chỉ lên nhánh PR mới hoặc PR đang mở liên quan.
+
 **Ghi cần xin phép Sếp (chỉ chạy khi được approval):**
 
-- `git push origin <feature-branch>` — push branch feature lên remote; **chỉ khi Sếp cho lệnh "push đi" / "em tạo PR đi"** (AGENTS.md §5).
-- `gh pr create`, `gh pr edit` (PR body/title), `gh api PATCH/POST` cho PR/issue — workflow GitHub; **chỉ khi Sếp cho lệnh "em tạo PR đi"**.
 - `gh pr merge <N>`, `gh pr close <N>` — merge/close PR (chỉ khi Sếp ra lệnh "merge" / "close").
-- `git push origin main` — push trực tiếp lên main
 - `git reset --hard`, `git checkout -- <file>`, `git clean -fd` — phá dữ liệu local
 - `git push --force`, `git push --force-with-lease` — force push
 - `rm` file lớn, `rm -rf` ngoài `/tmp/` hoặc ngoài workspace
@@ -158,11 +158,11 @@ Ví dụ justification tốt — xem §2 ở mục Codex CLI bên dưới (3 ví
 - Chỉ chạy đúng lệnh/phạm vi đã xin phép.
 - Không dùng approval cho hành động khác rộng hơn.
 - Báo lại kết quả quan trọng: lệnh đã chạy, pass/fail, file hoặc trạng thái bị ảnh hưởng.
-- Không push, tạo PR, merge hoặc thay đổi remote nếu Sếp chưa nói rõ: "Em tạo PR đi" hoặc cho phép tương đương.
+- Được tự tạo PR cho task/heartbeat; chỉ commit + push lên nhánh PR mới hoặc PR đang mở liên quan. Chỉ merge/close/thay đổi remote khác khi Sếp yêu cầu rõ..
 
 ## Codex CLI — cú pháp CMD cụ thể để escalate lệnh
 
-> Áp dụng cho runtime hiện tại của agent Portal: **Codex CLI** (`@openai/codex@0.142.0`, profile `ninerouter`) chạy dưới **OpenClaw gateway** (`openclaw@2026.6.8`, port `18789`). Cập nhật 2026-07-22 dựa trên tình trạng runtime quan sát được.
+> Runtime hiện tại của agent Portal: **DeepSeek Harness (DSH)** — `dsh` (profile `web`), service `dsh-web`; xem phần sandbox/approval của DSH. Các mục Codex CLI bên dưới chỉ áp dụng khi chạy bằng Codex CLI (`@openai/codex`).
 >
 > Ghi chú phạm vi: tài liệu này phục vụ dự án Portal (`diepxuan/portal`). Không áp dụng cho project khác — Portal agent KHÔNG tự động port protocol/sandbox rule sang repo khác.
 
@@ -172,13 +172,13 @@ Trước khi escalate, luôn xác định runtime đang chạy. Lệnh read-only
 
 ```bash
 # env hints
-env | grep -iE 'codex|openclaw|hermes' | sed 's/=.*$/=***/' | sort -u
+env | grep -iE 'dsh|codex|hermes' | sed 's/=.*$/=***/' | sort -u
 
 # running process
-ps -ef | grep -iE 'codex|openclaw|hermes' | grep -v grep | awk '{print $NF}' | sort -u
+ps -ef | grep -iE 'dsh|codex|hermes' | grep -v grep | awk '{print $NF}' | sort -u
 
 # filesystem marker
-for d in /root/.codex /root/.openclaw /root/.hermes /root/.claude; do
+for d in /root/.dsh /root/.codex /root/.hermes /root/.claude; do
   [ -d "$d" ] && echo "FOUND: $d" || echo "MISS : $d"
 done
 
@@ -189,7 +189,7 @@ cat /proc/1/cmdline 2>/dev/null | tr '\0' ' '; echo
 | Runtime    | Env đặc trưng                                                                                  | Process                                                                                            | Filesystem marker                                    |
 | ---------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | Codex CLI  | `CODEX_THREAD_ID`, `CODEX_CI`, `CODEX_MANAGED_BY_NPM`, `CODEX_SANDBOX_NETWORK_DISABLED`        | `bwrap ... --argv0 codex-linux-sandbox` (runtime hiện tại) HOẶC `node .../@openai/codex/bin/codex.js --profile <name>` HOẶC vendor binary `codex`                  | `/root/.codex/` (auth.json, config.toml, history.jsonl, sessions/) |
-| OpenClaw   | (gateway env nếu có), port 18789, Chromium headless                                            | `node .../openclaw/dist/index.js gateway --port 18789`                                              | `/root/.openclaw/` (browser/, socket, workspace index) |
+| DSH        | `DSH_HOME`, `DSH_PROFILE` (nếu có), service `dsh-web` | `node .../@deepseek-ai/dsh/...` (profile `web`), hoặc CLI `dsh` | `/root/.dsh/` (sessions, profiles, remote-workspaces) |
 | Hermes     | `HERMES_TUI_THEME` (chỉ theme, KHÔNG đủ để khẳng định), `HERMES_*` khác                       | `python -m hermes_cli.main gateway run`                                                            | `/root/.hermes/` (.env, .hermes_history, auth.json, SOUL.md) |
 | Khác       | Không khớp 3 dòng trên                                                                          | Không khớp                                                                                          | Không khớp                                            |
 
@@ -241,7 +241,7 @@ Sếp cho phép em chạy `rm -rf /tmp/* && git clone ... && git push` không?
 
 ### 3. Bốn phương án thực thi lệnh ngoài sandbox
 
-Áp dụng theo thứ tự ưu tiên. Runtime hiện tại (Codex CLI + OpenClaw) hỗ trợ đầy đủ Phương án A.
+Áp dụng theo thứ tự ưu tiên. Runtime hiện tại là **DSH** (dùng cơ chế sandbox/permission của DSH); Phương án A dưới đây áp dụng khi chạy bằng Codex CLI.
 
 | Phương án | Cơ chế                                                                                              | Ưu                                            | Nhược                                                       | Khi nào dùng                                                              |
 | --------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------- |

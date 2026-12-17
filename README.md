@@ -29,7 +29,7 @@ Portal là ứng dụng web cốt lõi cho hệ sinh thái Diepxuan, được x�
 - **[API Roadmap](docs/api/ROADMAP.md)**: Mapping kiểm chứng 89 màn ↔ SP/Eloquent, 404 shell chưa port
 - **[Mapping đầy đủ](docs/api/_mapping-full.md)**: Bảng 493 route kèm nguồn dữ liệu thật
 
-### Core Identity (OpenClaw)
+### Core Identity (DSH)
 - **[SOUL.md](SOUL.md)**: Core operating identity
 - **[IDENTITY.md](IDENTITY.md)**: Role definition & capabilities
 - **[AGENTS.md](AGENTS.md)**: Workspace operating protocol
@@ -76,7 +76,7 @@ php artisan serve:dev:stop     # Stop servers
 
 ```
 portal/
-├── Core Identity (OpenClaw)
+├── Core Identity (DSH)
 │   ├── SOUL.md, IDENTITY.md, AGENTS.md, USER.md
 │   └── BOOTSTRAP.md, MEMORY.md, HEARTBEAT.md
 │
@@ -144,20 +144,18 @@ portal/
 
 ### Git Workflow
 
-1. **Mỗi task = 1 branch mới**
-2. **Mỗi set thay đổi = 1 PR mới**
-3. **Luôn commit** cho mọi thay đổi
-4. **Không làm việc** trực tiếp trên `main`
+1. **Mỗi task = 1 branch mới = 1 PR mới**, hoặc cập nhật PR đang mở liên quan
+2. **Luôn commit** cho mọi thay đổi
+3. **Không làm việc** trực tiếp trên `main`
+4. **Heartbeat/task tự động phải tự tạo PR** (không chỉ tạo branch local rồi dừng)
 
 ### Cấm tuyệt đối
 
-- Tự ý push
-- Tự ý tạo PR
-- Tự ý merge/revert
-- Cập nhật PR cũ
+- Push trực tiếp lên `main`
+- Tự ý merge/revert/close PR
 - Force push
 
-**Chỉ push khi Sếp nói:** "Em tạo PR đi"
+**Được tự commit và push lên nhánh PR mới hoặc PR đang mở liên quan.** Chỉ merge khi Sếp yêu cầu rõ.
 
 **Xem chi tiết:** [AI_AGENT_GUIDE.md](AI_AGENT_GUIDE.md) §3
 
@@ -218,7 +216,7 @@ Trước khi bắt đầu task:
 - [ ] Xác nhận phạm vi: **Chỉ `diepxuan/` packages**
 - [ ] Tạo branch mới: `task/<tên-task>`
 - [ ] Commit với message: `<package>: mô tả`
-- [ ] Chờ Sếp review trước khi push
+- [ ] Tạo PR mới hoặc cập nhật PR đang mở liên quan; chờ Sếp review trước khi merge
 
 ---
 

@@ -246,4 +246,4 @@ docs/asia/po/
 
 - Phân tích: Sub-agent (analyze-po)
 - Thời gian: 2026-03-26
-- Workspace: /root/.openclaw/workspace/projects/SimbaSql
+- Workspace: /data/SimbaSql

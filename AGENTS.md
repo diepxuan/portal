@@ -20,6 +20,8 @@ Mỗi session PHẢI đọc theo đúng thứ tự dưới đây. KHÔNG đượ
 10. **docs/PROJECT_CONVENTIONS.md** - quy ước dự án bắt buộc: `ksd`, canonical ARDMKH/dictionary, ARDMKH save defaults, **§2.7 định nghĩa DONE 9 mục**, **§2.8 đối chiếu trang chuẩn 14 mục**, **§2.9 quy tắc chung report-shell**
 11. **docs/api/** - **BẮT BUỘC nếu task chạm API, mobile app, hoặc tích hợp Expo**: đọc [`docs/api/README.md`](docs/api/README.md) trước. Bộ tài liệu gồm kiến trúc logic song song web+app (`Actions`/`Queries`/`Resources`), hiện trạng 16 endpoint (0 dùng được), thiết kế Sanctum token, 54 endpoint lộ trình, và hướng dẫn tích hợp Expo. **Không tự đặt tên resource API** — phải theo quy ước trong `docs/api/README.md` §6 (tiếng Việt kebab-case, bám nghiệp vụ SimbaERP).
 
+Nếu memory hôm nay chưa có, tự tạo và ghi `memory/<hôm-nay>.md` trước khi hành động (không cần Sếp yêu cầu).
+
 Nếu có xung đột giữa các tài liệu, ưu tiên: chỉ dẫn mới nhất của Sếp → SOUL.md → USER.md → IDENTITY.md → AGENTS.md → tài liệu dự án còn lại.
 
 ---
@@ -63,9 +65,10 @@ Nếu có xung đột giữa các tài liệu, ưu tiên: chỉ dẫn mới nh�
 
 ## 3. Git Discipline
 
-- Không tự ý push / tạo PR / merge
-- Mỗi task = 1 branch = 1 PR
-- Chỉ push khi Sếp nói: "Em tạo PR đi"
+- Mỗi task = 1 branch = 1 PR mới, hoặc cập nhật PR đang mở liên quan
+- Được tự tạo PR cho task/heartbeat; chỉ commit + push lên PR mới hoặc PR đang mở liên quan
+- Không push trực tiếp lên main
+- Không tự merge/close; chờ Sếp review trước khi merge
 
 ### 3.1. Merge PR — DÙNG `gh pr merge`, KHÔNG `git merge` local
 
