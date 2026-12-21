@@ -387,6 +387,36 @@ Route::prefix('catalog/po/voucher')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `muahang.po1` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Po\Vch\Povchpo1` (route `po.vch.povchpo1`)
 - **Route:** `muahang.po1`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `Po\Vch\Povchpo1`, route `po.vch.povchpo1`, menu `10.10.05`
+- **Bảng:** `POPH1` (header, **1 dòng** cty 001) + `POCT1` (chi tiết, **2 dòng**)
+- **SP bug:** `asPOGetPH1` ném lỗi `The active result for the query contains no
+  fields` (giống task 127) → **không dùng**; đọc bảng trực tiếp
+
+### Browser thật `/simba/po/vch/povchpo1`
+
+```
+component : catalog::po.vch.povchpo1
+header    : "Đơn đặt hàng mua"
+1 kết quả | dòng đầu: 00001 | 2020-04-22 | CCEVERON | Hoa | dat hang 22/04/2020
+chi tiết  : 2 dòng
+  EBM2022EST20035 | Chăn bốn mùa EST20035 200x220 | Cái | 2.0000
+  EDM31809        | Nệm Everon 180x200x9           | Cái | 5.0000
+```
+
+### Cột thật
+
+- `POPH1`: ma_cty, stt_rec, ma_ct, ma_kh, nguoi_gd, ma_httt, dien_giai, so_ct,
+  ngay_ct, ngay_lct, ma_tt_po, han_ck, tl_ck, han_tt, ls_qh, ma_nt, ty_gia,
+  t_tien_nt0, t_tien0, t_thue_nt, t_thue, t_gg, t_gg_nt, t_tt, t_tt_nt,
+  t_so_luong, tao_tu_pdn, sua_tien, sua_tt, post2gl, trang_thai, ...
+- `POCT1`: ma_cty, stt_rec, stt_rec0, ma_vt, ten_vt, tk_vt, ma_kho, so_luong,
+  dvt, gia_nt0, tien0, ...
