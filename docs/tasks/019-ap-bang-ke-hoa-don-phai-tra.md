@@ -7,7 +7,7 @@ Chuyen doi chuc nang bao cao bang ke hoa don phai tra tu .NET sang PHP Laravel.
 
 ## Chi tiet
 - **DLL:** APRptBK01.dll, APRptBK02.dll, APRptBK03.dll
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell; chua port Livewire component
+- **Status:** DONE (2026-12-21) — component `Po\Rpt\Aprptbk01` (route `po.rpt.aprptbk01`)
 - **Chuc nang:** Bang ke chi tiet cac hoa don phai tra theo nhieu tieu chi loc
 - **Loai:** Report (RPT)
 - **Assembly Title:** Bảng kê hóa đơn phải trả
@@ -293,3 +293,33 @@ Route::prefix('catalog/ap/bao-cao')
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
 \n## Portal implementation status\n\n- **Status:** DONE (route shell exists)\n- **Note:** Shell/route đã map, chưa execute SP ngoài scope nếu chưa đủ payload/side effect.\n
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Po\Rpt\Aprptbk01` — kế thừa `AbstractReport`
+- Route: `po.rpt.aprptbk01` (menu 10.30.02, moduleid = **PO** — không phải AP)
+- SP: `asAPRptBK01` (19 tham số)
+- Bảng: view `po/rpt/aprptbk01.blade.php` + filter `po/rpt/filters/aprptbk01.blade.php`
+
+### 2 lỗi phát hiện trong quá trình port
+
+| Lỗi | Hậu quả | Fix |
+|---|---|---|
+| `AbstractReport` **không có `render()`** | HTTP 500 — `File does not exist at path resources/views/livewire/catalog::po/rpt/aprptbk01.blade.php` | Thêm `render()` trả view `catalog::po.rpt.aprptbk01` |
+| Tham số filter mặc định **`null`** | SP SQL động `case when @pX = ''` → NULL rơi nhánh else → **luôn 0 dòng** | Đổi 17 tham số mặc định sang `''` |
+
+### Browser thật — kỳ 2026-12
+
+```
+rows = 17 | panel "Danh sách phiếu" hiện | footer "17 dòng dữ liệu"
+ths: # | Ngày ct | Số ct | Diễn giải | Mã vt | Tên vt | ĐVT | Số lượng
+```
+
+### Browser thật — kỳ cả năm 2026-01-01..2026-12-31
+
+```
+rows = 1.519 | footer "1.519 dòng dữ liệu"
+```
