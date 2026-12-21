@@ -14,7 +14,7 @@
 |----------|----------------------------------|
 | Sửa file trong `diepxuan/`, `docs/`, `MEMORY.md`, `TOOLS.md`, `AI_AGENT_GUIDE.md`, `AGENTS.md`, `SOUL.md`, `USER.md`, `IDENTITY.md` | Sửa `routes/*.php`, `app/`, `bootstrap/`, `config/`, `database/`, `.env`, `.github/` (ngoại trừ workflow Portal mới) |
 | Refactor doc trong `diepxuan/*/docs/` | Sync thay đổi sang repo khác (vd 9router, 9panel) — Sếp quyết port, agent KHÔNG tự port |
-| Tạo branch mới + commit + push + mở PR cho task được giao | `git push origin main` trực tiếp, `gh pr merge` khi chưa có lệnh Sếp |
+| Tạo branch mới + commit + push + mở PR mới (hoặc cập nhật PR đang mở liên quan) cho task/heartbeat | `git push origin main` trực tiếp, `gh pr merge` khi chưa có lệnh Sếp |
 
 > **AI Agent scope: dự án Portal, KHÔNG lan sang project khác** (vd repo `diepxuan/9router` chỉ do Sếp port thủ công).
 
@@ -86,7 +86,7 @@ gh pr create --base main --head task/<tên-branch> --title '...' --body '...'
 PR title: `[<scope>] Mô tả ngắn`. PR body phải có: file đổi, ảnh hưởng, test steps, bằng chứng.
 
 ### 3.5. Merge PR
-- **CHỈ merge khi Sếp ra lệnh rõ** (vd "merge PR đi", "em tạo PR đi").
+- **CHỈ merge khi Sếp ra lệnh rõ** (vd "merge PR đi").
 - Lệnh: `gh pr merge <N> --repo diepxuan/portal --squash --delete-branch`.
 - Verify sau merge: `gh pr view <N> --json state,mergeCommit.oid` → `state == MERGED`, oid không rỗng.
 - **KHÔNG dùng** `git merge --squash` local + `gh pr close` (mất PR state MERGED, mất attribution contributor).
