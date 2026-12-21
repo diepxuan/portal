@@ -177,6 +177,23 @@ class DMKC extends Model
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Gl\Dict\Gldmkc` (route `gl.dict.gldmkc`)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Gl\Dict\Gldmkc`, route `gl.dict.gldmkc`, menu `02.90.05`
+- SP: `asGLGetDMKC` (pMa_cty, pModuleid, pStruct)
+  - module **GL** → **13 dòng**
+  - module CO → 0 dòng (menu `18.90.17` chưa có dữ liệu)
+- Bảng: `GlDmKc` (cột: ma_cty, moduleid, tk, tk_du, id, stt, tag, ten_bt,
+  kc_bp, kc_hd, kc_spct, kc_phi, kc_lo, loai_kc, kc_dt_ps, so_ct, stt_seq,
+  ksd, cdate, ldate, cuser, luser)
+- SP khác: `asGLInsDMKC` (18 param) / `asGLUpdDMKC` (20 param) / `asGLDelDMKC` (7 param)
+- Browser `/simba/gl/dict/gldmkc`: HTTP 200, component `catalog::gl.dict.gldmkc`
+  - 13 kết quả, dòng đầu `521 / 5111 / Kết chuyển giảm trừ doanh thu / 2`
+  - header: "Khai báo bút toán kết chuyển"
