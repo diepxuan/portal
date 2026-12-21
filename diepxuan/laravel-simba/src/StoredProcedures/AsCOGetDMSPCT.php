@@ -100,7 +100,18 @@ class AsCOGetDMSPCT
         $paramObj = ParamHelper::fromArray($params);
         $connection = (new SModel())->getConnectionName();
 
+        // SP definition (OBJECT_DEFINITION):
+        //   WHERE a.ma_cty LIKE @pMa_cty + '%'
+        //     AND a.ma_spct LIKE @pMa_spct + '%'
+        //     AND a.san_pham = @pIsSP        <- dung '=' (khong LIKE)
+        //     AND @pStruct = '0'
+        // Truoc day wrapper truyen [] -> SP dung default pIsSP='0' ->
+        // a.san_pham='1' khong bao gio khop -> luon 0 dong.
         return ProcedureCaller::call('asCOGetDMSPCT', [
+            'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsCOGetDMSPCT'),
+            'pMa_spct' => $paramObj->pMa_spct ?? '',
+            'pStruct'  => $paramObj->pStruct ?? '0',
+            'pIsSP'    => $paramObj->pIsSP ?? '1',
         ], $connection);
     }
 }

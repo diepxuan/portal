@@ -221,6 +221,46 @@ Route::get('/san-pham-cong-trinh/view', [SanPhamCongTrinh::class, 'render'])
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Co\Dict\Codmspct` + 3 alias (in/co.dict.codmspct...)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+### Bug wrapper đã fix
+
+`AsCOGetDMSPCT` truyền **`[]`** (rỗng) → SP dùng default `pIsSP='0'` nhưng dữ liệu
+có `san_pham='1'` → **luôn 0 dòng**. Đã sửa wrapper truyền đủ 4 tham số:
+
+```php
+'pMa_cty'  => RequiredCompany::from(...)
+'pMa_spct' => ''
+'pStruct'  => '0'
+'pIsSP'    => '1'      // san_pham = '1' (SP lọc bằng dấu '=')
+```
+
+Sau khi sửa: **19 dòng** (cty 001).
+
+### 3 route theo menu (suffix menuid vi cùng DLL)
+
+| Menu | route |
+|---|---|
+| `14.90.23` | `in.dict.codmspct` |
+| `18.90.02` | `co.dict.codmspct189002` |
+| `18.90.05` | `co.dict.codmspct189005` |
+
+Base `Co\Dict\Codmspct` + alias `In\Dict\Codmspct` / `Co\Dict\Codmspct189002` /
+`Co\Dict\Codmspct189005` (override `menuId()`).
+
+### Browser thật
+
+| Route | HTTP | component | kết quả |
+|---|---|---:|---:|
+| `/simba/in/dict/codmspct` | 200 | `catalog::in.dict.codmspct` | 19 |
+| `/simba/co/dict/codmspct189002` | 200 | `catalog::co.dict.codmspct189002` | 19 |
+| `/simba/co/dict/codmspct189005` | 200 | `catalog::co.dict.codmspct189005` | 19 |
+
+Header: "Sản phẩm / công trình", dòng đầu `EBBM1820EST24035 / Bộ chăn bốn mùa EST24035 180x200`
