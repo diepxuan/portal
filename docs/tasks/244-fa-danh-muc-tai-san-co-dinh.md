@@ -251,6 +251,17 @@ class TaisanEdit extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.dict.ts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Fa\Vch\Fadmts` (route `fa.vch.fadmts`), verify cty 002
 - **Route:** `fa.dict.ts`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Fa\Vch\Fadmts`, route `fa.vch.fadmts`, menu `20.10.02`
+- SP: `asFAGetDMTS` (pMa_cty, pMa_ts, pStruct) → **1 dòng** (cty **002**)
+- Browser thật (đổi cty 002 qua `/hethong/company` → `selectCompany('002')`):
+  - HTTP 200, component `catalog::fa.vch.fadmts`
+  - 1 kết quả, dòng đầu `TS001 / mặt bằng showroom / cái / 1 / BPBH / 2020-03-02 / 2112`
