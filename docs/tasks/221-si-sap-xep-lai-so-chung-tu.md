@@ -146,6 +146,33 @@ Route::prefix('catalog/si')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.tool.sortno` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Sireordervouchernumber` (route `si.vch.sireordervouchernumber`)
 - **Route:** `si.tool.sortno`
 - **Note:** Shell hoặc route hiện hữu; side-effect blocked nếu chưa audit payload.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Si\Vch\Sireordervouchernumber`, route `si.vch.sireordervouchernumber`
+- Menu `90.30.17` (moduleid SI), bảng liên quan `SiDmCt` (danh mục chứng từ)
+- SP đọc: `asSiGetDmCt4ReOrderVN` (pMa_cty, pNgay1, pNgay2, pLanguage) → **31 dòng**
+- SP thực hiện (chưa gọi): `asSiReOrderVoucherNumber`
+  (pMa_cty, pMa_ct, pSo_ct, pNgay1, pNgay2, pUser)
+
+### Browser thật `/simba/si/vch/sireordervouchernumber`
+
+```
+component : catalog::si.vch.sireordervouchernumber
+kết quả   : 31 dòng
+cột       : chon | ma_cty | ma_ct | ma_ct_me | vn_prefix | vn_postfix |
+            vn_pattern | vn_width | kieu_trung | so_ct
+dòng đầu  : 0 | 001 | AP4 | GL1 | '' | '' | ...
+```
+
+### Ghi chú
+
+- Chức năng này là **tiện ích đổi số chứng từ** (dangerous operation) — màn hình
+  chỉ hiển thị danh sách chứng từ + tham số, CHƯA gắn nút thực hiện (tránh gọi
+  SP `asSiReOrderVoucherNumber` ghi dữ liệu khi chưa được Sếp duyệt).
