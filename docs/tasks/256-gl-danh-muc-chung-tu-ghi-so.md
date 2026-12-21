@@ -192,5 +192,30 @@ resources/views/catalog/gl/danhmuc/
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `gl.task.256` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Gl\Rpt\Gldmctgs` (route `gl.rpt.gldmctgs`)
 - **Route:** `gl.rpt.gldmctgs`
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Gl\Rpt\Gldmctgs` (menu 02.20.02, kind=`rpt` vì type=4)
+- Route: `gl.rpt.gldmctgs`
+- SP: `asGLGetDMCTGS` (pMa_cty, pMa_ct) → **26 dòng** (cty 001)
+- SP khác: `asGLInsDMCTGS` / `asGLUpdDMCTGS` / `asGLDelDMCTGS`
+- Bảng: `GlDmCtgs` (52 dòng)
+
+### Browser thật `/simba/gl/rpt/gldmctgs`
+
+```
+component : catalog::gl.rpt.gldmctgs
+header    : "Khai báo cách đánh chứng từ ghi sổ"
+kết quả   : 26 dòng
+dòng đầu  : AP4 | Bù trừ công nợ | GL | 30 | 4 |
+```
+
+### Ghi chú
+
+- SP gốc tên là `asGLGetDMCTGS` (không phải `asGLGetDmdmctgs`)
+- Menu `02.20.02` type=4 → kind `rpt` (không phải `dict`)
