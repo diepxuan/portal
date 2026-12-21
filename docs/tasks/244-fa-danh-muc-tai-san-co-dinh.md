@@ -251,6 +251,16 @@ class TaisanEdit extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.dict.ts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** BLOCKED (2026-12-21) — chi co du lieu o cty **002** (1 dong); cty 001 = 0 dong
 - **Route:** `fa.dict.ts`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED
+
+- Bang `FaDmTs`: chi co du lieu o cty **002** (1 dong); cty 001 = 0 dong
+- SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
+- Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
+- **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002

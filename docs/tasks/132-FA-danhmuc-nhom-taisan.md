@@ -114,6 +114,16 @@ Route::prefix('catalog/fa/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.dict.nhts shell` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** BLOCKED (2026-12-21) — chi co du lieu o cty **002** (7 dong); cty 001 = 0
 - **Route:** `fa.dict.nhts shell`
 - **Note:** Không execute side-effect khi chưa audit payload.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED
+
+- Bang `FaDmNhts`: chi co du lieu o cty **002** (7 dong); cty 001 = 0
+- SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
+- Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
+- **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
