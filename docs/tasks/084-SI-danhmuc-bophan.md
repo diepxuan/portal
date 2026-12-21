@@ -190,6 +190,27 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.dict.bophan` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
-- **Route:** `si.dict.bophan`
+- **Status:** DONE (2026-12-21) — component `So\Dict\Sidmnhhd` + alias `Po\Dict\Sidmnhhd`, `In\Dict\Sidmnhhd`
+- **Route:** `so.dict.sidmnhhd` / `po.dict.sidmnhhd` / `in.dict.sidmnhhd`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `So\Dict\Sidmnhhd` (base) + alias `Po\Dict\Sidmnhhd`, `In\Dict\Sidmnhhd`
+- **Menu (active=1):** `06.90.31` (SO), `10.90.07` (PO), `14.90.25` (IN) — **Nhóm hợp đồng**
+- **Route:** `so.dict.sidmnhhd` / `po.dict.sidmnhhd` / `in.dict.sidmnhhd`
+- **SP:** `asSIGetDMNHHD` (pMa_cty, pMa_nhhd, pStruct) → **4 dòng (cty 002)**
+- **Bảng:** `SiDmNhHd` (ma_cty, ma_nhhd, ten_nhhd, ksd, cdate, cuser, ldate, luser)
+
+### Browser thật (đổi cty 002 qua `/hethong/company` -> `selectCompany('002')`)
+
+| Route | HTTP | component | kết quả | header |
+|---|---|---:|---:|---|
+| `/simba/so/dict/sidmnhhd` | 200 | `catalog::so.dict.sidmnhhd` | **4** | Nhóm hợp đồng - Bán hàng |
+| `/simba/po/dict/sidmnhhd` | 200 | `catalog::po.dict.sidmnhhd` | **4** | Nhóm hợp đồng - Mua hàng |
+| `/simba/in/dict/sidmnhhd` | 200 | `catalog::in.dict.sidmnhhd` | **4** | Nhóm hợp đồng - Kho |
+
+Dòng đầu: `B001 / Bán hàng trong nước`.
