@@ -105,7 +105,21 @@ class Dinhmuclom extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `co.dmbom` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Co\Dict\Codmbom` (route `co.dict.codmbom`)
 - **Route:** `co.dmbom` (`/co/danhmuc/dinh-muc-bom`)
 - **SP:** `asCOGetDMCoBomPH`, `asCOGetDMCoBomCT`
 - **Note:** Chỉ đọc header/detail, chưa insert/update/delete vì BOM có business rule vật tư chính và recursive BOM cần audit payload đầy đủ.
+
+
+---
+
+## Xác nhận lại 2026-12-21 — DONE
+
+- **Component:** `Co\Dict\Codmbom`
+- **Route:** `co.dict.codmbom`
+- **Menu:** `18.90.11` — Định mức sản phẩm (BOM)
+- **Bằng chứng browser thật:** HTTP 200, component render thật, **9 dòng**
+
+> Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
+> trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
+> cập nhật DONE.

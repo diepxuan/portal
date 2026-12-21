@@ -103,6 +103,20 @@ class BaocaoTienmatNganhang extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Ca\Rpt\Carpttmnh01` / `Carpttmnh02` (route `ca.rpt.carpttmnh01042002 / ca.rpt.carpttmnh01042032 / ca.rpt.carpttmnh02`)
 - **Routes:** ca.tienmat.quy, ca.nganhang.quy, ca.thu, ca.chi, ca.rpt.tmnh06, ca.rpt.bk01, ca.rpt.tmnh01a
 - **Note:** Các menu CA inactive trong sysMenu chưa mở route execute.
+
+
+---
+
+## Xác nhận lại 2026-12-21 — DONE
+
+- **Component:** `Ca\Rpt\Carpttmnh01` / `Carpttmnh02`
+- **Route:** `ca.rpt.carpttmnh01042002 / ca.rpt.carpttmnh01042032 / ca.rpt.carpttmnh02`
+- **Menu:** `04.20.02 / 04.20.32 / 04.20.05` — Sổ quỹ tiền mặt / Sổ kế toán chi tiết quỹ / Sổ tiền gửi ngân hàng
+- **Bằng chứng browser thật:** HTTP 200, component render thật, **124 / 124 / 1 dòng**
+
+> Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
+> trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
+> cập nhật DONE.
