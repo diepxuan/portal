@@ -265,6 +265,33 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Sidmct` + 2 alias (`Po\Dict\Sidmct`, `In\Dict\Sidmct`)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component base: `Si\Vch\Sidmct`
+- SP: `asSIGetDMCT` (pMa_cty, pMa_ct, pPhan_he, pLanguage, pStruct) → **31 dòng**
+- 3 menu cùng DLL → 3 route:
+
+| Menu | Module | Route |
+|---|---|---|
+| `10.90.83` | PO | `po.dict.sidmct` |
+| `14.90.41` | IN | `in.dict.sidmct` |
+| `90.10.02` | SI | `si.vch.sidmct` |
+
+### Browser thật
+
+| Route | HTTP | component | kết quả |
+|---|---|---:|---:|
+| `/simba/po/dict/sidmct` | 200 | `catalog::po.dict.sidmct` | 31 |
+| `/simba/in/dict/sidmct` | 200 | `catalog::in.dict.sidmct` | 31 |
+| `/simba/si/vch/sidmct` | 200 | `catalog::si.vch.sidmct` | 31 |
+
+Dòng đầu: `AP4 | Phiếu bù trừ công nợ phải trả | AP`
+
+SP khác: `asSIInsDMCT` (30 tham số) / `asSIUpdDMCT` / `asSIDelDMCT` / `asSIGetDMCTByMa_Ct`
