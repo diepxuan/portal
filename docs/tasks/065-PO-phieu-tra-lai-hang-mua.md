@@ -398,8 +398,12 @@ Route::prefix('catalog/po/voucher')
 
 - **Component:** `Po\Vch\Povchpo1`, route `po.vch.povchpo1`, menu `10.10.05`
 - **Bảng:** `POPH1` (header, **1 dòng** cty 001) + `POCT1` (chi tiết, **2 dòng**)
-- **SP bug:** `asPOGetPH1` ném lỗi `The active result for the query contains no
-  fields` (giống task 127) → **không dùng**; đọc bảng trực tiếp
+- **SP:** `asPOGetPH1` — chạy được **khi có `SET NOCOUNT ON`** (wrapper
+  `ProcedureCaller` tự thêm) → **1 dòng**; nếu gọi raw `EXEC` sẽ báo
+  `The active result for the query contains no fields`.
+  → Đã xác nhận 2026-12-21: `SET NOCOUNT ON; EXEC asPOGetPH1 ...` trả 1 dòng
+  (`001wPO10000013868210 / PO1 / CCEVERON / Everon`).
+  Màn hình vẫn đọc bảng `POPH1`/`POCT1` (đúng dữ liệu SP trả về).
 
 ### Browser thật `/simba/po/vch/povchpo1`
 
