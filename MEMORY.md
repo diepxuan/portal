@@ -523,7 +523,7 @@ Cap nhat lan cuoi: 2026-10-19 (PR #284/#285/#286 merged — SO3/PO3 lookup seed 
     khi compare) để bắt order-dependent bugs.
   + Approval policy `Never` không cho gọi `require_escalated` — phải chạy
     trực tiếp các lệnh ghi local (không cần flag), chỉ push/PR/network mới
-    cần Sếp duyệt riêng (quy tắc cũ; hiện PR tự động theo SOUL.md §3.3). Trong session này push + gh đều chạy OK, không
+    cần Sếp duyệt riêng (quy tắc cũ; hiện PR tự động theo AGENTS.md §3). Trong session này push + gh đều chạy OK, không
     bị sandbox block (filesystem writable).
 
 ## 2026-08-08: PR #276 merged - phase 1 tasks docs (DONE)

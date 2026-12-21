@@ -5,7 +5,7 @@
 **Ngày phân tích:** 2026-03-18  
 **Số lượng DLL:** 348 files  
 **Công cụ decompile:** ilspycmd 9.1.0.7988  
-**Thư mục nguồn:** `/data/SimbaSql/native-apps/ASIA/`
+**Thư mục nguồn:** `/data/SimbaSql/native-apps/ASIA/`  
 **Thư mục decompile:** `/root/.openclaw/workspace/docs/decompiled/asia/`  
 
 ---

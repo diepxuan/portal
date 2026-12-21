@@ -58,6 +58,9 @@ portal-fixed.service
 **/_ide_helper.php
 **/.phpactor.json
 
+# Runtime state file (khong commit)
+.openclaw/workspace-state.json
+
 /simba-docs
 simba-docs/
 

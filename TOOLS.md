@@ -111,7 +111,7 @@ Mặc định agent chỉ được đọc/ghi trong workspace Portal và các th
 - `sed -i` in-place, `write` tool tạo/sửa file mới trong workspace Portal
 - `git checkout -b <new-branch>` — tạo branch mới (local)
 - `git add`, `git commit`, `git mv` — staging local
-- `git push` lên nhánh PR mới hoặc PR đang mở liên quan; `gh pr create/edit` cho PR mới/PR liên quan — được phép tự động theo SOUL.md §3.3
+- `git push` lên nhánh PR mới hoặc PR đang mở liên quan; `gh pr create/edit` cho PR mới/PR liên quan — được phép tự động theo AGENTS.md §3
 - `composer dump-autoload`, `php artisan config:clear`, `php artisan cache:clear` — local dev
 - `vendor/bin/phpunit --testsuite=...` chạy test local
 - `npm run build`, `npm run dev` (chỉ khi task yêu cầu build asset local)
