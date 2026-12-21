@@ -186,6 +186,23 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Gl\Dict\Sidmphi` + 2 alias `Sidmphi179004` / `Sidmphi901020`
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Menu `17.90.04` và `90.10.20` cùng DLL `SIDMPHI`, moduleid = **GL**
+  → route có suffix menuid (task 358):
+  - `gl.dict.sidmphi179004`
+  - `gl.dict.sidmphi901020`
+- Component base `Gl\Dict\Sidmphi`; 2 alias mỏng `Sidmphi179004` / `Sidmphi901020`
+  (override `menuId()` + view hiển thị "menu {menuid}")
+- SP: `asSIGetDMPHI` (pMa_cty, pMa_phi, pStruct) → **7 dòng** (bảng `SiDmPhi`)
+- SP khác: `asSIInsDMPHI` / `asSIUpdDMPHI` / `asSIDelDMPHI`
+- Browser `/simba/gl/dict/sidmphi179004` và `/simba/gl/dict/sidmphi901020`:
+  HTTP 200, component đúng alias, header "Khoản mục phí", **7 kết quả**
+  dòng đầu `AN / Ăn uống`
