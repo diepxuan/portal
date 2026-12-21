@@ -31,7 +31,7 @@ class AsPOGetDmGiaMua
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPOGetDmGiaMua', [
-            'pMa_cty' => $paramObj->pMa_cty ?? null
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetDmGiaMua')
         ], $connection);
     }
 

@@ -30,7 +30,15 @@ class AsPOInsDmGiaMua
         $paramObj = ParamHelper::fromArray($params);
         $connection = (new SModel())->getConnectionName();
 
-        return ProcedureCaller::call('asPOInsDmGiaMua', $params, $connection);
+        return ProcedureCaller::call('asPOInsDmGiaMua', [
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOInsDmGiaMua'),
+            'pMa_vt' => $paramObj->pMa_vt ?? null,
+            'pNgay_ad' => $paramObj->pNgay_ad ?? null,
+            'pMa_nt' => $paramObj->pMa_nt ?? null,
+            'pGia_nt0' => $paramObj->pGia_nt0 ?? null,
+            'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => $paramObj->pRet ?? null
+        ], $connection);
     }
 
     /**

@@ -31,7 +31,7 @@ class AsPOUpdDmGiaMua
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPOUpdDmGiaMua', [
-            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOUpdDmGiaMua'),
             'pMa_vt' => $paramObj->pMa_vt ?? null,
             'pNgay_ad' => $paramObj->pNgay_ad ?? null,
             'pMa_nt' => $paramObj->pMa_nt ?? null,

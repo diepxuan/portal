@@ -4,7 +4,14 @@
 
 ## Trạng thái
 
-- **Status:** TODO — chưa có component
+**Status:** DONE (2026-12-21)
+
+- **Component:** `Po\Dict\Podmgiamua`
+- **View:** `po/dict/podmgiamua.blade.php`
+- **Route:** `po.dict.podmgiamua` (auto-register)
+- **SP wrapper:** `AsPOGetDmGiaMua` / `AsPOInsDmGiaMua` / `AsPOUpdDmGiaMua` / `AsPODelDmGiaMua`
+- **Bug đã fix kèm:** cả 4 wrapper thiếu `RequiredCompany::from` (theo PR #474);
+  `AsPOInsDmGiaMua` còn truyền `$params` thô thay vì map `pMa_cty` → chuẩn hoá
 - **API docs:** [api/431.md](../api/431.md) — CRUD 5 endpoint (2026-12-11)
 - **DLL:** `PODMGIAMUA.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `PODmGiaMua`
@@ -18,12 +25,12 @@
 
 | # | Mục | Kết quả |
 |---|---|---|
-| 1 | Component render thật | ⬜ |
-| 2 | Route 200 | ⬜ |
-| 3 | Hiển thị đúng **13.849** dòng | ⬜ |
-| 4 | Không `errorMessage` | ⬜ |
+| 1 | Component render thật | ✅ `catalog::po.dict.podmgiamua` |
+| 2 | Route 200 | ✅ 200 |
+| 3 | Hiển thị đúng **13.858** dòng (đã đo lại) | ✅ 13.858 |
+| 4 | Không `errorMessage` | ✅ |
 | 5 | Bộ chọn kỳ | — **nhưng nên có filter ngày áp dụng** (`ngay_ad`) |
-| 6 | Label tiếng Việt | ⬜ |
+| 6 | Label tiếng Việt | ✅ Mã vật tư / Tên vật tư / ĐVT / Ngày áp dụng / Mã NT / Giá NT 0 |
 | 7 | Dropdown Mã VT | ⬜ → `input-indmvt` |
 | 8 | Dropdown Mã NT | ⬜ → `input-ngoaite` |
 | 9 | Tham số rỗng = `''` | ⬜ (kiểm theo bảng) |
@@ -106,3 +113,32 @@ Format số: `gia_nt0` dùng `FA`/`OP` (xem §2.9.10) — **`### ### ### ##0.#0`
 | Thời gian load | ghi lại số ms |
 | Phân trang | chuyển trang 2, 3 hoạt động |
 | Filter | lọc theo mã VT, ngày, ngoại tệ |
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+### Browser thật — `/simba/po/dict/podmgiamua`
+
+```
+Livewire component : catalog::po.dict.podmgiamua
+Tổng kết quả      : 13.858
+Rows trang 1      : 50 (+1 debugbar)
+Cột               : # | Mã vật tư | Tên vật tư | ĐVT | Ngày áp dụng | Mã NT | Giá NT 0
+Dòng đầu          : BO CNHEEVERON | (tên rỗng) | | 2018-01-19 | VND | 1
+```
+
+### Filter (chạy thật)
+
+| Thao tác | Kết quả |
+|---|---:|
+| `search = CUNHN12` | **31** kết quả |
+| `ngayAdFrom=2026-01-01`, `ngayAdTo=2026-12-31` | **854** kết quả (dòng đầu `2026-11-28`) |
+| `resetFilter` | về **13.858** |
+
+### Ghi chú hiệu năng
+
+- `asPOGetDmGiaMua` chỉ có 1 tham số `pMa_cty` → trả **toàn bộ 13.858 dòng** / 0.23s
+- Filter client-side (collection) + `LengthAwarePaginator` — không load hết ra DOM
+- Trang 1 render đúng **50 dòng** (perPage = 50)
