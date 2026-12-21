@@ -190,6 +190,19 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmnt` (route `ca.dict.sidmnt`)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Ca\Dict\Sidmnt` — **module CA** (menu `90.10.26` có `moduleid=CA`)
+- Route: `ca.dict.sidmnt` (KHÔNG phải `si.dict.sidmnt` — metadata dùng moduleid)
+- SP: `asSIGetDMNT` (`pMa_cty`, `pMa_nt`, `pStruct`) → **7 dòng**
+- Bảng: `SiDmNt`
+- Browser `/simba/ca/dict/sidmnt`: HTTP 200, component `catalog::ca.dict.sidmnt`
+  - 7 kết quả, dòng đầu `CAD / Dollar Canada / x`
+  - header: "Ngoại tệ"
