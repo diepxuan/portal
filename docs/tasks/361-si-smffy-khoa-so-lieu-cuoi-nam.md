@@ -8,7 +8,7 @@ Chuyển đổi module **Thiết lập ngày đầu năm tài chính (SMFFY)** t
 
 ## Trạng thái
 
-- **Status:** ❌ PENDING — chưa implement
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Smffy` (route `si.vch.smffy`)
 - **Route đề xuất:** `/simba/si/vch/smffy` (route name: `si.vch.smffy`)
 - **Component đề xuất:** `Diepxuan\Catalog\Http\Livewire\Si\Vch\Smffy`
 - **View đề xuất:** `diepxuan/laravel-catalog/resources/views/si/vch/smffy.blade.php`
@@ -59,3 +59,23 @@ Dựa trên `Si\Vch\Smks` đã hoàn thành (task 360):
 ## Audit Status
 
 - **2026-07-20:** Tạo task từ 181-196. DLL spec đã có từ simba-docs.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Si\Vch\Smffy`, route `si.vch.smffy`, menu `90.30.26`
+- Bảng: `SiSetup` (2 dòng — mỗi cty 1 dòng)
+  - cty 001: `ngay_dntc = 1900-01-01`, `ngay_ks = 2026-10-30`
+  - cty 002: `ngay_dntc = 1900-01-01`, `ngay_ks = 2022-04-30`
+- SP cập nhật (chưa gọi): `asSiUpd_Ngay_dntc` (pMa_cty, pNgay_dntc)
+- SP dead code: `asSiUpdFirstFinancialYear` (pNgay1, pRet)
+
+### Browser thật `/simba/si/vch/smffy`
+
+```
+component : catalog::si.vch.smffy
+header    : "Ngày đầu năm tài chính"
+dd        : 1900-01-01 | 2026-10-30
+```
