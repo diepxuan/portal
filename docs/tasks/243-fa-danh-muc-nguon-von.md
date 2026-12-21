@@ -192,6 +192,16 @@ class NguonvonEdit extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Fa\Dict\Fadmnv` (route `fa.dict.fadmnv`)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Fa\Dict\Fadmnv`, route `fa.dict.fadmnv`
+- bảng FaDmNv — **4 dòng** (cty 001)
+- Browser thật `/simba/fa/dict/fadmnv`: HTTP 200
+  component `catalog::fa.dict.fadmnv`, 4 kết quả
