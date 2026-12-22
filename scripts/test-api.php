@@ -89,6 +89,7 @@ $targets = [
     ['slug' => 'in.dict.indmkho',  'path' => 'in/dict/indmkho',  'minRows' => 1, 'write' => false],
     ['slug' => 'in.dict.indmnhvt', 'path' => 'in/dict/indmnhvt', 'minRows' => 1, 'write' => false],
     ['slug' => 'po.dict.podmgiamua','path' => 'po/dict/podmgiamua','minRows' => 1, 'write' => false],
+    ['slug' => 'gl.dict.gldmkc',   'path' => 'gl/dict/gldmkc',   'minRows' => 1, 'write' => false],
 ];
 
 if (null !== $only) {
@@ -169,7 +170,13 @@ foreach ($targets as $t) {
         // Khoá theo convention: ma_kh / tk / ma_ku / ma_cp / ma_plkh+loai / ma_nhkh / ma_vt / ma_nhom / ma_spct
         $key = null;
 
-        foreach (['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct'] as $candidate) {
+        // Có nhóm danh mục mà controller NHẬN `id` (chứ không nhận mã) làm khoá:
+        // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
+        $candidates = 'gl.dict.gldmkc' === $t['slug']
+            ? ['id']
+            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct'];
+
+        foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
                 $key = (string) $first[$candidate];
                 break;

@@ -12,6 +12,7 @@ từ SimbaERP .NET sang Portal — 2 menu dùng chung:
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Dict\Gldmkc` + alias `Co\Dict\Gldmkc`
+- **API docs:** [api/470.md](../api/470.md) — READ-ONLY 4 endpoint (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `GLDMKC.dll`
 - **SP:** `asGLGetDMKC` (pMa_cty, pModuleid, pStruct)
