@@ -93,6 +93,9 @@ $targets = [
     ['slug' => 'co.dict.codmspct189002', 'path' => 'co/dict/codmspct189002', 'minRows' => 1, 'write' => false],
     ['slug' => 'so.dict.sidmbp',   'path' => 'so/dict/sidmbp',   'minRows' => 1, 'write' => false],
     ['slug' => 'gl.dict.sidmphi',  'path' => 'gl/dict/sidmphi',  'minRows' => 1, 'write' => false],
+    ['slug' => 'ca.dict.sidmnt',   'path' => 'ca/dict/sidmnt',   'minRows' => 1, 'write' => false],
+    ['slug' => 'ca.dict.sidmtgnt', 'path' => 'ca/dict/sidmtgnt', 'minRows' => 1, 'write' => false],
+    ['slug' => 'ca.dict.sidmngh',  'path' => 'ca/dict/sidmngh',  'minRows' => 1, 'write' => false],
 ];
 
 if (null !== $only) {
@@ -177,7 +180,7 @@ foreach ($targets as $t) {
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
         $candidates = 'gl.dict.gldmkc' === $t['slug']
             ? ['id']
-            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi'];
+            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_nt', 'ma_ngh'];
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
@@ -218,6 +221,7 @@ foreach ($targets as $t) {
     $bogus = match ($t['slug']) {
         'so.dict.ardmplkh'   => 'ZZZNO-1',
         'po.dict.podmgiamua' => 'ZZZNO::2026-01-01::VND',
+        'ca.dict.sidmtgnt'   => 'ZZZNO::2026-01-01',
         default              => '__KHONG_TON_TAI__',
     };
     [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token);

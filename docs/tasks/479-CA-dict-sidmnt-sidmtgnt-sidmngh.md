@@ -14,6 +14,7 @@ Port 3 danh mục CA từ SimbaERP .NET sang Portal:
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — 3 component `Ca\Dict\Sidmngh`, `Ca\Dict\Sidmnt`, `Ca\Dict\Sidmtgnt`
+- **API docs:** [api/479.md](../api/479.md) — READ-ONLY 6 endpoint (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 
 ## Việc đã làm
