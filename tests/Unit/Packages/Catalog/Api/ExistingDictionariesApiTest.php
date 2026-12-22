@@ -93,6 +93,7 @@ final class ExistingDictionariesApiTest extends ApiTestCase
     {
         return [
             'bút toán kết chuyển' => ['Gl', 'Dict', 'Gldmkc', '470', ['id', 'moduleid', 'ten_bt', 'tk', 'tk_du', 'kc', 'ksd']],
+            'sản phẩm/công trình' => ['Co', 'Dict', 'Codmspct', '469', ['ma_spct', 'ten_spct', 'san_pham', 'ksd']],
         ];
     }
 
