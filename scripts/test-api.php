@@ -91,6 +91,7 @@ $targets = [
     ['slug' => 'po.dict.podmgiamua','path' => 'po/dict/podmgiamua','minRows' => 1, 'write' => false],
     ['slug' => 'gl.dict.gldmkc',   'path' => 'gl/dict/gldmkc',   'minRows' => 1, 'write' => false],
     ['slug' => 'co.dict.codmspct189002', 'path' => 'co/dict/codmspct189002', 'minRows' => 1, 'write' => false],
+    ['slug' => 'so.dict.sidmbp',   'path' => 'so/dict/sidmbp',   'minRows' => 1, 'write' => false],
 ];
 
 if (null !== $only) {
@@ -175,7 +176,7 @@ foreach ($targets as $t) {
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
         $candidates = 'gl.dict.gldmkc' === $t['slug']
             ? ['id']
-            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct'];
+            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp'];
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {

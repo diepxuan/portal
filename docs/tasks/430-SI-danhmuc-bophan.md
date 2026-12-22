@@ -5,6 +5,7 @@
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Dict\Sidmbp` + alias `Po\Dict\Sidmbp`, `Gl\Dict\Sidmbp` (3 route)
+- **API docs:** [api/430.md](../api/430.md) — READ-ONLY 6 endpoint (2026-12-12)
 - **DLL:** `SIDMBP.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `SiDmBp`
 - **Routes:** 3 route cùng DLL, khác `menuid`:
