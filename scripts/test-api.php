@@ -87,7 +87,7 @@ $targets = [
     ['slug' => 'in.dict.indmvt',   'path' => 'in/dict/indmvt',   'minRows' => 1, 'write' => true],
     ['slug' => 'po.dict.podmcp',   'path' => 'po/dict/podmcp',   'minRows' => 1, 'write' => true],
     ['slug' => 'in.dict.indmkho',  'path' => 'in/dict/indmkho',  'minRows' => 1, 'write' => false],
-    // TODO Phase 1: in.dict.indmnhvt chua co API — them vao day khi lam xong.
+    ['slug' => 'in.dict.indmnhvt', 'path' => 'in/dict/indmnhvt', 'minRows' => 1, 'write' => false],
 ];
 
 if (null !== $only) {
@@ -168,7 +168,7 @@ foreach ($targets as $t) {
         // Khoá theo convention: ma_kh / tk / ma_ku / ma_cp / ma_plkh+loai / ma_nhkh / ma_vt / ma_nhom / ma_spct
         $key = null;
 
-        foreach (['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhom', 'ma_vt', 'ma_spct'] as $candidate) {
+        foreach (['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct'] as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
                 $key = (string) $first[$candidate];
                 break;
