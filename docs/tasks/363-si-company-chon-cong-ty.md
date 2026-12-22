@@ -9,6 +9,7 @@ Chuyển route **Chọn công ty** từ `/hethong/company` sang `/simba/si/vch/c
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Company` (route `si.vch.company`), giữ nguyên route cũ `/hethong/company`
+- **API docs:** [api/363.md](../api/363.md) — GET /api/v1/me + fix X-Company-Id (2026-12-12)
 - **Route hiện tại:** `/hethong/company` (route name: `system.company`)
 - **Route đích:** `/simba/si/vch/company` (route name: `si.vch.company`)
 - **Component hiện tại:** `Diepxuan\Catalog\Http\Livewire\System\CompanySelector`

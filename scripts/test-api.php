@@ -258,6 +258,47 @@ foreach ($targets as $t) {
     }
 }
 
+// ---- GET /api/v1/me: ngữ cảnh user (task 363) ----
+// Đây là endpoint app gọi đầu tiên để biết công ty + năm làm việc.
+[$codeMe, $bodyMe, $timeMe] = apiCall('GET', "{$base}/api/v1/me", $token);
+$jsonMe = json_decode($bodyMe, true);
+$okMe = 200 === $codeMe && is_array($jsonMe['data']['companies'] ?? null);
+
+$results[] = [
+    'slug'   => 'api.me',
+    'check'  => 'GET /me (ngữ cảnh)',
+    'status' => $codeMe,
+    'time'   => round($timeMe, 2),
+    'detail' => $okMe ? 'company=' . ($jsonMe['data']['company']['ma_cty'] ?? '?')
+        . ' companies=' . \count($jsonMe['data']['companies'])
+        . ' year=' . ($jsonMe['data']['year'] ?? '?') : 'lỗi',
+    'ok'     => $okMe,
+];
+
+if (!$okMe) {
+    $failures++;
+}
+
+// X-Company-Id phải được tôn trọng — bug cũ: /me bỏ qua header.
+[$codeC2, $bodyC2] = apiCall('GET', "{$base}/api/v1/me", $token, null, ['X-Company-Id: 002']);
+$jsonC2 = json_decode($bodyC2, true);
+$gotCty = $jsonC2['data']['company']['ma_cty'] ?? null;
+// User co the khong co quyen cty 002 -> 403 la chap nhan duoc.
+$okC2 = 200 === $codeC2 && '002' === $gotCty;
+
+$results[] = [
+    'slug'   => 'api.me',
+    'check'  => 'X-Company-Id: 002 được tôn trọng',
+    'status' => $codeC2,
+    'time'   => 0.0,
+    'detail' => $okC2 ? 'company=002' : ('nhận ' . ($gotCty ?? "HTTP {$codeC2}")),
+    'ok'     => $okC2,
+];
+
+if (!$okC2) {
+    $failures++;
+}
+
 // ---- Tổng kết ----
 if ($asJson) {
     echo json_encode(['results' => $results, 'failures' => $failures], \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE) . "\n";
