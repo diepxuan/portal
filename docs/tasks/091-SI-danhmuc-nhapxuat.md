@@ -174,6 +174,33 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.dict.nx` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DUPLICATE (2026-12-21) — trung DLL `SIDMNHHD.dll` voi task 084 (da DONE)
 - **Route:** `si.dict.nx`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
+
+
+---
+
+## Ket luan 2026-12-21 — DUPLICATE cua task 084
+
+**Task 091 = task 084 (cung DLL `SIDMNHHD.dll`)** — khong phai task moi.
+
+### Bang chung tu DLL goc
+
+| Thuoc tinh | Gia tri |
+|---|---|
+| DLL | `SIDMNHHD.dll` (giong task 084) |
+| Assembly Title | **Danh muc nhom hop dong** (KHONG phai "Danh muc nhap xuat") |
+| Form | `frmSIDMNHHD` / `frmSIDMNHHDEdit` |
+| Bang doc | `SiDmNhhd` (4 dong cty 002) — **KHONG phai `DMNHX`** |
+
+- `DMNHX` **khong ton tai** trong DB (task 091 doc ghi nham bang).
+- Bo doc `frmSIDMNHHD` khong co form `frmSIDMNHX`.
+- Task 084 da DONE: component `So\Dict\Sidmnhhd` + alias `Po/In/Si` (PR #509),
+  verify browser that cty 002 = 4 dong (`B001`, `B002`, `M001`, `M002`).
+
+### Da xu ly
+
+- Task 091 danh **DUPLICATE** (khong tao component trung).
+- Task 084 giu nguyen DONE.
+- Bang `DMNHX` khong ton tai — xoa khoi ke hoach.
