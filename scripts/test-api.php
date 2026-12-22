@@ -90,6 +90,7 @@ $targets = [
     ['slug' => 'in.dict.indmnhvt', 'path' => 'in/dict/indmnhvt', 'minRows' => 1, 'write' => false],
     ['slug' => 'po.dict.podmgiamua','path' => 'po/dict/podmgiamua','minRows' => 1, 'write' => false],
     ['slug' => 'gl.dict.gldmkc',   'path' => 'gl/dict/gldmkc',   'minRows' => 1, 'write' => false],
+    ['slug' => 'co.dict.codmspct189002', 'path' => 'co/dict/codmspct189002', 'minRows' => 1, 'write' => false],
 ];
 
 if (null !== $only) {

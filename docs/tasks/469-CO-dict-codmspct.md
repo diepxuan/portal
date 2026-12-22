@@ -11,6 +11,7 @@ sang Portal:
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Co\Dict\Codmspct` +
+- **API docs:** [api/469.md](../api/469.md) — READ-ONLY 6 endpoint (2026-12-12)
   `Co\Dict\Codmspct189002` + `Co\Dict\Codmspct189005`
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `CODMSPCT.dll`
