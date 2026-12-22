@@ -69,6 +69,55 @@ Chuyen doi chuc nang bao cao tang giam tai san co dinh tu .NET sang PHP Laravel.
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Fa\Rpt\Farptbcts06` (route `fa.rpt.farptbcts06`)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `Fa\Rpt\Farptbcts06`, route `fa.rpt.farptbcts06`, menu `20.20.17`
+- **DLL:** `FARptBCTS06.dll`
+- **SP:** `asFARptBCTS06` (6 params)
+- **Bảng:** `FaDmTs` / `Fadmts1` (join khấu hao)
+
+### 🔑 Nguyên nhân lỗi "no fields" (đã sửa)
+
+SP `asFARptBCTS06` trả **2 result set** — rowset đầu **columnCount = 0**
+(từ `INSERT ... INTO #Kq`) → gọi `DB::select()` báo:
+
+```
+The active result for the query contains no fields
+```
+
+**Cách sửa:** thêm `callWithDataSets()` vào wrapper `AsFARptBCTS06` — dùng PDO
+rowset loop (`do { ... } while ($stmt->nextRowset())`) đọc hết các rowset rồi
+gộp các rowset **có cột** thành `ph` (trả về `['ph' => Collection, 'ct' => Collection]`
+đúng contract của `AbstractReport`).
+
+Component khai báo `protected function usesDataSets(): bool { return true; }`.
+
+### Bằng chứng verify browser thật (2026-12-21, cty 002)
+
+| Kỳ | Kết quả |
+|---|---:|
+| 2026 (mặc định) | 0 dòng |
+| **2020** (`pNgay1=2020-01-01, pNgay2=2020-12-31`) | **2 dòng / 11 cột** |
+
+- HTTP **200**, component `catalog::fa.rpt.farptbcts06`
+- dòng đầu (kỳ 2020): `#FARpt_TST | 01/01/1900 | 0 | ...`
+
+### SP
+
+`asFARptBCTS06` (pMa_Cty, pNgay_Dk, pNgay_Ck, pMa_bpsd, pMa_phi, pMa_spct)
+
+Cột: ma_ts, ma_ts_tgng, ten_ts, ma_ldtg, tang_giam, ngay_tg, st_kh, t_ng_gia,
+gt_kh_lk, gt_kh_tk, gt_cl_ck, bold, has_sysmsg
+
+### Ghi chú
+
+- Cty 001 = **0 dòng** (không có dữ liệu tăng giảm TSCĐ); cty 002 kỳ 2020 = 2 dòng.
+- Task này trước đây đánh BLOCKED vì lỗi "no fields" — **thực chất chỉ cần
+  rowset loop**, không phải SP hỏng.
