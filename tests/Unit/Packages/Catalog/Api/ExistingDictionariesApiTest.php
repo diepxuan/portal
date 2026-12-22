@@ -85,6 +85,49 @@ final class ExistingDictionariesApiTest extends ApiTestCase
     }
 
     /**
+     * Danh mục **READ-ONLY** — chỉ có index + show (khớp web không có CRUD).
+     *
+     * @return array<string, array{0:string,1:string,2:string,3:string,4:array<int,string>}>
+     */
+    public static function readOnlyProvider(): array
+    {
+        return [
+            'bút toán kết chuyển' => ['Gl', 'Dict', 'Gldmkc', '470', ['id', 'moduleid', 'ten_bt', 'tk', 'tk_du', 'kc', 'ksd']],
+        ];
+    }
+
+    /**
+     * Danh mục read-only: KHÔNG có store/update/destroy, phải có index + show.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('readOnlyProvider')]
+    public function testReadOnlyDictionaryApi(string $module, string $kind, string $slug, string $taskId, array $fields): void
+    {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertResourceExists($module, $kind, $slug);
+        $this->assertResourceFields($module, $kind, $slug, $fields);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $source = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        self::assertStringContainsString('function index', $source, 'phải có index()');
+        self::assertStringContainsString('function show', $source, 'phải có show()');
+
+        // Read-only: KHONG duoc co method ghi.
+        foreach (['function store', 'function update', 'function destroy'] as $method) {
+            self::assertStringNotContainsString(
+                $method,
+                $source,
+                "Danh mục READ-ONLY không được có {$method}() — đối xứng web"
+            );
+        }
+    }
+
+    /**
      * Task gốc phải có dòng `**API docs:** api/{id}.md` để Task Manager gắn tag.
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('dictionaryProvider')]
