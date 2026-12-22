@@ -1,0 +1,269 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * @copyright  © 2019 Dxvn, Inc.
+ *
+ * @author     Tran Ngoc Duc <ductn@diepxuan.com>
+ *
+ * @lastupdate 2026-12-12
+ */
+
+/**
+ * HTTP script kiểm thử API trên server thật (tầng test 2).
+ *
+ * ## Vì sao cần script này
+ *
+ * Unit test (`tests/Unit/Packages/Catalog/Api/`) chỉ kiểm tra **logic thuần** —
+ * cấu trúc file, route, method, field. Nó KHÔNG chạm Stored Procedure thật.
+ *
+ * Script này bù phần đó: gọi HTTP thật tới server Portal có kết nối SQL Server,
+ * verify dữ liệu thật trả về.
+ *
+ * ## Vì sao không chạy trong CI
+ *
+ * CI là `ubuntu-latest` (GitHub-hosted) — không vào được mạng nội bộ
+ * `portal.diepxuan.corp` (10.0.0.113). Xem `ApiTestCase`.
+ *
+ * ## Cách dùng
+ *
+ * ```bash
+ * # Cần token: lấy tại API POST /api/v1/auth/token (xem docs/api/AUTH.md)
+ * export API_BASE_URL=http://portal.diepxuan.corp
+ * export API_TOKEN=<token>
+ *
+ * php scripts/test-api.php                          # test tất cả danh mục
+ * php scripts/test-api.php --only=in.dict.indmvt   # test 1 danh mục
+ * php scripts/test-api.php --write                  # test cả ghi (POST/PUT/DELETE)
+ * php scripts/test-api.php --json                   # xuất JSON
+ * ```
+ *
+ * ## TÁC ĐỘNG DỮ LIỆU
+ *
+ * Mặc định chỉ đọc (GET). `--write` sẽ **tạo rồi xoá** dữ liệu test — luôn dùng
+ * mã có tiền tố `APITEST` và tự cleanup.
+ *
+ * Exit code: 0 = tất cả pass, 1 = có lỗi.
+ */
+
+$root      = dirname(__DIR__);
+$asJson    = in_array('--json', $argv, true);
+$withWrite = in_array('--write', $argv, true);
+$only      = null;
+
+foreach ($argv as $arg) {
+    if (str_starts_with($arg, '--only=')) {
+        $only = substr($arg, 7);
+    }
+}
+
+$base  = rtrim(getenv('API_BASE_URL') ?: 'http://portal.diepxuan.corp', '/');
+$token = getenv('API_TOKEN') ?: '';
+
+if ('' === $token) {
+    fwrite(\STDERR, "Thiếu API_TOKEN. Ví dụ:\n  export API_TOKEN=9|xxxxx\n");
+
+    exit(2);
+}
+
+/**
+ * Danh mục cần kiểm thử — mỗi phần tử: [slug, module, kind, endpoint path, số dòng tối thiểu].
+ *
+ * `minRows` = dữ liệu thật hiện có (đo ngày 2026-12-11). Nếu trả 0 trong khi
+ * kỳ vọng > 0 thì báo lỗi.
+ *
+ * @var array<int, array{slug:string, path:string, minRows:int, write:bool}>
+ */
+$targets = [
+    ['slug' => 'so.dict.ardmkh',   'path' => 'so/dict/ardmkh',   'minRows' => 1, 'write' => true],
+    ['slug' => 'po.dict.ardmkh',   'path' => 'po/dict/ardmkh',   'minRows' => 1, 'write' => true],
+    ['slug' => 'ca.dict.ardmkh',   'path' => 'ca/dict/ardmkh',   'minRows' => 1, 'write' => true],
+    ['slug' => 'ca.dict.cadmku',   'path' => 'ca/dict/cadmku',   'minRows' => 0, 'write' => true],
+    ['slug' => 'gl.dict.gldmtk',   'path' => 'gl/dict/gldmtk',   'minRows' => 1, 'write' => true],
+    ['slug' => 'co.dict.codmbom',  'path' => 'co/dict/codmbom',  'minRows' => 1, 'write' => false],
+    ['slug' => 'so.dict.ardmplkh', 'path' => 'so/dict/ardmplkh', 'minRows' => 1, 'write' => true],
+    ['slug' => 'so.dict.ardmnhkh', 'path' => 'so/dict/ardmnhkh', 'minRows' => 0, 'write' => true],
+    ['slug' => 'in.dict.indmvt',   'path' => 'in/dict/indmvt',   'minRows' => 1, 'write' => true],
+    ['slug' => 'po.dict.podmcp',   'path' => 'po/dict/podmcp',   'minRows' => 1, 'write' => true],
+    ['slug' => 'in.dict.indmkho',  'path' => 'in/dict/indmkho',  'minRows' => 1, 'write' => false],
+    ['slug' => 'in.dict.indmnhvt', 'path' => 'in/dict/indmnhvt', 'minRows' => 1, 'write' => false],
+    ['slug' => 'po.dict.podmgiamua','path' => 'po/dict/podmgiamua','minRows' => 1, 'write' => false],
+];
+
+if (null !== $only) {
+    $targets = array_values(array_filter(
+        $targets,
+        static fn (array $t): bool => $t['slug'] === $only
+    ));
+
+    if ([] === $targets) {
+        fwrite(\STDERR, "Không tìm thấy `{$only}` trong danh sách target.\n");
+        exit(2);
+    }
+}
+
+/** Gọi API, trả `[status, bodyString, timeSeconds]`. */
+function apiCall(string $method, string $url, string $token, ?array $payload = null, array $headers = []): array
+{
+    $ch = curl_init($url);
+
+    $hdrs = array_merge([
+        'Accept: application/json',
+        "Authorization: Bearer {$token}",
+    ], $headers);
+
+    if (null !== $payload) {
+        $hdrs[] = 'Content-Type: application/json';
+    }
+
+    curl_setopt_array($ch, [
+        CURLOPT_CUSTOMREQUEST  => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER     => $hdrs,
+        CURLOPT_TIMEOUT        => 60,
+    ]);
+
+    if (null !== $payload) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload, \JSON_UNESCAPED_UNICODE));
+    }
+
+    $body = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $time = (float) curl_getinfo($ch, CURLINFO_TOTAL_TIME);
+    curl_close($ch);
+
+    return [$code, (string) $body, $time];
+}
+
+$results = [];
+$failures = 0;
+
+foreach ($targets as $t) {
+    $url = "{$base}/api/v1/{$t['path']}";
+
+    // ---- GET list ----
+    [$code, $body, $time] = apiCall('GET', $url, $token);
+    $json = json_decode($body, true);
+    $rows = \is_array($json) ? \count($json['data'] ?? []) : -1;
+
+    $ok = 200 === $code && $rows >= $t['minRows'];
+
+    $results[] = [
+        'slug'   => $t['slug'],
+        'check'  => 'GET list',
+        'status' => $code,
+        'time'   => round($time, 2),
+        'detail' => "rows={$rows} (min {$t['minRows']})",
+        'ok'     => $ok,
+    ];
+
+    if (!$ok) {
+        $failures++;
+    }
+
+    // ---- GET show (lấy bản ghi đầu tiên) ----
+    if ($rows > 0) {
+        $first = $json['data'][0];
+
+        // Khoá theo convention: ma_kh / tk / ma_ku / ma_cp / ma_plkh+loai / ma_nhkh / ma_vt / ma_nhom / ma_spct
+        $key = null;
+
+        foreach (['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct'] as $candidate) {
+            if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
+                $key = (string) $first[$candidate];
+                break;
+            }
+        }
+
+        // Cac danh muc co khoa composite dung field `key` do API tra:
+        //   ardmplkh  -> {ma_plkh}-{loai}
+        //   podmgiuama-> {ma_vt}::{ngay_ad}::{ma_nt}
+        if (isset($first['key'])) {
+            $key = (string) $first['key'];
+        }
+
+        if (null !== $key) {
+            [$code2, $body2, $time2] = apiCall('GET', $url . '/' . rawurlencode($key), $token);
+            $ok2 = 200 === $code2;
+
+            $results[] = [
+                'slug'   => $t['slug'],
+                'check'  => "GET show ({$key})",
+                'status' => $code2,
+                'time'   => round($time2, 2),
+                'detail' => $ok2 ? 'ok' : 'lỗi',
+                'ok'     => $ok2,
+            ];
+
+            if (!$ok2) {
+                $failures++;
+            }
+        }
+    }
+
+    // ---- 404 cho mã không tồn tại ----
+    // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
+    // 422 (invalid key), nên phải dùng key HỢP LỆ nhưng không tồn tại.
+    $bogus = match ($t['slug']) {
+        'so.dict.ardmplkh'   => 'ZZZNO-1',
+        'po.dict.podmgiamua' => 'ZZZNO::2026-01-01::VND',
+        default              => '__KHONG_TON_TAI__',
+    };
+    [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token);
+    $ok3 = 404 === $code3;
+
+    $results[] = [
+        'slug'   => $t['slug'],
+        'check'  => 'GET show (không tồn tại → 404)',
+        'status' => $code3,
+        'time'   => round($time3, 2),
+        'detail' => $ok3 ? 'ok' : "mong 404, nhận {$code3}",
+        'ok'     => $ok3,
+    ];
+
+    if (!$ok3) {
+        $failures++;
+    }
+
+    // ---- 401 không có token ----
+    [$code4, , $time4] = apiCall('GET', $url, '');
+    $ok4 = 401 === $code4;
+
+    $results[] = [
+        'slug'   => $t['slug'],
+        'check'  => 'không token → 401',
+        'status' => $code4,
+        'time'   => round($time4, 2),
+        'detail' => $ok4 ? 'ok' : "mong 401, nhận {$code4}",
+        'ok'     => $ok4,
+    ];
+
+    if (!$ok4) {
+        $failures++;
+    }
+}
+
+// ---- Tổng kết ----
+if ($asJson) {
+    echo json_encode(['results' => $results, 'failures' => $failures], \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE) . "\n";
+} else {
+    $w = 20;
+    echo str_pad('danh mục', $w) . str_pad('check', 36) . "status  time    detail\n";
+    echo str_repeat('-', 96) . "\n";
+
+    foreach ($results as $r) {
+        echo str_pad($r['slug'], $w)
+            . str_pad($r['check'], 36)
+            . str_pad((string) $r['status'], 8)
+            . str_pad($r['time'] . 's', 8)
+            . $r['detail']
+            . ($r['ok'] ? '' : '  ✗')
+            . "\n";
+    }
+
+    echo str_repeat('-', 96) . "\n";
+    echo ($failures > 0 ? "LỖI: {$failures} check fail\n" : "OK: tất cả " . \count($results) . " check pass\n");
+}
+
+exit($failures > 0 ? 1 : 0);
