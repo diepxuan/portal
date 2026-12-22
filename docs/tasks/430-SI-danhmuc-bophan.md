@@ -4,7 +4,7 @@
 
 ## Trạng thái
 
-- **Status:** TODO — chưa có component
+- **Status:** DONE (2026-12-21) — component `So\Dict\Sidmbp` + alias `Po\Dict\Sidmbp`, `Gl\Dict\Sidmbp` (3 route)
 - **DLL:** `SIDMBP.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `SiDmBp`
 - **Routes:** 3 route cùng DLL, khác `menuid`:
@@ -143,3 +143,44 @@ Không có `frmSIDMBP.cs` để tra. Lấy từ:
 | Component | `window.Livewire.all()` có `catalog::so.dict.sidmbp`... |
 | Số dòng | Phải **11** |
 | CRUD | Thêm/sửa/xoá 1 bản ghi test rồi verify DB sạch baseline |
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **3 component:** `So\Dict\Sidmbp` (gốc) + `Po\Dict\Sidmbp` + `Gl\Dict\Sidmbp`
+  (alias `extends So\Dict\Sidmbp`)
+- **3 route:** `so.dict.sidmbp` (06.90.35), `po.dict.sidmbp` (10.90.11),
+  `gl.dict.sidmbp` (90.10.23) — auto-registered từ DLL `SIDMBP`
+- **SP:** `asSIGetDMBP` (pMa_cty, pMa_bp, pStruct)
+- **View:** `so/dict/sidmbp.blade.php` (dùng chung cho cả 3)
+
+### Bằng chứng verify browser thật (2026-12-21)
+
+| Route | component | kết quả | dòng đầu |
+|---|---|---:|---|
+| `/simba/so/dict/sidmbp` | `catalog::so.dict.sidmbp` | **7** | `K1 \| k2 kho cua hang` |
+| `/simba/po/dict/sidmbp` | `catalog::po.dict.sidmbp` | **7** | `K1 \| k2 kho cua hang` |
+| `/simba/gl/dict/sidmbp` | `catalog::gl.dict.sidmbp` | **7** | `K1 \| k2 kho cua hang` |
+
+Header: "Bộ phận"
+
+### ⚠️ Số dòng thực tế khác doc
+
+Doc cũ ghi **11 dòng** cty 001; **thực tế `SiDmBp` = 7 dòng cty 001** (4 dòng cty 002).
+SP `asSIGetDMBP` trả đúng **7 dòng** (khớp bảng).
+
+### SP
+
+`asSIGetDMBP` (pMa_cty, pMa_bp, pStruct) → 7 dòng / 8 cột
+`ma_cty, ma_bp, ten_bp, ksd, cdate, cuser, ldate, luser`
+
+- `pMa_bp=''` → lấy tất cả
+- `pStruct='0'`
+
+### Ghi chú
+
+- 3 menu dùng chung DLL `SIDMBP` → route auto-register là
+  `{module}.dict.sidmbp` (không có suffix menuid vì 3 module khác nhau).
+- Bảng `SiDmBp`: cty 001 = 7, cty 002 = 4.
