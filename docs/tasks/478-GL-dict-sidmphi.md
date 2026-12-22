@@ -10,6 +10,7 @@ Port màn hình **Khoản mục phí** (DLL `SIDMPHI`, bảng `SiDmPhi`) — 2 m
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Dict\Sidmphi` + 2 alias
+- **API docs:** [api/478.md](../api/478.md) — READ-ONLY 6 endpoint (2026-12-12)
 - **DLL:** `SIDMPHI.dll`
 - **SP:** `asSIGetDMPHI` (pMa_cty, pMa_phi, pStruct)
 
