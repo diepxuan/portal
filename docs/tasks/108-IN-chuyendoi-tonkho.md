@@ -207,6 +207,16 @@ Route::prefix('catalog/in/transfers')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `system.balance.inventory-transfer` ton tai nhung la `SimbaPage` shell (chua co Livewire component). Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `In\Proc\Intransferincdvt` (route `in.proc.intransferincdvt`), verify 200 (task 476)
 - **Route:** `system.balance.inventory-transfer`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+DONE (2026-12-21) — component `In\Proc\Intransferincdvt` (route `in.proc.intransferincdvt`), verify 200 (task 476)
+
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.

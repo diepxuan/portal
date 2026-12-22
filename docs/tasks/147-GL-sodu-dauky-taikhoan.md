@@ -459,6 +459,16 @@ Route::prefix('catalog/gl/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `gl.task.147` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Gl\Proc\Glcdtk` (route `gl.proc.glcdtk`), verify 112 dòng (task 471)
 - **Route:** `gl.proc.glcdtk` hoặc GL report dynamic registry nếu có metadata.
 - **Note:** Shell/read-only; process/write không execute khi chưa audit payload.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+DONE (2026-12-21) — component `Gl\Proc\Glcdtk` (route `gl.proc.glcdtk`), verify 112 dòng (task 471)
+
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.

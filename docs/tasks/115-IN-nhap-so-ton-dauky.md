@@ -402,6 +402,16 @@ Route::prefix('catalog/in')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `task.shell.115` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `In\Proc\Incdvt` (route `in.proc.incdvt`), verify 200 (task 115, PR #497)
 - **Route:** `in.proc.incdvt`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+DONE (2026-12-21) — component `In\Proc\Incdvt` (route `in.proc.incdvt`), verify 200 (task 115, PR #497)
+
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.

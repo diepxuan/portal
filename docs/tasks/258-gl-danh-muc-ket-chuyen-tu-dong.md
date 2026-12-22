@@ -177,6 +177,16 @@ class DMKC extends Model
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Gl\Dict\Gldmkc` (route `gl.dict.gldmkc`), verify 13 dòng (task 470)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+DONE (2026-12-21) — component `Gl\Dict\Gldmkc` (route `gl.dict.gldmkc`), verify 13 dòng (task 470)
+
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.

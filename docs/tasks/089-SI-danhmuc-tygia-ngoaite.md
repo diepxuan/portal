@@ -240,6 +240,16 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.dict.tygia` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmtgnt` (route `ca.dict.sidmtgnt`), verify 29 dòng (task 479)
 - **Route:** `si.dict.tygia`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+DONE (2026-12-21) — component `Ca\Dict\Sidmtgnt` (route `ca.dict.sidmtgnt`), verify 29 dòng (task 479)
+
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.
