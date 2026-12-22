@@ -174,36 +174,6 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** BLOCKED (2026-12-21) — bang `DMNHX` **khong ton tai** trong DB; DLL `SIDMNHHD` thuc te phuc vu menu "Nhóm hợp đồng" (da lam o task 084)
+- **Status:** SHELL_ONLY — route `si.dict.nx` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `si.dict.nx`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
-
-
----
-
-## Kiem tra 2026-12-21 — BLOCKED (du lieu chi o cty 002)
-
-- Bang `SiDmNhHd`: **4 dong** nhung `ma_cty = 002` (cty 001 = 0 dong)
-- SP `asSIGetDMNHHD(pMa_cty, pMa_nhhd, pStruct)`:
-  - cty 001 → 0 dong
-  - cty 002 → 4 dong (`B001`, `B002`, `M001`, `M002`)
-- Portal dang chay cty 001 → khong verify duoc (du lieu thuoc cty 002)
-- Route da san sang: `so/po/in.dict.sidmnhhd`
-- Cho Sep: nhap du lieu nhom hop dong cho cty 001, hoac xac nhan doi cty.
-
-
----
-
-## Kiem tra 2026-12-21 — BLOCKED (bang khong ton tai)
-
-- Docs ghi bang `DMNHX` (danh muc nhap xuat) — **khong co** trong DB:
-  - thu `DMNHX`, `SiDmNhX`, `SIDMNHX` → tat ca deu KHONG ton tai
-- DLL `SIDMNHHD.dll` (decompiled) chi co form `frmSIDMNHHD` / `frmSIDMNHHDEdit`
-  dung bang `DMNHHD` (= `SiDmNhHd` — **Nhóm hợp đồng**, khong phai "nhap xuat")
-- Cac menu active dung DLL `SIDMNHHD`:
-  - `06.90.31` SO, `10.90.07` PO, `14.90.25` IN — "Nhóm hợp đồng"
-  - Da lam va verify o **task 084** (4 dong cty 002, 3 route HTTP 200)
-- Khong tim thay menu active nao ten "nhap xuat" dung DLL nay
-  (`14.90.32` "Dạng nhập xuất" dung DLL `SIDMHTTT` — khac)
-- Cho Sep: xac nhan task 091 co trung voi task 084 khong (cung DLL), hoac
-  can cuu DLL/bang khac.
