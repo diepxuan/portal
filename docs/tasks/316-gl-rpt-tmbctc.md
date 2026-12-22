@@ -151,5 +151,59 @@ Route::get('/catalog/gl/baocao/tmbctc', [Tmbctc::class, 'render'])
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `gl.task.316` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Gl\Rpt\Glrpttmbctc` (route `gl.rpt.glrpttmbctc`), 32 mẫu, verify cty 002 = 110 dòng
 - **Route:** `gl.rpt.glrpttmbctc`
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `Gl\Rpt\Glrpttmbctc` (`extends AbstractReport`), route
+  `gl.rpt.glrpttmbctc`, menu `02.50.20`
+- **32 mẫu** (sysReportInfo menuid 02.50.20) — mỗi mẫu 1 SP `asGLRptBCTCTM*`
+
+### 🔑 Phát hiện: `pMau='200'` (không phải tên mẫu)
+
+SP `asGLRptBCTCTM*` kiểm tra `GlBctcTm<Mau>` với:
+```
+WHERE ma_cty=@pMa_cty AND mau=@pMau AND ngay1=@pNgay1 AND ngay2=@pNgay2
+```
+- Giá trị `mau` **thật** trong `GlMauBctcTm*` = **`'200'`** (cho cả 32 mẫu)
+- Với `pMau='VII'`/`'X'`/`'15'` → **0 dòng**
+- Với `pMau='200'` + **cty 002** → **32/32 mẫu có dữ liệu**
+
+| Mẫu | SP | cty 002 (`mau=200`) |
+|---|---|---:|
+| I | `asGLRptBCTCTMI` | 51 |
+| IX | `asGLRptBCTCTMIX` | 8 |
+| VI18 | `asGLRptBCTCTMVI18` | 34 |
+| VI25a | `asGLRptBCTCTMVI25A` | 15 (40 cột) |
+| VII | `asGLRptBCTCTMVII` | **110** |
+| VIII | `asGLRptBCTCTMVIII` | 20 |
+| X | `asGLRptBCTCTM` | 1 (4 cột) |
+
+### Bằng chứng verify browser thật (2026-12-21, cty 002)
+
+```
+/hethong/company → selectCompany('002')
+/simba/gl/rpt/glrpttmbctc → HTTP 200
+component catalog::gl.rpt.glrpttmbctc
+mẫu VII + kỳ 2016 → click "Thực hiện" → 110 dòng / 6 cột
+dòng đầu: 100 | 1.Tổng doanh thu bán hàng và cung cấp dịch vụ
+```
+
+### 🐛 Bug đã sửa: `spClass()` phải trả **FQCN**
+
+Ban đầu `MAU_SP` ghi tên SP ngắn (`asGLRptBCTCTMVII`) → `AbstractReport` báo
+`Class "asGLRptBCTCTMVII" not found`. Sửa thành
+`\Diepxuan\Simba\StoredProcedures\AsGLRptBCTCTMVII::class`.
+
+⚠️ Casing class khác nhau: `AsGLRptBCTCTmVI15c`, `AsGLRptBCTCTMVI25a`,
+`AsGLRptBctcTmVI211`... (không phải đồng nhất).
+
+### Ghi chú
+
+- 32 mẫu + 1 AI báo cáo khác — component chọn SP động theo `pMa_mau`.
+- `pMa_mau` (tên mẫu) vs `pMauValue` (`'200'`) — 2 field riêng.
+- View filter có dropdown 32 mẫu + 2 ngày.
