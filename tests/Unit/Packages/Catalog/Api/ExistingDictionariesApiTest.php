@@ -36,8 +36,9 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'phân loại KH' => ['So', 'Dict', 'Ardmplkh', '003', 8, ['ma_plkh', 'ten_plkh', 'loai', 'key']],
             'nhóm KH'      => ['So', 'Dict', 'Ardmnhkh', '002', 8, ['ma_nhkh', 'ten_nhkh', 'ksd']],
             'vật tư'       => ['In', 'Dict', 'Indmvt',   '355', 20, ['ma_vt', 'ten_vt', 'dvt']],
-            'chi phí MH'   => ['Po', 'Dict', 'Podmcp',   '431', 8, ['ma_cp', 'ten_cp', 'tt_pb']],
+            'chi phí MH'   => ['Po', 'Dict', 'Podmcp',   '063', 8, ['ma_cp', 'ten_cp', 'tt_pb']],
             'nhóm vật tư'  => ['In', 'Dict', 'Indmnhvt', '225', 8, ['ma_nhvt', 'ten_nhvt', 'cap', 'nhom_me']],
+            'giá mua'      => ['Po', 'Dict', 'Podmgiamua', '431', 8, ['ma_vt', 'ngay_ad', 'ma_nt', 'key']],
         ];
     }
 

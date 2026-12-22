@@ -88,6 +88,7 @@ $targets = [
     ['slug' => 'po.dict.podmcp',   'path' => 'po/dict/podmcp',   'minRows' => 1, 'write' => true],
     ['slug' => 'in.dict.indmkho',  'path' => 'in/dict/indmkho',  'minRows' => 1, 'write' => false],
     ['slug' => 'in.dict.indmnhvt', 'path' => 'in/dict/indmnhvt', 'minRows' => 1, 'write' => false],
+    ['slug' => 'po.dict.podmgiamua','path' => 'po/dict/podmgiamua','minRows' => 1, 'write' => false],
 ];
 
 if (null !== $only) {
@@ -175,7 +176,10 @@ foreach ($targets as $t) {
             }
         }
 
-        if ('so.dict.ardmplkh' === $t['slug'] && isset($first['key'])) {
+        // Cac danh muc co khoa composite dung field `key` do API tra:
+        //   ardmplkh  -> {ma_plkh}-{loai}
+        //   podmgiuama-> {ma_vt}::{ngay_ad}::{ma_nt}
+        if (isset($first['key'])) {
             $key = (string) $first['key'];
         }
 
@@ -201,7 +205,11 @@ foreach ($targets as $t) {
     // ---- 404 cho mã không tồn tại ----
     // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
     // 422 (invalid key), nên phải dùng key HỢP LỆ nhưng không tồn tại.
-    $bogus = 'so.dict.ardmplkh' === $t['slug'] ? 'ZZZNO-1' : '__KHONG_TON_TAI__';
+    $bogus = match ($t['slug']) {
+        'so.dict.ardmplkh'   => 'ZZZNO-1',
+        'po.dict.podmgiamua' => 'ZZZNO::2026-01-01::VND',
+        default              => '__KHONG_TON_TAI__',
+    };
     [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token);
     $ok3 = 404 === $code3;
 
