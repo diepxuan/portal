@@ -289,5 +289,6 @@ Route::prefix('catalog/co/danhmuc')
 ## Portal implementation status
 
 - **Status:** SHELL_ONLY — route `task.shell.166` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **API docs:** [api/166.md](../api/166.md) — CRUD 5 endpoint (2026-12-12)
 - **Route:** `task.shell.166`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
