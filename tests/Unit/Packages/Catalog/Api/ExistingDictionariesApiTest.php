@@ -96,6 +96,9 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'sản phẩm/công trình' => ['Co', 'Dict', 'Codmspct', '469', ['ma_spct', 'ten_spct', 'san_pham', 'ksd']],
             'bộ phận (So)' => ['So', 'Dict', 'Sidmbp', '430', ['ma_bp', 'ten_bp', 'ksd']],
             'khoản mục phí' => ['Gl', 'Dict', 'Sidmphi', '478', ['ma_phi', 'ten_phi', 'ksd']],
+            'ngoại tệ'      => ['Ca', 'Dict', 'Sidmnt', '479', ['ma_nt', 'ten_nt', 'ksd']],
+            'tỷ giá'        => ['Ca', 'Dict', 'Sidmtgnt', '479', ['ma_nt', 'ngay_tg', 'ty_gia', 'key']],
+            'ngân hàng'     => ['Ca', 'Dict', 'Sidmngh', '479', ['ma_ngh', 'ten_ngh', 'ghi_chu', 'ksd']],
         ];
     }
 
