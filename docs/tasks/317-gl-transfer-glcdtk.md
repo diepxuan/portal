@@ -154,5 +154,42 @@ Route::get('/catalog/gl/chuyendoi/transfer-glcdtk', [TransferGLCDTK::class, 'ren
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `gl.task.317` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Gl\Proc\Gltransferglcdtk` (route `gl.proc.gltransferglcdtk`, menu 02.10.20), xem task 475
 - **Route:** `gl.proc.gltransferglcdtk`
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE (task 475)
+
+Menu `02.10.20` (**Chuyển số dư tài khoản sang năm sau**, DLL `GLTransferGLCDTK`)
+đã được port trong **task 475** (PR #544):
+
+- **Component:** `Gl\Proc\Gltransferglcdtk` — alias `extends System\Balance\Transfer`
+  (component đã có sẵn: "Chuyển Số Dư Sang Năm Sau")
+- **Route:** `gl.proc.gltransferglcdtk` → `/simba/gl/proc/gltransferglcdtk`
+- **View:** `system/balance/transfer.blade.php` (component gốc)
+- **SP:** `asGLChuyenSdTk` (pMa_cty, pNgay_cnt, pRet) — **SP GHI** (INSERT=6, UPDATE=5)
+
+### Bằng chứng verify browser thật (2026-12-21)
+
+```
+/simba/gl/proc/gltransferglcdtk → HTTP 200
+component catalog::gl.proc.gltransferglcdtk
+header "Hệ Thống" | text "Nhập/Chuyển Số Dư [ DUCTN ] [ 2026 ]"
+select năm 2016..2027 + công ty [ 001 ]
+```
+
+### ⚠️ SP GHI — không bấm nút
+
+`asGLChuyenSdTk` INSERT=6 / UPDATE=5 → **không gọi** trên browser thật (chuyển
+số dư thật giữa các năm). Chỉ verify render + form (component có confirm + preview).
+
+### Ghi chú
+
+- Task doc cũ (2026-05) ghi menu 90.40.14 map `system.balance.index` — đó là
+  **Nhập/Chuyển số dư** (khác menu 02.10.20 Chuyển số dư TK sang năm sau).
+- `system.balance.transfer` + `System\Balance\Transfer` đã tồn tại từ trước
+  (menu 90.40.14) — task 475 chỉ thêm route theo convention cho menu 02.10.20.
+- 2 menu cùng DLL: `02.10.20` (`gl.proc.gltransferglcdtk`) và `90.40.14`
+  (`system.balance.index`).
