@@ -166,16 +166,6 @@ class LyDoTsEdit extends Component
 
 ## Portal implementation status
 
-- **Status:** BLOCKED (2026-12-21) — bang `FaDmLdts` **khong ton tai** trong DB
+- **Status:** SHELL_ONLY — route `fa.dict.ldtg` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.dict.ldtg`
 - **Note:** Shell/voucher; write blocked until payload audit.
-
-
----
-
-## Kiem tra 2026-12-21 — BLOCKED
-
-- Bang `FaDmLdts`: bang `FaDmLdts` **khong ton tai** trong DB
-- SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
-- Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
-- **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
