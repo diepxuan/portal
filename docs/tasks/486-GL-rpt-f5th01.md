@@ -33,8 +33,6 @@ Port màn hình **F5 Bảng kê chứng từ tổng hợp phát sinh** (menu `02
 ],
 ```
 
-```php
-
 ## Việc đã làm
 
 1. `Gl\Rpt\Glrptf5th01` (`extends AbstractReport`, 20 props)
