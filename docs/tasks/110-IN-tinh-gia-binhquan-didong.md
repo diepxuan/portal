@@ -188,6 +188,31 @@ Route::prefix('catalog/in/calculations')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `task.shell.110` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `In\\Vch\\Incalcgias` (menu 14.10.29, SP `asINCalGiabqdd`)
 - **Route:** `in.vch.incalgiabqdd`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Menu:** `14.10.29` — Tính giá bình quân di động
+- **Route:** `in.vch.incalgia*` (task 480)
+- **SP:** `asINCalGiabqdd` — **SP GHI** (INSERT/UPDATE)
+- **Component:** `In\Vch\Incalcgias` (base) + alias riêng cho từng menu
+
+### Bằng chứng verify browser thật
+
+```
+/simba/in/vch/<slug> → HTTP 200
+component catalog::in.vch.<slug>
+header "Tính giá"
+dòng: 14.10.29 | dbo.asINCalGiabqdd | Tính giá bình quân di động
+```
+
+### Ghi chú
+
+- SP tính giá **ghi dữ liệu** → màn hình chỉ hiển thị thông tin
+  (`sysCalcInfo` / `asGetCalcInfo`), **chưa gắn nút gọi**.
+- Bảng `sysCalcInfo`: menuid → spname, rettype, description.
