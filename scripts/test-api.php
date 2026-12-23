@@ -96,6 +96,8 @@ $targets = [
     ['slug' => 'ca.dict.sidmnt',   'path' => 'ca/dict/sidmnt',   'minRows' => 1, 'write' => false],
     ['slug' => 'ca.dict.sidmtgnt', 'path' => 'ca/dict/sidmtgnt', 'minRows' => 1, 'write' => false],
     ['slug' => 'ca.dict.sidmngh',  'path' => 'ca/dict/sidmngh',  'minRows' => 1, 'write' => false],
+    // Tich hop ngoai (Magento) - chua cau hinh env -> data rong la binh thuong.
+    ['slug' => 'si.vch.website',   'path' => 'si/vch/website',   'minRows' => 0, 'write' => false],
 ];
 
 if (null !== $only) {
