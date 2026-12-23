@@ -9,6 +9,7 @@ Chuyển route **Quản lý website** từ `/hethong/website` sang `/simba/si/vc
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Website` (route `si.vch.website`), route cũ `/hethong/website` giữ nguyên
+- **API docs:** [api/365.md](../api/365.md) — READ-ONLY 2 endpoint (2026-12-12)
 - **Route hiện tại:** `/hethong/website` (route name: `system.website.*`)
 - **Route đích:** `/simba/si/vch/website` (route name: `si.vch.website`)
 - **Controller hiện tại:** `Diepxuan\Catalog\Http\Controllers\SystemWebsiteController`
