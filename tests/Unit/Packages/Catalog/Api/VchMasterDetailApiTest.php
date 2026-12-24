@@ -49,6 +49,7 @@ final class VchMasterDetailApiTest extends ApiTestCase
             'phiếu xuất trả lại PO5'      => ['Po', 'Vch', 'Povchpo5', '464', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tien']],
             'phiếu chi phí mua hàng PO4'  => ['Po', 'Vch', 'Povchpo4', '463', 'stt_rec', ['stt_rec', 'stt_rec0', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tt']],
             'hoá đơn MH nhập khẩu PO7'    => ['Po', 'Vch', 'Povchpo7', '484', 'stt_rec', []],
+            'đơn đặt hàng mua PO1'        => ['Po', 'Vch', 'Povchpo1', '065', 'stt_rec', []],
         ];
     }
 
