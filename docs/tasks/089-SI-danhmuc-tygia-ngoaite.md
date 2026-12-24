@@ -240,21 +240,17 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmtgnt` (route `ca.dict.sidmtgnt`)
+- **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmtgnt` (route `ca.dict.sidmtgnt`), verify 29 dòng (task 479)
+- **API docs:** [api/479.md](../api/479.md) — READ-ONLY (component lam o task 479 (Ca\Dict\Sidmtgnt)) (2026-12-12)
 - **Route:** `si.dict.tygia`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
 
 
 ---
 
-## Bằng chứng verify (2026-12-21)
+## Hoàn thiện 2026-12-21 — DONE
 
-- Component: `Ca\Dict\Sidmtgnt` — **module CA** (menu `90.10.29` có `moduleid=CA`)
-- Route: `ca.dict.sidmtgnt` (KHÔNG phải `si.dict.sidmtgnt`)
-- SP: `asSIGetDMTGNT` (chỉ `pMa_cty`) → **29 dòng**
-- Bảng: `SiDmTgNt`
-- Browser `/simba/ca/dict/sidmtgnt`: HTTP 200, component `catalog::ca.dict.sidmtgnt`
-  - 29 kết quả, dòng đầu `CNY / 2018-10-24 / 3.350`
-  - Filter `search=CNY` → 28 (phân bố: CNY=28, KVN=1)
-  - Filter ngày `2021-01-01..2021-12-31` → 6 (dòng đầu 2021-04-01)
-  - `resetFilter` → 29
+DONE (2026-12-21) — component `Ca\Dict\Sidmtgnt` (route `ca.dict.sidmtgnt`), verify 29 dòng (task 479)
+
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.

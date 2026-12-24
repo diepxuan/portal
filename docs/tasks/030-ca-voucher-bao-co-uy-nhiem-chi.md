@@ -1,6 +1,7 @@
 # Task 030: CA4 - Phieu bao no ngan hang
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell; chua port Livewire component
+- **Status:** DONE (2026-12-21) — component `Ca\Vch\Cavchca4` (route `ca.vch.cavchca4`)
+- **API docs:** [api/030.md](../api/030.md) — (2026-12-12)
 
 ## Thong tin co ban
 
@@ -748,3 +749,17 @@ class Phieubaono extends Component
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
+
+
+---
+
+## Xác nhận lại 2026-12-21 — DONE
+
+- **Component:** `Ca\Vch\Cavchca4`
+- **Route:** `ca.vch.cavchca4`
+- **Menu:** `04.10.11` — Báo nợ
+- **Bằng chứng browser thật:** HTTP 200, component render thật, **7 dòng (header "Ngân hàng")**
+
+> Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
+> trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
+> cập nhật DONE.

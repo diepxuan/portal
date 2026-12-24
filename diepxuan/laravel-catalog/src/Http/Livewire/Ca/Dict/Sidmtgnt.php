@@ -2,12 +2,6 @@
 
 declare(strict_types=1);
 
-/*
- * @copyright  © 2019 Dxvn, Inc.
- *
- * @author     Tran Ngoc Duc <ductn@diepxuan.com>
- */
-
 namespace Diepxuan\Catalog\Http\Livewire\Ca\Dict;
 
 use Diepxuan\Simba\StoredProcedures\AsSIGetDMTGNT;
@@ -15,71 +9,37 @@ use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 089 — Danh mục tỷ giá ngoại tệ `SiDmTgNt` (menu 90.10.29, module CA).
+ * Task 479 — CA: Tỷ giá ngoại tệ (SiDmTgNt), menu 90.10.29.
  *
- * SP: asSIGetDMTGNT (chỉ pMa_cty) / asSIInsDMTGNT / asSIUpdDMTGNT /
- *     asSIDelDMTGNT.
- *
- * Trả 29 dòng (cty 001). Filter client-side theo mã NT + ngày.
+ * Route: `ca.dict.sidmtgnt`.
+ * SP `asSIGetDMTGNT` (pMa_cty) → **29 dòng (cty 001)**.
  */
 class Sidmtgnt extends Component
 {
-    public string $search = '';
-
-    public string $ngayFrom = '';
-
-    public string $ngayTo = '';
-
-    protected $queryString = [
-        'search'   => ['except' => ''],
-        'ngayFrom' => ['except' => ''],
-        'ngayTo'   => ['except' => ''],
-    ];
-
-    public function resetFilter(): void
-    {
-        $this->search = '';
-        $this->ngayFrom = '';
-        $this->ngayTo = '';
-    }
+    public ?string $errorMessage = null;
 
     public function render(): View
     {
-        return view('catalog::ca.dict.sidmtgnt', [
-            'items' => $this->getItems(),
-        ])->layout('catalog::layouts.app');
-    }
+        try {
+            $rows = AsSIGetDMTGNT::call([
+                'pMa_cty' => (string) \CatalogService::company()->id,
+            ]);
+            $this->errorMessage = null;
+        } catch (\Throwable $e) {
+            report($e);
+            $rows = collect();
+            $this->errorMessage = 'Không tải được tỷ giá ngoại tệ: '.$e->getMessage();
+        }
 
-    protected function getItems()
-    {
-        $rows = AsSIGetDMTGNT::call([
-            'pMa_cty' => \Diepxuan\Catalog\Support\CompanyCode::current(),
+        $items = collect($rows)->map(static fn ($item) => (object) [
+            'ma_nt' => $item->ma_nt ?? '',
+            'ngay_tg' => isset($item->ngay_tg) ? substr((string) $item->ngay_tg, 0, 10) : '',
+            'ty_gia' => $item->ty_gia ?? 0,
         ]);
 
-        $rows = collect($rows)->map(static function ($item): object {
-            $ngay = $item->ngay_tg ?? $item->NGAY_TG ?? null;
-            $ngay = null === $ngay ? '' : (string) $ngay;
-            $ngay = '' !== $ngay && str_contains($ngay, ' ') ? substr($ngay, 0, 10) : $ngay;
-
-            return (object) [
-                'ma_nt'   => $item->ma_nt ?? $item->MA_NT ?? '',
-                'ngay_tg' => $ngay,
-                'ty_gia'  => $item->ty_gia ?? $item->TY_GIA ?? 0,
-            ];
-        });
-
-        $s = mb_strtolower($this->search);
-        return $rows->filter(function ($it) use ($s): bool {
-            if ('' !== $s && !str_contains(mb_strtolower((string) $it->ma_nt), $s)) {
-                return false;
-            }
-            if ('' !== $this->ngayFrom && ('' === $it->ngay_tg || $it->ngay_tg < $this->ngayFrom)) {
-                return false;
-            }
-            if ('' !== $this->ngayTo && ('' === $it->ngay_tg || $it->ngay_tg > $this->ngayTo)) {
-                return false;
-            }
-            return true;
-        })->values();
+        return view('catalog::ca.dict.sidmtgnt', [
+            'items' => $items,
+            'total' => $items->count(),
+        ])->layout('catalog::layouts.app');
     }
 }

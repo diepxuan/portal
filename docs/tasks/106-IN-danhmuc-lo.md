@@ -281,6 +281,19 @@ Route::prefix('catalog/in/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `in.dict.lo` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `In\Dict\Indmlo` (route `in.dict.indmlo`)
+- **API docs:** [api/106.md](../api/106.md) — READ-ONLY 4 dòng (2026-12-12)
 - **Route:** `in.dict.lo`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `In\Dict\Indmlo`, route `in.dict.indmlo`, menu `14.90.20`
+- SP: `asINGetDMLO` (pMa_cty, pMa_lo, pStruct) → **4 dòng** (bảng `InDmLo`)
+- SP khác: `asINInsDMLO` / `asINUpdDMLO` / `asINDelDMLO`
+- Browser `/simba/in/dict/indmlo`: HTTP 200, component `catalog::in.dict.indmlo`
+  - 4 kết quả, dòng đầu `CCAY / chiếu cây / 1900-01-01 / ''`
+  - header: "Lô hàng"
