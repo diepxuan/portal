@@ -37,7 +37,8 @@ class AsPOUpdDmGiaMua
             'pMa_nt' => $paramObj->pMa_nt ?? null,
             'pGia_nt0' => $paramObj->pGia_nt0 ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            // pRet là OUTPUT bắt buộc — không phải giá trị thường.
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 
