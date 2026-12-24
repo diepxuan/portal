@@ -50,6 +50,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'tính toán CO'        => ['Co', 'Vch', 'Cocalcgia', '481'],
             // Task 480: IN tinh gia (3 menu, sysCalcInfo)
             'tính giá IN'         => ['In', 'Vch', 'Incalcgias', '480'],
+            // Task 099: thong ke cap nhat chung tu (bang LogCt)
+            'thống kê cập nhật CT' => ['Si', 'Vch', 'Sirptlogct', '099'],
         ];
     }
 
