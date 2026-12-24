@@ -1,6 +1,7 @@
 # Task 063: PODMCP
 
 - **Status:** ✅ DONE — verify browser 2026-11-18 (đã fix lỗi 500 Collection)
+- **API docs:** [api/063.md](../api/063.md) — CRUD 5 endpoint (2026-12-12)
 
 ## Nhom: PO (Purchase Order - Don hang mua)
 

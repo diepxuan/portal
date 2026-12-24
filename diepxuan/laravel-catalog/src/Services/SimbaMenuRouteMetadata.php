@@ -42,9 +42,18 @@ final class SimbaMenuRouteMetadata
             'source_type' => self::TYPE_UTILITY,
         ],
         '90.40.17' => [
-            'route_name'  => 'system.company',
-            'url'         => '/hethong/company',
+            // Task 363: map sang route moi `si.vch.company` (/simba/si/vch/company).
+            // Route cu /hethong/company (system.company) VAN GIU NGUYEN (navigation-menu dung).
+            'route_name'  => 'si.vch.company',
+            'url'         => '/simba/si/vch/company',
             'source_type' => self::TYPE_UTILITY,
+        ],
+        // Task 486: menu F5 co `type=''` (khong co DLL/code_name) -> khong tu
+        // sinh route. Map thu cong sang bao cao F5 da port (Gl\Rpt\Glrptf5th01).
+        '02.80.02' => [
+            'route_name'  => 'gl.rpt.glrptf5th01',
+            'url'         => '/simba/gl/rpt/glrptf5th01',
+            'source_type' => self::TYPE_REPORT,
         ],
         // Task 487: menu F5 co `type=''` (khong co DLL/code_name) -> khong tu sinh
         // route. Map thu cong sang bao cao F5 da port (Gl\Rpt\Glrptf5nkc07).
