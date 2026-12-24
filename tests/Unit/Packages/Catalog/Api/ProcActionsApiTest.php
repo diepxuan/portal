@@ -42,7 +42,8 @@ final class ProcActionsApiTest extends ApiTestCase
     {
         // [module, kind, PascalSlug, taskId, tên SP ghi]
         return [
-            'chuyển số dư TK' => ['Gl', 'Proc', 'Gltransferglcdtk', '475', 'asGLChuyenSdTk'],
+            'chuyển số dư TK'  => ['Gl', 'Proc', 'Gltransferglcdtk', '475', 'asGLChuyenSdTk'],
+            'chuyển tồn kho'   => ['In', 'Proc', 'Intransferincdvt', '476', 'asINChuyenTonKho'],
         ];
     }
 
