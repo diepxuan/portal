@@ -31,6 +31,15 @@ class AsARRptBCCN03
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asARRptBCCN03', [
+            'ma_cty' => $paramObj->ma_cty ?? null,
+            'Ngay1' => $paramObj->Ngay1 ?? null,
+            'Ngay2' => $paramObj->Ngay2 ?? null,
+            'Tk' => $paramObj->Tk ?? null,
+            'ma_kh' => $paramObj->ma_kh ?? null,
+            'ma_plkh1' => $paramObj->ma_plkh1 ?? null,
+            'ma_plkh2' => $paramObj->ma_plkh2 ?? null,
+            'ma_plkh3' => $paramObj->ma_plkh3 ?? null,
+            'ma_nt' => $paramObj->ma_nt ?? null,
         ], $connection);
     }
 
