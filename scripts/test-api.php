@@ -109,6 +109,8 @@ $targets = [
     ['slug' => 'co.dict.codmpb',   'path' => 'co/dict/codmpb',   'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
     // Vch master-detail: 29 phieu @001, key `stt_rec`, co sub-resource details.
     ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 29, 'write' => false, 'details' => true],
+    // Rpt bao cao: 26 dong ca 2 cty, co columns dong.
+    ['slug' => 'gl.rpt.gldmctgs',  'path' => 'gl/rpt/gldmctgs',  'minRows' => 26, 'write' => false, 'report' => true],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
     ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
     ['slug' => 'in.proc.intransferincdvt', 'path' => 'in/proc/intransferincdvt', 'minRows' => 0, 'write' => false, 'preview_only' => true],
@@ -196,6 +198,12 @@ foreach ($targets as $t) {
 
     $ok = 200 === $code && $rows >= $t['minRows'];
 
+    // Bao cao: response phai co `columns` (ten cot dong tu SP).
+    if (!empty($t['report'])) {
+        $hasCols = \is_array($json['columns'] ?? null) && \count($json['columns']) > 0;
+        $ok = $ok && $hasCols;
+    }
+
     $results[] = [
         'slug'   => $t['slug'],
         'check'  => 'GET list',
@@ -218,11 +226,13 @@ foreach ($targets as $t) {
 
         // Có nhóm danh mục mà controller NHẬN `id` (chứ không nhận mã) làm khoá:
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
-        $candidates = 'gl.vch.glvchgl1' === $t['slug']
+        $candidates = 'gl.rpt.gldmctgs' === $t['slug']
+            ? ['tag']
+            : ('gl.vch.glvchgl1' === $t['slug']
             ? ['stt_rec']
             : (\in_array($t['slug'], ['gl.dict.gldmkc', 'co.vch.copb', 'co.dict.codmpb'], true)
                 ? ['id']
-                : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg']);
+                : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg']));
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {

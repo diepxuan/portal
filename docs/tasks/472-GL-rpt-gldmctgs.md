@@ -9,6 +9,7 @@ Port màn hình **Khai báo cách đánh chứng từ ghi sổ** (menu `02.20.02
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Rpt\Gldmctgs` (route `gl.rpt.gldmctgs`)
+- **API docs:** [api/472.md](../api/472.md) — READ-ONLY 2 endpoint, cột động (2026-12-12)
 - **DLL:** `GLDMCTGS.dll`
 - **SP:** `asGLGetDMCTGS` (pMa_cty, pMa_ct)
 
