@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace Diepxuan\Catalog\Http\Livewire\Gl\Dict;
 
 /**
- * Task 093 — alias cho menu 17.90.04 (route gl.dict.sidmphi179004).
+ * Task 478 — GL: Khoản mục phí (SiDmPhi) — alias cho route `gl.dict.sidmphi179004`.
+ *
+ * Cùng logic + view với `Gl\Dict\Sidmphi`.
  */
 class Sidmphi179004 extends Sidmphi
 {
-    protected function menuId(): string
-    {
-        return '17.90.04';
-    }
 }

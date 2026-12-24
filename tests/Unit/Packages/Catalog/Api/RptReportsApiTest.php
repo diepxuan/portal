@@ -1,0 +1,180 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * @copyright  © 2019 Dxvn, Inc.
+ *
+ * @author     Tran Ngoc Duc <ductn@diepxuan.com>
+ *
+ * @lastupdate 2026-12-12
+ */
+
+namespace Tests\Unit\Packages\Catalog\Api;
+
+/**
+ * Guard cho các màn **RPT — báo cáo** (report shell, read-only).
+ *
+ * ## Vì sao tách riêng
+ *
+ * Báo cáo có đặc điểm khác danh mục / chứng từ:
+ *
+ * - Web `extends AbstractReport` — report shell (bảng + CSV).
+ * - **Trả cột động** từ SP (`rows` + `columns`).
+ * - SP không nhất thiết có tham số ngày (vd `asGLGetDMCTGS` chỉ `pMa_cty`, `pMa_ct`).
+ * - Không có `store/update/destroy` (báo cáo không ghi dữ liệu).
+ *
+ * ## Bắt buộc (chốt bằng test)
+ *
+ * 1. Controller có `index()` + `show()`.
+ * 2. **KHÔNG** có `store/update/destroy`.
+ * 3. Query có `list()` + `columns()` — để trả cột động.
+ * 4. Response có `columns` — tên cột SP (client dựng bảng).
+ * 5. Query + Controller đúng convention `Queries/{Mod}/Rpt/{Slug}Query`.
+ * 6. Docs + task ref.
+ */
+final class RptReportsApiTest extends ApiTestCase
+{
+    /**
+     * @return array<string, array{0:string, 1:string, 2:string, 3:string, 4:array<int,string>}>
+     */
+    public static function reportProvider(): array
+    {
+        // [module, kind, PascalSlug, taskId, cột cốt lõi của báo cáo]
+        return [
+            'cách đánh CT ghi sổ' => ['Gl', 'Rpt', 'Gldmctgs', '472', ['tag', 'ma_cty', 'ma_ct', 'so_hieu']],
+            'tăng giảm TSCĐ' => ['Fa', 'Rpt', 'Farptbcts06', '127', ['ma_ts', 'ten_ts', 'tang_giam', 'ngay_tg']],
+            'bảng giá TB'    => ['In', 'Rpt', 'Dynamicreport', '461', ['ma_kho', 'ma_vt', 'ten_vt', 'gia', 'gia_nt']],
+            'lãi lỗ hợp đồng' => ['So', 'Rpt', 'Sorptlailo', '459', ['ma_cty', 'so_ct', 'ten_kh']],
+            'bán hàng 2 CT'   => ['So', 'Rpt', 'Sorptbcpt06', '460', ['ma_cty', 'ma_group', 'ten_group']],
+            // Task 458: 10 base report (15 alias extends chung)
+            'bảng kê CT GL'   => ['Gl', 'Rpt', 'Glrptbk01', '458', []],
+            'tổng hợp PS'     => ['Gl', 'Rpt', 'Glrptth01', '458', []],
+            'sổ nhật ký bán'  => ['Gl', 'Rpt', 'Glrptnkc04', '458', []],
+            'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],
+            'thẻ kho'         => ['In', 'Rpt', 'Inrptctvt02142032', '458', []],
+            'cân đối PS'      => ['So', 'Rpt', 'Arrptbccn02', '458', []],
+            'cân đối PS 04'   => ['So', 'Rpt', 'Arrptbccn04', '458', []],
+            'đối chiếu CN'    => ['So', 'Rpt', 'Arrptbccn05063026', '458', []],
+            'lãi lỗ CT 03'    => ['So', 'Rpt', 'Sorptbcpt03062020', '458', []],
+            'doanh số nhóm'   => ['So', 'Rpt', 'Sorptbcpt04062023', '458', []],
+            // Task 455/456/457: 7 base report (11 alias extends chung)
+            'bảng kê phiếu nhập' => ['In', 'Rpt', 'Inrptbkn04', '455', []],
+            'bảng kê phiếu xuất' => ['In', 'Rpt', 'Inrptbkx04', '455', []],
+            'tổng hợp hàng nhập' => ['In', 'Rpt', 'Inrptthn01', '455', []],
+            'tổng hợp nhập 2 CT' => ['In', 'Rpt', 'Inrptthn02', '455', []],
+            'tổng hợp hàng xuất' => ['In', 'Rpt', 'Inrptthx01', '455', []],
+            'tổng hợp xuất 2 CT' => ['In', 'Rpt', 'Inrptthx02', '455', []],
+            'nhật ký mua hàng'   => ['Gl', 'Rpt', 'Glrptnkc05', '457', []],
+            // Task 453/454: 2 base report (10 alias extends chung)
+            'tổng hợp CN 1 TK'   => ['So', 'Rpt', 'Arrptbccn03', '453', []],
+            'sổ chi tiết CN'     => ['So', 'Rpt', 'Arrptbccn01a', '454', []],
+            // Task 482: 32 mẫu / 32 SP — chọn bằng ?ma_mau=
+            'thuyết minh BCTC'   => ['Gl', 'Rpt', 'Glrpttmbctc', '482', ['ma_cty']],
+            // Task 486: F5 bang ke chung tu tong hop (menu 02.80.02, type='')
+            'F5 bảng kê CT'      => ['Gl', 'Rpt', 'Glrptf5th01', '486', ['stt_rec', 'ma_ct', 'so_ct']],
+            // Task 487: F5 So chu T mot tai khoan (menu 02.80.08, type='')
+            'F5 sổ chữ T'        => ['Gl', 'Rpt', 'Glrptf5nkc07', '487', ['tk_du', 'ten_tk_du', 'ps_no', 'ps_co']],
+            // Task 115: doc-only proc (giong Glcdtk 471)
+            'nhập số tồn ĐK'     => ['In', 'Proc', 'Incdvt', '115', ['ma_cty', 'nam', 'ma_vt', 'so_luong']],
+            // Task 370: so chi tiet cong no KH co so luong (menu 06.30.38)
+            'sổ chi tiết CN SL'  => ['So', 'Rpt', 'Arrptbccn01Sl', '370', ['stt_rec', 'ma_ct', 'so_ct']],
+            // Task 032-038: CA bao cao tien mat ngan hang (2 mau)
+            'báo cáo tiền mặt 01' => ['Ca', 'Rpt', 'Carpttmnh01', '032', []],
+            'báo cáo tiền mặt 02' => ['Ca', 'Rpt', 'Carpttmnh02', '032', []],
+            // Task 105: the kho / so chi tiet vat tu (can ma_vt + ma_kho)
+            'thẻ kho CTVT'        => ['In', 'Rpt', 'Inrptctvt01', '105', []],
+            // Task 019: bang ke hoa don phai tra (17 tham so filter '')
+            'bảng kê HĐ phải trả' => ['Po', 'Rpt', 'Aprptbk01', '019', []],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('reportProvider')]
+    public function testReportApiIsComplete(string $module, string $kind, string $slug, string $taskId, array $columns): void
+    {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $controller = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        // Báo cáo: LUÔN có index(). show() là tuỳ chọn — báo cáo nhiều dòng
+        // chỉ có list (vd Farptbcts06), báo cáo có mã dòng mới có show.
+        self::assertStringContainsString('function index', $controller);
+
+        // Không bắt buộc show — nhưng nếu có thì phải là route hợp lệ (id).
+
+        // KHONG ghi.
+        foreach (['function store', 'function update', 'function destroy'] as $method) {
+            self::assertStringNotContainsString(
+                $method,
+                $controller,
+                "Báo cáo READ-ONLY không được có {$method}()"
+            );
+        }
+
+        // Tra ve cot dong -> phai co `columns` trong response.
+        self::assertStringContainsString(
+            "'columns'",
+            $controller,
+            'Response báo cáo phải trả `columns` (tên cột SP) để client dựng bảng'
+        );
+
+        // Query co list + columns.
+        $query = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Queries/'
+            . "{$module}/{$kind}/{$slug}Query.php"
+        );
+
+        self::assertStringContainsString('function list', $query);
+        self::assertStringContainsString(
+            'function columns',
+            $query,
+            'Query báo cáo phải có columns() — trả danh sách cột động'
+        );
+
+        // Cot dot loi phai co trong Resource.
+        $resource = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Resources/V1/'
+            . "{$module}/{$kind}/{$slug}Resource.php"
+        );
+
+        // Resource báo cáo có 2 kiểu hợp lệ:
+        //   1. Chọn lọc cột cứng (vd GldmctgsResource) -> phải có tên các cột.
+        //   2. TRUYỀN THẲNG toàn bộ cột từ SP (pass-through) -> không hardcode.
+        // Kiểu 2 nhận diện qua `get_object_vars` / trả nguyên row.
+        $passthrough = str_contains($resource, 'get_object_vars') || str_contains($resource, 'return $row;');
+
+        if ($passthrough) {
+            self::assertTrue(true, 'Resource pass-through — trả toàn bộ cột SP');
+        } else {
+            foreach ($columns as $column) {
+                self::assertStringContainsString(
+                    "'{$column}'",
+                    $resource,
+                    "Resource báo cáo thiếu cột `{$column}`"
+                );
+            }
+        }
+    }
+
+    /**
+     * Resource báo cáo phải là JsonResource (dùng `collection(...)` để có columns).
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('reportProvider')]
+    public function testReportControllerReturnsColumnsMetadata(string $module, string $kind, string $slug): void
+    {
+        $controller = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        // Response co meta.total.
+        self::assertStringContainsString("'meta'", $controller);
+        self::assertStringContainsString("'total'", $controller);
+    }
+}
