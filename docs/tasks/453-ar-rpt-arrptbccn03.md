@@ -9,6 +9,7 @@ từ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Rpt\Arrptbccn03` + alias theo module
+- **API docs:** [api/453.md](../api/453.md) — READ-ONLY báo cáo (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng **chưa có component**
 - **DLL:** `ARRptBCCN03.dll`
 - **SP:** `asARRptBCCN03` (9 tham số)

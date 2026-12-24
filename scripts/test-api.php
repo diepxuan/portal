@@ -139,6 +139,13 @@ $targets = [
     ['slug' => 'gl.rpt.glrptnkc05', 'path' => 'gl/rpt/glrptnkc05', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     ['slug' => 'co.rpt.inrptbkn04', 'path' => 'co/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.glrptnkc05', 'path' => 'po/rpt/glrptnkc05', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
+    // Task 453/454: 2 base + vai alias (05063023/103020)
+    // LUU Y: asARRptBCCN03 can Tk/ma_kh/ma_plkh* la '' (khong phai null) va ma_nt=VND.
+    ['slug' => 'so.rpt.arrptbccn03', 'path' => 'so/rpt/arrptbccn03', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-12-01&ngay2=2026-12-24&ma_nt=VND'],
+    ['slug' => 'so.rpt.arrptbccn01a', 'path' => 'so/rpt/arrptbccn01a', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-12-01&ngay2=2026-12-24&ma_nt=VND'],
+    ['slug' => 'so.rpt.arrptbccn03063023', 'path' => 'so/rpt/arrptbccn03063023', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-12-01&ngay2=2026-12-24&ma_nt=VND'],
+    ['slug' => 'po.rpt.arrptbccn03103020', 'path' => 'po/rpt/arrptbccn03103020', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-12-01&ngay2=2026-12-24&ma_nt=VND'],
+    ['slug' => 'so.rpt.arrptbccn01a063017', 'path' => 'so/rpt/arrptbccn01a063017', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-12-01&ngay2=2026-12-24&ma_nt=VND'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.

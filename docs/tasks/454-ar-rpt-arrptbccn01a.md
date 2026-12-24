@@ -9,6 +9,7 @@ Port báo cáo **Sổ chi tiết công nợ nhiều khách hàng / nhiều nhà 
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Rpt\Arrptbccn01a` + alias theo module
+- **API docs:** [api/454.md](../api/454.md) — READ-ONLY báo cáo (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng **chưa có component**
 - **DLL:** `ARRptBCCN01a.dll`
 - **SP:** `asARRptBCCN01a` (6 tham số)
