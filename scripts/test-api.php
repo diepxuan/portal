@@ -195,6 +195,8 @@ $targets = [
     ['slug' => 'si.vch.sirptlogct', 'path' => 'si/vch/sirptlogct', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     // Task 079: hoa don GTGT dau vao (bang Tain, 79 dong, 46 cot).
     ['slug' => 'po.vch.potain', 'path' => 'po/vch/potain', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 061: hoa don dau ra (asGetTAOUT, 84952 dong, 39 cot, phan trang).
+    ['slug' => 'so.vch.sotaout', 'path' => 'so/vch/sotaout', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
