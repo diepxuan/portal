@@ -167,6 +167,7 @@ class LyDoTsEdit extends Component
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Fa\Dict\Fadmldts` (route `fa.dict.fadmldts`), verify cty 002
+- **API docs:** [api/242.md](../api/242.md) — READ-ONLY 2 endpoint (2026-12-12)
 - **Route:** `fa.dict.ldtg`
 - **Note:** Shell/voucher; write blocked until payload audit.
 
