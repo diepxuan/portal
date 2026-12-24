@@ -116,6 +116,12 @@ $targets = [
     ['slug' => 'fa.rpt.farptbcts06', 'path' => 'fa/rpt/farptbcts06', 'minRows' => 0, 'write' => false, 'report' => true, 'list_only' => true, 'ma_cty' => '002', 'query' => 'ngay_dk=2020-01-01&ngay_ck=2020-12-31'],
     // In rpt phan trang: 16.855 dong, API mac dinh per_page=50.
     ['slug' => 'in.rpt.dynamicreport', 'path' => 'in/rpt/dynamicreport', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2016-01-01&ngay2=2026-12-31'],
+    // So rpt: 3 dong / 1 dong / 7214 dong (phan trang).
+    ['slug' => 'so.rpt.sorptlailo', 'path' => 'so/rpt/sorptlailo', 'minRows' => 3, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2024-01-01&ngay2=2026-12-31'],
+    ['slug' => 'so.rpt.sorptlailo062047', 'path' => 'so/rpt/sorptlailo062047', 'minRows' => 3, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2024-01-01&ngay2=2026-12-31'],
+    // 062089: SP tong hop (02) CHAM - ky 2026 mat ~16s; ky 2024-2026 >60s timeout.
+    ['slug' => 'so.rpt.sorptlailo062089', 'path' => 'so/rpt/sorptlailo062089', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    ['slug' => 'so.rpt.sorptbcpt06', 'path' => 'so/rpt/sorptbcpt06', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.

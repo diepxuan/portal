@@ -8,6 +8,7 @@ Port báo cáo **Báo cáo bán hàng theo hai chỉ tiêu** (DLL `SORptBCPT06.d
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Rpt\Sorptbcpt06`
+- **API docs:** [api/460.md](../api/460.md) — READ-ONLY báo cáo (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `SORptBCPT06.dll`
 - **SP:** `asSORptBCPT06` (25 params)

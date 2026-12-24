@@ -8,6 +8,7 @@ Port 2 báo cáo lãi lỗ theo hợp đồng (DLL `SORptLaiLo.dll`) từ SimbaE
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Rpt\Sorptlailo` + 2 alias
+- **API docs:** [api/459.md](../api/459.md) — READ-ONLY báo cáo (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `SORptLaiLo.dll`
 - **SP:** `asSORptLaiLoHopDong` (chi tiết) + `asSORptLaiLoHopDong02` (tổng hợp)
