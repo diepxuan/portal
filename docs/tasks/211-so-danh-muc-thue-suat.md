@@ -364,6 +364,17 @@ Route::prefix('catalog/so/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `so.dict.ts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `So\Dict\Sodmts` (route `so.dict.sodmts`)
+- **API docs:** [api/211.md](../api/211.md) — READ-ONLY (2026-12-12)
 - **Route:** `so.dict.ts`
 - **Note:** Voucher/report/dictionary route shell; write execute chỉ mở khi payload audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `So\Dict\Sodmts`, route `so.dict.sodmts`
+- bảng SoDmTs — **5 dòng** (cty 001)
+- Browser thật `/simba/so/dict/sodmts`: HTTP 200
+  component `catalog::so.dict.sodmts`, 5 kết quả
