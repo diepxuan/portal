@@ -98,6 +98,8 @@ $targets = [
     ['slug' => 'ca.dict.sidmngh',  'path' => 'ca/dict/sidmngh',  'minRows' => 1, 'write' => false],
     // Tich hop ngoai (Magento) - chua cau hinh env -> data rong la binh thuong.
     ['slug' => 'si.vch.website',   'path' => 'si/vch/website',   'minRows' => 0, 'write' => false],
+    // Fadmts: CHI co du lieu o cty 002 -> test voi ma_cty=002, minRows=1.
+    ['slug' => 'fa.vch.fadmts',    'path' => 'fa/vch/fadmts',    'minRows' => 1, 'write' => false, 'ma_cty' => '002'],
 ];
 
 if (null !== $only) {
@@ -151,8 +153,12 @@ $failures = 0;
 foreach ($targets as $t) {
     $url = "{$base}/api/v1/{$t['path']}";
 
+    // Mot so man chi co du lieu o cong ty khac (vd Fadmts chi o cty 002) ->
+    // target khai bao `ma_cty`, script gui header X-Company-Id.
+    $tHeaders = isset($t['ma_cty']) ? ['X-Company-Id: ' . $t['ma_cty']] : [];
+
     // ---- GET list ----
-    [$code, $body, $time] = apiCall('GET', $url, $token);
+    [$code, $body, $time] = apiCall('GET', $url, $token, null, $tHeaders);
     $json = json_decode($body, true);
     $rows = \is_array($json) ? \count($json['data'] ?? []) : -1;
 
@@ -182,7 +188,7 @@ foreach ($targets as $t) {
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
         $candidates = 'gl.dict.gldmkc' === $t['slug']
             ? ['id']
-            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_nt', 'ma_ngh'];
+            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_nt', 'ma_ngh', 'ma_ts'];
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
@@ -199,7 +205,7 @@ foreach ($targets as $t) {
         }
 
         if (null !== $key) {
-            [$code2, $body2, $time2] = apiCall('GET', $url . '/' . rawurlencode($key), $token);
+            [$code2, $body2, $time2] = apiCall('GET', $url . '/' . rawurlencode($key), $token, null, $tHeaders);
             $ok2 = 200 === $code2;
 
             $results[] = [
@@ -226,7 +232,7 @@ foreach ($targets as $t) {
         'ca.dict.sidmtgnt'   => 'ZZZNO::2026-01-01',
         default              => '__KHONG_TON_TAI__',
     };
-    [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token);
+    [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token, null, $tHeaders);
     $ok3 = 404 === $code3;
 
     $results[] = [
