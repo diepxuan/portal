@@ -13,6 +13,7 @@ Port màn hình **Kết chuyển tự động** (DLL `GLPost2GLKC`, 2 menu dùng
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Vch\Glpost2glkc` + alias `Co\Vch\Glpost2glkc`
+- **API docs:** [api/483.md](../api/483.md) — READ-ONLY 2 menu (2026-12-12)
 - **DLL:** `GLPost2GLKC.dll`
 - **SP đọc:** `asGLGetDMKC4KC` (pMa_cty, pModuleid, pStruct)
 - **SP ghi (KHÔNG gọi):** `asGLCrtKC`, `asGLDelKC`
