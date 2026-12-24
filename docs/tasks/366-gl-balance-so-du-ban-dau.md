@@ -8,7 +8,8 @@ Chuyển 9 route **Số dư ban đầu (Balance)** từ `/hethong/balance/*` san
 
 ## Trạng thái
 
-- **Status:** 🔄 CẦN MAP — 9 Livewire components hiện tại dưới `/hethong/balance/*`
+- **Status:** DONE (2026-12-21) — 10 alias component `Gl\Balance\*` + route `gl.balance.*`, route cũ `/hethong/balance/*` giữ nguyên
+- **API docs:** [api/366.md](../api/366.md) — đánh giá 10 màn alias (2026-12-12)
 - **Route hiện tại:** `/hethong/balance/*` (prefix `system.balance.*`)
 - **Route đích:** `/simba/gl/balance/*` (prefix `gl.balance.*`)
 - **Components hiện tại:** `Diepxuan\Catalog\Http\Livewire\System\Balance\*`
@@ -43,3 +44,41 @@ Chuyển 9 route **Số dư ban đầu (Balance)** từ `/hethong/balance/*` san
 ## Audit Status
 
 - **2026-07-20:** Tách từ task 181-196.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **10 component mới:** `Gl\Balance\{Index,AccountOpening,Transfer,AccountsReceivable,AccountsPayable,InventoryOpening,InventoryOpeningNtxt,InventoryTransfer,WorkInProgress,CumulativeTransactions}` — alias `extends System\Balance\*`
+- **10 route mới:** `gl.balance.*` → `/simba/gl/balance/*`
+- **Route cũ:** `system.balance.*` → `/hethong/balance/*` **giữ nguyên**
+- **Khai báo route:** tường minh trong group `simba` (menu 90.40.14 chỉ có 1
+  override `system.balance.index`; 9 màn con không có metadata)
+
+### Bằng chứng verify browser thật — cả 10 route HTTP 200
+
+| Route | component | header |
+|---|---|---|
+| `/simba/gl/balance` | `catalog::gl.balance.index` | "Hệ Thống" |
+| `.../account-opening` | `catalog::gl.balance.account-opening` | Số Dư Đầu Kỳ Tài Khoản |
+| `.../transfer` | `catalog::gl.balance.transfer` | "Hệ Thống" |
+| `.../accounts-receivable` | `...accounts-receivable` | **Số dư ban đầu công nợ phải thu** |
+| `.../accounts-payable` | `...accounts-payable` | **Số dư ban đầu công nợ phải trả** |
+| `.../inventory-opening` | `...inventory-opening` | **Số dư ban đầu hàng tồn kho** |
+| `.../inventory-opening-ntxt` | `...inventory-opening-ntxt` | **Số dư ban đầu hàng tồn kho (NTXT)** |
+| `.../inventory-transfer` | `...inventory-transfer` | **Chuyển số dư hàng tồn kho** |
+| `.../work-in-progress` | `...work-in-progress` | **Số dư ban đầu chi phí dở dang** |
+| `.../cumulative-transactions` | `...cumulative-transactions` | **Số dư ban đầu phát sinh lũy kế** |
+
+### 🐛 Bug đã sửa: 7 view balance hiển thị literal `"$title"`
+
+7 view `system/balance/*.blade.php` dùng `{{ __('"$title"') }}` → header hiển thị
+literal **`"$title"`** (kể cả route cũ `/hethong/balance/*` cũng vậy).
+→ Đã thay bằng tiêu đề tiếng Việt đúng nghiệp vụ (bảng trên).
+
+### Khác
+
+- 3 màn còn lại (`index`, `transfer`, `account-opening`) đã có header đúng sẵn.
+- `accounts-receivable` / `accounts-payable` gốc dùng `$title` BLADE variable —
+  không truyền trong view → in ra literal.
