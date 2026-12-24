@@ -241,6 +241,16 @@ Route::prefix('catalog/si')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.config.params` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** BLOCKED (2026-12-21) — bang `SiSysVars` **khong ton tai** trong DB
 - **Route:** `si.config.params`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED
+
+- Bang `SiSysVars`: bang `SiSysVars` **khong ton tai** trong DB
+- SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
+- Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
+- **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
