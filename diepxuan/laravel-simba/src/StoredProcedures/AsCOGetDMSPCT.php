@@ -101,6 +101,10 @@ class AsCOGetDMSPCT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOGetDMSPCT', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_spct' => $paramObj->pMa_spct ?? null,
+            'pStruct' => $paramObj->pStruct ?? '0',
+            'pIsSP' => $paramObj->pIsSP ?? null,
         ], $connection);
     }
 }
