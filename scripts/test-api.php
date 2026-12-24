@@ -91,6 +91,8 @@ $targets = [
     ['slug' => 'po.dict.podmgiamua','path' => 'po/dict/podmgiamua','minRows' => 1, 'write' => false],
     ['slug' => 'gl.dict.gldmkc',   'path' => 'gl/dict/gldmkc',   'minRows' => 1, 'write' => false],
     ['slug' => 'co.dict.codmspct189002', 'path' => 'co/dict/codmspct189002', 'minRows' => 1, 'write' => false],
+    // Task 167: them menu IN 14.90.23 (alias cua Co\Dict\Codmspct). 19 dong.
+    ['slug' => 'in.dict.codmspct', 'path' => 'in/dict/codmspct', 'minRows' => 1, 'write' => false],
     ['slug' => 'so.dict.sidmbp',   'path' => 'so/dict/sidmbp',   'minRows' => 1, 'write' => false],
     // Task 084: nhom hop dong (1 bang, 3 menu). Chi cty 002 co du lieu.
     ['slug' => 'so.dict.sidmnhhd', 'path' => 'so/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
