@@ -175,6 +175,17 @@ $targets = [
     // GL: 13 dong (cty 001); CO: 0 dong (cty 001) -> minRows=0.
     ['slug' => 'gl.vch.glpost2glkc', 'path' => 'gl/vch/glpost2glkc', 'minRows' => 13, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'co.vch.glpost2glkc', 'path' => 'co/vch/glpost2glkc', 'minRows' => 0, 'write' => false, 'list_only' => true],
+    // Task 481: tinh toan & phan bo (8 menu, sysCalcInfo - 1 dong metadata).
+    ['slug' => 'fa.vch.facalcgia', 'path' => 'fa/vch/facalcgia', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'fa.vch.facalkhts', 'path' => 'fa/vch/facalkhts', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'fa.vch.fadelkhts', 'path' => 'fa/vch/fadelkhts', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'fa.vch.fapostts2gl', 'path' => 'fa/vch/fapostts2gl', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'fa.vch.fadelts2gl', 'path' => 'fa/vch/fadelts2gl', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'fa.vch.fapostcc2gl', 'path' => 'fa/vch/fapostcc2gl', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'fa.vch.fadelcc2gl', 'path' => 'fa/vch/fadelcc2gl', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'co.vch.cocalcgia', 'path' => 'co/vch/cocalcgia', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'co.vch.copostcptt2gl171505', 'path' => 'co/vch/copostcptt2gl171505', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'co.vch.codelpostcp2gl171511', 'path' => 'co/vch/codelpostcp2gl171511', 'minRows' => 1, 'write' => false, 'list_only' => true],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
