@@ -170,6 +170,7 @@ Route::get('/bao-cao-chi-tiet-vat-tu', [Baocaochitietvattu::class, 'render'])
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `In\Rpt\Inrptctvt01` + 2 alias (in.rpt.inrptctvt01142002 / 1142029)
+- **API docs:** [api/105.md](../api/105.md) — READ-ONLY 3 menu (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
