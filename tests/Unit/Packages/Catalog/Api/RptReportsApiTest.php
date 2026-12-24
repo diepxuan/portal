@@ -44,6 +44,7 @@ final class RptReportsApiTest extends ApiTestCase
         return [
             'cách đánh CT ghi sổ' => ['Gl', 'Rpt', 'Gldmctgs', '472', ['tag', 'ma_cty', 'ma_ct', 'so_hieu']],
             'tăng giảm TSCĐ' => ['Fa', 'Rpt', 'Farptbcts06', '127', ['ma_ts', 'ten_ts', 'tang_giam', 'ngay_tg']],
+            'bảng giá TB'    => ['In', 'Rpt', 'Dynamicreport', '461', ['ma_kho', 'ma_vt', 'ten_vt', 'gia', 'gia_nt']],
         ];
     }
 
