@@ -26,6 +26,16 @@ class AsSORptLaiLoHopDong
 
         return ProcedureCaller::call('asSORptLaiLoHopDong', [
             'pMa_cty'  => $paramObj->pMa_cty ?? null,
+            'pNgay1'   => $paramObj->pNgay1 ?? null,
+            'pNgay2'   => $paramObj->pNgay2 ?? null,
+            'pMa_hd'   => $paramObj->pMa_hd ?? null,
+            'pMa_kh'   => $paramObj->pMa_kh ?? null,
+            'pTk_DT'   => $paramObj->pTk_DT ?? null,
+            'pTkDu_DT' => $paramObj->pTkDu_DT ?? null,
+            'pPsNc_DT' => $paramObj->pPsNc_DT ?? null,
+            'pTk_CP'   => $paramObj->pTk_CP ?? null,
+            'pTkDu_CP' => $paramObj->pTkDu_CP ?? null,
+            'pPsNc_CP' => $paramObj->pPsNc_CP ?? null,
         ], $connection);
     }
 }
