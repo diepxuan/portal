@@ -222,6 +222,7 @@ Route::get('/san-pham-cong-trinh/view', [SanPhamCongTrinh::class, 'render'])
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Co\Dict\Codmspct` + 3 alias (in/co.dict.codmspct...)
+- **API docs:** [api/469.md](../api/469.md) — READ-ONLY 3 menu (task 469, PR #533) (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
