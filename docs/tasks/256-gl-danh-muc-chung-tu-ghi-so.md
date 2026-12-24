@@ -193,6 +193,7 @@ resources/views/catalog/gl/danhmuc/
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Gl\Rpt\Gldmctgs` (route `gl.rpt.gldmctgs`)
+- **API docs:** [api/472.md](../api/472.md) — READ-ONLY 26 dòng (component lam o task 472, PR #539) (2026-12-12)
 - **Route:** `gl.rpt.gldmctgs`
 
 
