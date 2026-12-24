@@ -166,6 +166,33 @@ class LyDoTsEdit extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.dict.ldtg` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Fa\Dict\Fadmldts` (route `fa.dict.fadmldts`), verify cty 002
+- **API docs:** [api/242.md](../api/242.md) — READ-ONLY 2 endpoint (2026-12-12)
 - **Route:** `fa.dict.ldtg`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+
+---
+
+## Mo khoa 2026-12-21 — DONE (cty 002)
+
+- **Component:** `Fa\Dict\Fadmldts`, route `fa.dict.fadmldts`, menu `20.90.05`
+- **SP:** `asFaGetDMLDTG` (pMa_cty, pMa_ldtg, pStruct) → **7 dong (cty 002)**
+- **Bang:** `FaDmLdtg` — 7 dong cty 002 (cty 001 = 0)
+
+### Browser that (doi cty 002 qua /hethong/company -> selectCompany('002'))
+
+```
+component : catalog::fa.dict.fadmldts
+header    : "Ly do tang giam tai san"
+7 ket qua | dong dau: GDG | Giam gia do danh gia | G
+```
+
+### Cot that
+
+`ma_cty, ma_ldtg, tg, ten_ldtg, ksd, cdate, cuser, ldate, luser`
+
+### Ghi chu
+
+Task nay truoc day danh BLOCKED vi cho rang `FaDmLdtg` khong ton tai — thuc te
+bang co 7 dong o **cty 002** (cty 001 = 0). Da verify va DONE.

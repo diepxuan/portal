@@ -288,6 +288,53 @@ Route::prefix('catalog/co/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `task.shell.166` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Co\Dict\Codmbom` (route `co.dict.codmbom`), verify cty 001 = 7 dòng
+- **API docs:** [api/166.md](../api/166.md) — CRUD 5 endpoint (2026-12-12)
 - **Route:** `task.shell.166`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+Component + route **đã có sẵn** trên main (không cần code mới):
+
+- **Component:** `Co\Dict\Codmbom` — `WithPagination` 50/trang,
+  `AsCOGetDMCoBomPH` (header) + `AsCOGetDMCoBomCT` (chi tiết)
+- **Route:** `co.dict.codmbom` → `/simba/co/dict/codmbom`
+- **API:** `api.v1.co.dict.codmbom.*` (5 endpoint CRUD + details)
+
+### Bằng chứng verify browser thật (2026-12-21, cty 001)
+
+```
+/simba/co/dict/codmbom → HTTP 200
+component catalog::co.dict.codmbom
+header "Định mức nguyên vật liệu"
+7 dòng header | chi tiết 1 dòng
+```
+
+| Dòng | Mã SPCT | Tên SPCT | Số lượng |
+|---|---|---|---:|
+| 1 | `EBBM1820EST24035` | Bộ chăn bốn mùa EST24035 180x200 | 10.000 |
+| 2 | `NHDD142009` | Nệm handada 140x200x09 | 0 |
+
+### SP / Bảng
+
+| SP | Params |
+|---|---|
+| `asCOGetDMCoBomPH` | `pMa_cty`, `pma_spct` |
+| `asCOGetDMCoBomCT` | `pMa_cty`, `pma_spct` (suy ra) |
+
+| Bảng | cty 001 | cty 002 |
+|---|---:|---:|
+| `CoDmBomPh` | **8** | 1 |
+| `CoDmBomCt` | **22** | 3 |
+
+### Ghi chú
+
+- Danh sách hiển thị **7 dòng** (filter/provider bỏ 1 dòng) — hoặc 1 dòng
+  bị lọc theo điều kiện mặc định.
+- Task doc cũ ghi route `task.shell.166` — **đã có route thật** `co.dict.codmbom`.
+- `CoDmBomPh`/`CoDmBomCt` = 8/22 dòng cty 001 — trước đây ghi "task.shell" vì
+  scan cũ không thấy component.
