@@ -412,6 +412,7 @@ Route::prefix('catalog/si')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Sibackupdata` (route `si.vch.sibackupdata`), màn hình cấu hình read-only
+- **API docs:** [api/097.md](../api/097.md) — READ-ONLY cấu hình backup (2026-12-12)
 - **Route:** `si.tool.backup`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
 
