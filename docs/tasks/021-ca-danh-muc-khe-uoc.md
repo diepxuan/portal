@@ -1,6 +1,7 @@
 # Task 021: CA - Danh muc khe uoc
 
 - **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell; chua port Livewire component
+- **API docs:** [api/021.md](../api/021.md) — CRUD 5 endpoint (2026-12-12)
 
 ## Thong tin co ban
 
