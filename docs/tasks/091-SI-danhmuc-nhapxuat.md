@@ -175,6 +175,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DUPLICATE (2026-12-21) — trung DLL `SIDMNHHD.dll` voi task 084 (da DONE)
+- **API docs:** [api/084.md](../api/084.md) — DUPLICATE cua task 084 (So\Dict\Sidmnhhd) (2026-12-12)
 - **Route:** `si.dict.nx`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
 
