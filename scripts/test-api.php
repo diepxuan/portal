@@ -107,6 +107,8 @@ $targets = [
     ['slug' => 'fa.dict.fadmldts', 'path' => 'fa/dict/fadmldts', 'minRows' => 7, 'write' => false, 'ma_cty' => '002'],
     // Codmpb: CHI co du lieu o cty 002 (2 dong).
     ['slug' => 'co.dict.codmpb',   'path' => 'co/dict/codmpb',   'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
+    // Vch master-detail: 29 phieu @001, key `stt_rec`, co sub-resource details.
+    ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 29, 'write' => false, 'details' => true],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
     ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
     ['slug' => 'in.proc.intransferincdvt', 'path' => 'in/proc/intransferincdvt', 'minRows' => 0, 'write' => false, 'preview_only' => true],
@@ -216,9 +218,11 @@ foreach ($targets as $t) {
 
         // Có nhóm danh mục mà controller NHẬN `id` (chứ không nhận mã) làm khoá:
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
-        $candidates = \in_array($t['slug'], ['gl.dict.gldmkc', 'co.vch.copb', 'co.dict.codmpb'], true)
-            ? ['id']
-            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg'];
+        $candidates = 'gl.vch.glvchgl1' === $t['slug']
+            ? ['stt_rec']
+            : (\in_array($t['slug'], ['gl.dict.gldmkc', 'co.vch.copb', 'co.dict.codmpb'], true)
+                ? ['id']
+                : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg']);
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
@@ -250,6 +254,27 @@ foreach ($targets as $t) {
             if (!$ok2) {
                 $failures++;
             }
+        }
+    }
+
+    // ---- Sub-resource details (master-detail) ----
+    if (!empty($t['details']) && null !== $key) {
+        [$codeD, $bodyD, $timeD] = apiCall('GET', $url . '/' . rawurlencode($key) . '/details', $token, null, $tHeaders);
+        $jsonD = json_decode($bodyD, true);
+        $rowsD = \is_array($jsonD) ? \count($jsonD['data'] ?? []) : -1;
+        $okD = 200 === $codeD && $rowsD > 0;
+
+        $results[] = [
+            'slug'   => $t['slug'],
+            'check'  => "GET details ({$key})",
+            'status' => $codeD,
+            'time'   => round($timeD, 2),
+            'detail' => "rows={$rowsD}",
+            'ok'     => $okD,
+        ];
+
+        if (!$okD) {
+            $failures++;
         }
     }
 
