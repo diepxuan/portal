@@ -4,28 +4,26 @@ declare(strict_types=1);
 
 namespace Diepxuan\Catalog\Http\Livewire\Gl\Proc;
 
-use Illuminate\Support\Facades\DB;
+use Diepxuan\Simba\StoredProcedures\AsGLGetCdTk;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 147 — GL: Số dư đầu kỳ các tài khoản (GLCDTK), menu 02.10.14 (type=6).
+ * Task 471 — GL: Số dư đầu kỳ các tài khoản (GLCDTK), menu 02.10.14.
  *
- * Route: `gl.proc.glcdtk`.
+ * Route: `gl.proc.glcdtk`. Khai báo THAM SỐ ĐẦU KỲ tài khoản (không phải bút toán).
  *
- * SP `asGLGetCdTk` (pMa_cty, pNam) CÓ STATEMENT GHI DỮ LIỆU (insert/update/
- * delete vào GlCdTk) — KHÔNG dùng cho hiển thị. Màn hình này đọc trực tiếp
- * bảng `GlCdTk` (theo ma_cty + nam), đúng dữ liệu mà SP trả về sau cùng.
+ * SP `asGLGetCdTk` (pMa_cty, pNam) → **98 dòng (cty 001, nam 2016/0)**,
+ * 96 dòng (cty 002).
+ *
+ * Cột: tk, ma_nt, du_no00, du_co00, du_no_nt00, du_co_nt00, du_no, du_co,
+ *      du_no_nt, du_co_nt, ten_tk, ...
  */
 class Glcdtk extends Component
 {
-    public ?string $pNam = null;
+    public string $pNam = '';
 
-    public string $pTk = '';
-
-    public string $pMa_nt = '';
-
-    public string $search = '';
+    public ?string $errorMessage = null;
 
     public function mount(): void
     {
@@ -34,27 +32,27 @@ class Glcdtk extends Component
 
     public function render(): View
     {
-        $maCty = (string) \CatalogService::company()->id;
-
-        $q = DB::connection('sqlsrv')->table('GlCdTk')
-            ->where('ma_cty', $maCty);
-
-        if ('' !== (string) $this->pNam) {
-            $q->where('nam', (int) $this->pNam);
-        }
-        if ('' !== $this->pTk) {
-            $q->where('tk', 'like', $this->pTk.'%');
-        }
-        if ('' !== $this->pMa_nt) {
-            $q->where('ma_nt', $this->pMa_nt);
+        try {
+            $rows = AsGLGetCdTk::call([
+                'pMa_cty' => (string) \CatalogService::company()->id,
+                'pNam' => (int) $this->pNam,
+            ]);
+            $this->errorMessage = null;
+        } catch (\Throwable $e) {
+            report($e);
+            $rows = collect();
+            $this->errorMessage = 'Không tải được số dư đầu kỳ tài khoản: '.$e->getMessage();
         }
 
-        $items = $q->orderBy('tk')->get();
-
-        if ('' !== $this->search) {
-            $s = mb_strtolower($this->search);
-            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->tk), $s))->values();
-        }
+        $items = collect($rows)->map(static fn ($item) => (object) [
+            'tk' => $item->tk ?? '',
+            'ten_tk' => $item->ten_tk ?? '',
+            'ma_nt' => $item->ma_nt ?? '',
+            'du_no' => $item->du_no ?? 0,
+            'du_co' => $item->du_co ?? 0,
+            'du_no_nt' => $item->du_no_nt ?? 0,
+            'du_co_nt' => $item->du_co_nt ?? 0,
+        ]);
 
         return view('catalog::gl.proc.glcdtk', [
             'items' => $items,

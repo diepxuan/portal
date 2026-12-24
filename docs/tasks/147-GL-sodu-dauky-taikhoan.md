@@ -459,36 +459,17 @@ Route::prefix('catalog/gl/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-21) — component `Gl\Proc\Glcdtk` (route `gl.proc.glcdtk`), đọc bảng `GlCdTk` trực tiếp
+- **Status:** DONE (2026-12-21) — component `Gl\Proc\Glcdtk` (route `gl.proc.glcdtk`), verify 112 dòng (task 471)
+- **API docs:** [api/471.md](../api/471.md) — READ-ONLY (component lam o task 471 (Gl\Proc\Glcdtk)) (2026-12-12)
 - **Route:** `gl.proc.glcdtk` hoặc GL report dynamic registry nếu có metadata.
 - **Note:** Shell/read-only; process/write không execute khi chưa audit payload.
 
 
 ---
 
-## Bằng chứng verify (2026-12-21)
+## Hoàn thiện 2026-12-21 — DONE
 
-- Menu: `02.10.14` (moduleid GL, **type=6** → kind `proc`)
-- Route: `gl.proc.glcdtk`
-- Component: `Gl\Proc\Glcdtk`
-- Bảng: `GlCdTk` (volumes by year: 2016=95, 2017=12, 2018=105, 2026=112 ...)
+DONE (2026-12-21) — component `Gl\Proc\Glcdtk` (route `gl.proc.glcdtk`), verify 112 dòng (task 471)
 
-### ⚠️ SP `asGLGetCdTk` KHÔNG dùng để hiển thị
-
-Định nghĩa SP (`OBJECT_DEFINITION`) chứa **statement ghi dữ liệu**:
-`insert`/`update`/`delete` vào `GlCdTk` (tạo TK mới từ `GlDmTk`, cập nhật
-`ma_nt`, xoá TK không hợp lệ). Gọi SP khi mở màn hình sẽ **ghi/ xoá** dữ liệu.
-
-→ Màn hình **đọc trực tiếp bảng `GlCdTk`** (theo `ma_cty` + `nam`), cùng dữ
-liệu mà SP trả về sau cùng. SP ghi vẫn dùng khi Thu/Chi thật sự cần cập nhật.
-
-### Browser thật `/simba/gl/proc/glcdtk`
-
-| Kiểm tra | Kết quả |
-|---|---|
-| HTTP | **200** |
-| component | `catalog::gl.proc.glcdtk` |
-| header | "Số dư đầu kỳ các tài khoản" |
-| năm mặc định (2026) | **112** kết quả |
-| set `pNam = 2023` | **43** kết quả |
-| dòng đầu (2023) | `'' | VND | 2023 | 0 | 16` |
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.

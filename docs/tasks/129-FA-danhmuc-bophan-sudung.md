@@ -116,6 +116,26 @@ Route::prefix('catalog/fa/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Fa\Dict\Fadmbpsd` (route `fa.dict.fadmbpsd`), verify bằng **cty 002**
+- **API docs:** [api/129.md](../api/129.md) — READ-ONLY (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Fa\Dict\Fadmbpsd`, route `fa.dict.fadmbpsd`
+- bảng FaDmBpsd — **3 dòng** (chỉ có ở **cty 002**; cty 001 = 0)
+- Browser thật `/simba/fa/dict/fadmbpsd` (sau khi chọn cty 002
+  tại `/hethong/company`): HTTP 200, 3 kết quả
+
+### Quy trình đổi công ty để verify
+
+1. Vào `http://portal.diepxuan.corp/hethong/company`
+2. Gọi `selectCompany('002')` (Livewire `catalog::system.company-selector`)
+3. Session ghi `selected_company = 002`
+4. Mở màn hình → dữ liệu cty 002 hiện
+
+> **Lưu ý:** user `ductn@diepxuan.com` có quyền **cả 2 công ty** (001, 002).
