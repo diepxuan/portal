@@ -4,7 +4,7 @@
 
 ## Trạng thái
 
-- **Status:** TODO — chưa có component
+- **Status:** DONE (2026-12-21) — component `Po\Dict\Podmgiamua` (route `po.dict.podmgiamua`)
 - **API docs:** [api/431.md](../api/431.md) — CRUD 5 endpoint (2026-12-11)
 - **DLL:** `PODMGIAMUA.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `PODmGiaMua`
@@ -106,3 +106,43 @@ Format số: `gia_nt0` dùng `FA`/`OP` (xem §2.9.10) — **`### ### ### ##0.#0`
 | Thời gian load | ghi lại số ms |
 | Phân trang | chuyển trang 2, 3 hoạt động |
 | Filter | lọc theo mã VT, ngày, ngoại tệ |
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `Po\Dict\Podmgiamua`, route `po.dict.podmgiamua`, menu `10.90.12`
+- **SP:** `asPOGetDmGiaMua` (chỉ 1 tham số `pMa_cty`) → **13.858 dòng (cty 001)**,
+  12 dòng (cty 002), ~0,2s
+- **View:** `po/dict/podmgiamua.blade.php` — bảng 7 cột + phân trang 50/trang
+
+### Bằng chứng verify browser thật (2026-12-21)
+
+```
+/simba/po/dict/podmgiamua → HTTP 200
+component catalog::po.dict.podmgiamua
+header "Danh mục giá mua" | 13.858 kết quả
+trang 1: 51 dòng (50 dữ liệu + 1) | dòng đầu: BO CNHEEVERON | 2018-01-19 | VND
+trang 2 (setPage(2)): dòng 51: ANHDD14 | Áo Handada 140x190x09 | Cái | 2019-03-26 | VND
+phân trang: 12 link, page=2 hoạt động
+```
+
+### ⚠️ Số dòng khác doc
+
+Doc cũ ghi **13.849 dòng**; **thực tế 13.858 dòng** (cty 001).
+
+### SP
+
+`asPOGetDmGiaMua` (pMa_cty) → 13.858 dòng / 11 cột
+`ma_cty, ma_vt, ten_vt, dvt, ngay_ad, ma_nt, gia_nt0, cdate, cuser, ldate, luser`
+
+- SP **không có tham số lọc** → lọc client-side theo `ma_vt`/`ten_vt` + `ma_nt`.
+- Phân trang server-side bằng `LengthAwarePaginator` (50 dòng/trang).
+- PK phức hợp `(ma_cty, ma_vt, ngay_ad, ma_nt)`.
+
+### Ghi chú
+
+- `ten_vt`/`dvt` có giá trị NULL với dữ liệu cũ (2018) — do LEFT JOIN `InDmVt`,
+  hiển thị rỗng là đúng.
+- Component có `WithPagination` + `resetPage()` khi đổi filter.
