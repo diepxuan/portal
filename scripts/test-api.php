@@ -122,6 +122,15 @@ $targets = [
     // 062089: SP tong hop (02) CHAM - ky 2026 mat ~16s; ky 2024-2026 >60s timeout.
     ['slug' => 'so.rpt.sorptlailo062089', 'path' => 'so/rpt/sorptlailo062089', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'so.rpt.sorptbcpt06', 'path' => 'so/rpt/sorptbcpt06', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    // Task 458: 15 alias bao cao (dung chung SP voi 10 base). Them 10 base + vai alias.
+    ['slug' => 'gl.rpt.glrptbk01', 'path' => 'gl/rpt/glrptbk01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptth01', 'path' => 'gl/rpt/glrptth01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptnkc04', 'path' => 'gl/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+    ['slug' => 'so.rpt.arrptbccn02', 'path' => 'so/rpt/arrptbccn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2024-01-01&ngay2=2026-12-31'],
+    // arrptbccn05063026: kỳ 2024-2026 rất chậm (2m17s) -> dùng kỳ 2026 (~30s).
+    ['slug' => 'so.rpt.arrptbccn05063026', 'path' => 'so/rpt/arrptbccn05063026', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    ['slug' => 'ca.rpt.glrptbk01', 'path' => 'ca/rpt/glrptbk01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+    ['slug' => 'so.rpt.glrptnkc04', 'path' => 'so/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.

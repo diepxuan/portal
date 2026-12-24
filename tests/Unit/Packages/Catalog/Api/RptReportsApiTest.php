@@ -47,6 +47,17 @@ final class RptReportsApiTest extends ApiTestCase
             'bảng giá TB'    => ['In', 'Rpt', 'Dynamicreport', '461', ['ma_kho', 'ma_vt', 'ten_vt', 'gia', 'gia_nt']],
             'lãi lỗ hợp đồng' => ['So', 'Rpt', 'Sorptlailo', '459', ['ma_cty', 'so_ct', 'ten_kh']],
             'bán hàng 2 CT'   => ['So', 'Rpt', 'Sorptbcpt06', '460', ['ma_cty', 'ma_group', 'ten_group']],
+            // Task 458: 10 base report (15 alias extends chung)
+            'bảng kê CT GL'   => ['Gl', 'Rpt', 'Glrptbk01', '458', []],
+            'tổng hợp PS'     => ['Gl', 'Rpt', 'Glrptth01', '458', []],
+            'sổ nhật ký bán'  => ['Gl', 'Rpt', 'Glrptnkc04', '458', []],
+            'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],
+            'thẻ kho'         => ['In', 'Rpt', 'Inrptctvt02142032', '458', []],
+            'cân đối PS'      => ['So', 'Rpt', 'Arrptbccn02', '458', []],
+            'cân đối PS 04'   => ['So', 'Rpt', 'Arrptbccn04', '458', []],
+            'đối chiếu CN'    => ['So', 'Rpt', 'Arrptbccn05063026', '458', []],
+            'lãi lỗ CT 03'    => ['So', 'Rpt', 'Sorptbcpt03062020', '458', []],
+            'doanh số nhóm'   => ['So', 'Rpt', 'Sorptbcpt04062023', '458', []],
         ];
     }
 

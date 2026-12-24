@@ -9,6 +9,7 @@ component**, tất cả đều **dùng chung DLL/SP** với menu đã có compon
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — alias component mỏng (extends parent)
+- **API docs:** [api/458.md](../api/458.md) — 25 route API Rpt (15 alias + 10 gốc) (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **Cách làm:** alias mỏng `{Module}\Rpt\{Class} extends {ParentModule}\Rpt\{Parent}`,
   dùng chung SP wrapper + view của parent.
