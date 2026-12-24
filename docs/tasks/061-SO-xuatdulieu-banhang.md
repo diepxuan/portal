@@ -339,6 +339,7 @@ Route::prefix('catalog/so/voucher')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `So\Vch\Sotaout` (route `so.vch.sotaout`)
+- **API docs:** [api/061.md](../api/061.md) — READ-ONLY asGetTAOUT (2026-12-12)
 - **Route:** `so.vch.sotaout`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
 
