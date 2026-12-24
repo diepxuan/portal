@@ -100,6 +100,7 @@ $targets = [
     ['slug' => 'si.vch.website',   'path' => 'si/vch/website',   'minRows' => 0, 'write' => false],
     // Fadmts: CHI co du lieu o cty 002 -> test voi ma_cty=002, minRows=1.
     ['slug' => 'fa.vch.fadmts',    'path' => 'fa/vch/fadmts',    'minRows' => 1, 'write' => false, 'ma_cty' => '002'],
+    ['slug' => 'si.vch.sidmct',    'path' => 'si/vch/sidmct',    'minRows' => 1, 'write' => false],
 ];
 
 if (null !== $only) {
@@ -188,7 +189,7 @@ foreach ($targets as $t) {
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
         $candidates = 'gl.dict.gldmkc' === $t['slug']
             ? ['id']
-            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_nt', 'ma_ngh', 'ma_ts'];
+            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts'];
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {

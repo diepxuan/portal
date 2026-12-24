@@ -9,6 +9,7 @@ Port màn hình **Khai báo các màn hình nhập chứng từ** (menu `90.10.0
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Sidmct` (route `si.vch.sidmct`)
+- **API docs:** [api/477.md](../api/477.md) — READ-ONLY 2 endpoint (2026-12-12)
 - **DLL:** `SIDMCT.dll`
 - **SP:** `asSIGetDMCT` (pMa_cty, pMa_ct, pPhan_he, pLanguage, pStruct)
 
