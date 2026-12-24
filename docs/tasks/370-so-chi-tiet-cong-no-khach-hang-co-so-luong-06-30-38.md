@@ -9,6 +9,7 @@ Chuyển đổi chức năng **Sổ chi tiết công nợ một khách hàng —
 ## Trạng thái hiện tại
 
 - **Status:** DONE (2026-12-21) — component `So\Rpt\Arrptbccn01Sl` + alias `Arrptbccn01063038` (route `so.rpt.arrptbccn01063038`)
+- **API docs:** [api/370.md](../api/370.md) — READ-ONLY báo cáo (2026-12-12)
 - **Ngày tạo:** 2026-07-13
 - **Người tạo:** Bot (Portal Agent)
 - **Branch:** chưa tạo

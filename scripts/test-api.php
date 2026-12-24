@@ -160,6 +160,10 @@ $targets = [
     ['slug' => 'gl.rpt.glrptf5nkc07', 'path' => 'gl/rpt/glrptf5nkc07', 'minRows' => 20, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     // Task 115: nhap so ton dau ky InCdVt (15015 dong, phan trang, read-only]
     ['slug' => 'in.proc.incdvt', 'path' => 'in/proc/incdvt', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'nam=2026'],
+    // Task 370: so chi tiet cong no KH co so luong (528 dong, 29 cot).
+    // 4 tham so bat buoc: ngay1, ngay2, tk, ma_kh.
+    ['slug' => 'so.rpt.arrptbccn01sl', 'path' => 'so/rpt/arrptbccn01sl', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
+    ['slug' => 'so.rpt.arrptbccn01063038', 'path' => 'so/rpt/arrptbccn01063038', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
