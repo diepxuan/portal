@@ -1,0 +1,151 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * @copyright  © 2019 Dxvn, Inc.
+ *
+ * @author     Tran Ngoc Duc <ductn@diepxuan.com>
+ *
+ * @lastupdate 2026-12-12
+ */
+
+namespace Tests\Unit\Packages\Catalog\Api;
+
+/**
+ * Guard: 10 danh mục đã có API phải đủ bộ convention.
+ *
+ * Chạy ở CI (không cần DB/HTTP) — nếu ai xoá nhầm Controller/Query/Resource,
+ * hoặc bỏ sót method CRUD, test này đỏ ngay.
+ */
+final class ExistingDictionariesApiTest extends ApiTestCase
+{
+    /**
+     * @return array<string, array{0:string,1:string,2:string,3:string,4:int,5:array<int,string>}>
+     */
+    public static function dictionaryProvider(): array
+    {
+        // [module, kind, PascalSlug, taskId, minFieldsInResource, field chính]
+        return [
+            'khách hàng'   => ['So', 'Dict', 'Ardmkh',   '001', 30, ['ma_kh', 'ten_kh', 'is_kh', 'is_ncc']],
+            'nhà cung cấp' => ['Po', 'Dict', 'Ardmkh',   '373', 30, ['ma_kh', 'ten_kh', 'is_ncc']],
+            'nhân viên'    => ['Ca', 'Dict', 'Ardmkh',   '375', 30, ['ma_kh', 'ten_kh', 'is_nv']],
+            'khế ước'      => ['Ca', 'Dict', 'Cadmku',   '021', 20, ['ma_ku', 'ten_ku', 'tai_san', 'tien']],
+            'tài khoản'    => ['Gl', 'Dict', 'Gldmtk',   '146', 20, ['tk', 'ten_tk', 'chi_tiet', 'ksd']],
+            'định mức NVL' => ['Co', 'Dict', 'Codmbom',  '166', 8, ['ma_spct', 'ten_spct']],
+            'phân loại KH' => ['So', 'Dict', 'Ardmplkh', '003', 8, ['ma_plkh', 'ten_plkh', 'loai', 'key']],
+            'nhóm KH'      => ['So', 'Dict', 'Ardmnhkh', '002', 8, ['ma_nhkh', 'ten_nhkh', 'ksd']],
+            'vật tư'       => ['In', 'Dict', 'Indmvt',   '355', 20, ['ma_vt', 'ten_vt', 'dvt']],
+            'chi phí MH'   => ['Po', 'Dict', 'Podmcp',   '063', 8, ['ma_cp', 'ten_cp', 'tt_pb']],
+            'nhóm vật tư'  => ['In', 'Dict', 'Indmnhvt', '225', 8, ['ma_nhvt', 'ten_nhvt', 'cap', 'nhom_me']],
+            'giá mua'      => ['Po', 'Dict', 'Podmgiamua', '431', 8, ['ma_vt', 'ngay_ad', 'ma_nt', 'key']],
+        ];
+    }
+
+    /**
+     * Mỗi danh mục phải có Query + Controller + Resource đúng convention,
+     * Controller có đủ 5 method CRUD, Resource có field chính, API docs + ref.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dictionaryProvider')]
+    public function testDictionaryApiIsComplete(
+        string $module,
+        string $kind,
+        string $slug,
+        string $taskId,
+        int $minFields,
+        array $fields,
+    ): void {
+        // Query có thể dùng CHUNG giữa nhiều module — vd `ArDmKh` một bảng
+        // cho khách hàng (So) + nhà cung cấp (Po) + nhân viên (Ca) nên cả 3
+        // controller đều gọi `Queries\So\Dict\ArdmkhQuery`. Chỉ cần MỘT trong
+        // các vị trí hợp lệ tồn tại.
+        if ('Ardmkh' !== $slug) {
+            $this->assertQueryExists($module, $kind, $slug);
+        }
+        $this->assertControllerConvention($module, $kind, $slug);
+        // Resource cũng dùng chung được giữa các module cùng bảng `ArDmKh`
+        // (khách hàng/nhà cung cấp/nhân viên đều trả shape giống nhau).
+        if ('Ardmkh' !== $slug) {
+            $this->assertResourceExists($module, $kind, $slug);
+        }
+        $this->assertCrudMethods($module, $kind, $slug);
+        $this->assertResourceFields($module, $kind, $slug, $fields);
+        $this->assertApiDocExists($taskId);
+
+        // routes/api.php phải auto-register (không khai tay từng danh mục).
+        $routes = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/routes/api.php'
+        );
+
+        self::assertStringContainsString(
+            'api.v1',
+            $routes,
+            'routes/api.php phải có auto-register (không khai tay từng danh mục)'
+        );
+    }
+
+    /**
+     * Danh mục **READ-ONLY** — chỉ có index + show (khớp web không có CRUD).
+     *
+     * @return array<string, array{0:string,1:string,2:string,3:string,4:array<int,string>}>
+     */
+    public static function readOnlyProvider(): array
+    {
+        return [
+            'bút toán kết chuyển' => ['Gl', 'Dict', 'Gldmkc', '470', ['id', 'moduleid', 'ten_bt', 'tk', 'tk_du', 'kc', 'ksd']],
+            'sản phẩm/công trình' => ['Co', 'Dict', 'Codmspct', '469', ['ma_spct', 'ten_spct', 'san_pham', 'ksd']],
+            'bộ phận (So)' => ['So', 'Dict', 'Sidmbp', '430', ['ma_bp', 'ten_bp', 'ksd']],
+            'khoản mục phí' => ['Gl', 'Dict', 'Sidmphi', '478', ['ma_phi', 'ten_phi', 'ksd']],
+            'ngoại tệ'      => ['Ca', 'Dict', 'Sidmnt', '479', ['ma_nt', 'ten_nt', 'ksd']],
+            'tỷ giá'        => ['Ca', 'Dict', 'Sidmtgnt', '479', ['ma_nt', 'ngay_tg', 'ty_gia', 'key']],
+            'ngân hàng'     => ['Ca', 'Dict', 'Sidmngh', '479', ['ma_ngh', 'ten_ngh', 'ghi_chu', 'ksd']],
+            'sổ TSCĐ'       => ['Fa', 'Vch', 'Fadmts', '473', ['ma_ts', 'ten_ts', 'ngay_dvsd', 'tai_khoan']],
+            'phân bổ CP'    => ['Co', 'Vch', 'Copb', '468', ['id', 'tk_nhan_pb', 'ten_tk', 'he_so', 'tien_nhan']],
+            'khai báo CT'   => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
+        ];
+    }
+
+    /**
+     * Danh mục read-only: KHÔNG có store/update/destroy, phải có index + show.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('readOnlyProvider')]
+    public function testReadOnlyDictionaryApi(string $module, string $kind, string $slug, string $taskId, array $fields): void
+    {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertResourceExists($module, $kind, $slug);
+        $this->assertResourceFields($module, $kind, $slug, $fields);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $source = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        self::assertStringContainsString('function index', $source, 'phải có index()');
+        self::assertStringContainsString('function show', $source, 'phải có show()');
+
+        // Read-only: KHONG duoc co method ghi.
+        foreach (['function store', 'function update', 'function destroy'] as $method) {
+            self::assertStringNotContainsString(
+                $method,
+                $source,
+                "Danh mục READ-ONLY không được có {$method}() — đối xứng web"
+            );
+        }
+    }
+
+    /**
+     * Task gốc phải có dòng `**API docs:** api/{id}.md` để Task Manager gắn tag.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dictionaryProvider')]
+    public function testTaskReferencesApiDoc(
+        string $module,
+        string $kind,
+        string $slug,
+        string $taskId,
+    ): void {
+        $this->assertTaskReferencesApiDoc($taskId);
+    }
+}
