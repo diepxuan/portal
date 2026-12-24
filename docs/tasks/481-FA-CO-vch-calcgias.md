@@ -9,6 +9,7 @@ Port 8 màn hình **Tính toán / phân bổ** (SP ghi — display-only) từ b�
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Fa\Vch\Facalcgia` +
+- **API docs:** [api/481.md](../api/481.md) — READ-ONLY 8 menu (2026-12-12)
   `Co\Vch\Cocalcgia` + 8 alias
 - **Nguồn phát hiện:** `sysCalcInfo` (bảng map menuid → SP tính toán)
 

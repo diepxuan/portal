@@ -45,6 +45,9 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'CO định mức CT'     => ['Co', 'Proc', 'Codd1181011', '040'],
             // Task 483: kết chuyển tự động (2 menu GL + CO, cùng DLL)
             'kết chuyển tự động'  => ['Gl', 'Vch', 'Glpost2glkc', '483'],
+            // Task 481: tinh toan & phan bo (8 menu, sysCalcInfo)
+            'tính toán FA'        => ['Fa', 'Vch', 'Facalcgia', '481'],
+            'tính toán CO'        => ['Co', 'Vch', 'Cocalcgia', '481'],
         ];
     }
 
