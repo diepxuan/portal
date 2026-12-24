@@ -229,6 +229,7 @@ Route::prefix('catalog/po/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Po\Dict\Podmhttt`
+- **API docs:** [api/068.md](../api/068.md) — READ-ONLY (2026-12-12)
 - **Route:** `po.dict.httt`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
 

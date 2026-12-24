@@ -105,6 +105,9 @@ $targets = [
     ['slug' => 'fa.dict.fadmnv', 'path' => 'fa/dict/fadmnv', 'minRows' => 4, 'write' => false],
     // Task 106: danh muc lo hang (IndmLo, 4 dong).
     ['slug' => 'in.dict.indmlo', 'path' => 'in/dict/indmlo', 'minRows' => 4, 'write' => false],
+    // Task 208/068: hinh thuc thanh toan (SO 7 dong, PO 6 dong).
+    ['slug' => 'so.dict.sodmhttt', 'path' => 'so/dict/sodmhttt', 'minRows' => 7, 'write' => false],
+    ['slug' => 'po.dict.podmhttt', 'path' => 'po/dict/podmhttt', 'minRows' => 6, 'write' => false],
     ['slug' => 'po.dict.sidmnhhd', 'path' => 'po/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'in.dict.sidmnhhd', 'path' => 'in/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'gl.dict.sidmphi',  'path' => 'gl/dict/sidmphi',  'minRows' => 1, 'write' => false],
@@ -390,10 +393,12 @@ foreach ($targets as $t) {
             'gl.dict.gldmkc'  => ['id'],
             'co.vch.copb'     => ['id'],
             'co.dict.codmpb'  => ['id'],
+            'so.dict.sodmhttt' => ['ma_httt'],
+            'po.dict.podmhttt' => ['ma_httt'],
         ];
 
         $candidates = $specialKeys[$t['slug']]
-            ?? ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg'];
+            ?? ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg', 'ma_httt'];
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {

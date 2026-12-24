@@ -116,6 +116,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'nguồn vốn'     => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
             // Task 106: danh muc lo hang (IN)
             'lô hàng'       => ['In', 'Dict', 'Indmlo', '106', ['ma_lo', 'ten_lo', 'han_dung', 'trang_thai', 'ksd']],
+            // Task 208/068: hinh thuc thanh toan (SO/PO dung chung bang)
+            'hình thức TT'  => ['So', 'Dict', 'Sodmhttt', '208', ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
         ];
     }
 
