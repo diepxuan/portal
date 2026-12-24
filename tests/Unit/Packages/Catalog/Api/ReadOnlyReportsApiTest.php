@@ -60,6 +60,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'số dư ĐK công nợ'    => ['So', 'Proc', 'Arcdkh', '004'],
             // Task 362: quan ly nguoi dung (bang SysUserInfo)
             'quản lý người dùng'  => ['Si', 'Vch', 'Smuserinfo', '362'],
+            // Task 097: sao luu du lieu (config, khong co bang)
+            'sao lưu dữ liệu'     => ['Si', 'Vch', 'Sibackupdata', '097'],
         ];
     }
 
