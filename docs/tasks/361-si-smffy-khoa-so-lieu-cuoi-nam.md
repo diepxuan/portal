@@ -9,6 +9,7 @@ Chuyển đổi module **Thiết lập ngày đầu năm tài chính (SMFFY)** t
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Smffy` (route `si.vch.smffy`)
+- **API docs:** [api/361.md](../api/361.md) — READ-ONLY bảng SiSetup (2026-12-12)
 - **Route đề xuất:** `/simba/si/vch/smffy` (route name: `si.vch.smffy`)
 - **Component đề xuất:** `Diepxuan\Catalog\Http\Livewire\Si\Vch\Smffy`
 - **View đề xuất:** `diepxuan/laravel-catalog/resources/views/si/vch/smffy.blade.php`

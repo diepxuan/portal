@@ -210,6 +210,8 @@ $targets = [
     ['slug' => 'si.vch.sibackupdata', 'path' => 'si/vch/sibackupdata', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     // Task 220: thong tin san pham (bang SiDmProduct, 3 dong, 3 cot).
     ['slug' => 'si.vch.siinfomationproduct', 'path' => 'si/vch/siinfomationproduct', 'minRows' => 3, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 361: ngay dau nam tai chinh (bang SiSetup, 1 dong / 45 cot).
+    ['slug' => 'si.vch.smffy', 'path' => 'si/vch/smffy', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
