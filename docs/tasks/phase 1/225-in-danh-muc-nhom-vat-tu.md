@@ -331,6 +331,7 @@ Route::prefix('catalog/in/danhmuc')
 ## Portal implementation status
 
 - **Status:** ✅ DONE — verify browser 2026-11-18
+- **API docs:** [api/225.md](../api/225.md) — CRUD 5 endpoint (2026-12-12)
 - **Route:** `in.dmnhvt`
 - **Note:** Shell hoặc route hiện hữu; side-effect blocked nếu chưa audit payload.
 
