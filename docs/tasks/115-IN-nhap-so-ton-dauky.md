@@ -403,6 +403,7 @@ Route::prefix('catalog/in')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `In\Proc\Incdvt` (route `in.proc.incdvt`)
+- **API docs:** [api/115.md](../api/115.md) — READ-ONLY proc (15015 dòng) (2026-12-12)
 - **Route:** `in.proc.incdvt`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
 

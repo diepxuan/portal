@@ -154,6 +154,8 @@ $targets = [
     ['slug' => 'gl.rpt.glrptf5th01', 'path' => 'gl/rpt/glrptf5th01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     // Task 487: F5 So chu T mot tai khoan (24 dong / 14 cot, cty 001 ky 2026).
     ['slug' => 'gl.rpt.glrptf5nkc07', 'path' => 'gl/rpt/glrptf5nkc07', 'minRows' => 20, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
+    // Task 115: nhap so ton dau ky InCdVt (15015 dong, phan trang, read-only]
+    ['slug' => 'in.proc.incdvt', 'path' => 'in/proc/incdvt', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'nam=2026'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
