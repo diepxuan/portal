@@ -4,48 +4,52 @@ declare(strict_types=1);
 
 namespace Diepxuan\Catalog\Http\Livewire\Gl\Rpt;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
-use Livewire\Component;
+use Diepxuan\Catalog\Http\Livewire\Rpt\AbstractReport;
+use Diepxuan\Simba\StoredProcedures\AsGLGetDMCTGS;
+use Illuminate\Contracts\View\View;
 
 /**
- * Task 256 — GL: Khai báo cách đánh chứng từ ghi sổ (GlDmCtgs), menu 02.20.02.
+ * Task 472 — GL: Khai báo cách đánh chứng từ ghi sổ (GLDMCTGS), menu 02.20.02.
  *
- * SP: `asGLGetDMCTGS` (pMa_cty, pMa_ct) → 26 dòng (cty 001).
- * Bảng: `GlDmCtgs` (52 dòng).
+ * Route: `gl.rpt.gldmctgs`.
  *
- * LƯU Ý: kind = rpt (menu type=4) nhưng đây là danh mục — route
- * `gl.rpt.gldmctgs` theo metadata.
+ * SP `asGLGetDMCTGS` (pMa_cty, pMa_ct) → **26 dòng** cả 2 cty (cty 001 + 002).
+ *
+ * Cột: tag, ma_cty, ma_ct, tk, ten_tk, ten_ctgs, so_hieu, ngay, stt, ksd,
+ *      cuser, cdate, luser, ldate
  */
-class Gldmctgs extends Component
+class Gldmctgs extends AbstractReport
 {
-    public string $search = '';
+    public string $pMa_ct = '';
+
+    protected function spClass(): string
+    {
+        return AsGLGetDMCTGS::class;
+    }
+
+    /**
+     * SP asGLGetDMCTGS khong co tham so ngay -> bo validation ngay.
+     */
+    protected function validateReport(): void
+    {
+    }
+
+    /**
+     * @return array<string,mixed>
+     */
+    public function procedurePayload(): array
+    {
+        return [
+            'pMa_cty' => (string) \CatalogService::company()->id,
+            'pMa_ct' => $this->pMa_ct,
+        ];
+    }
 
     public function render(): View
     {
-        $rows = DB::connection('sqlsrv')->select(
-            "EXEC asGLGetDMCTGS @pMa_cty=?, @pMa_ct=?",
-            [(string) \CatalogService::company()->id, '']
-        );
-
-        $items = collect($rows)->map(static fn ($item) => (object) [
-            'ma_ct' => $item->ma_ct ?? '',
-            'ten_ctgs' => $item->ten_ctgs ?? '',
-            'so_hieu' => $item->so_hieu ?? '',
-            'ngay' => $item->ngay ?? '',
-            'stt' => $item->stt ?? '',
-            'ksd' => (bool) ($item->ksd ?? false),
-        ]);
-
-        if ('' !== $this->search) {
-            $s = mb_strtolower($this->search);
-            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_ct), $s)
-                || str_contains(mb_strtolower((string) $it->ten_ctgs), $s))->values();
-        }
-
         return view('catalog::gl.rpt.gldmctgs', [
-            'items' => $items,
-            'total' => $items->count(),
-        ])->layout('catalog::layouts.app');
+            'rows' => $this->rows,
+            'columns' => $this->columns,
+        ]);
     }
 }
