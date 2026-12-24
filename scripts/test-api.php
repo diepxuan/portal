@@ -113,6 +113,9 @@ $targets = [
     ['slug' => 'co.vch.copb',      'path' => 'co/vch/copb',      'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
     // Fadmldts: CHI co du lieu o cty 002 (7 dong).
     ['slug' => 'fa.dict.fadmldts', 'path' => 'fa/dict/fadmldts', 'minRows' => 7, 'write' => false, 'ma_cty' => '002'],
+    // Task 129/132: FA dict (chi cty 002).
+    ['slug' => 'fa.dict.fadmbpsd', 'path' => 'fa/dict/fadmbpsd', 'minRows' => 3, 'write' => false, 'ma_cty' => '002'],
+    ['slug' => 'fa.dict.fadmnhts', 'path' => 'fa/dict/fadmnhts', 'minRows' => 7, 'write' => false, 'ma_cty' => '002'],
     // Codmpb: CHI co du lieu o cty 002 (2 dong).
     ['slug' => 'co.dict.codmpb',   'path' => 'co/dict/codmpb',   'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
     // Vch master-detail: 29 phieu @001, key `stt_rec`, co sub-resource details.
