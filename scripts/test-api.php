@@ -164,6 +164,13 @@ $targets = [
     // 4 tham so bat buoc: ngay1, ngay2, tk, ma_kh.
     ['slug' => 'so.rpt.arrptbccn01sl', 'path' => 'so/rpt/arrptbccn01sl', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
     ['slug' => 'so.rpt.arrptbccn01063038', 'path' => 'so/rpt/arrptbccn01063038', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
+    // Task 027/028/030/040: bao cao/doc chi doc (CA vch + CO proc).
+    ['slug' => 'ca.vch.cavchca1', 'path' => 'ca/vch/cavchca1', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'ca.vch.cavchca2', 'path' => 'ca/vch/cavchca2', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'ca.vch.cavchca4', 'path' => 'ca/vch/cavchca4', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    // Codd1181011: bang rong (browser that 2 dong 'Khong co du lieu') -> minRows=0
+    // va KHONG co columns (rows=0) -> report=false.
+    ['slug' => 'co.proc.codd1181011', 'path' => 'co/proc/codd1181011', 'minRows' => 0, 'write' => false, 'list_only' => true],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
