@@ -228,6 +228,21 @@ Route::prefix('catalog/po/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `po.dict.httt` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Po\Dict\Podmhttt`
+- **API docs:** [api/068.md](../api/068.md) — READ-ONLY (2026-12-12)
 - **Route:** `po.dict.httt`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Po\Dict\Podmhttt` (module PO)
+- Route: `po.dict.podmhttt`
+- SP: `asSIGetDMHTTT` với `pModuleid='PO'` → **6 dòng**
+- Browser thật `/simba/po/dict/podmhttt`: HTTP 200,
+  Livewire component `catalog::po.dict.podmhttt`,
+  header đúng module, first row `111 / Tiền mặt / 1111 / ...`
+- Search `tiền` → 4 kết quả
+- Dùng chung base `So\Dict\Sodmhttt` (PO override `moduleId` + `moduleTitle()`)

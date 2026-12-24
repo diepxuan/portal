@@ -346,6 +346,19 @@ Route::prefix('catalog/so/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `so.dict.nvkd` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `So\Dict\Sodmnvkd` (route `so.dict.sodmnvkd`)
+- **API docs:** [api/210.md](../api/210.md) — READ-ONLY 11 dòng (2026-12-12)
 - **Route:** `so.dict.nvkd`
 - **Note:** Voucher/report/dictionary route shell; write execute chỉ mở khi payload audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `So\Dict\Sodmnvkd`, route `so.dict.sodmnvkd`, menu `06.90.38`
+- SP: `asSOGetDMNVKD` (pMa_cty, pMa_nvkd, pStruct) → **11 dòng** (bảng `SoDmNvkd`)
+- SP khác: `asSOInsDMNVKD` / `asSOUpdDMNVKD` / `asSODelDMNVKD`
+- Browser `/simba/so/dict/sodmnvkd`: HTTP 200, component `catalog::so.dict.sodmnvkd`
+  - 11 kết quả, dòng đầu `01593TM / Xe 01593 tiền mặt / x`
+  - header: "Nhân viên kinh doanh"

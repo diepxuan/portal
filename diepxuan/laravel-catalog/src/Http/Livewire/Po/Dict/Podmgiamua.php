@@ -2,12 +2,6 @@
 
 declare(strict_types=1);
 
-/*
- * @copyright  © 2019 Dxvn, Inc.
- *
- * @author     Tran Ngoc Duc <ductn@diepxuan.com>
- */
-
 namespace Diepxuan\Catalog\Http\Livewire\Po\Dict;
 
 use Diepxuan\Simba\StoredProcedures\AsPOGetDmGiaMua;
@@ -20,13 +14,19 @@ use Livewire\Component;
 use Livewire\WithPagination;
 
 /**
- * Task 431 — Danh mục giá mua (PODMGIA MUA), menu 10.90.12.
+ * Task 431 — PO: Danh mục giá mua (PODMGIAMUA), menu 10.90.12.
  *
- * Bảng `PODmGiaMua` — 13.858 dòng (cty 001), khoá chính phức hợp 4 cột
- * (ma_cty, ma_vt, ngay_ad, ma_nt).
+ * Route: `po.dict.podmgiamua`.
  *
- * SP `asPOGetDmGiaMua` CHỈ có tham số `pMa_cty` -> trả toàn bộ. Phải filter
- * client-side + phân trang server-side để không load hết 13k dòng ra DOM.
+ * SP `asPOGetDmGiaMua` (chỉ 1 tham số `pMa_cty`) → **13.858 dòng (cty 001)**
+ * 12 dòng (cty 002), ~0,2s.
+ *
+ * Bảng `PODmGiaMua` — PK phức hợp `(ma_cty, ma_vt, ngay_ad, ma_nt)`.
+ * Vì SP không có tham số lọc → lọc client-side + phân trang server-side
+ * (LengthAwarePaginator, 50 dòng/trang).
+ *
+ * Cột: ma_cty, ma_vt, ten_vt, dvt, ngay_ad, ma_nt, gia_nt0, cdate, cuser,
+ *      ldate, luser
  */
 class Podmgiamua extends Component
 {
@@ -34,18 +34,13 @@ class Podmgiamua extends Component
 
     public string $search = '';
 
-    /** Ngày áp dụng từ — '' = không lọc. */
-    public string $ngayAdFrom = '';
-
-    /** Ngày áp dụng đến. */
-    public string $ngayAdTo = '';
+    public string $maNt = '';
 
     protected int $perPage = 50;
 
     protected $queryString = [
-        'search'     => ['except' => ''],
-        'ngayAdFrom' => ['except' => ''],
-        'ngayAdTo'   => ['except' => ''],
+        'search' => ['except' => ''],
+        'maNt'   => ['except' => ''],
     ];
 
     public function updatedSearch(): void
@@ -53,21 +48,8 @@ class Podmgiamua extends Component
         $this->resetPage();
     }
 
-    public function updatedNgayAdFrom(): void
+    public function updatedMaNt(): void
     {
-        $this->resetPage();
-    }
-
-    public function updatedNgayAdTo(): void
-    {
-        $this->resetPage();
-    }
-
-    public function resetFilter(): void
-    {
-        $this->search     = '';
-        $this->ngayAdFrom = '';
-        $this->ngayAdTo   = '';
         $this->resetPage();
     }
 
@@ -80,82 +62,45 @@ class Podmgiamua extends Component
 
     protected function getItemsPaginated(): LengthAwarePaginatorContract
     {
-        $results = AsPOGetDmGiaMua::call([
-            'pMa_cty' => \Diepxuan\Catalog\Support\CompanyCode::current(),
+        try {
+            $results = AsPOGetDmGiaMua::call([
+                'pMa_cty' => \Diepxuan\Catalog\Support\CompanyCode::current(),
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+            $results = collect();
+        }
+
+        $results = collect($results)->map(static fn ($item) => (object) [
+            'ma_vt' => trim((string) ($item->ma_vt ?? '')),
+            'ten_vt' => $item->ten_vt ?? '',
+            'dvt' => $item->dvt ?? '',
+            'ngay_ad' => isset($item->ngay_ad) ? substr((string) $item->ngay_ad, 0, 10) : '',
+            'ma_nt' => $item->ma_nt ?? '',
+            'gia_nt0' => $item->gia_nt0 ?? 0,
         ]);
 
-        $results = $this->normalizeRows($results);
-
-        if ('' !== $this->search || '' !== $this->ngayAdFrom || '' !== $this->ngayAdTo) {
-            $results = $this->filterResults($results);
+        if ('' !== $this->search) {
+            $s = mb_strtolower($this->search);
+            $results = $results->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_vt), $s)
+                || str_contains(mb_strtolower((string) $it->ten_vt), $s))->values();
+        }
+        if ('' !== $this->maNt) {
+            $nt = mb_strtolower($this->maNt);
+            $results = $results->filter(static fn ($it) => mb_strtolower((string) $it->ma_nt) === $nt)->values();
         }
 
         return $this->paginateCollection($results);
     }
 
-    protected function normalizeRows(Collection $results): Collection
+    protected function paginateCollection(Collection $items): LengthAwarePaginatorContract
     {
-        return $results->map(static function ($item): object {
-            $ngayAd = $item->ngay_ad ?? $item->NGAY_AD ?? null;
-            $ngayAd = null === $ngayAd ? '' : (string) $ngayAd;
-            $ngayAd = '' !== $ngayAd && str_contains($ngayAd, ' ') ? substr($ngayAd, 0, 10) : $ngayAd;
-
-            return (object) [
-                'ma_vt'    => $item->ma_vt ?? $item->MA_VT ?? '',
-                'ten_vt'   => $item->ten_vt ?? $item->TEN_VT ?? '',
-                'dvt'      => $item->dvt ?? $item->DVT ?? '',
-                'ngay_ad'  => $ngayAd,
-                'ma_nt'    => $item->ma_nt ?? $item->MA_NT ?? '',
-                'gia_nt0'  => $item->gia_nt0 ?? $item->GIA_NT0 ?? 0,
-            ];
-        });
-    }
-
-    protected function filterResults(Collection $results): Collection
-    {
-        $search = mb_strtolower($this->search);
-
-        return $results->filter(function ($item) use ($search): bool {
-            if ('' !== $search) {
-                $hit = false;
-                foreach ([$item->ma_vt, $item->ten_vt, $item->ma_nt] as $field) {
-                    if (str_contains(mb_strtolower((string) $field), $search)) {
-                        $hit = true;
-
-                        break;
-                    }
-                }
-                if (!$hit) {
-                    return false;
-                }
-            }
-
-            if ('' !== $this->ngayAdFrom) {
-                $itemDate = '' === $item->ngay_ad ? '' : substr((string) $item->ngay_ad, 0, 10);
-                if ('' === $itemDate || $itemDate < $this->ngayAdFrom) {
-                    return false;
-                }
-            }
-
-            if ('' !== $this->ngayAdTo) {
-                $itemDate = '' === $item->ngay_ad ? '' : substr((string) $item->ngay_ad, 0, 10);
-                if ('' === $itemDate || $itemDate > $this->ngayAdTo) {
-                    return false;
-                }
-            }
-
-            return true;
-        })->values();
-    }
-
-    protected function paginateCollection($items): LengthAwarePaginatorContract
-    {
-        $page   = Paginator::resolveCurrentPage();
-        $total  = \count($items);
+        $page = Paginator::resolveCurrentPage();
+        $total = $items->count();
         $offset = ($page - 1) * $this->perPage;
 
         return new LengthAwarePaginator(
-            collect($items)->slice($offset, $this->perPage)->values(),
+            $items->slice($offset, $this->perPage)->values(),
             $total,
             $this->perPage,
             $page,

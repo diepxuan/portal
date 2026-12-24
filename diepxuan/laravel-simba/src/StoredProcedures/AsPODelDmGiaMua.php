@@ -35,7 +35,8 @@ class AsPODelDmGiaMua
             'pMa_vt' => $paramObj->pMa_vt ?? null,
             'pNgay_ad' => $paramObj->pNgay_ad ?? null,
             'pMa_nt' => $paramObj->pMa_nt ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            // pRet là OUTPUT bắt buộc — không phải giá trị thường.
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 

@@ -343,6 +343,21 @@ Route::prefix('catalog/so/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `so.dict.httt` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `So\Dict\Sodmhttt`
+- **API docs:** [api/208.md](../api/208.md) — READ-ONLY (2026-12-12)
 - **Route:** `so.dict.httt`
 - **Note:** Voucher/report/dictionary route shell; write execute chỉ mở khi payload audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `So\Dict\Sodmhttt` (module SO)
+- Route: `so.dict.sodmhttt`
+- SP: `asSIGetDMHTTT` với `pModuleid='SO'` → **7 dòng**
+- Browser thật `/simba/so/dict/sodmhttt`: HTTP 200,
+  Livewire component `catalog::so.dict.sodmhttt`,
+  header đúng module, first row `111 / Tiền mặt / 1111 / ...`
+- Search `tiền` → 4 kết quả
+- Dùng chung base `So\Dict\Sodmhttt` (PO override `moduleId` + `moduleTitle()`)

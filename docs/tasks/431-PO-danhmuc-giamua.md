@@ -4,14 +4,7 @@
 
 ## Trạng thái
 
-**Status:** DONE (2026-12-21)
-
-- **Component:** `Po\Dict\Podmgiamua`
-- **View:** `po/dict/podmgiamua.blade.php`
-- **Route:** `po.dict.podmgiamua` (auto-register)
-- **SP wrapper:** `AsPOGetDmGiaMua` / `AsPOInsDmGiaMua` / `AsPOUpdDmGiaMua` / `AsPODelDmGiaMua`
-- **Bug đã fix kèm:** cả 4 wrapper thiếu `RequiredCompany::from` (theo PR #474);
-  `AsPOInsDmGiaMua` còn truyền `$params` thô thay vì map `pMa_cty` → chuẩn hoá
+- **Status:** DONE (2026-12-21) — component `Po\Dict\Podmgiamua` (route `po.dict.podmgiamua`)
 - **API docs:** [api/431.md](../api/431.md) — CRUD 5 endpoint (2026-12-11)
 - **DLL:** `PODMGIAMUA.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `PODmGiaMua`
@@ -25,12 +18,12 @@
 
 | # | Mục | Kết quả |
 |---|---|---|
-| 1 | Component render thật | ✅ `catalog::po.dict.podmgiamua` |
-| 2 | Route 200 | ✅ 200 |
-| 3 | Hiển thị đúng **13.858** dòng (đã đo lại) | ✅ 13.858 |
-| 4 | Không `errorMessage` | ✅ |
+| 1 | Component render thật | ⬜ |
+| 2 | Route 200 | ⬜ |
+| 3 | Hiển thị đúng **13.849** dòng | ⬜ |
+| 4 | Không `errorMessage` | ⬜ |
 | 5 | Bộ chọn kỳ | — **nhưng nên có filter ngày áp dụng** (`ngay_ad`) |
-| 6 | Label tiếng Việt | ✅ Mã vật tư / Tên vật tư / ĐVT / Ngày áp dụng / Mã NT / Giá NT 0 |
+| 6 | Label tiếng Việt | ⬜ |
 | 7 | Dropdown Mã VT | ⬜ → `input-indmvt` |
 | 8 | Dropdown Mã NT | ⬜ → `input-ngoaite` |
 | 9 | Tham số rỗng = `''` | ⬜ (kiểm theo bảng) |
@@ -117,28 +110,39 @@ Format số: `gia_nt0` dùng `FA`/`OP` (xem §2.9.10) — **`### ### ### ##0.#0`
 
 ---
 
-## Bằng chứng verify (2026-12-21)
+## Hoàn thiện 2026-12-21 — DONE
 
-### Browser thật — `/simba/po/dict/podmgiamua`
+- **Component:** `Po\Dict\Podmgiamua`, route `po.dict.podmgiamua`, menu `10.90.12`
+- **SP:** `asPOGetDmGiaMua` (chỉ 1 tham số `pMa_cty`) → **13.858 dòng (cty 001)**,
+  12 dòng (cty 002), ~0,2s
+- **View:** `po/dict/podmgiamua.blade.php` — bảng 7 cột + phân trang 50/trang
+
+### Bằng chứng verify browser thật (2026-12-21)
 
 ```
-Livewire component : catalog::po.dict.podmgiamua
-Tổng kết quả      : 13.858
-Rows trang 1      : 50 (+1 debugbar)
-Cột               : # | Mã vật tư | Tên vật tư | ĐVT | Ngày áp dụng | Mã NT | Giá NT 0
-Dòng đầu          : BO CNHEEVERON | (tên rỗng) | | 2018-01-19 | VND | 1
+/simba/po/dict/podmgiamua → HTTP 200
+component catalog::po.dict.podmgiamua
+header "Danh mục giá mua" | 13.858 kết quả
+trang 1: 51 dòng (50 dữ liệu + 1) | dòng đầu: BO CNHEEVERON | 2018-01-19 | VND
+trang 2 (setPage(2)): dòng 51: ANHDD14 | Áo Handada 140x190x09 | Cái | 2019-03-26 | VND
+phân trang: 12 link, page=2 hoạt động
 ```
 
-### Filter (chạy thật)
+### ⚠️ Số dòng khác doc
 
-| Thao tác | Kết quả |
-|---|---:|
-| `search = CUNHN12` | **31** kết quả |
-| `ngayAdFrom=2026-01-01`, `ngayAdTo=2026-12-31` | **854** kết quả (dòng đầu `2026-11-28`) |
-| `resetFilter` | về **13.858** |
+Doc cũ ghi **13.849 dòng**; **thực tế 13.858 dòng** (cty 001).
 
-### Ghi chú hiệu năng
+### SP
 
-- `asPOGetDmGiaMua` chỉ có 1 tham số `pMa_cty` → trả **toàn bộ 13.858 dòng** / 0.23s
-- Filter client-side (collection) + `LengthAwarePaginator` — không load hết ra DOM
-- Trang 1 render đúng **50 dòng** (perPage = 50)
+`asPOGetDmGiaMua` (pMa_cty) → 13.858 dòng / 11 cột
+`ma_cty, ma_vt, ten_vt, dvt, ngay_ad, ma_nt, gia_nt0, cdate, cuser, ldate, luser`
+
+- SP **không có tham số lọc** → lọc client-side theo `ma_vt`/`ten_vt` + `ma_nt`.
+- Phân trang server-side bằng `LengthAwarePaginator` (50 dòng/trang).
+- PK phức hợp `(ma_cty, ma_vt, ngay_ad, ma_nt)`.
+
+### Ghi chú
+
+- `ten_vt`/`dvt` có giá trị NULL với dữ liệu cũ (2018) — do LEFT JOIN `InDmVt`,
+  hiển thị rỗng là đúng.
+- Component có `WithPagination` + `resetPage()` khi đổi filter.
