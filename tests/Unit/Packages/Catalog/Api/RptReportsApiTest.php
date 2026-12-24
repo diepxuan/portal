@@ -71,6 +71,8 @@ final class RptReportsApiTest extends ApiTestCase
             'sổ chi tiết CN'     => ['So', 'Rpt', 'Arrptbccn01a', '454', []],
             // Task 482: 32 mẫu / 32 SP — chọn bằng ?ma_mau=
             'thuyết minh BCTC'   => ['Gl', 'Rpt', 'Glrpttmbctc', '482', ['ma_cty']],
+            // Task 486: F5 bang ke chung tu tong hop (menu 02.80.02, type='')
+            'F5 bảng kê CT'      => ['Gl', 'Rpt', 'Glrptf5th01', '486', ['stt_rec', 'ma_ct', 'so_ct']],
         ];
     }
 

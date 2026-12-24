@@ -9,6 +9,7 @@ Port màn hình **F5 Bảng kê chứng từ tổng hợp phát sinh** (menu `02
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Rpt\Glrptf5th01` (route `gl.rpt.glrptf5th01`)
+- **API docs:** [api/486.md](../api/486.md) — READ-ONLY báo cáo (2026-12-12)
 - **DLL:** `F5GLRptTH01.dll`
 - **SP:** `asGLRptF5TH01` (20 tham số)
 
