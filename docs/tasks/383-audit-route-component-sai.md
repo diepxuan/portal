@@ -2,7 +2,7 @@
 
 ## Nhom: SI (System Integration)
 
-- **Status:** PARTIAL — phát hiện 2 trường hợp sai, đã fix 1
+- **Status:** DONE (2026-12-21) — cả 2 case đã fix; route hiện tại không còn case sai
 - **Loai:** Bug fix (không phải báo cáo)
 - **Nguồn phát hiện:** task 332 (CARptTMNH06) khi debug HTTP 500
 
@@ -89,3 +89,31 @@ Các route còn lại: `ca.vch.*`, `po.vch.*`, `so.vch.sovchso3*`, `*.dict.ardmk
 
 **Khuyến nghị:** chuyển toàn bộ sang auto-registration theo convention
 (xem `docs/PROJECT_CONVENTIONS.md` §2.1/§2.2), xoá route khai báo tay.
+
+
+---
+
+## Xác nhận lại 2026-12-21
+
+Sau khi đã fix:
+
+| Case | Trạng thái hiện tại |
+|---|---|
+| `ca.rpt.carpttmnh06` | đã fix (task 332) — dùng `Carpttmnh06` |
+| `so.vch.sovchso1` | route đã bỏ (comment) → shell SimbaPage; component chưa có |
+| `ca.rpt.carpttmnh01` (nghi vấn) | **KHÔNG còn là nghi vấn** — component `Carpttmnh01` tồn tại, 3 route cùng chạy |
+| `so.rpt.arrptbccn01` (nghi vấn) | khớp — `Arrptbccn01` |
+
+### Verify browser thật
+
+| Route | HTTP |
+|---|---:|
+| `/simba/ca/rpt/carpttmnh01` | **200** |
+| `/simba/ca/rpt/carpttmnh01042002` | **200** |
+| `/simba/ca/rpt/carpttmnh01042032` | **200** |
+
+### Audit lại script task 383
+
+- Route khai báo tay hiện còn **2** (đã giảm mạnh so với 37 lúc đầu)
+- Không còn case sai thật sự (2 case còn lại là route đặc thù: `si.vch.year`
+  không có menu, `si.vch.sigroupinfo.rights` có tham số `{group}`)
