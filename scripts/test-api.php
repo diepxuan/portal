@@ -82,6 +82,8 @@ $targets = [
     ['slug' => 'ca.dict.cadmku',   'path' => 'ca/dict/cadmku',   'minRows' => 0, 'write' => true],
     ['slug' => 'gl.dict.gldmtk',   'path' => 'gl/dict/gldmtk',   'minRows' => 1, 'write' => true],
     ['slug' => 'co.dict.codmbom',  'path' => 'co/dict/codmbom',  'minRows' => 1, 'write' => false],
+    // Task 445: alias PO cua ardmplkh (menu 10.90.25) - cung 20 dong. Chi doc (script).
+    ['slug' => 'po.dict.ardmplkh', 'path' => 'po/dict/ardmplkh', 'minRows' => 20, 'write' => false],
     ['slug' => 'so.dict.ardmplkh', 'path' => 'so/dict/ardmplkh', 'minRows' => 1, 'write' => true],
     ['slug' => 'so.dict.ardmnhkh', 'path' => 'so/dict/ardmnhkh', 'minRows' => 0, 'write' => true],
     ['slug' => 'in.dict.indmvt',   'path' => 'in/dict/indmvt',   'minRows' => 1, 'write' => true],
@@ -432,6 +434,7 @@ foreach ($targets as $t) {
         // 422 (invalid key), nên phải dùng key HỢP LỆ nhưng không tồn tại.
         $bogus = match ($t['slug']) {
             'so.dict.ardmplkh'   => 'ZZZNO-1',
+            'po.dict.ardmplkh'   => 'ZZZNO-1',
             'po.dict.podmgiamua' => 'ZZZNO::2026-01-01::VND',
             'ca.dict.sidmtgnt'   => 'ZZZNO::2026-01-01',
             default              => '__KHONG_TON_TAI__',
