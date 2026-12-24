@@ -197,6 +197,7 @@ Route::prefix('catalog/si')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Siinfomationproduct` (route `si.vch.siinfomationproduct`)
+- **API docs:** [api/220.md](../api/220.md) — READ-ONLY bảng SiDmProduct (2026-12-12)
 - **Route:** `si.info.product`
 - **Note:** Shell hoặc route hiện hữu; side-effect blocked nếu chưa audit payload.
 
