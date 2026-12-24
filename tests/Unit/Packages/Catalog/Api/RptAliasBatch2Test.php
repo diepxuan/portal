@@ -69,6 +69,17 @@ final class RptAliasBatch2Test extends ApiTestCase
             'fa.inrptthn01'         => ['Fa', 'Inrptthn01', 'In', 'Inrptthn01'],
             'fa.inrptthx01'         => ['Fa', 'Inrptthx01', 'In', 'Inrptthx01'],
             'po.glrptnkc05'         => ['Po', 'Glrptnkc05', 'Gl', 'Glrptnkc05'],
+            // Task 453/454: 10 alias -> base So\Arrptbccn0*
+            'so.arrptbccn03063023'  => ['So', 'Arrptbccn03063023', 'So', 'Arrptbccn03'],
+            'so.arrptbccn03063044'  => ['So', 'Arrptbccn03063044', 'So', 'Arrptbccn03'],
+            'so.arrptbccn03063047'  => ['So', 'Arrptbccn03063047', 'So', 'Arrptbccn03'],
+            'po.arrptbccn03103020'  => ['Po', 'Arrptbccn03103020', 'So', 'Arrptbccn03'],
+            'po.arrptbccn03103044'  => ['Po', 'Arrptbccn03103044', 'So', 'Arrptbccn03'],
+            'po.arrptbccn03103047'  => ['Po', 'Arrptbccn03103047', 'So', 'Arrptbccn03'],
+            'so.arrptbccn01a063017' => ['So', 'Arrptbccn01a063017', 'So', 'Arrptbccn01a'],
+            'so.arrptbccn01a063041' => ['So', 'Arrptbccn01a063041', 'So', 'Arrptbccn01a'],
+            'po.arrptbccn01a103014' => ['Po', 'Arrptbccn01a103014', 'So', 'Arrptbccn01a'],
+            'po.arrptbccn01a103027' => ['Po', 'Arrptbccn01a103027', 'So', 'Arrptbccn01a'],
         ];
     }
 

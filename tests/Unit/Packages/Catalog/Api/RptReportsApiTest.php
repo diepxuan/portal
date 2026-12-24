@@ -66,6 +66,9 @@ final class RptReportsApiTest extends ApiTestCase
             'tổng hợp hàng xuất' => ['In', 'Rpt', 'Inrptthx01', '455', []],
             'tổng hợp xuất 2 CT' => ['In', 'Rpt', 'Inrptthx02', '455', []],
             'nhật ký mua hàng'   => ['Gl', 'Rpt', 'Glrptnkc05', '457', []],
+            // Task 453/454: 2 base report (10 alias extends chung)
+            'tổng hợp CN 1 TK'   => ['So', 'Rpt', 'Arrptbccn03', '453', []],
+            'sổ chi tiết CN'     => ['So', 'Rpt', 'Arrptbccn01a', '454', []],
         ];
     }
 
