@@ -193,6 +193,7 @@ class NguonvonEdit extends Component
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Fa\Dict\Fadmnv` (route `fa.dict.fadmnv`)
+- **API docs:** [api/243.md](../api/243.md) — READ-ONLY (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 

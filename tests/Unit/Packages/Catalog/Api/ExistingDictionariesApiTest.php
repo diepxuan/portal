@@ -111,6 +111,9 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'nhóm hợp đồng' => ['So', 'Dict', 'Sidmnhhd', '084', ['ma_nhhd', 'ten_nhhd', 'ksd']],
             // Task 210: nhan vien kinh doanh (read-only)
             'nhân viên KD'  => ['So', 'Dict', 'Sodmnvkd', '210', ['ma_nvkd', 'ten_nvkd', 'ksd']],
+            // Task 211/243: thue suat (SO) + nguon von (FA)
+            'thuế suất'     => ['So', 'Dict', 'Sodmts', '211', ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
+            'nguồn vốn'     => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
         ];
     }
 

@@ -365,6 +365,7 @@ Route::prefix('catalog/so/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `So\Dict\Sodmts` (route `so.dict.sodmts`)
+- **API docs:** [api/211.md](../api/211.md) — READ-ONLY (2026-12-12)
 - **Route:** `so.dict.ts`
 - **Note:** Voucher/report/dictionary route shell; write execute chỉ mở khi payload audit đủ.
 
