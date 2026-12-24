@@ -149,6 +149,9 @@ $targets = [
     // Task 482: thuyet minh BCTC — 32 mau, chon ?ma_mau=
     // VI01: 5 dong / 16 cot (cty 002, ky 2016); VII: 110 dong / 17 cot
     ['slug' => 'gl.rpt.glrpttmbctc', 'path' => 'gl/rpt/glrpttmbctc', 'minRows' => 5, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ma_cty=002&ma_mau=VI01&ngay1=2016-01-01&ngay2=2016-12-31'],
+    // Task 486: F5 bang ke CT tong hop (42300 dong, phan trang).
+    // LUU Y: SP can tham so '' (khong phai null) -> query gui ngay cu the.
+    ['slug' => 'gl.rpt.glrptf5th01', 'path' => 'gl/rpt/glrptf5th01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
