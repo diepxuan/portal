@@ -31,7 +31,7 @@ class AsSIUpdDMBP
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asSIUpdDMBP', [
-            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_cty' => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsSIUpdDMBP'),
             'pMa_bp' => $paramObj->pMa_bp ?? null,
             'pTen_bp' => $paramObj->pTen_bp ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
