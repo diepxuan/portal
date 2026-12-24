@@ -45,6 +45,7 @@ final class VchMasterDetailApiTest extends ApiTestCase
         return [
             'phiếu kế toán GL1' => ['Gl', 'Vch', 'Glvchgl1', '467', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 't_tt']],
             'phiếu xuất điều chuyển IN3' => ['In', 'Vch', 'Invchin3', '466', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tien']],
+            'phiếu nhập hàng trả lại SO4' => ['So', 'Vch', 'Sovchso4', '465', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tt']],
         ];
     }
 
