@@ -84,6 +84,8 @@ final class RptReportsApiTest extends ApiTestCase
             'báo cáo tiền mặt 02' => ['Ca', 'Rpt', 'Carpttmnh02', '032', []],
             // Task 105: the kho / so chi tiet vat tu (can ma_vt + ma_kho)
             'thẻ kho CTVT'        => ['In', 'Rpt', 'Inrptctvt01', '105', []],
+            // Task 019: bang ke hoa don phai tra (17 tham so filter '')
+            'bảng kê HĐ phải trả' => ['Po', 'Rpt', 'Aprptbk01', '019', []],
         ];
     }
 

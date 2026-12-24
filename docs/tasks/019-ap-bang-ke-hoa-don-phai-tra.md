@@ -8,6 +8,7 @@ Chuyen doi chuc nang bao cao bang ke hoa don phai tra tu .NET sang PHP Laravel.
 ## Chi tiet
 - **DLL:** APRptBK01.dll, APRptBK02.dll, APRptBK03.dll
 - **Status:** DONE (2026-12-21) — component `Po\Rpt\Aprptbk01` (route `po.rpt.aprptbk01`)
+- **API docs:** [api/019.md](../api/019.md) — READ-ONLY asAPRptBK01 (2026-12-12)
 - **Chuc nang:** Bang ke chi tiet cac hoa don phai tra theo nhieu tieu chi loc
 - **Loai:** Report (RPT)
 - **Assembly Title:** Bảng kê hóa đơn phải trả
