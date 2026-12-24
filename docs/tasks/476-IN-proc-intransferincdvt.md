@@ -9,6 +9,7 @@ Port màn hình **Chuyển tồn kho sang năm sau** (menu `14.10.38`, DLL
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `In\Proc\Intransferincdvt` (route `in.proc.intransferincdvt`)
+- **API docs:** [api/476.md](../api/476.md) — SP ghi `asINChuyenTonKho`, 2 endpoint (2026-12-12)
 - **DLL:** `INTransferINCDVT.dll`
 - **SP:** không có SP riêng cho menu (chỉ `asGLChuyenSdTk` cho GL)
 

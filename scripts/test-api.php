@@ -103,6 +103,7 @@ $targets = [
     ['slug' => 'si.vch.sidmct',    'path' => 'si/vch/sidmct',    'minRows' => 1, 'write' => false],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
     ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
+    ['slug' => 'in.proc.intransferincdvt', 'path' => 'in/proc/intransferincdvt', 'minRows' => 0, 'write' => false, 'preview_only' => true],
 ];
 
 if (null !== $only) {
@@ -167,14 +168,15 @@ foreach ($targets as $t) {
 
     // PROC chi co preview (tra object `data`, khong phai mang) -> check khac.
     if (!empty($t['preview_only'])) {
-        $previewOk = 200 === $code && \is_array($json['data'] ?? null) && isset($json['data']['current_year']);
+        $yr = $json['data']['current_year'] ?? $json['data']['year'] ?? null;
+        $previewOk = 200 === $code && \is_array($json['data'] ?? null) && null !== $yr;
         $results[] = [
             'slug'   => $t['slug'],
             'check'  => 'GET preview (KHONG ghi DB)',
             'status' => $code,
             'time'   => round($time, 2),
             'detail' => $previewOk
-                ? ($json['data']['current_year'] . ' -> ' . $json['data']['new_year'])
+                ? ($yr . ' -> ' . ($json['data']['new_year'] ?? '?'))
                 : 'lỗi preview',
             'ok'     => $previewOk,
         ];
