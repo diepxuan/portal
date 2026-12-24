@@ -252,6 +252,7 @@ class TaisanEdit extends Component
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Fa\Vch\Fadmts` (route `fa.vch.fadmts`), verify cty 002
+- **API docs:** [api/473.md](../api/473.md) — READ-ONLY (component lam o task 473, PR #540) (2026-12-12)
 - **Route:** `fa.dict.ts`
 - **Note:** Shell/voucher; write blocked until payload audit.
 

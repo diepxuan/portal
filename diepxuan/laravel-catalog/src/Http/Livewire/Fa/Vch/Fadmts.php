@@ -4,30 +4,42 @@ declare(strict_types=1);
 
 namespace Diepxuan\Catalog\Http\Livewire\Fa\Vch;
 
-use Illuminate\Support\Facades\DB;
+use Diepxuan\Simba\StoredProcedures\AsFaGetDMTS;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 244 — FA: Danh mục tài sản cố định (FADMTS), menu 20.10.02.
+ * Task 473 — FA: Sổ tài sản cố định (FADMTS), menu 20.10.02.
  *
  * Route: `fa.vch.fadmts`.
- * SP: `asFAGetDMTS` (pMa_cty, pMa_ts, pStruct) → 1 dòng (cty 002).
+ *
+ * SP `asFaGetDMTS` (pMa_cty, pMa_ts, pStruct) →
+ *   cty 001 = **0 dòng** (không có TSCĐ)
+ *   cty 002 = **1 dòng** (TS001 — mặt bằng showroom)
+ *
+ * Bảng `FaDmTs` — 1 dòng cty 002 (60 cột).
  */
 class Fadmts extends Component
 {
-    public string $search = '';
+    public string $pMa_ts = '';
+
+    public ?string $errorMessage = null;
 
     public function render(): View
     {
+        $maCty = (string) \CatalogService::company()->id;
+
         try {
-            $rows = DB::connection('sqlsrv')->select(
-                "EXEC asFAGetDMTS @pMa_cty=?, @pMa_ts=?, @pStruct=0",
-                [(string) \CatalogService::company()->id, '']
-            );
+            $rows = AsFaGetDMTS::call([
+                'pMa_cty' => $maCty,
+                'pMa_ts' => $this->pMa_ts,
+                'pStruct' => '0',
+            ]);
+            $this->errorMessage = null;
         } catch (\Throwable $e) {
             report($e);
-            $rows = [];
+            $rows = collect();
+            $this->errorMessage = 'Không tải được sổ tài sản cố định: '.$e->getMessage();
         }
 
         $items = collect($rows)->map(static fn ($item) => (object) [
@@ -35,17 +47,14 @@ class Fadmts extends Component
             'ten_ts' => $item->ten_ts ?? '',
             'dvt' => $item->dvt ?? '',
             'so_luong' => $item->so_luong ?? 0,
-            'ma_bpsd' => $item->ma_bpsd ?? '',
-            'ngay_dvsd' => isset($item->ngay_dvsd) ? substr((string) $item->ngay_dvsd, 0, 10) : '',
+            'nha_cc' => $item->nha_cc ?? '',
+            'nuoc_sx' => $item->nuoc_sx ?? '',
             'nam_sx' => $item->nam_sx ?? '',
+            'ngay_dvsd' => isset($item->ngay_dvsd) ? substr((string) $item->ngay_dvsd, 0, 10) : '',
+            'ma_bpsd' => $item->ma_bpsd ?? '',
+            'ma_spct' => $item->ma_spct ?? '',
             'tk_ts' => $item->tk_ts ?? '',
         ]);
-
-        if ('' !== $this->search) {
-            $s = mb_strtolower($this->search);
-            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_ts), $s)
-                || str_contains(mb_strtolower((string) $it->ten_ts), $s))->values();
-        }
 
         return view('catalog::fa.vch.fadmts', [
             'items' => $items,
