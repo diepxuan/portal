@@ -109,6 +109,9 @@ $targets = [
     // Fadmts: CHI co du lieu o cty 002 -> test voi ma_cty=002, minRows=1.
     ['slug' => 'fa.vch.fadmts',    'path' => 'fa/vch/fadmts',    'minRows' => 1, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'si.vch.sidmct',    'path' => 'si/vch/sidmct',    'minRows' => 1, 'write' => false],
+    // Task 094: alias In/Po cung bang SiDmCt (31 dong).
+    ['slug' => 'in.dict.sidmct', 'path' => 'in/dict/sidmct', 'minRows' => 1, 'write' => false],
+    ['slug' => 'po.dict.sidmct', 'path' => 'po/dict/sidmct', 'minRows' => 1, 'write' => false],
     // Copb: CHI co du lieu o cty 002 (2 dong).
     ['slug' => 'co.vch.copb',      'path' => 'co/vch/copb',      'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
     // Fadmldts: CHI co du lieu o cty 002 (7 dong).
