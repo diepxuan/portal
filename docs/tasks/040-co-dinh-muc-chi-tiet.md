@@ -97,7 +97,22 @@ class Dinhmuclchitiet extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `co.dinhmucchitiet` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Co\Proc\Codd1181011` (route `co.proc.codd1181011`)
+- **API docs:** [api/040.md](../api/040.md) — (2026-12-12)
 - **Route:** `co.dinhmucchitiet` (`/co/danhmuc/dinh-muc-chi-tiet`)
 - **SP:** `asGetCOdd` with `pMa_cty`, `pNam`, `pThang`, `pMa_spct`, `pTk`
 - **Note:** Chỉ đọc dữ liệu, chưa mở insert/update/delete khi chưa audit rule khóa sổ và payload ghi.
+
+
+---
+
+## Xác nhận lại 2026-12-21 — DONE
+
+- **Component:** `Co\Proc\Codd1181011`
+- **Route:** `co.proc.codd1181011`
+- **Menu:** `18.10.11` — Nhập giá trị sản phẩm dở dang
+- **Bằng chứng browser thật:** HTTP 200, component render thật, **2 dòng — "Không có dữ liệu."**
+
+> Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
+> trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
+> cập nhật DONE.

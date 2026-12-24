@@ -8,7 +8,8 @@ Chuyển đổi module **Quản lý người dùng & phân quyền (SMUserInfo)*
 
 ## Trạng thái
 
-- **Status:** 🔄 CẦN MAP — route hiện tại `/hethong/user` qua `SystemUserController`
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Smuserinfo` + 2 alias (`si.vch.smuserinfo902002`, `si.vch.smuserinfo902008`)
+- **API docs:** [api/362.md](../api/362.md) — READ-ONLY 2 menu (2026-12-12)
 - **Route hiện tại:** `/hethong/user` (prefix `system.`)
 - **Route đích:** `/simba/si/vch/smuserinfo` (route name: `si.vch.smuserinfo`)
 - **Component đề xuất:** `Diepxuan\Catalog\Http\Livewire\Si\Vch\Smuserinfo`
@@ -80,3 +81,23 @@ Route::get('/si/vch/smuserinfo', Smuserinfo::class)->name('si.vch.smuserinfo')
 ## Audit Status
 
 - **2026-07-20:** Tách từ task 181-196. Route hiện tại dùng Controller (không Livewire) — cần chuyển đổi.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Si\Vch\Smuserinfo` + 2 alias `Smuserinfo902002` / `Smuserinfo902008`
+- Đọc bảng `SysUserInfo` (5 dòng), `SysUserRight` (18 dòng)
+- Menu `90.20.02` (Quản lý người sử dụng), `90.20.08` (Đổi mật khẩu)
+- Route: `si.vch.smuserinfo902002`, `si.vch.smuserinfo902008`
+
+### Browser thật
+
+| Route | HTTP | component | kết quả |
+|---|---|---:|---:|
+| `/simba/si/vch/smuserinfo902002` | 200 | `catalog::si.vch.smuserinfo902002` | **5** |
+| `/simba/si/vch/smuserinfo902008` | 200 | `catalog::si.vch.smuserinfo902008` | **5** |
+
+- header "Quản lý người dùng", dòng đầu `DUCTN / Tran Ngoc Duc / x`
+- Cột bảng thật: `username | fullname | isadmin | disabled | grand | accesscompanies`

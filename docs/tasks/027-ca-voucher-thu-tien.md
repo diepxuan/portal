@@ -1,6 +1,7 @@
 # Task 027: CA - Voucher thu tien
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell; chua port Livewire component
+- **Status:** DONE (2026-12-21) — component `Ca\Vch\Cavchca1` (route `ca.vch.cavchca1`)
+- **API docs:** [api/027.md](../api/027.md) — (2026-12-12)
 
 ## Thong tin co ban
 
@@ -116,3 +117,17 @@ class Phieuthu extends Component
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
 \n## Portal implementation status\n\n- **Status:** DONE (route/component exists)\n- **Source:** SimbaRouteRegistry voucher mapping CA1/CA2/CA4 and existing Cash Livewire screens.\n
+
+
+---
+
+## Xác nhận lại 2026-12-21 — DONE
+
+- **Component:** `Ca\Vch\Cavchca1`
+- **Route:** `ca.vch.cavchca1`
+- **Menu:** `04.10.02` — Phiếu thu
+- **Bằng chứng browser thật:** HTTP 200, component render thật, **126 dòng (header "Tiền mặt")**
+
+> Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
+> trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
+> cập nhật DONE.
