@@ -402,16 +402,36 @@ Route::prefix('catalog/in')
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-21) — component `In\Proc\Incdvt` (route `in.proc.incdvt`), verify 200 (task 115, PR #497)
+- **Status:** DONE (2026-12-21) — component `In\Proc\Incdvt` (route `in.proc.incdvt`)
+- **API docs:** [api/115.md](../api/115.md) — READ-ONLY proc (15015 dòng) (2026-12-12)
 - **Route:** `in.proc.incdvt`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
 
 
 ---
 
-## Hoàn thiện 2026-12-21 — DONE
+## Bằng chứng verify (2026-12-21)
 
-DONE (2026-12-21) — component `In\Proc\Incdvt` (route `in.proc.incdvt`), verify 200 (task 115, PR #497)
+- Menu: `14.10.32` (moduleid IN, type=6 → kind `proc`)
+- Route: `in.proc.incdvt`
+- Component: `In\Proc\Incdvt`
+- SP: `asINGetCDVT` (pMa_cty, pNam, pMa_vt, pMa_kho, pMa_vitri, pTk_vt)
+  → **15.015 dòng** (cty 001, năm 2026)
+- Bảng: `InCdVt` (89.897 dòng), `InCdVt13`
 
-- Component/route đã được port ở task trước (xem task doc liên quan).
-- Verify browser thật trên `http://portal.diepxuan.corp/simba`.
+### Browser thật `/simba/in/proc/incdvt`
+
+```
+component : catalog::in.proc.incdvt
+header    : "Nhập số tồn đầu kỳ"
+tổng      : 15.015 kết quả
+hiển thị  : 500 dòng đầu (slice để tránh DOM quá lớn)
+dòng đầu  : ANHDD081905 | Áo handada 80x190x05 | K1 | 1561 | 2026
+```
+
+### Ghi chú
+
+- Hiển thị giới hạn 500 dòng/trang (dữ liệu 15k dòng — nếu cần phân trang đầy
+  đủ, làm task riêng).
+- SP ghi: `asINInsCDVT` / `asINUpdCDVT` / `asINDelCDVT`.
+- SP khác liên quan: `asInPostCDFIFO2CDVT`, `asInReCalcCdvt13`.
