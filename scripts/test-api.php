@@ -114,6 +114,8 @@ $targets = [
     // Fa rpt: ky hien tai 0 dong; ky 2020 @002 = 2 dong.
     // Bao cao nhieu dong -> chi co index(list), KHONG co show.
     ['slug' => 'fa.rpt.farptbcts06', 'path' => 'fa/rpt/farptbcts06', 'minRows' => 0, 'write' => false, 'report' => true, 'list_only' => true, 'ma_cty' => '002', 'query' => 'ngay_dk=2020-01-01&ngay_ck=2020-12-31'],
+    // In rpt phan trang: 16.855 dong, API mac dinh per_page=50.
+    ['slug' => 'in.rpt.dynamicreport', 'path' => 'in/rpt/dynamicreport', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2016-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.

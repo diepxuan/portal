@@ -9,6 +9,7 @@ từ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `In\Rpt\Dynamicreport`
+- **API docs:** [api/461.md](../api/461.md) — READ-ONLY báo cáo, phân trang (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `DynamicReport.dll`
 - **SP:** `asINRptBangGiaTB` (theo `sysReportInfo`: 14.20.56 → `asINRptBangGiaTB`, rpt `BangGiaTB01.rpt`)
