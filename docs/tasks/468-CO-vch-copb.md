@@ -9,6 +9,7 @@ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Co\Vch\Copb` (route `co.vch.copb`)
+- **API docs:** [api/468.md](../api/468.md) — READ-ONLY 2 endpoint (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `COPB.dll`
 - **SP:** `asCOGetDMPB12` (đọc) — `asCOCalcPb` (**ghi**, không gọi)
