@@ -77,6 +77,8 @@ final class RptReportsApiTest extends ApiTestCase
             'F5 sổ chữ T'        => ['Gl', 'Rpt', 'Glrptf5nkc07', '487', ['tk_du', 'ten_tk_du', 'ps_no', 'ps_co']],
             // Task 115: doc-only proc (giong Glcdtk 471)
             'nhập số tồn ĐK'     => ['In', 'Proc', 'Incdvt', '115', ['ma_cty', 'nam', 'ma_vt', 'so_luong']],
+            // Task 370: so chi tiet cong no KH co so luong (menu 06.30.38)
+            'sổ chi tiết CN SL'  => ['So', 'Rpt', 'Arrptbccn01Sl', '370', ['stt_rec', 'ma_ct', 'so_ct']],
         ];
     }
 
