@@ -30,7 +30,17 @@ class AsPOInsDmGiaMua
         $paramObj = ParamHelper::fromArray($params);
         $connection = (new SModel())->getConnectionName();
 
-        return ProcedureCaller::call('asPOInsDmGiaMua', $params, $connection);
+        // Bug cu: truyen thang $params tho va pRet khong phai output param
+        // -> SQL Server bao 'expects parameter @pRet, which was not supplied'.
+        return ProcedureCaller::call('asPOInsDmGiaMua', [
+            'pMa_cty'  => $paramObj->pMa_cty ?? null,
+            'pMa_vt'   => $paramObj->pMa_vt ?? null,
+            'pNgay_ad' => $paramObj->pNgay_ad ?? null,
+            'pMa_nt'   => $paramObj->pMa_nt ?? null,
+            'pGia_nt0' => $paramObj->pGia_nt0 ?? 0,
+            'pLUser'   => $paramObj->pLUser ?? null,
+            'pRet'     => ['type' => 'INT', 'output' => true],
+        ], $connection);
     }
 
     /**
