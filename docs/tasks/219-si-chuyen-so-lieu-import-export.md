@@ -172,6 +172,32 @@ Route::prefix('catalog/si')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.tool.importexport` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Siimexdata` (route `si.vch.siimexdata`)
+- **API docs:** [api/219.md](../api/219.md) — READ-ONLY asSiGetImExDataInfo (2026-12-12)
 - **Route:** `si.tool.importexport`
 - **Note:** Shell hoặc route hiện hữu; side-effect blocked nếu chưa audit payload.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Si\Vch\Siimexdata`, route `si.vch.siimexdata`
+- Menu `90.30.05` (moduleid SI, type=1)
+- SP đọc: `asSiGetImExDataInfo` (pMa_Cty, pCodeName) → **25 dòng**
+- SP ghi (không gọi): `asSiInsertImExData` (pXmlData, pTable_name, pWs_id,
+  pNgay1, pNgay2, pProc, pMa_cty, pDel, pMa_ct)
+
+### Browser thật `/simba/si/vch/siimexdata`
+
+```
+component : catalog::si.vch.siimexdata
+header    : "Chuyển số liệu vào sổ cái"
+25 kết quả | dòng đầu: CTU | AP4 | Phiếu bù trừ công nợ | APPH4
+```
+
+### Ghi chú
+
+- SP ghi `asSiInsertImExData` nhận XML data — **không gắn nút thực thi** trên
+  màn hình (thao tác ghi dữ liệu lớn, cần Sếp duyệt riêng).
+- Màn hình chỉ liệt kê metadata: Loại, Mã CT, Mô tả, Bảng 1/2/3.

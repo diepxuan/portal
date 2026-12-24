@@ -196,6 +196,28 @@ Route::prefix('catalog/si')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.info.product` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Siinfomationproduct` (route `si.vch.siinfomationproduct`)
+- **API docs:** [api/220.md](../api/220.md) — READ-ONLY bảng SiDmProduct (2026-12-12)
 - **Route:** `si.info.product`
 - **Note:** Shell hoặc route hiện hữu; side-effect blocked nếu chưa audit payload.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Si\Vch\Siinfomationproduct`, route `si.vch.siinfomationproduct`, menu `90.30.32`
+- Dữ liệu: bảng `SiDmProduct` (3 dòng)
+  - `Asia Enterprise 10.1`
+  - `Asia Enterprise 12.1.3`
+  - `Asia Enterprise 12.1.4`
+- Thông tin hệ thống từ config: app name `Portal`, Laravel `11.51.0`, PHP `8.3.6`, company
+
+### Browser thật `/simba/si/vch/siinfomationproduct`
+
+```
+component : catalog::si.vch.siinfomationproduct
+header    : "Thông tin sản phẩm"
+danh sách : Asia Enterprise 10.1 | 12.1.3 | 12.1.4
+thông tin : Portal | 11.51.0 | 8.3.6 | (chưa chọn)
+```

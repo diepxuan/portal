@@ -542,6 +542,75 @@ mới** — cần sửa cả web lẫn API để đối xứng, không nên ch�
 
 ---
 
+## 5d. Kiểm thử API — 2 tầng
+
+### Vì sao cần 2 tầng
+
+API Portal gọi **Stored Procedure SQL Server** thật. Môi trường CI là
+`ubuntu-latest` (GitHub-hosted) nên **không thể** kết nối `sql.diepxuan.corp`
+hay gọi `portal.diepxuan.corp` (10.0.0.113 — mạng nội bộ).
+
+| Tầng | File | Chạy ở đâu | Cần gì |
+|---|---|---|---|
+| **1 — unit thuần logic** | `tests/Unit/Packages/Catalog/Api/` | **CI + local** | Không DB, không HTTP |
+| **2 — HTTP script** | `scripts/test-api.php` | Local / server thật | SQL Server + HTTP |
+
+### Tầng 1 — unit test (bắt buộc, chạy trong CI)
+
+`tests/Unit/Packages/Catalog/Api/ApiTestCase.php` là base class, cho phép kiểm:
+
+| Helper | Kiểm gì |
+|---|---|
+| `assertControllerConvention` | Controller đặt đúng `Api/V1/{Mod}/{Kind}/{Slug}Controller.php` |
+| `assertQueryExists` | Query dùng chung tồn tại |
+| `assertResourceExists` | Resource tồn tại |
+| `assertCrudMethods` | Controller có đủ 5 method CRUD (hoặc kế thừa + override `module()`) |
+| `assertResourceFields` | Resource có field chính |
+| `assertApiDocExists` | `docs/tasks/api/{id}.md` tồn tại |
+| `assertTaskReferencesApiDoc` | Task gốc có dòng `**API docs:**` |
+
+**Cách dùng** — mỗi danh mục bổ sung vào `ExistingDictionariesApiTest`:
+
+```php
+'slug mới' => ['Module', 'Dict', 'PascalSlug', 'taskId', 8, ['field1', 'field2']],
+```
+
+### Tầng 2 — HTTP script (local / server thật)
+
+```bash
+export API_TOKEN=9|xxxxx            # POST /api/v1/auth/token
+php scripts/test-api.php                       # 41 check cho 11 danh mục
+php scripts/test-api.php --only=in.dict.indmvt # một danh mục
+php scripts/test-api.php --json               # xuất JSON
+php scripts/test-api.php --write              # (chưa bật) ghi
+```
+
+**Mỗi danh mục kiểm 4 check:**
+1. `GET` list → 200 + số dòng ≥ minRows
+2. `GET` show bản ghi đầu → 200
+3. `GET` show mã không tồn tại → **404**
+4. `GET` không token → **401**
+
+### HTTP test trong phpunit — chạy được nhưng skip trong CI
+
+`tests/Unit/Packages/Catalog/Api/ApiHttpTest.php` dùng `curl` gọi server thật.
+**Tự skip trừ khi có `API_TOKEN`**:
+
+```bash
+SKIP_HTTP_TESTS=0 API_TOKEN=9|xxxxx ./vendor/bin/phpunit tests/Unit/Packages/Catalog/Api/ApiHttpTest.php
+```
+
+**Vì sao dùng `curl` không dùng `$this->get()`:** Laravel HTTP test boot app +
+kernel trong tiến trình test → cần DB (session database) → chạm SQL Server thật
+của máy dev (không được phép — AGENTS.md §4). `curl` tới server Portal là cách
+duy nhất **không** đụng DB cục bộ.
+
+### Canvas `phpunit.xml`
+
+3 test suite: `Unit`, `Feature`, `Packages` (`tests/Unit/Packages/**`).
+
+---
+
 ## 6. Quy ước API (đề xuất, áp dụng khi implement)
 
 | Quy ước | Giá trị |

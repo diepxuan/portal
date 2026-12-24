@@ -122,6 +122,16 @@ class GLNB extends Model
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** BLOCKED (2026-12-21) — bang `GlNb` **0 dong**
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED
+
+- Bang `GlNb`: bang `GlNb` **0 dong**
+- SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
+- Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
+- **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002

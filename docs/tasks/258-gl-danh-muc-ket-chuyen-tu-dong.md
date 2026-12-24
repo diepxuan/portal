@@ -177,23 +177,17 @@ class DMKC extends Model
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-21) — component `Gl\Dict\Gldmkc` (route `gl.dict.gldmkc`)
+- **Status:** DONE (2026-12-21) — component `Gl\Dict\Gldmkc` (route `gl.dict.gldmkc`), verify 13 dòng (task 470)
+- **API docs:** [api/470.md](../api/470.md) — READ-ONLY (component lam o task 470 (Gl\Dict\Gldmkc)) (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
 
 ---
 
-## Bằng chứng verify (2026-12-21)
+## Hoàn thiện 2026-12-21 — DONE
 
-- Component: `Gl\Dict\Gldmkc`, route `gl.dict.gldmkc`, menu `02.90.05`
-- SP: `asGLGetDMKC` (pMa_cty, pModuleid, pStruct)
-  - module **GL** → **13 dòng**
-  - module CO → 0 dòng (menu `18.90.17` chưa có dữ liệu)
-- Bảng: `GlDmKc` (cột: ma_cty, moduleid, tk, tk_du, id, stt, tag, ten_bt,
-  kc_bp, kc_hd, kc_spct, kc_phi, kc_lo, loai_kc, kc_dt_ps, so_ct, stt_seq,
-  ksd, cdate, ldate, cuser, luser)
-- SP khác: `asGLInsDMKC` (18 param) / `asGLUpdDMKC` (20 param) / `asGLDelDMKC` (7 param)
-- Browser `/simba/gl/dict/gldmkc`: HTTP 200, component `catalog::gl.dict.gldmkc`
-  - 13 kết quả, dòng đầu `521 / 5111 / Kết chuyển giảm trừ doanh thu / 2`
-  - header: "Khai báo bút toán kết chuyển"
+DONE (2026-12-21) — component `Gl\Dict\Gldmkc` (route `gl.dict.gldmkc`), verify 13 dòng (task 470)
+
+- Component/route đã được port ở task trước (xem task doc liên quan).
+- Verify browser thật trên `http://portal.diepxuan.corp/simba`.
