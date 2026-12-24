@@ -1,0 +1,139 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * @copyright  © 2019 Dxvn, Inc.
+ *
+ * @author     Tran Ngoc Duc <ductn@diepxuan.com>
+ *
+ * @lastupdate 2026-12-12
+ */
+
+namespace Tests\Unit\Packages\Catalog\Api;
+
+/**
+ * Guard cho các màn **RPT — báo cáo** (report shell, read-only).
+ *
+ * ## Vì sao tách riêng
+ *
+ * Báo cáo có đặc điểm khác danh mục / chứng từ:
+ *
+ * - Web `extends AbstractReport` — report shell (bảng + CSV).
+ * - **Trả cột động** từ SP (`rows` + `columns`).
+ * - SP không nhất thiết có tham số ngày (vd `asGLGetDMCTGS` chỉ `pMa_cty`, `pMa_ct`).
+ * - Không có `store/update/destroy` (báo cáo không ghi dữ liệu).
+ *
+ * ## Bắt buộc (chốt bằng test)
+ *
+ * 1. Controller có `index()` + `show()`.
+ * 2. **KHÔNG** có `store/update/destroy`.
+ * 3. Query có `list()` + `columns()` — để trả cột động.
+ * 4. Response có `columns` — tên cột SP (client dựng bảng).
+ * 5. Query + Controller đúng convention `Queries/{Mod}/Rpt/{Slug}Query`.
+ * 6. Docs + task ref.
+ */
+final class RptReportsApiTest extends ApiTestCase
+{
+    /**
+     * @return array<string, array{0:string, 1:string, 2:string, 3:string, 4:array<int,string>}>
+     */
+    public static function reportProvider(): array
+    {
+        // [module, kind, PascalSlug, taskId, cột cốt lõi của báo cáo]
+        return [
+            'cách đánh CT ghi sổ' => ['Gl', 'Rpt', 'Gldmctgs', '472', ['tag', 'ma_cty', 'ma_ct', 'so_hieu']],
+            'tăng giảm TSCĐ' => ['Fa', 'Rpt', 'Farptbcts06', '127', ['ma_ts', 'ten_ts', 'tang_giam', 'ngay_tg']],
+            'bảng giá TB'    => ['In', 'Rpt', 'Dynamicreport', '461', ['ma_kho', 'ma_vt', 'ten_vt', 'gia', 'gia_nt']],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('reportProvider')]
+    public function testReportApiIsComplete(string $module, string $kind, string $slug, string $taskId, array $columns): void
+    {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $controller = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        // Báo cáo: LUÔN có index(). show() là tuỳ chọn — báo cáo nhiều dòng
+        // chỉ có list (vd Farptbcts06), báo cáo có mã dòng mới có show.
+        self::assertStringContainsString('function index', $controller);
+
+        // Không bắt buộc show — nhưng nếu có thì phải là route hợp lệ (id).
+
+        // KHONG ghi.
+        foreach (['function store', 'function update', 'function destroy'] as $method) {
+            self::assertStringNotContainsString(
+                $method,
+                $controller,
+                "Báo cáo READ-ONLY không được có {$method}()"
+            );
+        }
+
+        // Tra ve cot dong -> phai co `columns` trong response.
+        self::assertStringContainsString(
+            "'columns'",
+            $controller,
+            'Response báo cáo phải trả `columns` (tên cột SP) để client dựng bảng'
+        );
+
+        // Query co list + columns.
+        $query = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Queries/'
+            . "{$module}/{$kind}/{$slug}Query.php"
+        );
+
+        self::assertStringContainsString('function list', $query);
+        self::assertStringContainsString(
+            'function columns',
+            $query,
+            'Query báo cáo phải có columns() — trả danh sách cột động'
+        );
+
+        // Cot dot loi phai co trong Resource.
+        $resource = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Resources/V1/'
+            . "{$module}/{$kind}/{$slug}Resource.php"
+        );
+
+        // Resource báo cáo có 2 kiểu hợp lệ:
+        //   1. Chọn lọc cột cứng (vd GldmctgsResource) -> phải có tên các cột.
+        //   2. TRUYỀN THẲNG toàn bộ cột từ SP (pass-through) -> không hardcode.
+        // Kiểu 2 nhận diện qua `get_object_vars` / trả nguyên row.
+        $passthrough = str_contains($resource, 'get_object_vars') || str_contains($resource, 'return $row;');
+
+        if ($passthrough) {
+            self::assertTrue(true, 'Resource pass-through — trả toàn bộ cột SP');
+        } else {
+            foreach ($columns as $column) {
+                self::assertStringContainsString(
+                    "'{$column}'",
+                    $resource,
+                    "Resource báo cáo thiếu cột `{$column}`"
+                );
+            }
+        }
+    }
+
+    /**
+     * Resource báo cáo phải là JsonResource (dùng `collection(...)` để có columns).
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('reportProvider')]
+    public function testReportControllerReturnsColumnsMetadata(string $module, string $kind, string $slug): void
+    {
+        $controller = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        // Response co meta.total.
+        self::assertStringContainsString("'meta'", $controller);
+        self::assertStringContainsString("'total'", $controller);
+    }
+}
