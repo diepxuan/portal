@@ -9,6 +9,7 @@ Chuyển đổi module **Quản lý người dùng & phân quyền (SMUserInfo)*
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Smuserinfo` + 2 alias (`si.vch.smuserinfo902002`, `si.vch.smuserinfo902008`)
+- **API docs:** [api/362.md](../api/362.md) — READ-ONLY 2 menu (2026-12-12)
 - **Route hiện tại:** `/hethong/user` (prefix `system.`)
 - **Route đích:** `/simba/si/vch/smuserinfo` (route name: `si.vch.smuserinfo`)
 - **Component đề xuất:** `Diepxuan\Catalog\Http\Livewire\Si\Vch\Smuserinfo`
