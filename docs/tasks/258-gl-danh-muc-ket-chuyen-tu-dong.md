@@ -178,6 +178,7 @@ class DMKC extends Model
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Gl\Dict\Gldmkc` (route `gl.dict.gldmkc`), verify 13 dòng (task 470)
+- **API docs:** [api/470.md](../api/470.md) — READ-ONLY (component lam o task 470 (Gl\Dict\Gldmkc)) (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 

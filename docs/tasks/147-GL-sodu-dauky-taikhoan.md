@@ -460,6 +460,7 @@ Route::prefix('catalog/gl/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Gl\Proc\Glcdtk` (route `gl.proc.glcdtk`), verify 112 dòng (task 471)
+- **API docs:** [api/471.md](../api/471.md) — READ-ONLY (component lam o task 471 (Gl\Proc\Glcdtk)) (2026-12-12)
 - **Route:** `gl.proc.glcdtk` hoặc GL report dynamic registry nếu có metadata.
 - **Note:** Shell/read-only; process/write không execute khi chưa audit payload.
 

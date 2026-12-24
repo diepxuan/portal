@@ -208,6 +208,7 @@ Route::prefix('catalog/in/transfers')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `In\Proc\Intransferincdvt` (route `in.proc.intransferincdvt`), verify 200 (task 476)
+- **API docs:** [api/476.md](../api/476.md) — READ-ONLY (component lam o task 476 (In\Proc\Intransferincdvt)) (2026-12-12)
 - **Route:** `system.balance.inventory-transfer`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
 

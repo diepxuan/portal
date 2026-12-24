@@ -241,6 +241,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmtgnt` (route `ca.dict.sidmtgnt`), verify 29 dòng (task 479)
+- **API docs:** [api/479.md](../api/479.md) — READ-ONLY (component lam o task 479 (Ca\Dict\Sidmtgnt)) (2026-12-12)
 - **Route:** `si.dict.tygia`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
 
