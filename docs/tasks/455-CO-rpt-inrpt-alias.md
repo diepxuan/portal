@@ -9,6 +9,7 @@ Bổ sung route + component cho **6 menu CO** dùng chung báo cáo
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — alias component `CO\Rpt\... extends In\Rpt\Inrptbkn04`
+- **API docs:** [api/455.md](../api/455.md) — READ-ONLY báo cáo (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng **chưa có component**
 - **DLL:** `Inrptbkn04.dll`
 - **SP:** `asInrptbkn04` (dùng chung với IN)

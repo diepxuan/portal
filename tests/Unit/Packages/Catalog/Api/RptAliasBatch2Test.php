@@ -57,6 +57,18 @@ final class RptAliasBatch2Test extends ApiTestCase
             'so.glrptnkc04'         => ['So', 'Glrptnkc04', 'Gl', 'Glrptnkc04'],
             'so.sorptbcpt03062083'  => ['So', 'Sorptbcpt03062083', 'So', 'Sorptbcpt03062020'],
             'so.sorptbcpt04062086'  => ['So', 'Sorptbcpt04062086', 'So', 'Sorptbcpt04062023'],
+            // Task 455/456/457: 11 alias (CO/FA/PO) -> base IN/GL
+            'co.inrptbkn04'         => ['Co', 'Inrptbkn04', 'In', 'Inrptbkn04'],
+            'co.inrptbkx04'         => ['Co', 'Inrptbkx04', 'In', 'Inrptbkx04'],
+            'co.inrptthn01'         => ['Co', 'Inrptthn01', 'In', 'Inrptthn01'],
+            'co.inrptthn02'         => ['Co', 'Inrptthn02', 'In', 'Inrptthn02'],
+            'co.inrptthx01'         => ['Co', 'Inrptthx01', 'In', 'Inrptthx01'],
+            'co.inrptthx02'         => ['Co', 'Inrptthx02', 'In', 'Inrptthx02'],
+            'fa.inrptbkn04'         => ['Fa', 'Inrptbkn04', 'In', 'Inrptbkn04'],
+            'fa.inrptbkx04'         => ['Fa', 'Inrptbkx04', 'In', 'Inrptbkx04'],
+            'fa.inrptthn01'         => ['Fa', 'Inrptthn01', 'In', 'Inrptthn01'],
+            'fa.inrptthx01'         => ['Fa', 'Inrptthx01', 'In', 'Inrptthx01'],
+            'po.glrptnkc05'         => ['Po', 'Glrptnkc05', 'Gl', 'Glrptnkc05'],
         ];
     }
 

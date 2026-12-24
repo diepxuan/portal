@@ -9,6 +9,7 @@ Bổ sung route + component cho menu `10.20.32` — **Sổ nhật ký mua hàng*
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — alias component `Po\Rpt\Glrptnkc05`
+- **API docs:** [api/457.md](../api/457.md) — READ-ONLY báo cáo (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `GLRptNKC05.dll`
 - **SP:** `asGLRptNKC05`

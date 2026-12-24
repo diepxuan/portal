@@ -9,6 +9,7 @@ Bổ sung route + component cho **4 menu FA** dùng chung báo cáo
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — alias component `FA\Rpt\... extends In\Rpt\Inrptbkn04`
+- **API docs:** [api/456.md](../api/456.md) — READ-ONLY báo cáo (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng **chưa có component**
 - **DLL:** `Inrptbkn04.dll`
 - **SP:** `asInrptbkn04` (dùng chung với IN)

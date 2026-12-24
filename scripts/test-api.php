@@ -131,6 +131,14 @@ $targets = [
     ['slug' => 'so.rpt.arrptbccn05063026', 'path' => 'so/rpt/arrptbccn05063026', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'ca.rpt.glrptbk01', 'path' => 'ca/rpt/glrptbk01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
     ['slug' => 'so.rpt.glrptnkc04', 'path' => 'so/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+    // Task 455/456/457: 7 base + vai alias
+    ['slug' => 'in.rpt.inrptbkn04', 'path' => 'in/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    ['slug' => 'in.rpt.inrptbkx04', 'path' => 'in/rpt/inrptbkx04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    ['slug' => 'in.rpt.inrptthn02', 'path' => 'in/rpt/inrptthn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    ['slug' => 'in.rpt.inrptthx02', 'path' => 'in/rpt/inrptthx02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptnkc05', 'path' => 'gl/rpt/glrptnkc05', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
+    ['slug' => 'co.rpt.inrptbkn04', 'path' => 'co/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    ['slug' => 'po.rpt.glrptnkc05', 'path' => 'po/rpt/glrptnkc05', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
