@@ -289,6 +289,7 @@ Route::prefix('catalog/co/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Co\Dict\Codmbom` (route `co.dict.codmbom`), verify cty 001 = 7 dòng
+- **API docs:** [api/166.md](../api/166.md) — CRUD 5 endpoint (2026-12-12)
 - **Route:** `task.shell.166`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
 
