@@ -92,6 +92,10 @@ $targets = [
     ['slug' => 'gl.dict.gldmkc',   'path' => 'gl/dict/gldmkc',   'minRows' => 1, 'write' => false],
     ['slug' => 'co.dict.codmspct189002', 'path' => 'co/dict/codmspct189002', 'minRows' => 1, 'write' => false],
     ['slug' => 'so.dict.sidmbp',   'path' => 'so/dict/sidmbp',   'minRows' => 1, 'write' => false],
+    // Task 084: nhom hop dong (1 bang, 3 menu). Chi cty 002 co du lieu.
+    ['slug' => 'so.dict.sidmnhhd', 'path' => 'so/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
+    ['slug' => 'po.dict.sidmnhhd', 'path' => 'po/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
+    ['slug' => 'in.dict.sidmnhhd', 'path' => 'in/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'gl.dict.sidmphi',  'path' => 'gl/dict/sidmphi',  'minRows' => 1, 'write' => false],
     ['slug' => 'ca.dict.sidmnt',   'path' => 'ca/dict/sidmnt',   'minRows' => 1, 'write' => false],
     ['slug' => 'ca.dict.sidmtgnt', 'path' => 'ca/dict/sidmtgnt', 'minRows' => 1, 'write' => false],

@@ -105,6 +105,7 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'bút toán PB'   => ['Co', 'Dict', 'Codmpb', '462', ['id', 'ten_bt', 'tk_pb', 'tien_pb', 'ksd']],
             'số dư ĐK TK'   => ['Gl', 'Proc', 'Glcdtk', '471', ['tk', 'ten_tk', 'du_no', 'du_co']],
             'khai báo CT'   => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
+            'nhóm hợp đồng' => ['So', 'Dict', 'Sidmnhhd', '084', ['ma_nhhd', 'ten_nhhd', 'ksd']],
         ];
     }
 

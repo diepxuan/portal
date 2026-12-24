@@ -191,6 +191,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `So\Dict\Sidmnhhd` + alias `Po\Dict\Sidmnhhd`, `In\Dict\Sidmnhhd`
+- **API docs:** [api/084.md](../api/084.md) — READ-ONLY 3 module (2026-12-12)
 - **Route:** `so.dict.sidmnhhd` / `po.dict.sidmnhhd` / `in.dict.sidmnhhd`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
 
