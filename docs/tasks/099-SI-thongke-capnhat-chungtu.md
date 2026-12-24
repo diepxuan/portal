@@ -269,6 +269,7 @@ Route::prefix('catalog/si/report')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Sirptlogct` (route `si.vch.sirptlogct`)
+- **API docs:** [api/099.md](../api/099.md) — READ-ONLY bảng LogCt (2026-12-12)
 - **Route:** `si.rpt.logct`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
 
