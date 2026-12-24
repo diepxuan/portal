@@ -8,6 +8,7 @@ Chuyen doi chuc nang bao cao cong no khach hang tu .NET sang PHP Laravel, dat ke
 ## Chi tiet
 - **DLL:** ARCDKH.dll
 - **Status:** DONE (2026-12-21) — component `So\Proc\Arcdkh` + alias `Po\Proc\Arcdkh` (route `so.proc.arcdkh` / `po.proc.arcdkh`)
+- **API docs:** [api/004.md](../api/004.md) — READ-ONLY 2 module (2026-12-12)
 - **Chuc nang:** Bao cao cong no khach hang - hien thi danh sach cong no theo khach hang voi nhieu tieu chi loc
 - **Loai:** Bao cao
 - **Assembly Title:** Asia Enterprise
