@@ -14,6 +14,7 @@ Port 3 màn hình **Tính giá** từ SimbaERP .NET sang Portal (SP ghi — disp
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `In\Vch\Incalcgias` + 3 alias
+- **API docs:** [api/480.md](../api/480.md) — READ-ONLY metadata (2026-12-12)
 - **Nguồn phát hiện:** `sysCalcInfo` (bảng map menuid → SP tính toán)
 
 ## Việc đã làm

@@ -48,6 +48,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             // Task 481: tinh toan & phan bo (8 menu, sysCalcInfo)
             'tính toán FA'        => ['Fa', 'Vch', 'Facalcgia', '481'],
             'tính toán CO'        => ['Co', 'Vch', 'Cocalcgia', '481'],
+            // Task 480: IN tinh gia (3 menu, sysCalcInfo)
+            'tính giá IN'         => ['In', 'Vch', 'Incalcgias', '480'],
         ];
     }
 

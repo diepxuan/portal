@@ -189,6 +189,7 @@ Route::prefix('catalog/in/calculations')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `In\\Vch\\Incalcgias` (menu 14.10.29, SP `asINCalGiabqdd`)
+- **API docs:** [api/480.md](../api/480.md) — READ-ONLY metadata (2026-12-12)
 - **Route:** `in.vch.incalgiabqdd`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
 
