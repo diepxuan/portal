@@ -219,6 +219,32 @@ Route::prefix('catalog/po/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `po.dict.tain` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Po\Vch\Potain` (route `po.vch.potain`)
+- **API docs:** [api/079.md](../api/079.md) — READ-ONLY bảng Tain (2026-12-12)
 - **Route:** `po.dict.tain`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `Po\Vch\Potain`, route `po.vch.potain`, menu `10.10.53`
+- **Bảng:** `Tain` (**79 dòng**, cty 001) — 49 cột
+- **SP:** `asGetTain` (pMa_cty, pStt_rec) lọc `where a.Ma_cty=@pMa_cty and a.Stt_rec=@pStt_rec`
+  → **bắt buộc stt_rec**; để trống = 0 dòng → em đọc bảng trực tiếp
+
+### Browser thật `/simba/po/vch/potain`
+
+```
+component : catalog::po.vch.potain
+header    : "Vào các hoá đơn GTGT đầu vào"
+79 kết quả | bảng 10 cột
+dòng đầu  : HDMH00134 | 26E737 | 2026-04-11 | CCEVERON | Everon | nhập kho | 8.0000 | 7,755,919.00 | 620,474.00
+```
+
+### Ghi chú
+
+- `Tain` là bảng "hoá đơn GTGT đầu vào" (không phải PoPh4/PoPh5).
+- SP còn lại: `asCaVchCA2GetVATNK_TAIN`, `asCaVchCA2UpdateTAIN`, `asDelTain`,
+  `asInsTaIn`, `asTaInsIn`, `asTaInsOut` (ghi dữ liệu — không gọi).

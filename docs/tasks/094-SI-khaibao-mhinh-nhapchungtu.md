@@ -265,33 +265,40 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-21) — component `Si\Vch\Sidmct` + 2 alias (`Po\Dict\Sidmct`, `In\Dict\Sidmct`)
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Sidmct` (route `si.vch.sidmct`), verify cty 001 = 31 dòng
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
 
 ---
 
-## Bằng chứng verify (2026-12-21)
+## Hoàn thiện 2026-12-21 — DONE
 
-- Component base: `Si\Vch\Sidmct`
-- SP: `asSIGetDMCT` (pMa_cty, pMa_ct, pPhan_he, pLanguage, pStruct) → **31 dòng**
-- 3 menu cùng DLL → 3 route:
+- **Component:** `Si\Vch\Sidmct`, route `si.vch.sidmct`, menu `90.10.02`
+  ("Khai báo các màn hình nhập chứng từ")
+- **SP:** `asSIGetDMCT` (pMa_cty, pMa_ct, pPhan_he, pLanguage, pStruct) →
+  **31 dòng** (cty 001 và cty 002)
+- **Bảng:** `SiDmCt` — 51 dòng (mỗi cty)
 
-| Menu | Module | Route |
-|---|---|---|
-| `10.90.83` | PO | `po.dict.sidmct` |
-| `14.90.41` | IN | `in.dict.sidmct` |
-| `90.10.02` | SI | `si.vch.sidmct` |
+### Bằng chứng verify browser thật (2026-12-21, cty 001)
 
-### Browser thật
+```
+/simba/si/vch/sidmct → HTTP 200
+component catalog::si.vch.sidmct
+header "Khai báo các màn hình nhập chứng từ" | 31 kết quả
+dòng đầu: AP4 | AP | Phiếu bù trừ công nợ phải trả | GL1
+```
 
-| Route | HTTP | component | kết quả |
-|---|---|---:|---:|
-| `/simba/po/dict/sidmct` | 200 | `catalog::po.dict.sidmct` | 31 |
-| `/simba/in/dict/sidmct` | 200 | `catalog::in.dict.sidmct` | 31 |
-| `/simba/si/vch/sidmct` | 200 | `catalog::si.vch.sidmct` | 31 |
+### Bảng 9 cột
 
-Dòng đầu: `AP4 | Phiếu bù trừ công nợ phải trả | AP`
+`Mã CT | Phân hệ | Tên chứng từ | CT mẫu | TK nợ | TK có | Mã NT | Menu`
 
-SP khác: `asSIInsDMCT` (30 tham số) / `asSIUpdDMCT` / `asSIDelDMCT` / `asSIGetDMCTByMa_Ct`
+Filter: `pPhan_he` (AP/AR/...), `pMa_ct`.
+
+### Ghi chú
+
+- `SiDmCt` 51 dòng nhưng SP `asSIGetDMCT` trả **31 dòng** (lọc theo `pLanguage`
+  / `pStruct='0'`).
+- Menu con `04.90.14`, `06.90.53`, `10.90.83`, `14.90.41` (cùng DLL SIDMCT) —
+  đều `active=0` (task 384–394).
+- `asSIGetDMCTByMa_Ct` (pMa_cty, pMa_ct, pLanguage) — 1 dòng khi biết `ma_ct`.
