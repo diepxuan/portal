@@ -191,6 +191,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmnt` (route `ca.dict.sidmnt`)
+- **API docs:** [api/479.md](../api/479.md) — READ-ONLY (component lam o task 479, PR #548) (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
