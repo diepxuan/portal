@@ -9,6 +9,7 @@ Port màn hình **Chuyển số dư tài khoản sang năm sau** (menu `02.10.20
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Proc\Gltransferglcdtk` (route `gl.proc.gltransferglcdtk`)
+- **API docs:** [api/475.md](../api/475.md) — SP ghi, 2 endpoint (GET preview + POST execute) (2026-12-12)
 - **DLL:** `GLTransferGLCDTK.dll`
 - **SP:** `asGLChuyenSdTk` (pMa_cty, pNgay_cnt, pRet) — **SP GHI** (INSERT/UPDATE)
 
