@@ -117,6 +117,8 @@ $targets = [
     ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail: 26 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 26, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Vch master-detail: 40 dong, khong phan trang.
+    ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 40, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
     ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
     ['slug' => 'in.proc.intransferincdvt', 'path' => 'in/proc/intransferincdvt', 'minRows' => 0, 'write' => false, 'preview_only' => true],
@@ -245,6 +247,7 @@ foreach ($targets as $t) {
             'in.vch.invchin3' => ['stt_rec'],
             'so.vch.sovchso4' => ['stt_rec'],
             'po.vch.povchpo5' => ['stt_rec'],
+            'po.vch.povchpo4' => ['stt_rec'],
             'gl.dict.gldmkc'  => ['id'],
             'co.vch.copb'     => ['id'],
             'co.dict.codmpb'  => ['id'],
