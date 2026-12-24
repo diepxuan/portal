@@ -111,6 +111,9 @@ $targets = [
     ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 29, 'write' => false, 'details' => true],
     // Rpt bao cao: 26 dong ca 2 cty, co columns dong.
     ['slug' => 'gl.rpt.gldmctgs',  'path' => 'gl/rpt/gldmctgs',  'minRows' => 26, 'write' => false, 'report' => true],
+    // Fa rpt: ky hien tai 0 dong; ky 2020 @002 = 2 dong.
+    // Bao cao nhieu dong -> chi co index(list), KHONG co show.
+    ['slug' => 'fa.rpt.farptbcts06', 'path' => 'fa/rpt/farptbcts06', 'minRows' => 0, 'write' => false, 'report' => true, 'list_only' => true, 'ma_cty' => '002', 'query' => 'ngay_dk=2020-01-01&ngay_ck=2020-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
@@ -177,6 +180,11 @@ $failures = 0;
 foreach ($targets as $t) {
     $url = "{$base}/api/v1/{$t['path']}";
 
+    // Mot so bao cao can tham so loc (vd ky 2020) -> target khai bao `query`.
+    if (!empty($t['query'])) {
+        $url .= '?' . $t['query'];
+    }
+
     // Mot so man chi co du lieu o cong ty khac (vd Fadmts chi o cty 002) ->
     // target khai bao `ma_cty`, script gui header X-Company-Id.
     $tHeaders = isset($t['ma_cty']) ? ['X-Company-Id: ' . $t['ma_cty']] : [];
@@ -228,7 +236,7 @@ foreach ($targets as $t) {
     }
 
     // ---- GET show (lấy bản ghi đầu tiên) ----
-    if ($rows > 0) {
+    if ($rows > 0 && empty($t['list_only'])) {
         $first = $json['data'][0];
 
         // Khoá theo convention: ma_kh / tk / ma_ku / ma_cp / ma_plkh+loai / ma_nhkh / ma_vt / ma_nhom / ma_spct
@@ -313,28 +321,32 @@ foreach ($targets as $t) {
     }
 
     // ---- 404 cho mã không tồn tại ----
-    // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
-    // 422 (invalid key), nên phải dùng key HỢP LỆ nhưng không tồn tại.
-    $bogus = match ($t['slug']) {
-        'so.dict.ardmplkh'   => 'ZZZNO-1',
-        'po.dict.podmgiamua' => 'ZZZNO::2026-01-01::VND',
-        'ca.dict.sidmtgnt'   => 'ZZZNO::2026-01-01',
-        default              => '__KHONG_TON_TAI__',
-    };
-    [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token, null, $tHeaders);
-    $ok3 = 404 === $code3;
+    // Bao cao list_only KHONG co route show -> bo qua check 404,
+    // nhung VAN test 401 ben duoi.
+    if (empty($t['list_only'])) {
+        // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
+        // 422 (invalid key), nên phải dùng key HỢP LỆ nhưng không tồn tại.
+        $bogus = match ($t['slug']) {
+            'so.dict.ardmplkh'   => 'ZZZNO-1',
+            'po.dict.podmgiamua' => 'ZZZNO::2026-01-01::VND',
+            'ca.dict.sidmtgnt'   => 'ZZZNO::2026-01-01',
+            default              => '__KHONG_TON_TAI__',
+        };
+        [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token, null, $tHeaders);
+        $ok3 = 404 === $code3;
 
-    $results[] = [
-        'slug'   => $t['slug'],
-        'check'  => 'GET show (không tồn tại → 404)',
-        'status' => $code3,
-        'time'   => round($time3, 2),
-        'detail' => $ok3 ? 'ok' : "mong 404, nhận {$code3}",
-        'ok'     => $ok3,
-    ];
+        $results[] = [
+            'slug'   => $t['slug'],
+            'check'  => 'GET show (không tồn tại → 404)',
+            'status' => $code3,
+            'time'   => round($time3, 2),
+            'detail' => $ok3 ? 'ok' : "mong 404, nhận {$code3}",
+            'ok'     => $ok3,
+        ];
 
-    if (!$ok3) {
-        $failures++;
+        if (!$ok3) {
+            $failures++;
+        }
     }
 
     // ---- 401 không có token ----

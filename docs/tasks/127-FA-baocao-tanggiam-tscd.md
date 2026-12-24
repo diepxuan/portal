@@ -70,6 +70,7 @@ Chuyen doi chuc nang bao cao tang giam tai san co dinh tu .NET sang PHP Laravel.
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Fa\Rpt\Farptbcts06` (route `fa.rpt.farptbcts06`)
+- **API docs:** [api/127.md](../api/127.md) — READ-ONLY báo cáo, 6 tham số lọc (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 

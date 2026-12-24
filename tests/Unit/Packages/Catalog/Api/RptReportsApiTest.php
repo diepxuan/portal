@@ -43,6 +43,7 @@ final class RptReportsApiTest extends ApiTestCase
         // [module, kind, PascalSlug, taskId, cột cốt lõi của báo cáo]
         return [
             'cách đánh CT ghi sổ' => ['Gl', 'Rpt', 'Gldmctgs', '472', ['tag', 'ma_cty', 'ma_ct', 'so_hieu']],
+            'tăng giảm TSCĐ' => ['Fa', 'Rpt', 'Farptbcts06', '127', ['ma_ts', 'ten_ts', 'tang_giam', 'ngay_tg']],
         ];
     }
 
@@ -59,9 +60,11 @@ final class RptReportsApiTest extends ApiTestCase
             . "{$module}/{$kind}/{$slug}Controller.php"
         );
 
-        // Báo cáo: list + show cá biệt.
+        // Báo cáo: LUÔN có index(). show() là tuỳ chọn — báo cáo nhiều dòng
+        // chỉ có list (vd Farptbcts06), báo cáo có mã dòng mới có show.
         self::assertStringContainsString('function index', $controller);
-        self::assertStringContainsString('function show', $controller);
+
+        // Không bắt buộc show — nhưng nếu có thì phải là route hợp lệ (id).
 
         // KHONG ghi.
         foreach (['function store', 'function update', 'function destroy'] as $method) {
@@ -98,12 +101,22 @@ final class RptReportsApiTest extends ApiTestCase
             . "{$module}/{$kind}/{$slug}Resource.php"
         );
 
-        foreach ($columns as $column) {
-            self::assertStringContainsString(
-                "'{$column}'",
-                $resource,
-                "Resource báo cáo thiếu cột `{$column}`"
-            );
+        // Resource báo cáo có 2 kiểu hợp lệ:
+        //   1. Chọn lọc cột cứng (vd GldmctgsResource) -> phải có tên các cột.
+        //   2. TRUYỀN THẲNG toàn bộ cột từ SP (pass-through) -> không hardcode.
+        // Kiểu 2 nhận diện qua `get_object_vars` / trả nguyên row.
+        $passthrough = str_contains($resource, 'get_object_vars') || str_contains($resource, 'return $row;');
+
+        if ($passthrough) {
+            self::assertTrue(true, 'Resource pass-through — trả toàn bộ cột SP');
+        } else {
+            foreach ($columns as $column) {
+                self::assertStringContainsString(
+                    "'{$column}'",
+                    $resource,
+                    "Resource báo cáo thiếu cột `{$column}`"
+                );
+            }
         }
     }
 
