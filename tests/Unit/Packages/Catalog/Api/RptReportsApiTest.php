@@ -58,6 +58,14 @@ final class RptReportsApiTest extends ApiTestCase
             'đối chiếu CN'    => ['So', 'Rpt', 'Arrptbccn05063026', '458', []],
             'lãi lỗ CT 03'    => ['So', 'Rpt', 'Sorptbcpt03062020', '458', []],
             'doanh số nhóm'   => ['So', 'Rpt', 'Sorptbcpt04062023', '458', []],
+            // Task 455/456/457: 7 base report (11 alias extends chung)
+            'bảng kê phiếu nhập' => ['In', 'Rpt', 'Inrptbkn04', '455', []],
+            'bảng kê phiếu xuất' => ['In', 'Rpt', 'Inrptbkx04', '455', []],
+            'tổng hợp hàng nhập' => ['In', 'Rpt', 'Inrptthn01', '455', []],
+            'tổng hợp nhập 2 CT' => ['In', 'Rpt', 'Inrptthn02', '455', []],
+            'tổng hợp hàng xuất' => ['In', 'Rpt', 'Inrptthx01', '455', []],
+            'tổng hợp xuất 2 CT' => ['In', 'Rpt', 'Inrptthx02', '455', []],
+            'nhật ký mua hàng'   => ['Gl', 'Rpt', 'Glrptnkc05', '457', []],
         ];
     }
 
