@@ -186,6 +186,11 @@ $targets = [
     ['slug' => 'co.vch.cocalcgia', 'path' => 'co/vch/cocalcgia', 'minRows' => 1, 'write' => false, 'list_only' => true],
     ['slug' => 'co.vch.copostcptt2gl171505', 'path' => 'co/vch/copostcptt2gl171505', 'minRows' => 1, 'write' => false, 'list_only' => true],
     ['slug' => 'co.vch.codelpostcp2gl171511', 'path' => 'co/vch/codelpostcp2gl171511', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    // Task 480: IN tinh gia (3 menu, sysCalcInfo - 1 dong metadata).
+    ['slug' => 'in.vch.incalcgias', 'path' => 'in/vch/incalcgias', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'in.vch.incalgiatb', 'path' => 'in/vch/incalgiatb', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'in.vch.incalgiabqdd', 'path' => 'in/vch/incalgiabqdd', 'minRows' => 1, 'write' => false, 'list_only' => true],
+    ['slug' => 'in.vch.incalgiantxt', 'path' => 'in/vch/incalgiantxt', 'minRows' => 1, 'write' => false, 'list_only' => true],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
