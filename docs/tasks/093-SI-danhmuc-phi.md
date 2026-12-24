@@ -187,6 +187,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Gl\Dict\Sidmphi` + 2 alias `Sidmphi179004` / `Sidmphi901020`
+- **API docs:** [api/478.md](../api/478.md) — READ-ONLY (component lam o task 478, PR #547) (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
