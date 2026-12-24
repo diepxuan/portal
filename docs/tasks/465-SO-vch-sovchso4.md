@@ -9,6 +9,7 @@ Port màn hình **Phiếu nhập hàng bán bị trả lại** (menu `06.10.11`,
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Vch\Sovchso4` (route `so.vch.sovchso4`)
+- **API docs:** [api/465.md](../api/465.md) — READ-ONLY 3 endpoint, phân trang (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `SOVchSO4.dll`
 - **SP:** `asSoFilt4` (danh sách) + `asSOGetCT4` (chi tiết)
