@@ -43,6 +43,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'CA2 phiếu chi'      => ['Ca', 'Vch', 'Cavchca2', '028'],
             'CA4 báo nợ'         => ['Ca', 'Vch', 'Cavchca4', '030'],
             'CO định mức CT'     => ['Co', 'Proc', 'Codd1181011', '040'],
+            // Task 483: kết chuyển tự động (2 menu GL + CO, cùng DLL)
+            'kết chuyển tự động'  => ['Gl', 'Vch', 'Glpost2glkc', '483'],
         ];
     }
 

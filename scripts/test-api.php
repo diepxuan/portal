@@ -171,6 +171,10 @@ $targets = [
     // Codd1181011: bang rong (browser that 2 dong 'Khong co du lieu') -> minRows=0
     // va KHONG co columns (rows=0) -> report=false.
     ['slug' => 'co.proc.codd1181011', 'path' => 'co/proc/codd1181011', 'minRows' => 0, 'write' => false, 'list_only' => true],
+    // Task 483: ket chuyen tu dong (2 menu GL + CO, cung DLL).
+    // GL: 13 dong (cty 001); CO: 0 dong (cty 001) -> minRows=0.
+    ['slug' => 'gl.vch.glpost2glkc', 'path' => 'gl/vch/glpost2glkc', 'minRows' => 13, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'co.vch.glpost2glkc', 'path' => 'co/vch/glpost2glkc', 'minRows' => 0, 'write' => false, 'list_only' => true],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
