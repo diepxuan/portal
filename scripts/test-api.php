@@ -179,6 +179,8 @@ $targets = [
     ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 26, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail: 40 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 40, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 484: hoa don MH nhap khau (PO7) - 2 dong (alias extends Povchpo3, MA_CT='PO7').
+    ['slug' => 'po.vch.povchpo7',  'path' => 'po/vch/povchpo7',  'minRows' => 2, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Glcdtk: 112 dong (nam 2026), loc ?nam=
     ['slug' => 'gl.proc.glcdtk',   'path' => 'gl/proc/glcdtk',   'minRows' => 100, 'write' => false],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
@@ -315,6 +317,7 @@ foreach ($targets as $t) {
             'so.vch.sovchso4' => ['stt_rec'],
             'po.vch.povchpo5' => ['stt_rec'],
             'po.vch.povchpo4' => ['stt_rec'],
+            'po.vch.povchpo7' => ['stt_rec'],
             'gl.dict.gldmkc'  => ['id'],
             'co.vch.copb'     => ['id'],
             'co.dict.codmpb'  => ['id'],

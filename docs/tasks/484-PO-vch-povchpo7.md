@@ -9,6 +9,7 @@ từ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Po\Vch\Povchpo7` (route `po.vch.povchpo7`)
+- **API docs:** [api/484.md](../api/484.md) — READ-ONLY master-detail (2026-12-12)
 - **DLL:** `POVchPO7.dll`
 - **SP:** `asPOFilt3` (danh sách + chi tiết) — dùng chung bảng `POPH3`/`POCT3`
 
