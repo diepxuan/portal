@@ -73,6 +73,8 @@ final class RptReportsApiTest extends ApiTestCase
             'thuyết minh BCTC'   => ['Gl', 'Rpt', 'Glrpttmbctc', '482', ['ma_cty']],
             // Task 486: F5 bang ke chung tu tong hop (menu 02.80.02, type='')
             'F5 bảng kê CT'      => ['Gl', 'Rpt', 'Glrptf5th01', '486', ['stt_rec', 'ma_ct', 'so_ct']],
+            // Task 487: F5 So chu T mot tai khoan (menu 02.80.08, type='')
+            'F5 sổ chữ T'        => ['Gl', 'Rpt', 'Glrptf5nkc07', '487', ['tk_du', 'ten_tk_du', 'ps_no', 'ps_co']],
         ];
     }
 
