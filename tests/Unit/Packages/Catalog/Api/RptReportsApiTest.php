@@ -45,6 +45,8 @@ final class RptReportsApiTest extends ApiTestCase
             'cách đánh CT ghi sổ' => ['Gl', 'Rpt', 'Gldmctgs', '472', ['tag', 'ma_cty', 'ma_ct', 'so_hieu']],
             'tăng giảm TSCĐ' => ['Fa', 'Rpt', 'Farptbcts06', '127', ['ma_ts', 'ten_ts', 'tang_giam', 'ngay_tg']],
             'bảng giá TB'    => ['In', 'Rpt', 'Dynamicreport', '461', ['ma_kho', 'ma_vt', 'ten_vt', 'gia', 'gia_nt']],
+            'lãi lỗ hợp đồng' => ['So', 'Rpt', 'Sorptlailo', '459', ['ma_cty', 'so_ct', 'ten_kh']],
+            'bán hàng 2 CT'   => ['So', 'Rpt', 'Sorptbcpt06', '460', ['ma_cty', 'ma_group', 'ten_group']],
         ];
     }
 
