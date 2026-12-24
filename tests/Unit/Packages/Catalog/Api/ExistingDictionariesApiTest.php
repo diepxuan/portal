@@ -102,6 +102,7 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'sổ TSCĐ'       => ['Fa', 'Vch', 'Fadmts', '473', ['ma_ts', 'ten_ts', 'ngay_dvsd', 'tai_khoan']],
             'phân bổ CP'    => ['Co', 'Vch', 'Copb', '468', ['id', 'tk_nhan_pb', 'ten_tk', 'he_so', 'tien_nhan']],
             'lý do tăng giảm' => ['Fa', 'Dict', 'Fadmldts', '242', ['ma_ldtg', 'ten_ldtg', 'tg', 'ksd']],
+            'bút toán PB'   => ['Co', 'Dict', 'Codmpb', '462', ['id', 'ten_bt', 'tk_pb', 'tien_pb', 'ksd']],
             'khai báo CT'   => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
         ];
     }

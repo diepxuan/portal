@@ -9,6 +9,7 @@ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Co\Dict\Codmpb` (route `co.dict.codmpb`)
+- **API docs:** [api/462.md](../api/462.md) — READ-ONLY 2 endpoint (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `CODMPB.dll`
 - **SP:** `asCOGetDMPB` (pMa_cty, pModuleId)
