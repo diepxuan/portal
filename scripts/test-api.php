@@ -101,6 +101,8 @@ $targets = [
     // Fadmts: CHI co du lieu o cty 002 -> test voi ma_cty=002, minRows=1.
     ['slug' => 'fa.vch.fadmts',    'path' => 'fa/vch/fadmts',    'minRows' => 1, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'si.vch.sidmct',    'path' => 'si/vch/sidmct',    'minRows' => 1, 'write' => false],
+    // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
+    ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
 ];
 
 if (null !== $only) {
@@ -162,6 +164,25 @@ foreach ($targets as $t) {
     [$code, $body, $time] = apiCall('GET', $url, $token, null, $tHeaders);
     $json = json_decode($body, true);
     $rows = \is_array($json) ? \count($json['data'] ?? []) : -1;
+
+    // PROC chi co preview (tra object `data`, khong phai mang) -> check khac.
+    if (!empty($t['preview_only'])) {
+        $previewOk = 200 === $code && \is_array($json['data'] ?? null) && isset($json['data']['current_year']);
+        $results[] = [
+            'slug'   => $t['slug'],
+            'check'  => 'GET preview (KHONG ghi DB)',
+            'status' => $code,
+            'time'   => round($time, 2),
+            'detail' => $previewOk
+                ? ($json['data']['current_year'] . ' -> ' . $json['data']['new_year'])
+                : 'lỗi preview',
+            'ok'     => $previewOk,
+        ];
+        if (!$previewOk) {
+            $failures++;
+        }
+        continue;
+    }
 
     $ok = 200 === $code && $rows >= $t['minRows'];
 
