@@ -7,7 +7,8 @@ Chuyen doi chuc nang bao cao cong no khach hang tu .NET sang PHP Laravel, dat ke
 
 ## Chi tiet
 - **DLL:** ARCDKH.dll
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell; chua port Livewire component
+- **Status:** DONE (2026-12-21) — component `So\Proc\Arcdkh` + alias `Po\Proc\Arcdkh` (route `so.proc.arcdkh` / `po.proc.arcdkh`)
+- **API docs:** [api/004.md](../api/004.md) — READ-ONLY 2 module (2026-12-12)
 - **Chuc nang:** Bao cao cong no khach hang - hien thi danh sach cong no theo khach hang voi nhieu tieu chi loc
 - **Loai:** Bao cao
 - **Assembly Title:** Asia Enterprise
@@ -337,3 +338,28 @@ Route::prefix('catalog/ar/baocao')
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
 \n## Portal implementation status\n\n- **Status:** DONE (route shell/read-only)\n- **Note:** Chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect trong simba-docs.\n
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `So\Proc\Arcdkh` (base) + alias `Po\Proc\Arcdkh`
+- **Menu (active=1):** `06.10.40` (SO) "Số dư đầu kỳ công nợ phải thu",
+  `10.10.44` (PO) "Số dư đầu kỳ công nợ phải trả" (type=6 → proc)
+- **Route:** `so.proc.arcdkh` / `po.proc.arcdkh`
+- **SP:** `asARGetCDKH` (pMa_Cty, pNam, pTk, pMa_kh, pMa_hd, pMa_bp, pMa_spct, pLoai)
+  — read-only (chỉ SELECT) → **351 dòng** (cty 001, năm 2026)
+- **Cột thật:** ma_cty, nam, tk, ten_tk, tk_cn, ma_hd, ten_hd, ma_kh, ten_kh,
+  du_no, du_co, du_no_nt, du_co_nt, ma_nt, ten_nt, ma_spct, ten_spct,
+  ma_bp, ten_bp, iskh, isNCC, isNV, luser, cuser
+- **Bảng:** `ArCdKh` (join ArdmKh, gldmtk, sidmhd, sidmnt, sisdmbp, siDmSpct)
+
+### Browser thật
+
+| Route | HTTP | component | kết quả | header |
+|---|---|---:|---:|---|
+| `/simba/so/proc/arcdkh` | 200 | `catalog::so.proc.arcdkh` | **351** | Số dư đầu kỳ công nợ phải thu |
+| `/simba/po/proc/arcdkh` | 200 | `catalog::po.proc.arcdkh` | **351** | Số dư đầu kỳ công nợ phải trả |
+
+Dòng đầu: `131 / Phải thu của khách hàng / 0812112156 / Ocean Hotel / 930,000.00 / 0.00 / VND`
