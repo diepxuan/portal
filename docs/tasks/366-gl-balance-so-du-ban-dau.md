@@ -9,6 +9,7 @@ Chuyển 9 route **Số dư ban đầu (Balance)** từ `/hethong/balance/*` san
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — 10 alias component `Gl\Balance\*` + route `gl.balance.*`, route cũ `/hethong/balance/*` giữ nguyên
+- **API docs:** [api/366.md](../api/366.md) — đánh giá 10 màn alias (2026-12-12)
 - **Route hiện tại:** `/hethong/balance/*` (prefix `system.balance.*`)
 - **Route đích:** `/simba/gl/balance/*` (prefix `gl.balance.*`)
 - **Components hiện tại:** `Diepxuan\Catalog\Http\Livewire\System\Balance\*`
