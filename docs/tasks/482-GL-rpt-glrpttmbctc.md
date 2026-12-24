@@ -9,6 +9,7 @@ Port màn hình **Thuyết minh báo cáo tài chính** (menu `02.50.20`, DLL
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Rpt\Glrpttmbctc` (route `gl.rpt.glrpttmbctc`)
+- **API docs:** [api/482.md](../api/482.md) — READ-ONLY 32 mẫu (2026-12-12)
 - **DLL:** `GLRptTMBCTC.dll`
 - **SP:** 32 SP `asGLRptBCTCTM*` (theo mẫu)
 

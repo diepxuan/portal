@@ -69,6 +69,8 @@ final class RptReportsApiTest extends ApiTestCase
             // Task 453/454: 2 base report (10 alias extends chung)
             'tổng hợp CN 1 TK'   => ['So', 'Rpt', 'Arrptbccn03', '453', []],
             'sổ chi tiết CN'     => ['So', 'Rpt', 'Arrptbccn01a', '454', []],
+            // Task 482: 32 mẫu / 32 SP — chọn bằng ?ma_mau=
+            'thuyết minh BCTC'   => ['Gl', 'Rpt', 'Glrpttmbctc', '482', ['ma_cty']],
         ];
     }
 

@@ -152,6 +152,7 @@ Route::get('/catalog/gl/baocao/tmbctc', [Tmbctc::class, 'render'])
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Gl\Rpt\Glrpttmbctc` (route `gl.rpt.glrpttmbctc`), 32 mẫu, verify cty 002 = 110 dòng
+- **API docs:** [api/482.md](../api/482.md) — READ-ONLY 32 mẫu (2026-12-12)
 - **Route:** `gl.rpt.glrpttmbctc`
 
 
