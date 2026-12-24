@@ -98,6 +98,8 @@ $targets = [
     ['slug' => 'so.dict.sidmbp',   'path' => 'so/dict/sidmbp',   'minRows' => 1, 'write' => false],
     // Task 084: nhom hop dong (1 bang, 3 menu). Chi cty 002 co du lieu.
     ['slug' => 'so.dict.sidmnhhd', 'path' => 'so/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
+    // Task 210: nhan vien kinh doanh (11 dong).
+    ['slug' => 'so.dict.sodmnvkd', 'path' => 'so/dict/sodmnvkd', 'minRows' => 11, 'write' => false],
     ['slug' => 'po.dict.sidmnhhd', 'path' => 'po/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'in.dict.sidmnhhd', 'path' => 'in/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'gl.dict.sidmphi',  'path' => 'gl/dict/sidmphi',  'minRows' => 1, 'write' => false],
