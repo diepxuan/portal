@@ -111,6 +111,8 @@ $targets = [
     ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 29, 'write' => false, 'details' => true],
     // Rpt bao cao: 26 dong ca 2 cty, co columns dong.
     ['slug' => 'gl.rpt.gldmctgs',  'path' => 'gl/rpt/gldmctgs',  'minRows' => 26, 'write' => false, 'report' => true],
+    // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
+    ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
     ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
     ['slug' => 'in.proc.intransferincdvt', 'path' => 'in/proc/intransferincdvt', 'minRows' => 0, 'write' => false, 'preview_only' => true],
@@ -226,13 +228,24 @@ foreach ($targets as $t) {
 
         // Có nhóm danh mục mà controller NHẬN `id` (chứ không nhận mã) làm khoá:
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
-        $candidates = 'gl.rpt.gldmctgs' === $t['slug']
-            ? ['tag']
-            : ('gl.vch.glvchgl1' === $t['slug']
-            ? ['stt_rec']
-            : (\in_array($t['slug'], ['gl.dict.gldmkc', 'co.vch.copb', 'co.dict.codmpb'], true)
-                ? ['id']
-                : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg']));
+        // Một số màn có khoá khác convention (không dùng ma_*):
+        //   gl.rpt.gldmctgs    -> tag
+        //   gl.vch.glvchgl1    -> stt_rec (chứng từ)
+        //   in.vch.invchin3    -> stt_rec (chứng từ)
+        //   gl.dict.gldmkc     -> id (PK 6 cột)
+        //   co.vch.copb        -> id
+        //   co.dict.codmpb     -> id
+        $specialKeys = [
+            'gl.rpt.gldmctgs' => ['tag'],
+            'gl.vch.glvchgl1' => ['stt_rec'],
+            'in.vch.invchin3' => ['stt_rec'],
+            'gl.dict.gldmkc'  => ['id'],
+            'co.vch.copb'     => ['id'],
+            'co.dict.codmpb'  => ['id'],
+        ];
+
+        $candidates = $specialKeys[$t['slug']]
+            ?? ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg'];
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
