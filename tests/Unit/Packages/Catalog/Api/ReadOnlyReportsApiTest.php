@@ -68,6 +68,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'ngày đầu năm TC'     => ['Si', 'Vch', 'Smffy', '361'],
             // Task 219: chuyen so lieu import/export
             'chuyển số liệu IE'   => ['Si', 'Vch', 'Siimexdata', '219'],
+            // Task 221: sap xep lai so chung tu (asSiGetDmCt4ReOrderVN)
+            'sắp xếp lại số CT'   => ['Si', 'Vch', 'Sireordervouchernumber', '221'],
         ];
     }
 

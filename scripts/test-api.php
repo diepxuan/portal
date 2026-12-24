@@ -222,6 +222,8 @@ $targets = [
     ['slug' => 'si.vch.smffy', 'path' => 'si/vch/smffy', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     // Task 219: chuyen so lieu import/export (asSiGetImExDataInfo, 25 dong, 9 cot).
     ['slug' => 'si.vch.siimexdata', 'path' => 'si/vch/siimexdata', 'minRows' => 25, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 221: sap xep lai so chung tu (31 dong, can ngay1/ngay2).
+    ['slug' => 'si.vch.sireordervouchernumber', 'path' => 'si/vch/sireordervouchernumber', 'minRows' => 31, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
