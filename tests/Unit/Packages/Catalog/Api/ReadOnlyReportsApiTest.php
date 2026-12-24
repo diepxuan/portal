@@ -62,6 +62,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'quản lý người dùng'  => ['Si', 'Vch', 'Smuserinfo', '362'],
             // Task 097: sao luu du lieu (config, khong co bang)
             'sao lưu dữ liệu'     => ['Si', 'Vch', 'Sibackupdata', '097'],
+            // Task 220: thong tin san pham (bang SiDmProduct)
+            'thông tin sản phẩm'  => ['Si', 'Vch', 'Siinfomationproduct', '220'],
         ];
     }
 
