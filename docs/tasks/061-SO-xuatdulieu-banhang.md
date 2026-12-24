@@ -338,6 +338,26 @@ Route::prefix('catalog/so/voucher')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `task.shell.061` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `So\Vch\Sotaout` (route `so.vch.sotaout`)
+- **API docs:** [api/061.md](../api/061.md) — READ-ONLY asGetTAOUT (2026-12-12)
 - **Route:** `so.vch.sotaout`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `So\Vch\Sotaout`, route `so.vch.sotaout`, menu `06.10.35`
+- **SP:** `asGetTAOUT` (pMa_cty, pStt_rec, pStt_rec0, pStruct) → **84.932 dòng** (cty 001)
+- **Bảng:** `SOUT1` / `SOUT2`
+- **Giới hạn:** hiển thị 500 dòng đầu + tổng số
+
+### Browser thật `/simba/so/vch/sotaout`
+
+```
+component : catalog::so.vch.sotaout
+header    : "Vào các hóa đơn GTGT đầu ra"
+total     : 84932 kết quả (hiển thị 500)
+dòng đầu  : 00005 | 2022-12-25 | Mai TB | 0.00 | 0.00
+```
