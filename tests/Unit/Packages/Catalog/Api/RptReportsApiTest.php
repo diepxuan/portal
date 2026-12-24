@@ -79,6 +79,9 @@ final class RptReportsApiTest extends ApiTestCase
             'nhập số tồn ĐK'     => ['In', 'Proc', 'Incdvt', '115', ['ma_cty', 'nam', 'ma_vt', 'so_luong']],
             // Task 370: so chi tiet cong no KH co so luong (menu 06.30.38)
             'sổ chi tiết CN SL'  => ['So', 'Rpt', 'Arrptbccn01Sl', '370', ['stt_rec', 'ma_ct', 'so_ct']],
+            // Task 032-038: CA bao cao tien mat ngan hang (2 mau)
+            'báo cáo tiền mặt 01' => ['Ca', 'Rpt', 'Carpttmnh01', '032', []],
+            'báo cáo tiền mặt 02' => ['Ca', 'Rpt', 'Carpttmnh02', '032', []],
         ];
     }
 

@@ -1,6 +1,7 @@
 # Task 030: CA4 - Phieu bao no ngan hang
 
 - **Status:** DONE (2026-12-21) — component `Ca\Vch\Cavchca4` (route `ca.vch.cavchca4`)
+- **API docs:** [api/030.md](../api/030.md) — (2026-12-12)
 
 ## Thong tin co ban
 

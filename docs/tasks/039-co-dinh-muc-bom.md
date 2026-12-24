@@ -106,6 +106,7 @@ class Dinhmuclom extends Component
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Co\Dict\Codmbom` (route `co.dict.codmbom`)
+- **API docs:** [api/166.md](../api/166.md) — (2026-12-12)
 - **Route:** `co.dmbom` (`/co/danhmuc/dinh-muc-bom`)
 - **SP:** `asCOGetDMCoBomPH`, `asCOGetDMCoBomCT`
 - **Note:** Chỉ đọc header/detail, chưa insert/update/delete vì BOM có business rule vật tư chính và recursive BOM cần audit payload đầy đủ.

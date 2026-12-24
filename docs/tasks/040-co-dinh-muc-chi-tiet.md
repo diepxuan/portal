@@ -98,6 +98,7 @@ class Dinhmuclchitiet extends Component
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Co\Proc\Codd1181011` (route `co.proc.codd1181011`)
+- **API docs:** [api/040.md](../api/040.md) — (2026-12-12)
 - **Route:** `co.dinhmucchitiet` (`/co/danhmuc/dinh-muc-chi-tiet`)
 - **SP:** `asGetCOdd` with `pMa_cty`, `pNam`, `pThang`, `pMa_spct`, `pTk`
 - **Note:** Chỉ đọc dữ liệu, chưa mở insert/update/delete khi chưa audit rule khóa sổ và payload ghi.

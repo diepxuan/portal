@@ -1,6 +1,7 @@
 # Task 027: CA - Voucher thu tien
 
 - **Status:** DONE (2026-12-21) — component `Ca\Vch\Cavchca1` (route `ca.vch.cavchca1`)
+- **API docs:** [api/027.md](../api/027.md) — (2026-12-12)
 
 ## Thong tin co ban
 

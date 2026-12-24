@@ -104,6 +104,7 @@ class BaocaoTienmatNganhang extends Component
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Ca\Rpt\Carpttmnh01` / `Carpttmnh02` (route `ca.rpt.carpttmnh01042002 / ca.rpt.carpttmnh01042032 / ca.rpt.carpttmnh02`)
+- **API docs:** [api/032.md](../api/032.md) — (2026-12-12)
 - **Routes:** ca.tienmat.quy, ca.nganhang.quy, ca.thu, ca.chi, ca.rpt.tmnh06, ca.rpt.bk01, ca.rpt.tmnh01a
 - **Note:** Các menu CA inactive trong sysMenu chưa mở route execute.
 
