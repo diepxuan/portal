@@ -87,6 +87,9 @@ class AsCOGetDMPB12
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOGetDMPB12', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pModuleId' => $paramObj->pModuleId ?? null,
         ], $connection);
     }
 }
