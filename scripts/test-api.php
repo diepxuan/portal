@@ -119,6 +119,8 @@ $targets = [
     ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 26, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail: 40 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 40, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Glcdtk: 112 dong (nam 2026), loc ?nam=
+    ['slug' => 'gl.proc.glcdtk',   'path' => 'gl/proc/glcdtk',   'minRows' => 100, 'write' => false],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
     ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
     ['slug' => 'in.proc.intransferincdvt', 'path' => 'in/proc/intransferincdvt', 'minRows' => 0, 'write' => false, 'preview_only' => true],

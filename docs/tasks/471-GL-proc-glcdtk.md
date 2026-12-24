@@ -9,6 +9,7 @@ từ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Proc\Glcdtk` (route `gl.proc.glcdtk`)
+- **API docs:** [api/471.md](../api/471.md) — READ-ONLY 2 endpoint, lọc năm (2026-12-12)
 - **DLL:** `GLCDTK.dll`
 - **SP:** `asGLGetCdTk` (pMa_cty, pNam)
 
