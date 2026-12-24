@@ -268,6 +268,37 @@ Route::prefix('catalog/si/report')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.rpt.logct` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Si\Vch\Sirptlogct` (route `si.vch.sirptlogct`)
+- **API docs:** [api/099.md](../api/099.md) — READ-ONLY bảng LogCt (2026-12-12)
 - **Route:** `si.rpt.logct`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+- **Component:** `Si\Vch\Sirptlogct`, route `si.vch.sirptlogct`, menu `90.30.20`
+- **Bảng:** `LogCt` (**91.793 dòng**, cty 001; cty 002 = 86)
+  - cột: `ma_cty, stt_rec, ma_ct, action, content, before, after, user, date`
+- **SP bug:** `asSIRptLogCt` ném lỗi `Invalid column name 'stt_rec'` → **không dùng**;
+  đọc bảng `LogCt` trực tiếp
+
+### Browser thật `/simba/si/vch/sirptlogct`
+
+```
+component : catalog::si.vch.sirptlogct
+header    : "Thống kê cập nhật chứng từ"
+91,793 kết quả (hiển thị 300)
+dòng đầu  : 001wIN30000000774632 | IN3 | UPDATE | THUKHOTHUY | 2026-12-21 16:10:00
+```
+
+### Bộ lọc
+
+- `pMa_ct` (mã CT), `pAction` (INSERT/UPDATE/DELETE), `pDateFrom`/`pDateTo`,
+  `search` (stt_rec, ma_ct, user, content)
+
+### Ghi chú
+
+- Cắt **300 dòng** đầu (dữ liệu rất lớn) + hiển thị tổng số.
+- Nội dung `content` cắt 60 ký tự trong bảng (đầy đủ nằm trong bản ghi).
