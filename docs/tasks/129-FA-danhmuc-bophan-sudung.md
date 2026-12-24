@@ -117,6 +117,7 @@ Route::prefix('catalog/fa/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Fa\Dict\Fadmbpsd` (route `fa.dict.fadmbpsd`), verify bằng **cty 002**
+- **API docs:** [api/129.md](../api/129.md) — READ-ONLY (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 

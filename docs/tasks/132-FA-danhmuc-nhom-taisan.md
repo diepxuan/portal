@@ -115,6 +115,7 @@ Route::prefix('catalog/fa/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Fa\Dict\Fadmnhts` (route `fa.dict.fadmnhts`), verify bằng **cty 002**
+- **API docs:** [api/132.md](../api/132.md) — READ-ONLY (2026-12-12)
 - **Route:** `fa.dict.nhts shell`
 - **Note:** Không execute side-effect khi chưa audit payload.
 
