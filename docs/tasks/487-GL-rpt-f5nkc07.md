@@ -9,6 +9,7 @@ Port màn hình **F5 Sổ chữ T một tài khoản** (menu `02.80.08`, DLL
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Rpt\Glrptf5nkc07` (route `gl.rpt.glrptf5nkc07`)
+- **API docs:** [api/487.md](../api/487.md) — READ-ONLY báo cáo (2026-12-12)
 - **DLL:** `F5GLRptNKC07.dll`
 - **SP:** `asF5GLRptNKC07` (5 tham số)
 
