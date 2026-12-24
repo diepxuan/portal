@@ -179,6 +179,16 @@ class CongcuEdit extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.dict.ccdc` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** BLOCKED (2026-12-21) — bang `FaDmCc` **0 dong** (ca 2 cty)
 - **Route:** `fa.dict.ccdc`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED
+
+- Bang `FaDmCc`: bang `FaDmCc` **0 dong** (ca 2 cty)
+- SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
+- Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
+- **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
