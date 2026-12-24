@@ -155,6 +155,7 @@ Route::get('/catalog/gl/chuyendoi/transfer-glcdtk', [TransferGLCDTK::class, 'ren
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Gl\Proc\Gltransferglcdtk` (route `gl.proc.gltransferglcdtk`, menu 02.10.20), xem task 475
+- **API docs:** [api/475.md](../api/475.md) — READ-ONLY GET + SP GHI (component lam o task 475, PR #544) (2026-12-12)
 - **Route:** `gl.proc.gltransferglcdtk`
 
 
