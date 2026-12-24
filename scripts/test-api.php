@@ -103,6 +103,8 @@ $targets = [
     // Task 211 + 243: thue suat (SO) + nguon von (FA).
     ['slug' => 'so.dict.sodmts', 'path' => 'so/dict/sodmts', 'minRows' => 5, 'write' => false],
     ['slug' => 'fa.dict.fadmnv', 'path' => 'fa/dict/fadmnv', 'minRows' => 4, 'write' => false],
+    // Task 106: danh muc lo hang (IndmLo, 4 dong).
+    ['slug' => 'in.dict.indmlo', 'path' => 'in/dict/indmlo', 'minRows' => 4, 'write' => false],
     ['slug' => 'po.dict.sidmnhhd', 'path' => 'po/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'in.dict.sidmnhhd', 'path' => 'in/dict/sidmnhhd', 'minRows' => 4, 'write' => false, 'ma_cty' => '002'],
     ['slug' => 'gl.dict.sidmphi',  'path' => 'gl/dict/sidmphi',  'minRows' => 1, 'write' => false],

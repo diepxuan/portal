@@ -282,6 +282,7 @@ Route::prefix('catalog/in/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `In\Dict\Indmlo` (route `in.dict.indmlo`)
+- **API docs:** [api/106.md](../api/106.md) — READ-ONLY 4 dòng (2026-12-12)
 - **Route:** `in.dict.lo`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
 
