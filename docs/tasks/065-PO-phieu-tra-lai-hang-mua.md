@@ -388,6 +388,7 @@ Route::prefix('catalog/po/voucher')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Po\Vch\Povchpo1` (route `po.vch.povchpo1`)
+- **API docs:** [api/065.md](../api/065.md) — READ-ONLY POPH1/POCT1 (2026-12-12)
 - **Route:** `muahang.po1`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
 
