@@ -309,6 +309,19 @@ Route::prefix('catalog/so/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `so.dict.giaban` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** BLOCKED (2026-12-21) — bang `SoDmGiaBan` co **0 dong** (ca `conflict_dbo_SoDmGiaBan` cung 0). SP `asSOGetdmgiaban` tra 0 dong => khong co du lieu that de verify. Can Sep nhap gia ban tren SimbaERP hoac xac nhan dong task.
 - **Route:** `so.dict.giaban`
 - **Note:** Shell metadata only; no SP/write until source wrapper and payload are audited.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED
+
+- Menu `06.90.29` moduleid=SO active=1, route metadata `so.dict.sodmgiaban`
+- Bang `SoDmGiaBan`: **0 dong** (ca `conflict_dbo_SoDmGiaBan` = 0)
+- `asSOGetdmgiaban(pMa_cty)` → 0 dong
+- Cac SP: `asSOGetdmgiaban`, `asSOInsDMgiaban`, `asSOUpddmgiaban`, `asSODeldmgiaban`
+  (`pMa_cty, pMa_vt, pNgay_ad, pMa_nt, pGia_nt2, pLUser, pRet`)
+- Cac bang gia khac deu co du lieu (PODmGiaMua 13.870, InGiaBq 16.699) — chi `SoDmGiaBan` rong.
+- => Khong the verify "hien thi dung N dong" theo §2.7. Cho Sep: nhap du lieu gia ban ben SimbaERP.

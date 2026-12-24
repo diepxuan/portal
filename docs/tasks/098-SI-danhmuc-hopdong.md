@@ -302,6 +302,32 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.dict.hopdong` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** BLOCKED (2026-12-21) — bang `SiDmHd` **rong** (0 dong ca 2 cty) => `asSIGetDMHD` tra 0 dong
 - **Route:** `si.dict.hopdong`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED (du lieu chi o cty 002)
+
+- Bang `SiDmNhHd`: **4 dong** nhung `ma_cty = 002` (cty 001 = 0 dong)
+- SP `asSIGetDMNHHD(pMa_cty, pMa_nhhd, pStruct)`:
+  - cty 001 → 0 dong
+  - cty 002 → 4 dong (`B001`, `B002`, `M001`, `M002`)
+- Portal dang chay cty 001 → khong verify duoc (du lieu thuoc cty 002)
+- Route da san sang: `so/po/in.dict.sidmnhhd`
+- Cho Sep: nhap du lieu nhom hop dong cho cty 001, hoac xac nhan doi cty.
+
+
+---
+
+## Kiem tra 2026-12-21 — BLOCKED (bang rong)
+
+- Bang `SiDmHd`: **0 dong** (ca cty 001 lan 002)
+- SP `asSIGetDMHD(pMa_cty, pMa_hd, pStruct)`:
+  - cty 001 -> 0 dong
+  - cty 002 -> 0 dong
+- Menu active: `06.90.32` (SO), `10.90.08` (PO), `14.90.26` (IN) — "Hợp đồng"
+- Luu y: KHONG nham voi `SiDmNhHd` (nhom hop dong — 4 dong cty 002, task 084 da DONE).
+- Cho Sep: nhap du lieu hop dong cho cty 001/002.

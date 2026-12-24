@@ -483,6 +483,7 @@ Route::prefix('catalog/gl/danhmuc')
 ## Portal implementation status
 
 - **Status:** ✅ DONE — verify browser 2026-11-18
+- **API docs:** [api/146.md](../api/146.md) — CRUD 5 endpoint (2026-12-12)
 - **Route:** `gl.dict.gldmtk` hoặc GL report dynamic registry nếu có metadata.
 - **Note:** Shell/read-only; process/write không execute khi chưa audit payload.
 
