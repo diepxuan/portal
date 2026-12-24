@@ -9,6 +9,7 @@ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Po\Vch\Povchpo4` (route `po.vch.povchpo4`)
+- **API docs:** [api/463.md](../api/463.md) — READ-ONLY 3 endpoint master-detail (2026-12-12)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `POVchPO4.dll`
 - **SP:** `asPOFilt4` (danh sách) + `asPOGetCt4` (chi tiết)
