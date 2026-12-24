@@ -66,6 +66,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'thông tin sản phẩm'  => ['Si', 'Vch', 'Siinfomationproduct', '220'],
             // Task 361: ngay dau nam tai chinh (bang SiSetup)
             'ngày đầu năm TC'     => ['Si', 'Vch', 'Smffy', '361'],
+            // Task 219: chuyen so lieu import/export
+            'chuyển số liệu IE'   => ['Si', 'Vch', 'Siimexdata', '219'],
         ];
     }
 

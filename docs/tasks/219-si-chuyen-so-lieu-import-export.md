@@ -173,6 +173,7 @@ Route::prefix('catalog/si')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Siimexdata` (route `si.vch.siimexdata`)
+- **API docs:** [api/219.md](../api/219.md) — READ-ONLY asSiGetImExDataInfo (2026-12-12)
 - **Route:** `si.tool.importexport`
 - **Note:** Shell hoặc route hiện hữu; side-effect blocked nếu chưa audit payload.
 
