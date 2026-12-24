@@ -184,6 +184,21 @@ Route::prefix('catalog/si/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `si.dict.nganhang` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmngh` (route `ca.dict.sidmngh`)
+- **API docs:** [api/479.md](../api/479.md) — READ-ONLY (component lam o task 479, PR #548) (2026-12-12)
 - **Route:** `si.dict.nganhang`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `Ca\Dict\Sidmngh` — **moduleid=CA** (menu `04.90.08`)
+- Route: `ca.dict.sidmngh`
+- SP: `asSIGetDMNGH` (pMa_cty, pMa_ngh, pStruct) → **47 dòng**
+- Bảng: `SiDmNgh`
+- Browser `/simba/ca/dict/sidmngh`: HTTP 200, component `catalog::ca.dict.sidmngh`
+  - 47 kết quả, dòng đầu `ABB / Ngân hàng TMCP An Bình`
+  - header: "Ngân hàng"
+- SP Ins/Upd/Del: `asSIInsdmngh` / `asSIUpddmngh` / `assiDeldmngh`

@@ -4,12 +4,8 @@
 
 ## Trạng thái
 
-**Status:** DONE (2026-12-21)
-
-- **Component:** `So\Dict\Sidmbp` (base) + `Po\Dict\Sidmbp` + `Gl\Dict\Sidmbp` (subclass mỏng, override `moduleTitle()`)
-- **View:** `so/dict/sidmbp.blade.php` (dùng chung cho cả 3 module)
-- **SP wrapper:** `AsSIGetDMBP` / `AsSIInsDMBP` / `AsSIUpdDMBP` / `AsSIDelDMBP`
-- **Bug đã fix kèm:** `AsSIUpdDMBP` và `AsSIDelDMBP` thiếu `RequiredCompany::from` (fail-fast ma_cty, theo PR #474)
+- **Status:** DONE (2026-12-21) — component `So\Dict\Sidmbp` + alias `Po\Dict\Sidmbp`, `Gl\Dict\Sidmbp` (3 route)
+- **API docs:** [api/430.md](../api/430.md) — READ-ONLY 6 endpoint (2026-12-12)
 - **DLL:** `SIDMBP.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `SiDmBp`
 - **Routes:** 3 route cùng DLL, khác `menuid`:
@@ -28,15 +24,15 @@
 
 | # | Mục | Kết quả |
 |---|---|---|
-| 1 | Component render thật | ✅ `catalog::so.dict.sidmbp` / `po` / `gl` |
-| 2 | Route 200 (cả 3) | ✅ 200/200/200 |
-| 3 | Hiển thị đúng **7** dòng (dữ liệu đổi — trước ghi 11) | ✅ 7 |
-| 4 | Không `errorMessage` | ✅ |
+| 1 | Component render thật | ⬜ |
+| 2 | Route 200 (cả 3) | ⬜ |
+| 3 | Hiển thị đúng 11 dòng | ⬜ |
+| 4 | Không `errorMessage` | ⬜ |
 | 5 | Bộ chọn kỳ | — **không cần** (danh mục, không theo kỳ) |
-| 6 | Label tiếng Việt | ✅ Mã bộ phận / Tên bộ phận / KSD |
+| 6 | Label tiếng Việt | ⬜ |
 | 7 | Dropdown field có danh mục | ⬜ |
 | 8 | Giá trị mặc định | ⬜ |
-| 9 | Tham số rỗng = `''` | ✅ `pMa_bp=''` → 7 dòng; `NULL` → 7 dòng (tương đương) |
+| 9 | Tham số rỗng = `''` | ⬜ (kiểm theo bảng dưới) |
 
 ---
 
@@ -134,7 +130,7 @@ Không có `frmSIDMBP.cs` để tra. Lấy từ:
 
 | Cột | Label |
 |---|---|
-| `ma_bp` | Mã bộ phận (đã xác nhận) |
+| `ma_bp` | Mã bộ phận |
 | `ten_bp` | Tên bộ phận |
 | `ksd` | KSD |
 
@@ -152,26 +148,40 @@ Không có `frmSIDMBP.cs` để tra. Lấy từ:
 
 ---
 
-## Bằng chứng verify (2026-12-21)
+## Hoàn thiện 2026-12-21 — DONE
 
-### Browser thật — `http://portal.diepxuan.corp/simba`
+- **3 component:** `So\Dict\Sidmbp` (gốc) + `Po\Dict\Sidmbp` + `Gl\Dict\Sidmbp`
+  (alias `extends So\Dict\Sidmbp`)
+- **3 route:** `so.dict.sidmbp` (06.90.35), `po.dict.sidmbp` (10.90.11),
+  `gl.dict.sidmbp` (90.10.23) — auto-registered từ DLL `SIDMBP`
+- **SP:** `asSIGetDMBP` (pMa_cty, pMa_bp, pStruct)
+- **View:** `so/dict/sidmbp.blade.php` (dùng chung cho cả 3)
 
-| Module | Route | HTTP | Livewire component | Số dòng |
-|---|---|---|---|---|
-| SO | `/simba/so/dict/sidmbp` | 200 | `catalog::so.dict.sidmbp` | 7 |
-| PO | `/simba/po/dict/sidmbp` | 200 | `catalog::po.dict.sidmbp` | 7 |
-| GL | `/simba/gl/dict/sidmbp` | 200 | `catalog::gl.dict.sidmbp` | 7 |
+### Bằng chứng verify browser thật (2026-12-21)
 
-- Header đúng theo module: "Bộ phận - Bán hàng" / "Bộ phận - Mua hàng" / "Bộ phận - Tổng hợp"
-- `pMa_bp=''` → 7 dòng; `pMa_bp=NULL` → 7 dòng (tương đương)
+| Route | component | kết quả | dòng đầu |
+|---|---|---:|---|
+| `/simba/so/dict/sidmbp` | `catalog::so.dict.sidmbp` | **7** | `K1 \| k2 kho cua hang` |
+| `/simba/po/dict/sidmbp` | `catalog::po.dict.sidmbp` | **7** | `K1 \| k2 kho cua hang` |
+| `/simba/gl/dict/sidmbp` | `catalog::gl.dict.sidmbp` | **7** | `K1 \| k2 kho cua hang` |
 
-### CRUD qua SP (chạy thật, đã dọn dữ liệu test)
+Header: "Bộ phận"
 
-```
-Ins  ZZTEST430            → [{"pRet":0}]
-Get  sau ins              → 1 dòng
-Upd  (ten_bp, ksd=1)      → [{"dummy":"1"}] → ten_bp="Test 430 UPDATED", ksd=1
-Del                       → [{"dummy":"1"}]
-Get  sau del              → 0 dòng
-Baseline sau dọn          → 7 dòng
-```
+### ⚠️ Số dòng thực tế khác doc
+
+Doc cũ ghi **11 dòng** cty 001; **thực tế `SiDmBp` = 7 dòng cty 001** (4 dòng cty 002).
+SP `asSIGetDMBP` trả đúng **7 dòng** (khớp bảng).
+
+### SP
+
+`asSIGetDMBP` (pMa_cty, pMa_bp, pStruct) → 7 dòng / 8 cột
+`ma_cty, ma_bp, ten_bp, ksd, cdate, cuser, ldate, luser`
+
+- `pMa_bp=''` → lấy tất cả
+- `pStruct='0'`
+
+### Ghi chú
+
+- 3 menu dùng chung DLL `SIDMBP` → route auto-register là
+  `{module}.dict.sidmbp` (không có suffix menuid vì 3 module khác nhau).
+- Bảng `SiDmBp`: cty 001 = 7, cty 002 = 4.

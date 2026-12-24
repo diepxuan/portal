@@ -81,6 +81,20 @@ class Danhmuckho extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `in.khohang` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `In\Dict\Indmkho` (route `in.dict.indmkho`)
 - **Route:** `in.khohang`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+
+---
+
+## Xác nhận lại 2026-12-21 — DONE
+
+- **Component:** `In\Dict\Indmkho`
+- **Route:** `in.dict.indmkho`
+- **Menu:** `14.90.14` — Kho hàng
+- **Bằng chứng browser thật:** HTTP 200, component render thật, **20 dòng**
+
+> Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
+> trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
+> cập nhật DONE.

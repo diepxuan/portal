@@ -169,6 +169,34 @@ Route::get('/bao-cao-chi-tiet-vat-tu', [Baocaochitietvattu::class, 'render'])
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — khong khai bao route, chi co metadata shell. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-21) — component `In\Rpt\Inrptctvt01` + 2 alias (in.rpt.inrptctvt01142002 / 1142029)
+- **API docs:** [api/105.md](../api/105.md) — READ-ONLY 3 menu (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+
+---
+
+## Bằng chứng verify (2026-12-21)
+
+- Component: `In\Rpt\Inrptctvt01` (extends AbstractReport) + alias
+  `Inrptctvt01142002` (menu 14.20.02 Thẻ kho) / `Inrptctvt01142029`
+  (menu 14.20.29 Sổ chi tiết vật tư)
+- SP: `asINRptCTVT01` (10 tham số)
+- Bảng dữ liệu: `InCt` (1.778.486 dòng)
+
+### Điều kiện lọc đặc biệt
+
+SP definition: `WHERE ... a.ma_vt = @pMa_vt AND a.ma_kho = @pMa_kho ...`
+→ dùng dấu **'='** (không LIKE) nên **bắt buộc nhập đúng cả `pMa_vt` và `pMa_kho`**.
+Để trống một trong hai → **0 dòng**.
+
+### Browser thật (CUNHN16 + KKCN, kỳ 2026)
+
+| Route | HTTP | component | rows |
+|---|---|---:|---:|
+| `/simba/in/rpt/inrptctvt01142002` | 200 | `catalog::in.rpt.inrptctvt01142002` | **360** |
+| `/simba/in/rpt/inrptctvt01142029` | 200 | `catalog::in.rpt.inrptctvt01142029` | **360** |
+
+- `errorMessage = null`, footer "360 dòng dữ liệu"
+- Mẫu báo cáo `pMau_bc`: `01` = Sổ chi tiết vật tư, `02` = Thẻ kho
