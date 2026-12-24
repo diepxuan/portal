@@ -52,6 +52,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'tính giá IN'         => ['In', 'Vch', 'Incalcgias', '480'],
             // Task 099: thong ke cap nhat chung tu (bang LogCt)
             'thống kê cập nhật CT' => ['Si', 'Vch', 'Sirptlogct', '099'],
+            // Task 079: hoa don GTGT dau vao (bang Tain)
+            'hoá đơn GTGT ĐV'     => ['Po', 'Vch', 'Potain', '079'],
         ];
     }
 

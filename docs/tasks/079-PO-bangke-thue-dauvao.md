@@ -220,6 +220,7 @@ Route::prefix('catalog/po/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Po\Vch\Potain` (route `po.vch.potain`)
+- **API docs:** [api/079.md](../api/079.md) — READ-ONLY bảng Tain (2026-12-12)
 - **Route:** `po.dict.tain`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
 
