@@ -8,7 +8,8 @@ Chuyển đổi chức năng **Sổ chi tiết công nợ một khách hàng —
 
 ## Trạng thái hiện tại
 
-- **Status:** ❌ PENDING — chưa implement
+- **Status:** DONE (2026-12-21) — component `So\Rpt\Arrptbccn01Sl` + alias `Arrptbccn01063038` (route `so.rpt.arrptbccn01063038`)
+- **API docs:** [api/370.md](../api/370.md) — READ-ONLY báo cáo (2026-12-12)
 - **Ngày tạo:** 2026-07-13
 - **Người tạo:** Bot (Portal Agent)
 - **Branch:** chưa tạo
@@ -177,3 +178,66 @@ Task này có thể tái sử dụng code từ:
 - **SP:** `asARRptBCCN01SL`
 - **Report:** `ARBCCN012.rpt`
 - **Template tham chiếu:** `diepxuan/laravel-catalog/src/Http/Livewire/Po/Rpt/Arrptbccn01Sl.php` (task 359) + `resources/views/po/rpt/arrptbccn01sl.blade.php`
+
+
+---
+
+## Hoàn thiện 2026-12-21 — DONE
+
+Component + route đã có sẵn từ task 359 (dùng chung `Arrptbccn01Sl`):
+
+- `So\Rpt\Arrptbccn01Sl` — logic báo cáo (filter TK/KH/kỳ, grid, chọn dòng, CSV)
+- `So\Rpt\Arrptbccn01063038` — alias `extends Arrptbccn01Sl` (route suffix menuid)
+- Route: `so.rpt.arrptbccn01063038` → `/simba/so/rpt/arrptbccn01063038`
+- SP: `asARRptBCCN01SL`
+
+### Bằng chứng verify browser thật (2026-12-21)
+
+```
+/simba/so/rpt/arrptbccn01063038 → HTTP 200
+component catalog::so.rpt.arrptbccn01063038
+tabs: "Điều kiện lọc" / "Kết quả"
+```
+
+| Bước | Kết quả |
+|---|---|
+| submit không có `pMa_kh` | validation required (không render dữ liệu) |
+| submit `pMa_kh=0384845135`, TK 131 | 3 dòng tổng hợp (Dư ĐK / TPS / Dư CK) — KH không phát sinh |
+| submit `pMa_kh=KL`, TK 131 | **13 dòng** danh sách, cột tiền có số thật |
+
+Dòng mẫu (KH `KL`, kỳ 2026-12):
+- `Dư đầu kỳ` … `56,860,195`
+- `Tổng phát sinh trong kỳ` … `4,160,000`
+- `Dư cuối kỳ` … `56,860,195`
+- `09/12/2026 | PT0503 | 1,780,000`
+
+### SP
+
+`asARRptBCCN01SL` (6 tham số, tên **không có tiền tố `p`**):
+`@ma_cty`, `@Ngay1`, `@Ngay2`, `@Tk`, `@ma_kh`, `@ma_nt`
+
+| cty | Số dòng (dải 2026) |
+|---|---:|
+| 001 (`ma_kh=''`) | **112.137** |
+| 001 (`ma_kh='KL'`) | 1.325 |
+| 001 (`ma_kh='0384845135'`) | 3 (chỉ tổng hợp) |
+| 002 | 5 |
+
+### ⚠️ Lưu ý khi verify
+
+- Component gọi `syncTimer()` trong `mount()` và `submit()` → **ghi đè `pNgay1`/`pNgay2`**
+  bằng kỳ của timer hiện tại (`CatalogService::timer()`). Muốn kỳ khác phải đổi timer.
+- `pMa_kh` là **required** — để trống sẽ báo lỗi validation.
+- Bảng hiển thị dạng "13 dòng / trang" (all rows trong component, không phân trang).
+- Cột dộng: `Chi tiết | # | Ngày ct | Số ct | Diễn giải | PS Nợ | PS Có | TK đ/ư | Mã CT | stt_rec`
+  + cột `so_luong` / `gia` / `tien` (báo cáo có số lượng).
+
+### Khác biệt với task 008 (06.30.14)
+
+| | task 008 | task 370 |
+|---|---|---|
+| Menu | `06.30.14` | `06.30.38` |
+| SP | `asARRptBCCN01` | `asARRptBCCN01SL` |
+| Report | `ARBCCN011.rpt` | `ARBCCN012.rpt` |
+| Có số lượng | Không | **Có** |
+| Slug | `arrptbccn01` | `arrptbccn01063038` |
