@@ -266,6 +266,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Si\Vch\Sidmct` (route `si.vch.sidmct`), verify cty 001 = 31 dòng
+- **API docs:** [api/094.md](../api/094.md) — READ-ONLY 3 menu (2026-12-12)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
