@@ -103,6 +103,8 @@ $targets = [
     ['slug' => 'si.vch.sidmct',    'path' => 'si/vch/sidmct',    'minRows' => 1, 'write' => false],
     // Copb: CHI co du lieu o cty 002 (2 dong).
     ['slug' => 'co.vch.copb',      'path' => 'co/vch/copb',      'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
+    // Fadmldts: CHI co du lieu o cty 002 (7 dong).
+    ['slug' => 'fa.dict.fadmldts', 'path' => 'fa/dict/fadmldts', 'minRows' => 7, 'write' => false, 'ma_cty' => '002'],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
     ['slug' => 'gl.proc.gltransferglcdtk', 'path' => 'gl/proc/gltransferglcdtk', 'minRows' => 0, 'write' => false, 'preview_only' => true],
     ['slug' => 'in.proc.intransferincdvt', 'path' => 'in/proc/intransferincdvt', 'minRows' => 0, 'write' => false, 'preview_only' => true],
@@ -214,7 +216,7 @@ foreach ($targets as $t) {
         // `gl.dict.gldmkc` — bảng có PK 6 cột, API dùng `id`.
         $candidates = \in_array($t['slug'], ['gl.dict.gldmkc', 'co.vch.copb'], true)
             ? ['id']
-            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts'];
+            : ['ma_kh', 'tk', 'ma_ku', 'ma_cp', 'ma_nhkh', 'ma_nhvt', 'ma_nhom', 'ma_vt', 'ma_spct', 'ma_bp', 'ma_phi', 'ma_ct', 'ma_nt', 'ma_ngh', 'ma_ts', 'ma_ldtg'];
 
         foreach ($candidates as $candidate) {
             if (isset($first[$candidate]) && '' !== (string) $first[$candidate]) {
