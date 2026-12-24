@@ -58,6 +58,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'hóa đơn đầu ra'       => ['So', 'Vch', 'Sotaout', '061'],
             // Task 004: so du dau ky cong no KH (2 module SO+PO, asARGetCDKH)
             'số dư ĐK công nợ'    => ['So', 'Proc', 'Arcdkh', '004'],
+            // Task 362: quan ly nguoi dung (bang SysUserInfo)
+            'quản lý người dùng'  => ['Si', 'Vch', 'Smuserinfo', '362'],
         ];
     }
 
