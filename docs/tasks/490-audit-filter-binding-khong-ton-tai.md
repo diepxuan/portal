@@ -19,8 +19,8 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 |---|---:|
 | Filter kiểm tra | **86** |
 | Có `wire:model` KHÔNG tồn tại | **18** |
-| Đã sửa | **10** (thêm `glrptbctccdtf03a` #579) |
-| **Còn lại** | **8** |
+| Đã sửa | **11** (thêm `porptbcpt03` #580) |
+| **Còn lại** | **7** |
 
 ### 17 filter còn lỗi binding
 
@@ -33,7 +33,7 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 | 5 | ~~`glrptbctccdtf03a`~~ | ~~`pTk_xaylap`, `pTk_Thietbi`, `pTk_boithuong`, `pTk_QLDA`, `pTk_TuVan`~~ → **ĐÃ SỬA #579** (SP dùng `pTk_xl`, `pTk_tb`, `pTk_bt`, `pTk_ql`, `pTk_tv`) | GL |
 | 6 | ~~`glrptctgs02`~~ | ~~`pCtu2`~~ → **ĐÃ SỬA #576** | GL |
 | 7 | ~~`glrptth01`~~ | ~~`pma_nhhd`, `pnhom_kh`, `pNo_co`, `pGroup`, `pBcNt`~~ → **ĐÃ SỬA #563** | GL |
-| 8 | `porptbcpt03` | `pMa_DKTT` | PO |
+| 8 | ~~`porptbcpt03`~~ | ~~`pMa_DKTT`~~ → **ĐÃ SỬA #580** (SP dùng `@pMa_tt`) | PO |
 | 9 | `porptbk03` | `pMa_ct` | PO |
 | 10 | `porptth01` | **22** property | PO |
 | 11 | `porptth03` | **12** property | PO |
