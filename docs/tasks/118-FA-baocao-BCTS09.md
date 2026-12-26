@@ -156,3 +156,72 @@ Route::get('/bao-cao-bien-dong-09', [Baocaobiendong09::class, 'render'])
 | Livewire component | `catalog::fa.rpt.farptbcts09` render thật |
 | Dữ liệu | **2 dòng / 16 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + nâng cấp UI (2026-12-26)
+
+FA module **chưa có ảnh** → đối chiếu **form gốc** `frmFARptBCTS09.cs`.
+
+### Tham số SP — khớp 7/7 (8 kể cả OUTPUT)
+
+| SP `asFARptBCTS09` | Form gốc `LoadData()` |
+|---|---|
+| `@pMa_cty` | CompanyID |
+| `@pNgay1` / `@pNgay2` | `txtNgay1` / `txtNgay2` |
+| `@pMa_tscd` | `txtMa_ts` |
+| `@pMa_cc` | `txtMa_cc` |
+| `@pMa_bpsd` | `txtMa_bpsd` |
+| `@pLoai TINYINT = 0` | `cboLoai.SelectedIndex` |
+| `@pRet INT = 0 OUTPUT` | (OUTPUT, default) |
+
+### 🔑 `@pLoai` — **combo 3 lựa chọn**, kiểu TINYINT (form gốc)
+
+`cboLoai.Items = ["Tất cả", "Tài sản", "Công cụ"]` → `SelectedIndex`:
+
+| `pLoai` | Ý nghĩa | SP xử lý |
+|---:|---|---|
+| **0** | Tất cả | cả TSCĐ + CCDC (2 dòng ở cty 001) |
+| **1** | Tài sản | `IF @pLoai=1` → TSCĐ |
+| **2** | Công cụ | `ELSE IF @pLoai=2` → CCDC |
+
+→ Trước đây filter bind **text** (`pLoai`), component để `null` → SP default 0.
+Nay combo 3 giá trị + payload cast `(int)`.
+
+### Giao diện theo form gốc (7 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | **Báo cáo** (`cboMau_bc` — label "Báo cáo") | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `TÌNH HÌNH TÀI SẢN CỐ ĐỊNH` |
+| 3 | Kỳ báo cáo (dải ngày) | ✅ `pNgay1` / `pNgay2` + `syncTimer()` |
+| 4 | **Tài sản/công cụ** | ✅ select `pLoai` (0/1/2) |
+| 5 | **Mã tài sản** | ✅ `pMa_tscd` |
+| 6 | **Mã công cụ, dụng cụ** | ✅ `pMa_cc` |
+| 7 | **Mã bộ phận sử dụng** | ✅ `pMa_bpsd` |
+
+→ Trước đây 6 label thô (`pNgay1`, `pNgay2`, `pMa_bpsd`, `pMa_tscd`, `pMa_cc`, `pLoai`).
+
+### Dữ liệu thật
+
+| Cty | `pLoai` | Số dòng |
+|---|---:|---:|
+| **001** | **0** (Tất cả) | **2** (16 cột) |
+| 001 | 1 (Tài sản) | 0 |
+| 001 | 2 (Công cụ) | 0 |
+| **002** | 1 (Tài sản) | **1** |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/fa/rpt/farptbcts09 → HTTP 200
+labels: Báo cáo | Tiêu đề | Kỳ báo cáo | Tài sản/công cụ | Mã tài sản
+  | Mã công cụ, dụng cụ | Mã bộ phận sử dụng
+default pLoai=0, kỳ từ timer
+submit kỳ 2026 → "2 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- `@pLoai` là **TINYINT** → payload cast `(int)`.
+- `@pRet` OUTPUT có default 0 → wrapper 7 input là đủ (doc cũ ghi 6/7 — SP thật 8).
