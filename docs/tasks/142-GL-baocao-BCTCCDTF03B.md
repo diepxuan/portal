@@ -305,3 +305,60 @@ Route::prefix('gl/reports')
 | Livewire component | `catalog::gl.rpt.glrptbctccdtf03b` render thật |
 | Dữ liệu | **0 dòng** |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + nâng cấp UI (2026-12-26)
+
+### Form gốc `frmGLRptBCTCCDTf03B.cs`
+
+- Labels: `Tk xây lắp` · `Tk thiết bị` · `Tk bồi thường` · `Tk QLDA` · `Tk tư vấn` ·
+  `Tk khác` · `Mã SPCT`
+- `txtTk_xaylap.Text = MyMenuInfo.par1` … `txtTk_Khac.Text = MyMenuInfo.par6`
+  → `sysMenu` menu **02.55.11** "Quyết toán đầu tư theo dự án công trình" có
+  **par1..6 = 2411, 2412, 2413, 2414, 2415, 2418**
+- `LoadData()` — **10 tham số** đúng thứ tự SP
+
+### Tham số SP — khớp 10/10
+
+`asGLRptBCTCCDTf03B`: `@pMa_cty, @pNgay1, @pNgay2, @pTk_xl, @pTk_tb, @pTk_bt,
+@pTK_ql, @pTk_tv, @pTk_khac, @pMa_spct` = `LoadData()` (CompanyID, `txtNgay1`,
+`txtNgay2`, 6 ô TK, `txtMa_SPCT`).
+
+### Giao diện theo form gốc (10 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `QUYẾT TOÁN ĐẦU TƯ THEO DỰ ÁN CÔNG TRÌNH` |
+| 3 | Kỳ báo cáo (dải ngày) | ✅ `pNgay1` / `pNgay2` + `syncTimer()` |
+| 4-9 | **Tk xây lắp / thiết bị / bồi thường / QLDA / tư vấn / khác** | ✅ 6 `input-taikhoan`, mặc định **2411/2412/2413/2414/2415/2418** |
+| 10 | Mã SPCT | ✅ `pMa_spct` |
+
+→ Trước đây 8 label thô (`Từ ngày`, `Đến ngày`, `pMa_spct`, `pTk_xl..pTk_khac`)
+và component để `null` hết.
+
+### Dữ liệu thật (2026-01)
+
+| Cty | Kỳ | Số dòng |
+|---|---|---:|
+| **001** | 2026-01 / 2026-12 | **0** (không có đầu tư) |
+| **002** | 2026-01 | **3** (28 cột) |
+
+→ SP tự gán `'zzz'` nếu TK trống (không lên số liệu) — nên phải truyền đủ 6 TK.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctccdtf03b → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tk xây lắp | Tk thiết bị
+  | Tk bồi thường | Tk QLDA | Tk tư vấn | Tk khác | Mã SPCT
+default: 2411 / 2412 / 2413 / 2414 / 2415 / 2418
+submit kỳ 2026-01 → 0 dòng, "Chưa có dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- Cùng họ `par1..6` với `GLRptBCTCCDTf03A` (task 296 — 6 TK
+  `pTk_xl/tb/bt/ql/tv/khac`) — đã sửa ở PR #579.
+- `@pTk_xl = ''` → SP gán `'zzz'` (không ra số liệu) → phải default đủ 6 TK.
