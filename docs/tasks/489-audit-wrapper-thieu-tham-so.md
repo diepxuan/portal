@@ -29,24 +29,32 @@ Quét **1.717 wrapper** khớp SP (bỏ qua wrapper không có SP):
 |---|---:|---|---|
 | **SP Delete/Ins (ghi)** | ~90 | `AsARDelCT1` thiếu `pRet`, `AsAPDelTT` thiếu `pRet` | ⚠️ INPUT `pRet` nhưng SP định nghĩa OUTPUT → caller không nhận return code (nhưng SP vẫn chạy) |
 | **Báo cáo thiếu filter** | ~25 | `AsPORptTH01` thiếu 12/25 (`pMa_kh`, `pMa_phi`, `pMa_lo`…); `AsSORptBCPT03` thiếu 5/29 | ⚠️ **UI không lọc được** (SP vẫn chạy vì các tham số còn lại đã có default? — cần kiểm chứng từng SP) |
-| **Wrapper truyền `[]` rỗng** | 11 | `AsARRptBCCN011` (0/6), `AsGLRptNKCTBK1` (0/3), `AsGLRptNKCTNK1` (0/3) | ❌ **gọi sẽ lỗi** `expects parameter` (SP không default) |
+| **Wrapper truyền `[]` rỗng** | **55** | `AsARRptBCCN011` (0/6), `AsGLRptNKCTBK1` (0/3), `AsGetSysVar` (0/2) | ❌ **gọi sẽ lỗi** `expects parameter` |
 | **Khác** | ~28 | `AsGetMenuInfoAll` (0/1), `AsGetRight`, `AsInUpdGiaFifo` (1/9) | ⚠️ tùy |
 
-### 🔑 Các wrapper TRUYỀN `[]` RỖNG nhưng SP cần tham số (11 cái)
+### 🔑 Wrapper TRUYỀN `[]` RỖNG nhưng SP cần tham số — **55 cái**
 
-| Wrapper | SP | total | sent |
-|---|---|---:|---:|
-| `AsGLRptNKCTBK1` | `asglrptnkctbk1` | 3 | 0 |
-| `AsGLRptNKCTBK2` | `asglrptnkctbk2` | 4 | 0 |
-| `AsGLRptNKCTBK4` | `asglrptnkctbk4` | 4 | 0 |
-| `AsGLRptNKCTNK1` | `asglrptnkctnk1` | 3 | 0 |
-| `AsGLRptNKCTNK2` | `asglrptnkctnk2` | 4 | 0 |
-| `AsGLRptNKCTNK4` | `asglrptnkctnk4` | 4 | 0 |
-| `AsGLRptNKCTNK8` | `asglrptnkctnk8` | 4 | 0 |
-| `AsGLRptNKCTNK2` | `asglrptnkctnk2` | 5 | 0 |
-| `AsGetSample0Budget` | `asglgetsample0budget` | 8 | 0 |
-| `AsSORptPrintVoucher` | `assorptprintvoucher` | 3 | 0 |
-| `AsPostSoPh4_glct` | `aspostsoph4_glct` | 2 | 0 |
+Tổng `[]` rỗng: **84** (55 có tham số bắt buộc → gọi sẽ lỗi; 29 còn lại SP
+không có tham số nên OK).
+
+| Wrapper | SP | Tham số bắt buộc thiếu |
+|---|---|---|
+| `AsGLRptNKCTBK1` | `asglrptnkctbk1` | `pngay1,pngay2` |
+| `AsGLRptNKCTBK2` | `asglrptnkctbk2` | `pma_cty,pngay1,pngay2` |
+| `AsGLRptNKCTBK4` | `asglrptnkctbk4` | `pma_cty,pngay1,pngay2` |
+| `AsGLRptNKCTNK1` | `asglrptnkctnk1` | `pngay1,pngay2` |
+| `AsGLRptNKCTNK2` | `asglrptnkctnk2` | `pma_cty,pngay1,pngay2` |
+| `AsGLRptNKCTNK4` | `asglrptnkctnk4` | `pma_cty,pngay1,pngay2,ptk` |
+| `AsGLRptNKCTNK8` | `asglrptnkctnk8` | `pma_cty,pngay1,pngay2` |
+| `AsARRptBCCN011` | `asarrptbccn011` | `ma_cty,ngay1,ngay2,tk,ma_kh,ma_nt` |
+| `AsGetSample0Budget` | `asglgetsample0budget` | 8 tham số |
+| `AsGetSysVar` | `asgetsysvar` | `pma_cty,pphan_he` |
+| `AsGetMenuInfoAll` | `asgetmenuinfoall` | `menu_id` |
+| `AsGetMenuDrillDownInfo` | `asgetmenudrilldowninfo` | `pmenuid,planguage` |
+| `AsGetQuoc_giaById` | `asgetquoc_giabyid` | `pma_qg` |
+| `AsGetMaPlvt1ByMaVt` | `asgetmaplvt1bymavt` | `pma_vt` |
+| `AsPostSoPh4_glct` | `aspostsoph4_glct` | `pma_cty,pstt_rec` |
+| `AsSORptPrintVoucher` | `assorptprintvoucher` | `pma_cty,pngay1,pngay2` |
 
 ### 🎯 Đã sửa trong đợt này: `AsGLRptTH01` (task 144, PR #563)
 
@@ -74,7 +82,7 @@ Script: `/tmp/r29_audit2.php` (chạy trong container).
 
 | Bước | Việc | Ước lượng |
 |---|---|---|
-| 1 | Sửa 11 wrapper truyền `[]` (❌ gọi sẽ lỗi) | 11 file |
+| 1 | Sửa **55** wrapper truyền `[]` (❌ gọi sẽ lỗi) | 55 file |
 | 2 | Sửa ~25 wrapper báo cáo thiếu filter (mở khả năng lọc) | 25 file + view |
 | 3 | Sửa ~90 wrapper ghi thiếu `pRet` (OUTPUT) | 90 file |
 | 4 | Verify từng nhóm bằng SP thật | 3-5 lượt |
