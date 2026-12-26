@@ -179,3 +179,59 @@ Wrapper cũ gửi **6 tham số** nhưng SP chỉ nhận **5**:
 | Livewire component | `catalog::gl.rpt.glrptnkc07` render thật |
 | Dữ liệu | **3 dòng / 14 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptnkc07-*.webp`
+với UI Portal.
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptnkc07-so-chi-tiet-cua-mot-tai-khoan-loc.webp` — **5 field**:
+Mẫu báo cáo `1. Sổ chữ T của một tài khoản` | Tiêu đề `SỔ CHỮ T CỦA MỘT TÀI KHOẢN`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | **Tài khoản `331`**
+| Mã ngoại tệ + radio VND/Ngoại tệ.
+
+**KHÔNG có field "Nhóm TK"** — xác nhận lại: `@pNhom_tk` bị **comment trong SP**
+(`--@pNhom_tk nvarchar(1)` trong `OBJECT_DEFINITION asGLRptNKC07`), SP chỉ 5 tham số.
+
+### 🔑 BUG ĐÃ SỬA: filter bind `wire:model="pNhom_tk"` vào property KHÔNG tồn tại
+
+Filter cũ có ô `pNhom_tk` bind vào property `pNhom_tk` **không có** trong
+component (`Gl\Rpt\Glrptnkc07`) → Livewire bỏ qua (không 500 nhưng nhập liệu
+mất hút, UI hiện ô vô dụng).
+
+**Đã xoá** khỏi filter view; thêm các field theo ảnh.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ CHỮ T CỦA MỘT TÀI KHOẢN` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan`, mặc định `331` (ảnh) |
+| 5 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_nt` + `pLoaiNt` |
+| — | ~~Nhóm TK~~ | ❌ **đã xoá** (SP không có tham số) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc07 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ | VND | Ngoại tệ
+default pTk=331, kỳ 2026-12-01..2026-12-31 → "10 dòng dữ liệu"
+```
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, radio VND/NT, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).
+
+### Ghi chú
+
+- Trước đây doc ghi "3 dòng / 14 cột" — nay với `pTk=331` kỳ 2026-12 ra **10 dòng**
+  (do đổi mặc định từ `null` → `331` như ảnh).
+- Cùng loại bug "binding không tồn tại" còn **17 filter** khác (xem task 490).
