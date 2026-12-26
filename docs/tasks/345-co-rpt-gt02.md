@@ -218,3 +218,58 @@ Route::prefix('catalog/co')
 - **Status:** DONE (component) — `Co\Rpt\Corptgt02` + route `co.rpt.corptgt02`, verify browser 2026-11-26: **0 dòng**
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `corptgt02-bang-tinh-gia-thanh-san-pham-loc.webp`:
+Mẫu báo cáo `1. Bảng giá thành sản phẩm` | Tiêu đề `BẢNG GIÁ THÀNH SẢN PHẨM`
+| Kỳ báo cáo (Cả năm + 01/01/2026–31/12/2026) | **Tài khoản `154`** | Mã SPCT.
+
+### 🔑 2 BUG ĐÃ SỬA (cùng họ với task 344 `corptgt01`)
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | Wrapper `AsCORptGt02` gửi **4/5** tham số | **thiếu `pTk154`** — SP nhận `@pMa_cty, @pNgay1, @pNgay2, @pMa_spct, @pTk154` |
+| 2 | Filter bind `wire:model="pTk"` | property **không tồn tại** (`pTk` không phải tên tham số SP) |
+
+**Đã sửa:** wrapper + `pTk154`; component khai báo `pTk154` (mặc định **154**
+theo ảnh); view đổi sang `pTk154` + thêm Mẫu báo cáo / Tiêu đề / Kỳ báo cáo.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG GIÁ THÀNH SẢN PHẨM` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan wire:model="pTk154"`, mặc định **`154`** |
+| 5 | Mã SPCT | ✅ `pMa_SPCT` |
+
+### ⚠️ 0 dòng — chứng minh nguyên nhân
+
+SP `asCORptGt02` đọc bảng **`cobgt`**:
+
+| Bảng | Số dòng |
+|---|---:|
+| `cobgt` | **0** |
+
+→ Bảng giá thành **rỗng** → báo cáo luôn 0 dòng (đã test `pTk154` = '' và '154') —
+**không phải bug code**.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/co/rpt/corptgt02 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã SPCT
+default pTk154=154, kỳ 2026-01-01..2026-12-31
+submit → 0 dòng, "Chưa có dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- Cùng họ bug `pTk` → `pTk154` với **task 344** (`corptgt01`, PR #572) — còn
+  `corptgt03182502` (dùng `CORptGt03` — SP khác, cần kiểm tra riêng).
