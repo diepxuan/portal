@@ -176,3 +176,65 @@ Wrapper **4 tham số**: `pMa_Cty`, `pNgay1`, `pNgay2`, `pMau` (khớp procedure
 | Số field | **3** |
 | Submit | SP gọi thành công, không `errorMessage` |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa 2 bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbct05-to-khai-quyet-toan-thue-tndn-loc.webp`:
+Mẫu báo cáo `1. Tờ khai quyết toán thuế thu nhập doanh nghiệp`
+| Tiêu đề `TỜ KHAI QUYẾT TOÁN THUẾ THU NHẬP DOANH NGHIỆP`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | nút `Thực hiện` + `KB Công thức`.
+
+### 🔑 2 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **`pMau` kiểu `int = 0`** | SP `@pMau CHAR(3) = '01'` → phải là **chuỗi `'01'`**; gửi `0`/`1` → SP trả **0 dòng** |
+| 2 | **`pNgay1`/`pNgay2` để `null`** | SP **SQL ERROR**: *"Cannot insert the value NULL into column 'ngay1', table 'diepxuan.dbo.TaTndn03_...'"* — bảng tạm `TaTndn03` có cột `ngay1` **NOT NULL** |
+
+| Payload | Kết quả |
+|---|---|
+| `pMau = 0` / `1` (int) | **0 dòng** |
+| `pMau='01'`, `pNgay = null` | **SQL ERROR** |
+| **`pMau='01'`** + kỳ 2026-12 | **44 dòng / 12 cột** |
+| `pMau='01'` + kỳ 2020..2026 | 44 dòng |
+
+**Đã sửa:** `pMau` `int` → `string '01'`; `pNgay1/2` `null` → `string ''`; thêm
+`pTieu_de`, `component.timer` + `syncTimer()`.
+
+### Tham số SP — 4/4
+
+`@pMa_Cty, @pNgay1, @pNgay2, @pMau CHAR(3)='01'`.
+
+### Bảng SP dùng
+
+`tatndn03` (88 dòng) · `glct` (812.042) · `tatndn03_dc` (0) ·
+`curchitieutong`/`curstemp` (bảng tạm tạo trong SP).
+
+### Giao diện theo ảnh (3 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `'01'` (chuỗi CHAR(3)) |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `TỜ KHAI QUYẾT TOÁN THUẾ THU NHẬP DOANH NGHIỆP` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| — | nút `KB Công thức` | ❌ chưa port (như BCTC02/03/BCT04) |
+
+→ Trước đây 3 label thô (`pMau`, `pNgay1`, `pNgay2`).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbct05 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian
+default: pMau='01', pNgay1/2 = 2026-12-01..2026-12-31
+submit → "44 dòng dữ liệu", errorMessage=null, KHÔNG 500
+```
+
+### Ghi chú
+
+- Cùng họ với `GLRptBCT04` (Tờ khai TNDN **tạm tính**) — cả hai: `pMau` là
+  chuỗi `'01'`; `pNgay` null → **SQL ERROR** vào bảng tạm có `ngay1` NOT NULL.
