@@ -454,3 +454,70 @@ Trong 3 vòng trước, em chỉ kiểm tra error message của SP mà không `p
 | Livewire component | `catalog::so.rpt.sorptbcpt03062020` render thật |
 | Submit | **0 dòng**, không lỗi |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + form gốc + sửa bug (2026-12-26)
+
+### Nguồn đối chiếu
+
+- Ảnh `simba-docs/images/asia/so/reports/sorptbcpt03-chi-tiet-lai-lo-mat-hang-loc.webp`
+- Form gốc `simba-docs/decompiled/asia/SORptBCPT03.dll/AsiaErp.UserInterface/frmSORptBCPT03.cs`
+  (`LoadData()` — 29 tham số đúng thứ tự SP)
+
+### 🔑 BUG ĐÃ SỬA: wrapper gửi **24/29**, thiếu 5 tham số + 8 property không tồn tại
+
+SP `asSORptBCPT03` có **29 tham số**:
+
+```
+@pMa_cty, @pNgay1, @pNgay2, @pMa_kh, @pMa_nhkh, @pMa_vt, @pMa_nhvt, @pMa_kho,
+@pMa_bp, @pMa_nvkd, @pMa_hd, @pMa_nhhd, @pMa_plkh1..3, @pMa_plvt1..3,
+@pkhuyen_mai, @pTra_ck, @pHang_ban, @pTra_lai, @pMa_nt,
+@pTkCP_BH, @pTkCP_QL, @pPsNc_BH, @pPsNc_QL, @pTKCP_BH_DU, @pTKCP_QL_DU
+```
+
+| Vấn đề | Chi tiết |
+|---|---|
+| Wrapper `AsSORptBCPT03` | gửi **24/29** — thiếu `pTkCP_QL, pPsNc_BH, pPsNc_QL, pTKCP_BH_DU, pTKCP_QL_DU` |
+| Component props | 24 property — thiếu 5 (TK QL, 2 cờ Nợ/Có, 2 TK DƯ) |
+| Filter bind | **8 property không tồn tại**: `pTkCP_QL`, `pPsNc_BH`, `pPsNc_QL`, `pTKCP_BH_DU`, `pTKCP_QL_DU`, `pSysMsg1`, `pSysMsg2`, `ParamDefines`, `pKhuyen_mai`, `pTong_Dt`, `p641`, `p642` |
+
+→ **Đã sửa:** wrapper gửi đủ 29; component khai báo đủ 29 property; payload gửi
+đủ; xoá `pSysMsg1/2`, `ParamDefines`, `pKhuyen_mai`, `pTong_Dt`, `p641`, `p642`
+(không phải tham số SP hoặc trùng tên).
+
+### 🔑 Checkbox BIT & radio Nợ/Có (form gốc)
+
+| Field | Form gốc | Portal |
+|---|---|---|
+| Khuyến mãi / Trả chứng khoán / Hàng bán / Hàng bán trả lại | `ChkKhuyen_mai.Checked`… | ✅ 4 checkbox `pkhuyen_mai`, `pTra_ck`, `pHang_ban`, `pTra_lai` (0/1) |
+| Cờ Nợ/Có cho 2 TK chi phí | `rbCP_No`/`rbCP_CO`/`rbDT_No`/`rbDS_Co` | ✅ radio `pPsNc_BH` (1=Nợ, 0=Có), `pPsNc_QL` |
+| TK CP bán hàng / QLDN | `txtTk_BH`/`txtTK_QL` | ✅ mặc định `641` / `642` (ảnh) |
+| 2 TK DƯ | `txtTK_CPBH_DU`/`txtTK_QKDN_DU` | ✅ `pTKCP_BH_DU` / `pTKCP_QL_DU` |
+
+### Giao diện theo ảnh (22 label)
+
+Mẫu báo cáo · Tiêu đề `BÁO CÁO CHI TIẾT LÃI LỖ THEO MẶT HÀNG` · Kỳ báo cáo ·
+Khách hàng · P.Loại 1/2/3 · Hợp đồng · Nhóm hợp đồng · Mã vật tư · Nhóm vật tư ·
+Mã kho · Mã bộ phận · Mã NVKD · **TK CP bán hàng 641** + radio Nợ/Có · TK DƯ ·
+**TK CP QLDN 642** + radio Nợ/Có · TK DƯ · **Trừ** (4 checkbox) · Mã ngoại tệ +
+radio VND/Ngoại tệ.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/so/rpt/sorptbcpt03062020 → HTTP 200
+labels (22): Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Khách hàng | P.Loại 1..3
+  | Hợp đồng | Nhóm hợp đồng | Mã vật tư | Nhóm vật tư | Mã kho | Mã bộ phận
+  | Mã NVKD | TK CP bán hàng | Nợ | Có | TK DƯ | TK CP QLDN | Nợ | Có | TK DƯ
+  | Trừ | Hàng bán trả lại | Trả chứng khoán | Khuyến mãi | Hàng bán
+  | Mã ngoại tệ | VND | Ngoại tệ
+default: pTkCP_BH=641, pTkCP_QL=642, pPsNc_BH=0
+submit kỳ 2026-12-01..2026-12-31 → "145 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- Đây là bug **binding không tồn tại** cuối cùng trong đợt (task 490).
+- Doc cũ ghi "24 tham số" — **SP thật 29 tham số**.
+- Bug wrapper thiếu tham số thứ 9.
