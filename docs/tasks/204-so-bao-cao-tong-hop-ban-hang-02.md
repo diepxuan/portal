@@ -485,3 +485,76 @@ Route::prefix('catalog/so')
 | Livewire component | `catalog::so.rpt.sorptth02` render thật |
 | Submit | **0 dòng**, không lỗi |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + sửa bug (2026-12-26)
+
+### Form gốc `frmSORptTH02.cs` (decompiled)
+
+| Control | Giá trị |
+|---|---|
+| `txtTu_Thang` | `1` (Từ tháng) |
+| `txtNam` | `SystemInformations.FinancialYear` |
+| `txtSo_Ky` | `1` (Số kỳ) |
+| `cboLoai` | `"Theo tháng" / "Theo Quý" / "Theo Năm"` → **`THANG` / `QUY` / `NAM`** |
+| `cboLoai_CT` | `asSIGetDmSo_ct` (module SO) + `""` (Tất cả) |
+| `txtMa_Nt` / `optNt` | Mã ngoại tệ + checkbox Ngoại tệ → `pIs_NT` BIT |
+
+`asSIGetDmSo_ct @pMa_cty='001', @pPhan_he='SO', @pStruct='0', @pLanguageId='vi-VN'`
+→ **4 giá trị**: `SO1` (Đơn đặt hàng) · `SO3` (Hoá đơn bán hàng) · `SO4` (Hàng bán
+bị trả lại) · `SO5` (Hoá đơn dịch vụ).
+
+### 🔑 4 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **11 property để `null`** | SP trả **0 dòng** (bug pattern đã biết) |
+| 2 | **5 property THỪA** | `ploai`, `par`, `p2`, `pSoLoai`, `pSoQuy` — **không phải tham số SP** (`asSORptTH02` chỉ **8 tham số**) → đã bỏ khỏi payload |
+| 3 | `pThang` phải là **số** | `pThang='thang'` → lỗi *"Error converting data type nvarchar to int"* |
+| 4 | Thiếu Mẫu báo cáo / Tiêu đề / timer | + **2313 dòng** → cần cap 300 |
+
+### Tham số SP — 8/8
+
+`@pma_cty, @pThang, @pNam, @pSo_ky, @pLoai, @pLoai_CT, @pMa_nt, @pIs_NT`
+= form gốc `LoadData()` (CompanyID, `txtTu_Thang`, `txtNam`, `txtSo_Ky`,
+`cboLoai.SelectedValue`, `cboLoai_CT.SelectedValue`, `txtMa_Nt`, `optNt.Checked`).
+
+### Giao diện theo form gốc (8 field)
+
+Mẫu báo cáo · Tiêu đề `TỔNG HỢP BÁN HÀNG THEO KỲ` · **Từ tháng** `1` ·
+**Năm** (năm hiện tại) · **Số kỳ** `1` · **Loại** (THANG/QUY/NAM) ·
+**Loại chứng từ** (5 lựa chọn: Tất cả/SO1/SO3/SO4/SO5) · **Mã ngoại tệ** +
+checkbox **Ngoại tệ**.
+
+→ Trước đây 11 label thô (`pThang`, `pNam`, `pSo_ky`, `pLoai`, `pLoai_CT`,
+`pMa_nt`, `pIs_NT`, `ploai`, `par`, `p2`, `pSoLoai`, `pSoQuy`).
+
+### Dữ liệu thật (cty 001, năm 2026)
+
+| Tham số | Số dòng |
+|---|---:|
+| form default (tháng 1, kỳ 1, THANG) | **2313 → cap 300** |
+| `pSo_ky=3` | 5863 |
+| `pLoai=QUY` | 5863 |
+| `pLoai_CT=SO3` | 2256 |
+| `pThang=12` | 474 |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/so/rpt/sorptth02 → 200 (alias sorptth02062011)
+labels: Mẫu báo cáo | Tiêu đề | Từ tháng | Năm | Số kỳ | Loại | Loại chứng từ
+  | Mã ngoại tệ | Ngoại tệ
+default: pThang=1, pNam=2026, pSo_ky=1, pLoai=THANG; ploai/par KHÔNG còn
+submit pThang=12, pNam=2026 → "300 dòng dữ liệu", errorMessage=null
+/simba/so/rpt/sorptth02062071 → 200
+/simba/so/rpt/sorptth02062074 → 200
+```
+
+### Ghi chú
+
+- 3 menu cùng DLL: 06.20.11 "Tổng hợp bán hàng theo kỳ" · 06.20.71 "Tổng hợp
+  phiếu nhập hàng bán bị trả lại theo kỳ" · 06.20.74 "Tổng hợp hóa đơn dịch vụ
+  theo kỳ" — cùng SP `asSORptTH02` 8 tham số.
+- `sysReportInfo` mau 03/04/05 đều `par0=''` → `pLoai_CT` mặc định `''` (Tất cả).
