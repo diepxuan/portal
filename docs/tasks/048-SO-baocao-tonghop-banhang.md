@@ -439,3 +439,70 @@ Wrapper gốc có `pSysMsg1`, `ParamDefines` + biến thể trùng tên (khác h
 ### ⚠️ 0 dòng — module SO không có dữ liệu kỳ này
 
 Nhất quán với các báo cáo SO/AR khác. **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `sorptth01-tong-hop-ban-hang-loc.webp`: Mẫu báo cáo
+`1. Tổng hợp hóa đơn bán hàng` | Tiêu đề `TỔNG HỢP HÓA ĐƠN BÁN HÀNG`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | **Loại phiếu** (`Hoá đơn bán hàng`)
+| Mã khách hàng | P.Loại KH1/2/3 | Mã hợp đồng | Nhóm hợp đồng | Mã vật tư
+| Nhóm vật tư | Mã bộ phận | Mã NVKD | Hình thức TT | Mã kho | Mã lô | Mã SPCT
+| Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 BUG LỚN: payload gửi **`pMa_nt` trùng tên** (chỉ khác hoa/thường)
+
+| Key gửi | Tham số SP thật |
+|---|---|
+| `pMa_NT` | ✅ `@pMa_NT` |
+| **`pMa_nt`** | ❌ **KHÔNG phải tham số** — chỉ khác hoa/thường với `@pMa_NT` |
+
+SQL Server **case-insensitive** → `EXEC asSORptTH01 @pMa_nt = NULL` ghi đè
+`@pMa_NT` thành `NULL` → SP trả **0 dòng** dù kỳ códữ liệu.
+
+**Test chứng minh (cty 001, kỳ 2026-12, pMa_ct=SO3):**
+
+| Payload | Số dòng |
+|---|---:|
+| 30 tham số đúng, `pMa_NT=''` | **145** |
+| thêm `pMa_nt = null` | **0** |
+| chỉ thêm `pSysMsg1 = null` | 145 (không ảnh hưởng) |
+| chỉ thêm `ParamDefines = null` | 145 (không ảnh hưởng) |
+
+→ `pSysMsg1` + `ParamDefines` là **biến nội bộ SP**, không phải tham số
+(`INFORMATION_SCHEMA.PARAMETERS` chỉ 30). Đã **xoá** cả 3 khỏi payload.
+
+### Sửa khác
+
+- 27 property `?string = null` → `string = ''` (SP trả 0 dòng khi param `NULL`)
+- Thêm **Mẫu báo cáo** · **Tiêu đề** `TỔNG HỢP HÓA ĐƠN BÁN HÀNG` · **timer**
+- 29 label thô → nhãn tiếng Việt theo ảnh (Loại phiếu · Mã khách hàng ·
+  P.Loại KH1/2/3 · Mã hợp đồng · Nhóm hợp đồng · Mã vật tư · Nhóm vật tư ·
+  Mã bộ phận · Mã NVKD · Hình thức TT · Mã kho · Mã lô · Mã SPCT · Mã ngoại tệ)
+- 3 alias `Sorptth01062008/65/68` khai `?string $pMa_ct` → `string` (tránh 500)
+
+### Dữ liệu thật (cty 001, kỳ 2026-12)
+
+| Mẫu | `pMa_ct` | Số dòng |
+|---|---|---:|
+| 06.20.08 | **SO3** | **145** |
+| 06.20.65 | **SO4** | **SO4** (route OK) |
+| 06.20.68 | **SO5** | **SO5** (route OK) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/so/rpt/sorptth01 → 200 (alias sorptth01062008)
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Loại phiếu | Mã khách hàng
+  | P.Loại KH1 | P.Loại KH2 | P.Loại KH3 | Mã hợp đồng | Nhóm hợp đồng
+  | Mã vật tư | Nhóm vật tư | Mã bộ phận | Mã NVKD | Hình thức TT | Mã kho
+  | Mã lô | Mã SPCT | Mã ngoại tệ | VND | Ngoại tệ
+submit kỳ 2026-12, pMa_ct=SO3 → "145 dòng dữ liệu"
+cột: # | Mã Vt | Tên Vt | ĐVT | Số lượng | Tiền bán | Chiết khấu | CK doanh số
+  | Tiền SCK | Thuế gtgt | Thanh toán
+/simba/so/rpt/sorptth01062065 → 200, pMa_ct=SO4
+/simba/so/rpt/sorptth01062068 → 200, pMa_ct=SO5
+```
