@@ -28,7 +28,8 @@ class AsCORptGt02
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pNgay1' => $paramObj->pNgay1 ?? null,
             'pNgay2' => $paramObj->pNgay2 ?? null,
-            'pMa_SPCT' => $paramObj->pMa_SPCT ?? null
+            'pMa_SPCT' => $paramObj->pMa_SPCT ?? null,
+            'pTk154' => $paramObj->pTk154 ?? ''
         ], $connection);
     }
 }
