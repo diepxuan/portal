@@ -218,3 +218,65 @@ Route::prefix('catalog/co')
 - **Status:** DONE (component) — `Co\Rpt\Corptgt03182502` + route `co.rpt.corptgt03182502`, verify browser 2026-11-26: **0 dòng**
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `corptgt03-bang-gia-thanh-cong-trinh-loc.webp`:
+Mẫu báo cáo `1. Bảng giá thành công trình` | Tiêu đề `BẢNG GIÁ THÀNH CÔNG TRÌNH`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | **Tài khoản `154`** | Mã SPCT.
+
+### 🔑 2 BUG ĐÃ SỬA (bug thứ 3 cùng họ `pTk154`)
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | Wrapper `AsCORptGt03` gửi **4/5** | **thiếu `pTk154`** |
+| 2 | Filter bind `wire:model="pTk"` | property **không tồn tại** (SP dùng `@pTk154`) |
+
+**Đã sửa:** wrapper + `pTk154`; base component `Corptgt03182502` khai báo `pTk154`
+(mặc định **154** theo ảnh) + `pTieu_de` + `syncTimer()`; view đổi `pTk154` + thêm
+Mẫu báo cáo / Tiêu đề / Kỳ báo cáo.
+
+→ **3 alias** `corptgt03182502` / `corptgt03182508` / `corptgt03182511` (menu
+18.25.02 / 18.25.08 / 18.25.11) cùng hưởng fix.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG GIÁ THÀNH CÔNG TRÌNH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan wire:model="pTk154"`, mặc định **`154`** |
+| 5 | Mã SPCT | ✅ `pMa_SPCT` |
+
+### ⚠️ 0 dòng — chứng minh nguyên nhân
+
+SP `asCORptGt03` đọc 3 bảng:
+
+| Bảng | Số dòng |
+|---|---:|
+| `cobgt` | **0** |
+| `glct` | 812.042 |
+| `colk` | **0** |
+
+Đã test `pTk154` = `''` và `'154'` → đều **0 dòng** (cần `cobgt`/`colk` có dữ liệu).
+**Không phải bug code.**
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/co/rpt/corptgt03182502 → HTTP 200 (comp catalog::co.rpt.corptgt03182502)
+/simba/co/rpt/corptgt03182508 → HTTP 200 (comp ...82508, alias)
+/simba/co/rpt/corptgt03182511 → HTTP 200 (comp ...82511, alias)
+labels cả 3: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã SPCT
+default pTk154=154 · submit → 0 dòng, errorMessage=null
+```
+
+### Ghi chú
+
+Đây là **bug wrapper thiếu `pTk154` thứ 3** (sau `AsCORptGt01` task 344 và
+`AsCORptGt02` task 345) — cùng họ CO giá thành.
