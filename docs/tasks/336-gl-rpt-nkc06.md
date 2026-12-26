@@ -177,3 +177,55 @@ Có thể lần chậm trước là do:
 | Page error | **0** |
 
 **26 cột:** `ma_kh`, `stt_rec`, `ma_ct`, `ngay_ct`, `ngay_lct`, ...
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptnkc06-*.webp`
+với UI Portal.
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptnkc06-so-chi-tiet-tai-khoan-loc.webp`:
+Mẫu báo cáo `1. Sổ chi tiết tài khoản` | Tiêu đề `SỔ CHI TIẾT TÀI KHOẢN`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | **Tài khoản** (trống)
+| Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### Việc đã làm
+
+1. **Filter view** viết lại theo thứ tự ảnh (trước đây 7 label thô: `pNgay_ct1`,
+   `pTk`, `pMa_Nt`…).
+2. **Component** thêm: `pMau = '01'`, `pTieu_de = 'SỔ CHI TIẾT TÀI KHOẢN'`,
+   `pLoaiNt` radio + `updatedPLoaiNt()`, `syncTimer()`, `pTk` dùng `input-taikhoan`.
+3. **Đổi mặc định** `pTk` → `''`, nhưng nhắc người dùng nhập tài khoản (xem dưới).
+
+### ⚠️ Hiệu năng: phải nhập Tài khoản
+
+| Cấu hình | Số dòng | Thời gian |
+|---|---:|---:|
+| `pTk = '111'` (kỳ 2026-12) | **139** | **1,2s** |
+| `pTk = ''` (không lọc) | — | **~4m47s** (quá chậm) |
+
+→ Trước đây component để `pTk = null` và ghi chú "SP rất chậm (~4m47s)". Với
+`pTk` cụ thể chỉ **1,2s** → truyền tài khoản là điều kiện thực tế để báo cáo
+dùng được.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc06 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ | VND | Ngoại tệ
+kỳ 2026-12-01..2026-12-31, pTk='111' → "139 dòng dữ liệu"
+```
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, radio VND/NT, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).
+
+### Ghi chú
+
+- Tên SP `asGLRptNKC06` (5 tham số): `pMa_cty, pNgay_ct1, pNgay_ct2, pTk, pMa_Nt`.
+- Nếu bỏ trống `pTk` SP chạy ~4m47s (quá timeout) — nên thêm validation / gợi ý.
