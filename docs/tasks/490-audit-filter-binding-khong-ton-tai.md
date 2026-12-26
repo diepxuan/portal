@@ -19,8 +19,8 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 |---|---:|
 | Filter kiểm tra | **86** |
 | Có `wire:model` KHÔNG tồn tại | **18** |
-| Đã sửa | **12** (thêm `porptbk03` #581) |
-| **Còn lại** | **6** |
+| Đã sửa | **13** (thêm `porptth01` #582 — 22 property) |
+| **Còn lại** | **5** |
 
 ### 17 filter còn lỗi binding
 
@@ -35,7 +35,7 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 | 7 | ~~`glrptth01`~~ | ~~`pma_nhhd`, `pnhom_kh`, `pNo_co`, `pGroup`, `pBcNt`~~ → **ĐÃ SỬA #563** | GL |
 | 8 | ~~`porptbcpt03`~~ | ~~`pMa_DKTT`~~ → **ĐÃ SỬA #580** (SP dùng `@pMa_tt`) | PO |
 | 9 | ~~`porptbk03`~~ | ~~`pMa_ct`~~ → **ĐÃ SỬA #581** (SP không có `@pMa_ct`) | PO |
-| 10 | `porptth01` | **22** property | PO |
+| 10 | ~~`porptth01`~~ | ~~**22 property**~~ → **ĐÃ SỬA #582** (tên sai: `pMa_ncc`→`pMa_kh`…) | PO |
 | 11 | `porptth03` | **12** property | PO |
 | 12 | `arrptbccn02` | `pSysMsg1`, `pSysMsg2` | AR |
 | 13 | `arrptbccn04` | `pNgay1`, `pNgay2`, `pMa_kh`, `pTk` | AR |
