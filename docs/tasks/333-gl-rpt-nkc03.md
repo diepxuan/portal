@@ -208,3 +208,88 @@ Wrapper `AsGLRptNKC03` — **7 tham số**: `pMa_Cty`, `pNgay_Ct1`, `pNgay_Ct2`,
 | Submit | **55 dòng, 22 cột** |
 | 22 cột | `bold`, `has_sysmsg`, `ngay_ct`, `ngay_lct`, `so_ct`, ... |
 | Page error | **0** |
+
+---
+
+## Rà soát simba-docs ảnh thực tế + nâng cấp UI (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu ảnh SimbaERP `simba-docs/images/asia/gl/reports/`
+với UI Portal, cập nhật logic.
+
+### Ảnh SimbaERP đối chiếu
+
+| Ảnh | Nội dung |
+|---|---|
+| `glrptnkc03-so-nhat-ky-thu-tien.webp` | tab Điều kiện lọc — Mẫu báo cáo `1. Sổ nhật ký thu tiền`, Tiêu đề `SỔ NHẬT KÝ THU TIỀN`, Kỳ báo cáo combo Tháng 12 + 01/12–31/12/2026, Ds tài khoản nợ `111,112`, Ds tài khoản có, Mã bộ phận, Mã ngoại tệ + radio VND/Ngoại tệ |
+| `glrptnkc03-so-nhat-ky-thu-tien-ket-qua.webp` | tab Kết quả — cột Ngày ghi sổ, Ngày CT, Số CT, Diễn giải, Tk nợ, Tk có, Phát sinh, Mã KH, Tên KH, Mã BP, Mã HĐ, Mã SPCT, Mã khế ước; dòng đầu `Tổng phát sinh` = 469 130 026 |
+| `glrptnkc03-so-nhat-ky-chi-tien.webp` | tab Điều kiện lọc — Ds tài khoản **có** `111,112` |
+| `glrptnkc03-so-nhat-ky-chi-tien-ket-qua.webp` | tab Kết quả nhật ký chi tiền |
+
+### 🔑 Phát hiện: biến thể CA đã nâng cấp, biến thể GL chưa
+
+| Biến thể | Patern UI | Trạng thái trước |
+|---|---|---|
+| `Ca\Rpt\Glrptnkc03042008` (04.20.08) | timer + input-taikhoan + input-bophan + radio VND/NT | **đã nâng cấp** (PR #447) |
+| `Ca\Rpt\Glrptnkc03042011` (04.20.11) | như trên | **đã nâng cấp** (PR #447) |
+| `Gl\Rpt\Glrptnkc03022508` (02.25.08) | 2 ô ngày thường + input text | **thiếu** |
+| `Gl\Rpt\Glrptnkc03022511` (02.25.11) | 2 ô ngày thường + input text | **thiếu** |
+
+→ 2 component GL dùng **cùng DLL, cùng SP** nhưng giao diện lạc hậu so với ảnh gốc.
+
+### Việc đã làm
+
+1. **`Gl\Rpt\Glrptnkc03022508`** — nâng cấp theo ảnh + chuẩn CA:
+   - thêm `pMau = '01'`, `pTieu_de = 'SỔ NHẬT KÝ THU TIỀN'`, `pLoaiNt = 'VND'`
+   - `pTk_List = '111,112'` (Ds TK nợ), `pTkdu_List = ''`
+   - `syncTimer()` + `mount()` đồng bộ kỳ từ `component.timer`
+   - `updatedPLoaiNt()` khoá/mở ô Mã ngoại tệ
+2. **`Gl\Rpt\Glrptnkc03022511`** — tương tự, mặc định `pTkdu_List = '111,112'` (Ds TK có)
+3. **2 filter view** viết lại theo thứ tự field ảnh SimbaERP:
+   Mẫu báo cáo → Tiêu đề → Kỳ báo cáo (timer) → Ds TK nợ → Ds TK có → Mã bộ phận → Mã ngoại tệ + radio
+
+### Đối chiếu §2.8.2 — 12 hạng mục (trang chuẩn `sorptbk01`)
+
+| # | Hạng mục | Trang chuẩn | Trang này | Ghi chú |
+|---:|---|---|---|---|
+| 1 | Component render thật | ✅ | ✅ `catalog::gl.rpt.glrptnkc03022508` | |
+| 2 | Route 200 | ✅ | ✅ `gl.rpt.glrptnkc03022508` | |
+| 3 | Submit dữ liệu đúng kỳ | ✅ | ✅ **128 dòng** (thu) / **13 dòng** (chi) | kỳ 2026-12 |
+| 4 | Bộ chọn kỳ (`component.timer`) | ✅ | ✅ thêm mới | |
+| 5 | **Label cột tiếng Việt** | ✅ | ✅ `Ngày ghi sổ, Ngày CT, Số CT, Diễn giải, Tk nợ, Tk có, Phát sinh, Mã KH, Tên KH, Mã BP, Mã HĐ, Mã SPCT, Mã khế ước` | |
+| 6 | Sticky header | ✅ | ✅ `report-shell` | |
+| 7 | Cột số thứ tự `#` | ✅ | ✅ | |
+| 8 | Màu/nền theo loại dòng | ✅ | ✅ (dòng `bold`) | |
+| 9 | Click dòng → panel chi tiết | ✅ | ❌ **lý do:** SP `asGLRptNKC03` chỉ trả 1 resultset | báo cáo 1 bảng |
+| 10 | Định dạng số theo `vi-VN` | ✅ | ✅ | |
+| 11 | Số tiền theo loại tiền tệ | ✅ | ✅ radio VND/NT + ô Mã ngoại tệ | |
+| 12 | Xuất Excel | ✅ | ✅ | |
+| 13 | Empty state | ✅ | ✅ | |
+| 14 | Hiển thị `errorMessage` | ✅ | ✅ | |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc03022508 → HTTP 200
+component catalog::gl.rpt.glrptnkc03022508
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Ds tài khoản nợ | Ds tài khoản có | Mã bộ phận | Mã ngoại tệ | VND | Ngoại tệ
+submit kỳ 2026-12-01..2026-12-31 → 128 dòng dữ liệu
+           pTk_List='111,112' (TK nợ), pTkdu_List='' → tiêu đề SỔ NHẬT KÝ THU TIỀN
+
+/simba/gl/rpt/glrptnkc03022511 → HTTP 200
+submit kỳ 2026-12-01..2026-12-31 → 13 dòng dữ liệu
+           pTk_List='' (TK nợ), pTkdu_List='111,112' (TK có) → tiêu đề SỔ NHẬT KÝ CHI TIỀN
+```
+
+### Đối chiếu tham số SP (from OBJECT_DEFINITION)
+
+```sql
+@pTk_List   -> g.tk     (cột ra `tk_no`)  = Ds tài khoản NỢ
+@pTkdu_List -> g.tk_du  (cột ra `tk_co`)  = Ds tài khoản CÓ
+```
+
+| Test | Kết quả |
+|---|---:|
+| `pTk_List='111'` | 128 dòng (tk_no prefix 111, tk_co 131/511) |
+| `pTkdu_List='131'` | 184 dòng (tk_no 111/521, tk_co 131) |
+
+→ Khẳng định mapping trên (docblock CA variant ghi ngược — cần sửa).
