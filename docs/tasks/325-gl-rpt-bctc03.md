@@ -184,3 +184,76 @@ Wrapper gốc có **10 nhóm tham số trùng tên** (khác hoa thường):
 
 Có thể cần `pQd_cdkt` (quyết định chế độ kế toán) và các ngày cụ thể.
 **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptbctc03-*.webp`
++ `simba-docs/asia/gl/reports/GLRptBctc03.md` với UI Portal.
+
+### 🔑 BUG ĐÃ SỬA: `pQd_cdkt = null` → SP trả **0 dòng**
+
+Doc cũ kết luận: *"0 dòng — có thể cần `pQd_cdkt` … Không phải bug code."*
+Thực tế **CHÍNH `pQd_cdkt` là nguyên nhân**:
+
+| `pQd_cdkt` | Số dòng (cty 001, kỳ 2026) |
+|---|---:|
+| **`'48'`** (đúng — `syscompany.qd_cdkt`) | **20** |
+| `'200'` (default SP) | 23 |
+| `null` (trước khi sửa) | **0** |
+| `''` | **0** |
+
+**Đã sửa:** callback `resolveQdCdkt()` — ô nhập tay, trống thì lấy
+`\CatalogService::company()->qd_cdkt`.
+
+### Giao diện theo ảnh SimbaERP
+
+Ảnh `glrptbctc03-bao-cao-kqhd-kinh-doanh-loc.webp`:
+Mẫu báo cáo `1. Báo cáo kết quả hoạt động kinh doanh` | Tiêu đề
+`BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH` | **Kỳ báo cáo** (tháng + dải ngày
+01/01/2026–31/01/2026) | **Kỳ trước** (tháng + dải ngày 01/01/2025–31/01/2025)
+| Mã bộ phận | Mã ngoại tệ + radio VND/Ngoại tệ | nút `Thực hiện` + `KB Công thức`.
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` mặc định `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` |
+| 3 | Kỳ báo cáo | ✅ `pNgay_Ct1` / `pNgay_Ct2` + `syncTimer()` |
+| 4 | **Kỳ trước** | ✅ `pNgay_Ct01` / `pNgay_Ct02` (auto = kỳ này **lùi 1 năm**) |
+| 5 | Mã bộ phận | ✅ `input-bophan` |
+| 6 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_Nt` + `pLoaiNt` |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctc03 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Kỳ trước | Mã bộ phận
+        | Mã ngoại tệ | VND | Ngoại tệ
+kỳ mặc định từ timer: 2026-12-01..2026-12-31 (kỳ trước: 2025-12-01..2025-12-31)
+submit → "20 dòng dữ liệu" (trước khi sửa: 0 dòng)
+```
+
+### Đối chiếu §2.8.2
+
+| # | Hạng mục | Trang chuẩn | Trang này |
+|---:|---|---|---|
+| 1 | Component render thật | ✅ | ✅ |
+| 2 | Route 200 | ✅ | ✅ |
+| 3 | Submit đúng kỳ | ✅ | ✅ **20 dòng** |
+| 4 | Bộ chọn kỳ | ✅ | ✅ (kỳ + kỳ trước) |
+| 5 | Label cột tiếng Việt | ✅ | ✅ |
+| 6 | Sticky header | ✅ | ✅ |
+| 7 | Cột `#` | ✅ | ✅ |
+| 8 | Màu dòng `bold` | ✅ | ✅ |
+| 9 | Click dòng → chi tiết | ✅ | ❌ SP 1 resultset |
+| 10 | Định dạng số `vi-VN` | ✅ | ✅ |
+| 11 | Số tiền theo loại tiền tệ | ✅ | ✅ radio VND/NT |
+| 12 | Xuất Excel | ✅ | ✅ |
+| 13 | Empty state | ✅ | ✅ |
+| 14 | `errorMessage` | ✅ | ✅ |
+
+### Ghi chú
+
+- `KB Công thức` (cmdBS) chưa port.
+- Cùng bug `pQd_cdkt` với **task 324 (BCTC02)** — đã sửa PR #564.
