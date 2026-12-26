@@ -327,3 +327,55 @@ Wrapper cũ **thiếu 2 tham số** so với `simba-docs/procedures/GL/procedure
 > **Lưu ý môi trường:** mọi báo cáo kế toán đều trả 0 dòng trên dữ liệu hiện tại,
 > kể cả báo cáo đã chạy được từ trước (`ca.rpt.carpttmnh01`). Đây là giới hạn dữ liệu,
 > không phải lỗi component. Component đã verify: page load, filter, gọi SP, export CSV.
+
+---
+
+## Rà soát form gốc + sửa 2 bug (2026-12-26)
+
+### 🔑 2 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Trang 500 sau khi submit** | View gọi `$this->columnLabel($column)` nhưng component kế thừa `Livewire\Component` (KHÔNG phải `AbstractReport`) → `BadMethodCallException: Method Glrptbctccdtb02::columnLabel does not exist` |
+| 2 | `pTk` mặc định `'441'` → **0 dòng** | Form gốc `txtTk.Text = MyMenuInfo.par1`; `sysMenu` menu **02.55.02** có **`par1 = '441,341'`** → phải default `'441,341'` |
+
+→ Bug 1 chỉ lộ ra khi SP **có dữ liệu** (trước đó `$rows === []` nên view không render bảng → trang 200 + 0 dòng, không ai thấy lỗi).
+
+**Đã sửa:**
+- Thêm `columnLabel($column)` dùng `ReportColumnLabels::for('02.55.02', '01')`
+  (sysReportResx: `tk:H=Tài khoản`, `ten_tk:H=Tên tài khoản`, `dk:H=Đầu kỳ`,
+  `ps_no:H=Phát sinh nợ`, `ps_co:H=Phát sinh có`, `lk_no_dn:H=LK nợ đầu năm`…)
+- `pTk` default `'441,341'` (+ placeholder)
+
+### Dữ liệu thật (cty 001)
+
+| Kỳ | `pTk` | Số dòng |
+|---|---|---:|
+| 2026-01 | **`441,341`** (par1) | **2** (21 cột, 1,5s) |
+| 2026-01 | `441` | **0** |
+| 2026-12 | `441,341` | **3** (6s) |
+
+### Tham số SP — khớp 4/4
+
+`asGLRptBCTCCDTb02`: `@pMa_cty, @Ngay_ct1, @Ngay_ct2, @pTk` = `LoadData()`
+(CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctccdtb02 → HTTP 200
+default pTk=441,341, kỳ 2026-12-01..2026-12-26
+submit kỳ 2026-01-01..2026-01-31 → "2 dòng dữ liệu", KHÔNG 500
+cột: # | Tài khoản | Tên tài khoản | Đầu kỳ | Dk_nt | Phát sinh nợ
+     | Phát sinh có | ps_no_nt | ps_co_nt | LK nợ đầu năm
+```
+
+### Ghi chú
+
+- `pTk` là **danh sách tiền tố phân cách dấu phẩy** (SP dùng `Fn_InList`) —
+  `441,341` mới ra dữ liệu.
+- Các component khác kế thừa `Component` (không `AbstractReport`) và view không
+  gọi `columnLabel` → không bị bug tương tự (`Carpttmnh01`, `Inrptcd02`,
+  `Arrptbccn01/Sl`, `Sorptbk01`).
+- `Glrptbctccdtb02` là component **duy nhất** dùng `columnLabel` mà không kế thừa
+  `AbstractReport`.
