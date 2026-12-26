@@ -19,20 +19,20 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 |---|---:|
 | Filter kiểm tra | **86** |
 | Có `wire:model` KHÔNG tồn tại | **18** |
-| Đã sửa | **1** (`glrptnkc07` — task 337, PR #570) |
-| **Còn lại** | **17** |
+| Đã sửa | **4** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563) |
+| **Còn lại** | **14** |
 
 ### 17 filter còn lỗi binding
 
 | # | Filter | Property thiếu | Module |
 |---:|---|---|---|
-| 1 | `corptgt01` | `pTk` | CO |
-| 2 | `corptgt02` | `pTk` | CO |
-| 3 | `corptgt03182502` | `pTk` | CO |
-| 4 | `glrptbcpt03` | `pGroup` | GL |
+| 1 | ~~`corptgt01`~~ | ~~`pTk`~~ → **ĐÃ SỬA #572** (SP dùng `pTk154`) | CO |
+| 2 | `corptgt02` | `pTk` → SP dùng `pTk154` | CO |
+| 3 | `corptgt03182502` | `pTk` → SP dùng `pTk154` | CO |
+| 4 | ~~`glrptbcpt03`~~ | ~~`pGroup`~~ → **ĐÃ SỬA #573** | GL |
 | 5 | `glrptbctccdtf03a` | `pTk_xaylap`, `pTk_Thietbi`, `pTk_boithuong`, `pTk_QLDA`, `pTk_TuVan` | GL |
 | 6 | `glrptctgs02` | `pCtu2` | GL |
-| 7 | `glrptth01` | `pma_nhhd`, `pnhom_kh`, `pNo_co`, `pGroup`, `pBcNt` | GL (đã thêm ở PR #563 — xem ghi chú) |
+| 7 | ~~`glrptth01`~~ | ~~`pma_nhhd`, `pnhom_kh`, `pNo_co`, `pGroup`, `pBcNt`~~ → **ĐÃ SỬA #563** | GL |
 | 8 | `porptbcpt03` | `pMa_DKTT` | PO |
 | 9 | `porptbk03` | `pMa_ct` | PO |
 | 10 | `porptth01` | **22** property | PO |
@@ -52,6 +52,18 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 | **Tên property sai** | ~3 | Filter bind `pTk` nhưng component dùng `pTk_List` |
 | **Property của SP không tồn tại** | 2 | `pSysMsg1`/`pSysMsg2` (message SP, không nhập) |
 | **Đã sửa (task 144/337)** | 2 | `glrptth01` (#563), `glrptnkc07` (#570) — audit cũ chưa thấy |
+
+### 🔑 PHÁT HIỆN LỚN TỪ 3 FILTER ĐÃ SỬA: tên tham số SP sai (`pTk` vs `pTk154`)
+
+| Filter | Property filter | Tên SP THẬT | Hậu quả |
+|---|---|---|---|
+| `corptgt01` | `pTk` | **`pTk154`** | truyền `pTk` → `@pTk is not a parameter` |
+| `corptgt02` | `pTk` | **`pTk154`** | như trên |
+| `corptgt03182502` | `pTk` | `pTk154` (suy luận) | như trên |
+
+→ 3 filter CO **cùng họ** dùng tên `pTk` trong khi SP `asCORptGt01/02` nhận `@pTk154`.
+Wrapper `AsCORptGt01` cũng **thiếu hẳn `pTk154`** (gửi 5/6) — cùng loại bug
+với `AsGLRptTH01` (task 144).
 
 ### 🔑 Phát hiện phụ: alias cùng slug
 
