@@ -373,3 +373,75 @@ Nhưng khi kiểm tra `simba-docs/data/sysMenu.md`:
 | 316 | GLRptTMBCTC | 02.50.20 | ✅ `gl.rpt.glrpttmbctc` |
 | 078 | PORptF5TH0 | 10.80.05 | ? |
 | 141, 308-312 | GLRptF5* | 02.80.x | ❌ không có route |
+
+---
+
+## Rà soát ảnh SimbaERP + form gốc + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP + form gốc đối chiếu
+
+Ảnh `arrptbccn02-bang-can-doi-phat-sinh-cong-no-loc.webp`;
+form gốc `frmARRptBCCN02.cs` (`LoadData()` — 12 tham số đúng thứ tự SP).
+
+| Field ảnh | Tham số |
+|---|---|
+| Mẫu báo cáo | sysReportInfo |
+| Tiêu đề | `pTieu_de` |
+| Kỳ báo cáo | `pNgay1` / `pNgay2` |
+| Tài khoản | `pTk` |
+| Mã khách hàng | `pMa_kh` |
+| P.Loại KH1/2/3 | `pMa_plkh1/2/3` |
+| **Thứ tự phân loại** | `pGroup1` / `pGroup2` / `pGroup3` |
+| Mã ngoại tệ + radio | `pMa_nt` |
+
+### 🔑 BUG ĐÃ SỬA: filter bind `pSysMsg1` / `pSysMsg2` — property KHÔNG tồn tại
+
+2 ô nhập liệu `pSysMsg1`/`pSysMsg2` trong filter **vô dụng** (Livewire bỏ qua):
+chúng là **message SP** (`DECLARE @pSysMsg1 NVARCHAR(50) = N'#SMRpt_TC'`),
+không phải ô input. → **Đã xoá**; thêm Mẫu báo cáo / Tiêu đề / Thứ tự phân loại
+theo ảnh.
+
+### 🔑 PHÁT HIỆN: `pGroup1/2/3` phải là `0`/`1`, `''` → SP lỗi
+
+SP `asARRptBCCN02` ghép tên cột động: `'ma_plkh' + @pGroup1` → nếu truyền `''`
+→ **`Invalid column name 'ma_plkh'`** (lỗi SQL 500).
+
+| `pGroup1/2/3` | Kết quả (kỳ 2026-12, TK 131) |
+|---|---|
+| `0/0/0` | **310 dòng / 25 cột** |
+| `1/0/0` | 317 dòng |
+| `''` | **LỖI** `Invalid column name 'ma_plkh'` |
+| `null` | 310 (SP default `'0'`) |
+
+→ Component mặc định `0/0/0` (theo ảnh & SP default) + clamp `'1' ? '1' : '0'`;
+`submit()` cắt **300 dòng**.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan`, mặc định `131` |
+| 5 | Mã khách hàng | ✅ `input-khachhang` |
+| 6-8 | P.Loại KH1/2/3 | ✅ `pMa_plkh1/2/3` |
+| 9 | **Thứ tự phân loại** | ✅ 3 ô `pGroup1/2/3` (0/1) |
+| 10 | Mã ngoại tệ + radio | ✅ `pMa_nt` + `pLoaiNt` |
+| — | ~~pSysMsg1/2~~ | ❌ **đã xoá** (message SP) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/so/rpt/arrptbccn02 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã khách hàng
+  | P.Loại KH1 | P.Loại KH2 | P.Loại KH3 | Thứ tự phân loại
+  | Mã ngoại tệ | VND | Ngoại tệ
+hasSys=false · default pTk=131, pGroup1/2/3=0
+submit kỳ 2026-12-01..2026-12-31 → "300 dòng dữ liệu" (SP 310, cắt 300)
+```
+
+### Ghi chú
+
+Cùng component với alias PO/CO (task 458). `procedures.md` có `pSysMsg1/2`
+nhưng đó là biến nội bộ SP, **không phải tham số**.
