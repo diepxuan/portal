@@ -19,8 +19,8 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 |---|---:|
 | Filter kiểm tra | **86** |
 | Có `wire:model` KHÔNG tồn tại | **18** |
-| Đã sửa | **8** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563, `corptgt02` #574, `corptgt03182502` #575, `glrptctgs02` #576, `arrptbk01` #577) |
-| **Còn lại** | **10** |
+| Đã sửa | **9** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563, `corptgt02` #574, `corptgt03182502` #575, `glrptctgs02` #576, `arrptbk01` #577, `arrptbccn04` #578) |
+| **Còn lại** | **9** |
 
 ### 17 filter còn lỗi binding
 
