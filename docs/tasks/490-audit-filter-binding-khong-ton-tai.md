@@ -19,8 +19,8 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 |---|---:|
 | Filter kiểm tra | **86** |
 | Có `wire:model` KHÔNG tồn tại | **18** |
-| Đã sửa | **6** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563, `corptgt02` #574, `corptgt03182502` #575) |
-| **Còn lại** | **12** |
+| Đã sửa | **8** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563, `corptgt02` #574, `corptgt03182502` #575, `glrptctgs02` #576, `arrptbk01` #577) |
+| **Còn lại** | **10** |
 
 ### 17 filter còn lỗi binding
 
@@ -31,7 +31,7 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 | 3 | ~~`corptgt03182502`~~ | ~~`pTk`~~ → **ĐÃ SỬA #575** | CO |
 | 4 | ~~`glrptbcpt03`~~ | ~~`pGroup`~~ → **ĐÃ SỬA #573** | GL |
 | 5 | `glrptbctccdtf03a` | `pTk_xaylap`, `pTk_Thietbi`, `pTk_boithuong`, `pTk_QLDA`, `pTk_TuVan` | GL |
-| 6 | `glrptctgs02` | `pCtu2` | GL |
+| 6 | ~~`glrptctgs02`~~ | ~~`pCtu2`~~ → **ĐÃ SỬA #576** | GL |
 | 7 | ~~`glrptth01`~~ | ~~`pma_nhhd`, `pnhom_kh`, `pNo_co`, `pGroup`, `pBcNt`~~ → **ĐÃ SỬA #563** | GL |
 | 8 | `porptbcpt03` | `pMa_DKTT` | PO |
 | 9 | `porptbk03` | `pMa_ct` | PO |
