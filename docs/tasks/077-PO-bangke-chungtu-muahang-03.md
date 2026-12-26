@@ -1035,3 +1035,91 @@ Unit test: **12 tests / 28 assertions PASS**.
 - `CatalogServiceTimerTest` có **9 error có sẵn trên `main`** — không liên quan
 
 Unit test: `SimbaNumberFormatTest` — **11 tests / 23 assertions PASS**.
+
+---
+
+## Rà soát ảnh SimbaERP + form gốc + sửa bug (2026-12-26)
+
+### Nguồn đối chiếu
+
+- Ảnh `simba-docs/images/asia/po/reports/porptbk03-bang-ke-chi-phi.webp`
+- Form gốc `simba-docs/decompiled/asia/PORptBK03.dll/AsiaERP.UserInterface/frmPORptBK03.cs`
+
+Form gốc `cboNhom_theo` — **7 lựa chọn** (dòng 1754 + `InitOtherComponents`):
+
+| # | Nhãn | Key |
+|---:|---|---|
+| 1 | Nhà cung cấp | `MA_KH` |
+| 2 | Bộ phận | `MA_BP` |
+| 3 | Hợp đồng | `MA_HD` |
+| 4 | Hình thức thanh toán | `MA_HTTT` |
+| 5 | Vật tư | `MA_VT` |
+| 6 | Chứng từ | `STT_REC` |
+| 7 | Sản phẩm công trình | `MA_SPCT` |
+
+### 🔑 BUG ĐÃ SỬA: filter bind `wire:model="pMa_ct"` — property KHÔNG tồn tại
+
+Filter cũ có control **"Loại phiếu"** (`input-loai-phieu wire:model="pMa_ct"`)
+nhưng component `Porptbk03` **không có** property `pMa_ct`, và SP `asPORptBK03`
+**không có** tham số `@pMa_ct` (27 tham số — chỉ lọc theo ngày + số chứng từ;
+điều kiện `ma_ct` trong SP bị comment `--and (p.ma_ct='PO3' ...)`).
+
+→ **Đã xoá** control "Loại phiếu".
+
+### Giao diện theo ảnh + form gốc
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG KÊ CHI PHÍ MUA HÀNG` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4-5 | Chứng từ số → Đến số | ✅ `pSoct1`/`pSoct2` |
+| 6 | **Nhóm theo** | ✅ select 7 lựa chọn (theo form gốc), mặc định `MA_KH` |
+| 7 | Mã nhà cung cấp | ✅ `input-khachhang mode="nhacungcap"` |
+| 8-10 | P loại NCC1/2/3 | ✅ `pMa_plkh1/2/3` |
+| 11-12 | Mã hợp đồng · Nhóm hợp đồng | ✅ `pMa_hd` · `pMa_nhhd` |
+| 13 | Hình thức TT | ✅ `input-httt module-id="PO"` |
+| 14 | **Điều khoản TT** | ✅ `pMa_TT` (form gốc label `lblDkTT`) |
+| 15 | **Mã bộ phận** | ✅ `input-bophan` (form gốc, không có trên ảnh) |
+| 16-17 | Mã vật tư · Mã nhóm vật tư | ✅ `input-indmvt` · `input-indmnhvt` |
+| 18 | Mã Kho | ✅ `input-indmkho` |
+| 19-20 | Mã lô · **Mã vị trí** | ✅ `pMa_lo` · `pMa_vitri` |
+| 21 | Mã phí | ✅ `pMa_Phi` |
+| 22 | Mã SPCT | ✅ `pMa_spct` |
+| 23 | Mã ngoại tệ + radio VND/NT | ✅ `input-ngoaite` + `pLoaiNt` |
+
+### 🔑 DỮ LIỆU THẬT: chỉ đến **2025-12-20**
+
+SP có điều kiện `p.cp<>0 or p.cp_nt<>0` (chi phí mua hàng):
+
+| Bảng | Dữ liệu |
+|---|---:|
+| `poct` (cp<>0) | **380 dòng**, max ngày **2025-12-20** |
+
+| Kỳ test | Số dòng |
+|---|---:|
+| 2026-01/2026-12 | 0 (không có cp) |
+| 2025-12-01..2025-12-31 | **6** (42 cột) |
+| 2025-11-01..2025-12-31 | 8 |
+| 2024-01-01..2025-12-31 | 96 |
+
+→ Doc cũ ghi 0 dòng (do chọn kỳ 2026 không có dữ liệu).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/po/rpt/porptbk03 → HTTP 200
+labels (23): Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chứng từ số | Nhóm theo
+  | Mã nhà cung cấp | P loại NCC1..3 | Mã hợp đồng | Nhóm hợp đồng
+  | Hình thức TT | Điều khoản TT | Mã bộ phận | Mã vật tư | Mã nhóm vật tư
+  | Mã Kho | Mã lô | Mã vị trí | Mã phí | Mã SPCT | Mã ngoại tệ | VND | Ngoại tệ
+hasCt=false
+submit kỳ 2025-12-01..2025-12-31 → "6 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- `@pGroupType` SP: `CASE @pGroupType WHEN 'MA_KH' ... WHEN 'STT_REC' ...`
+  → 7 key khớp form gốc.
+- Không thêm `submit()` cắt 300 dòng (max 96 dòng).
+- Đây là bug **binding không tồn tại** thứ 12 (task 490).
