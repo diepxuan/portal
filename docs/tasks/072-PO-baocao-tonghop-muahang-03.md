@@ -386,3 +386,78 @@ Sau ~9 vòng là ra bộ tham số đúng. **Nhanh hơn nhiều so với đoán.
 ### ⚠️ 0 dòng — module PO không có dữ liệu
 
 Nhất quán với các task PO khác. **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + form gốc + sửa bug (2026-12-26)
+
+### Nguồn đối chiếu
+
+- Ảnh `simba-docs/images/asia/po/reports/porptth03-tong-hop-chi-phi.webp`
+- Form gốc `simba-docs/decompiled/asia/PORptTH03.dll/AsiaERP.UserInterface/frmPORptTH03.cs`
+  (`LoadData()` — 25 tham số đúng thứ tự SP)
+
+### 🔑 BUG ĐÃ SỬA: wrapper gửi **13/25**, component 12 property tên sai
+
+SP `asPORptTH03` có **25 tham số**:
+
+```
+@pMa_cty, @pNgay1, @pNgay2, @pMa_kh, @pMa_nhkh, @pMa_plkh1, @pMa_plkh2,
+@pMa_plkh3, @pMa_hd, @pMa_kho, @pMa_vitri, @pMa_vt, @pMa_nhvt, @pMa_NT,
+@pMa_nhhd, @pMa_plvt1, @pMa_plvt2, @pMa_plvt3, @pMa_lo, @pMa_Phi,
+@pMa_httt, @pMa_TT, @pMa_spct, @pSoct1, @pSoct2
+```
+
+| Vấn đề | Chi tiết |
+|---|---|
+| Wrapper `AsPORptTH03` | gửi **13/25** — thiếu `pMa_kh, pMa_nhkh, pMa_plkh1..3, pMa_vitri, pMa_nhvt, pMa_lo, pMa_Phi, pMa_httt, pMa_TT, pSoct1, pSoct2` |
+| Component props | 12 property **tên sai**: `pMa_ncc` (SP `pMa_kh`), `pPl_ncc1` (`pMa_plkh1`), `pMa_nh_vt` (`pMa_nhvt`), `pMA_HTTT` (`pMa_httt`), `pCT1`/`pCT2`, `pMaLo`, `pMaPhi`, `pMA_DKTT`… |
+| Filter bind | **17 property không tồn tại** (bug im lặng) |
+
+→ **Đã sửa:** wrapper gửi đủ 25 (nhận cả tên cũ lẫn tên SP); component khai báo
+đủ 23 property đúng tên SP; payload gửi đủ 25 tham số.
+
+### Giao diện theo ảnh + form gốc (23 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `TỔNG HỢP CHI PHÍ MUA HÀNG` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4-5 | **Chứng từ số → Đến số** | ✅ `pSoct1`/`pSoct2` |
+| 6 | Mã nhà cung cấp | ✅ `input-khachhang mode="nhacungcap"` |
+| 7-9 | P loại NCC1/2/3 | ✅ `pMa_plkh1/2/3` |
+| 10-11 | Mã hợp đồng · Nhóm hợp đồng | ✅ `pMa_hd` · `pMa_nhhd` |
+| 12 | Hình thức TT | ✅ `input-httt module-id="PO"` |
+| 13 | **Điều khoản TT** | ✅ `pMa_TT` (form gốc `lblDkTT`) |
+| 14-16 | Mã kho · Mã lô · **Mã vị trí** | ✅ `input-indmkho` · `pMa_lo` · `pMa_vitri` |
+| 17-18 | Mã phí · Mã SPCT | ✅ `pMa_Phi` · `pMa_spct` |
+| 19-20 | Mã vật tư · Mã nhóm vật tư | ✅ `input-indmvt` · `input-indmnhvt` |
+| 21 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_Nt` + `pLoaiNt` |
+
+### 🔑 DỮ LIỆU THẬT: chỉ đến 2025
+
+| Kỳ test | Số dòng |
+|---|---:|
+| 2026-01 | **0** |
+| 2025-12-01..2025-12-31 | **8** |
+| 2024-01-01..2025-12-31 | 91 |
+
+→ Doc cũ ghi 0 dòng (chọn kỳ 2026 không có dữ liệu).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/po/rpt/porptth03 → HTTP 200 (comp catalog::po.rpt.porptth03)
+labels (23): Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chứng từ số | Mã nhà cung cấp
+  | P loại NCC1..3 | Mã hợp đồng | Nhóm hợp đồng | Hình thức TT | Điều khoản TT
+  | Mã kho | Mã lô | Mã vị trí | Mã phí | Mã SPCT | Mã vật tư | Mã nhóm vật tư
+  | Mã ngoại tệ | VND | Ngoại tệ
+submit kỳ 2025-12-01..2025-12-31 → "8 dòng dữ liệu"
+cột: # | Mã Vt | Tên Vt | Mã nhóm VT | ĐVT | Số lượng | Tiền hàng | Chi phí
+```
+
+### Ghi chú
+
+Cùng họ bug với **task 076 `PORptTH01`** (PR #582) — wrapper 13/25 + property tên sai.
+Bug wrapper thiếu tham số thứ 8.
