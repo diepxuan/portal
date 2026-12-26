@@ -233,3 +233,85 @@ Form gốc gửi **10 tham số**, SP chỉ chấp nhận **5**. Đây là trư�
 | Livewire component | `catalog::gl.rpt.glrptbctccdtf03a` render thật |
 | Submit | **0 dòng**, không lỗi |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbctccdtf03a-thuc-hien-dau-tu-theo-du-an-loc.webp`:
+Mẫu báo cáo `1. Thực hiện đầu tư theo dự án công trình`
+| Tiêu đề `THỰC HIỆN ĐẦU TƯ THEO DỰ ÁN, CÔNG TRÌNH, HẠNG MỤC CÔNG TRÌNH`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026)
+| **Tk xây lắp 2411** | **Tk thiết bị 2412** | **Tk bồi thường 2413**
+| **Tk QLDA 2414** | **Tk tư vấn 2415** | **Tk khác 2418** | Mã SPCT.
+
+### 🔑 BUG ĐÃ SỬA: wrapper gửi 5/10, filter bind 5 property KHÔNG tồn tại
+
+SP `asGLRptBCTCCDTf03A` có **10 tham số**:
+
+```
+@pMa_cty, @pNgay1, @pNgay2,
+@pTk_xl, @pTk_tb, @pTk_bt, @pTk_ql, @pTk_tv, @pTk_khac, @pMa_spct
+```
+
+| Vấn đề | Chi tiết |
+|---|---|
+| Wrapper `AsGLRptBCTCCDTf03A` | gửi **5/10** — chỉ `pMa_cty, pNgay1, pNgay2, pTk_Khac, pMa_SPCT` |
+| Filter view bind | `pTk_xaylap`, `pTk_Thietbi`, `pTk_boithuong`, `pTk_QLDA`, `pTk_TuVan` — **property không tồn tại** |
+| Component | 5 dòng trống giữa property list — dấu vết 5 property bị xoá |
+
+→ **5 ô lọc vô dụng** (bug im lặng). **Đã sửa:** component khai báo đủ 6 TK
+(`pTk_xl/tb/bt/ql/tv/khac`, mặc định **2411/2412/2413/2414/2415/2418** theo ảnh);
+payload gửi đủ 10 tham số; wrapper truyền đủ (nhận cả tên cũ lẫn tên SP).
+
+### ⚠️ Tên tham số: `procedures.md` SAI
+
+Doc cũ ghi `@pTk_xaylap, @pTk_thietbi, @pTk_boithuong, @pTk_qlda, @pTk_tuvan,
+@pTk_khac` (chữ dài). **SP thật dùng tên ngắn** `@pTk_xl, @pTk_tb, @pTk_bt,
+@pTk_ql, @pTk_tv, @pTk_khac`. Đã kiểm chứng bằng `INFORMATION_SCHEMA.PARAMETERS`.
+
+Wrapper giờ nhận **cả hai** (`$paramObj->pTk_xl ?? $paramObj->pTk_xaylap ?? ''`)
+để không vỡ caller cũ.
+
+### Giao diện theo ảnh (8 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` (đúng chuỗi ảnh) |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tk xây lắp | ✅ `input-taikhoan wire:model="pTk_xl"`, mặc định `2411` |
+| 5 | Tk thiết bị | ✅ mặc định `2412` |
+| 6 | Tk bồi thường | ✅ mặc định `2413` |
+| 7 | Tk QLDA | ✅ mặc định `2414` |
+| 8 | Tk tư vấn | ✅ mặc định `2415` |
+| 9 | Tk khác | ✅ mặc định `2418` |
+| 10 | Mã SPCT | ✅ `pMa_SPCT` |
+
+### ⚠️ 0 dòng — chứng minh nguyên nhân
+
+SP đọc `glct` + **`colk`** (bảng lũy kế):
+
+| Bảng | Số dòng |
+|---|---:|
+| `glct` | 812.042 (TK 24xx chỉ có `242` = **2 dòng**, kỳ 2016) |
+| **`colk`** | **0** |
+
+→ Đã test 3 tổ hợp TK (ảnh 2411-2418 / SP default 2411-2438 / trống) → đều **0 dòng**.
+Bảng `colk` rỗng + `glct` không có TK 241x → **không phải bug code**.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctccdtf03a → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tk xây lắp | Tk thiết bị
+  | Tk bồi thường | Tk QLDA | Tk tư vấn | Tk khác | Mã SPCT
+values: 2411/2412/2413/2414/2415/2418
+submit kỳ 2026-01 → 0 dòng, errorMessage=null
+```
+
+### Ghi chú
+
+Bug wrapper thiếu tham số thứ 5-6 (sau `AsGLRptTH01`, `AsCORptGt01/02/03`).
