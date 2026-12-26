@@ -177,3 +177,56 @@ Route::get('/catalog/gl/baocao/bcpt08', [Bcpt08::class, 'render'])
 ### ⚠️ 0 dòng — không có dữ liệu kỳ này
 
 **Không phải bug code** — wrapper sạch, component render thật, submit không lỗi.
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbcpt08-phan-tich-chi-tieu-tai-chinh-loc.webp`:
+Mẫu báo cáo `1. Báo cáo phân tích chỉ tiêu tài chính`
+| Tiêu đề `BÁO CÁO PHÂN TÍCH CHỈ TIÊU TÀI CHÍNH`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026) | nút `Thực hiện` + `KB Công thức`.
+
+### Tham số SP — khớp 3/3
+
+`asGLRptBCPT08` (3 tham số): `@pma_cty, @pNgay1, @pNgay2` = form gốc `LoadData()`
+(CompanyID, `txtNgay1`, `txtNgay2`).
+
+### Giao diện theo ảnh (3 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BÁO CÁO PHÂN TÍCH CHỈ TIÊU TÀI CHÍNH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| — | nút `KB Công thức` | ❌ chưa port (như BCTC02/03) |
+
+→ Trước đây 2 label thô (`pNgay1`, `pNgay2`) + chưa có timer.
+
+### ⚠️ 0 dòng — chứng minh nguyên nhân
+
+SP đọc `glmaubctc06` + **`glfinreportdata`**:
+
+| Bảng | Số dòng |
+|---|---:|
+| `glmaubctc06` | 64 |
+| **`glfinreportdata`** | **0** |
+
+→ Bảng số liệu tài chính **rỗng** → báo cáo luôn 0 dòng (test 2026-01, 2026-12,
+2025, cty 001/002 đều 0). **Không phải bug code.**
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbcpt08 → HTTP 200 (alias catalog::gl.rpt.glrptbcpt08026002)
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian
+default pNgay1=2026-12-01, pNgay2=2026-12-31 (timer)
+submit kỳ 2026-01 → 0 dòng, "Chưa có dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- Cùng nguyên nhân 0 dòng với **task 289** (`GLRptBCPT03`) — `glfinreportdata` rỗng.
+- `KB Công thức` (cmdBS) chưa port.
