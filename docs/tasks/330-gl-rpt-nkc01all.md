@@ -171,3 +171,62 @@ Route::get('/catalog/gl/baocao/nkc01all', [Nkc01all::class, 'render'])
 ### ⚠️ 0 dòng — không có dữ liệu kỳ này
 
 **Không phải bug code** — wrapper sạch, component render thật, submit không lỗi.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+Theo yêu cầu Sếp (đối chiếu `simba-docs` ảnh thực tế với UI Portal).
+
+### 4 bug đã sửa
+
+| # | Bug | Nguyên nhân | Sửa |
+|---:|---|---|---|
+| 1 | SP trả **0 dòng** (doc cũ ghi "0 dòng — không có dữ liệu") | `pTk` khởi tạo `null` → `tk LIKE ''+null` → không match | đổi mặc định `''`; `pTk='331'`, `pBac_tk='9'` theo ảnh |
+| 2 | `The active result for the query contains no fields` | `asGLRptNKC01` = `IF … EXEC asGLRptNKC011/012` | `AsGLRptNKC01::call()` dùng PDO rowset loop (như `AsFARptBCTS06`) |
+| 3 | 500 timeout | snapshot quá lớn (606/42.323 dòng) + `columnLabelMap()`/`columnFormatMap()` gọi metadata DB mỗi ô | override `submit()` cắt 300 dòng + **memoize** 2 map |
+| 4 | `#GLRpt_DD` hiện nguyên key thô | `SYS_MESSAGES` hardcode chỉ 4 key | `translateSysMessages` tra thêm bảng `sysLangSysMessageResx` (cache static) |
+
+### Giao diện theo ảnh SimbaERP
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` (01 = `asGLRptNKC01`, 02 = `asGLRptNKC01All`) |
+| 2 | Tiêu đề | ✅ `pTieu_de` mặc định `SỔ CÁI` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan`, mặc định `331` |
+| 5 | In đến bậc | ✅ number, mặc định 9 (tắt ở mẫu 01) |
+| 6 | Lên tk sổ cái | ✅ checkbox `pTk_sc` (tắt ở mẫu 01) |
+| 7 | Đánh STT theo sổ NKC | ✅ checkbox `pStt_dong_nkc` (chỉ mẫu 01) |
+| 8 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_nt` + `pLoaiNt` |
+
+### 2 mẫu báo cáo
+
+| Mẫu | SP | Số tham số | Số cột | Số dòng (cty 001, kỳ 2026) |
+|---|---|---|---|---|
+| `01` | `asGLRptNKC01` | 6 | 15 | **606** (tk 331) / 42.323 (tk rỗng) |
+| `02` | `asGLRptNKC01All` | 7 | 8 | **1** (tk 331) / **59** (tk rỗng) |
+
+`spClass()` + `procedurePayload()` chuyển theo `pMau`; `configuredColumns()`,
+`columnLabelMap()`, `columnFormatMap()` override theo `pMau`.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc01all022502 → HTTP 200
+mẫu 02, pTk=331 → "1 dòng dữ liệu" (Tài khoản 331, Tên "Phải trả cho người bán",
+    Nợ ĐK 260 853 650, Có ĐK 4 660 566 313, PS nợ 20 179 172 570, PS có 18 111 180 341)
+mẫu 02, pTk=''  → "59 dòng dữ liệu"
+mẫu 01, pTk=331 → "300 dòng dữ liệu" (SP 606)
+    dòng 1: Ngày ghi sổ 01/01/1900, Diễn giải "Dư đầu" (đã dịch từ #GLRpt_DD)
+    dòng 2: HDMH00117 | 01/01/2026 | 331 | 1561 | PS nợ 0
+```
+
+### 🔑 Phát hiện: `sysLangSysMessageResx`
+
+Bảng chứa bản dịch system message (ID = `#GLRpt_*`). **11 key GL** (`#GLRpt_DD`,
+`#GLRpt_CSPS`, `#GLRpt_CLK`, `#GLRpt_SDC`, ...) — trước đây Portal chỉ map cứng
+4 key → các key còn lại hiện thô. Nay `AbstractReport::translateSysMessages()`
+tra DB (cached) → dịch được tất cả.
+
+→ **Ảnh hưởng nhiều báo cáo** (mọi báo cáo có dòng tổng dùng `#...`).
