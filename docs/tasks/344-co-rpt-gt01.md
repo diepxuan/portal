@@ -217,3 +217,62 @@ Route::prefix('catalog/co')
 - **Status:** DONE (component) — `Co\Rpt\Corptgt01` + route `co.rpt.corptgt01`, verify browser 2026-11-26: **6 dòng / 16 cột**
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/co/reports/corptgt01-the-gia-thanh-*.webp`
+với UI Portal.
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `corptgt01-the-gia-thanh-loc.webp`:
+Mẫu báo cáo `1. Thẻ giá thành` | Tiêu đề `THẺ GIÁ THÀNH`
+| Kỳ báo cáo (Cả năm + 01/01/2026–31/12/2026) | **Tài khoản `154`**
+| Mã SPCT | **Chi tiết theo VT** (checkbox) | nút `Thực hiện`.
+
+### 🔑 BUG ĐÃ SỬA: wrapper thiếu `pTk154`, filter bind sai tên `pTk`
+
+SP `asCORptGt01` **6 tham số**: `pMa_cty, pNgay1, pNgay2, pMa_spct, pTk154, pCt_vt`.
+
+| Vấn đề | Chi tiết |
+|---|---|
+| Wrapper `AsCORptGt01` | gửi **5/6** — **thiếu `pTk154`** → không lọc được TK 154 |
+| Filter view | bind `wire:model="pTk"` — property **không tồn tại** |
+| Tên tham số SP | là **`@pTk154`** (không phải `pTk`) — truyền `pTk` → `@pTk is not a parameter` |
+
+**Đã sửa:** wrapper gửi `pTk154`, component khai báo `pTk154` (mặc định **154**
+theo ảnh), view đổi sang `pTk154`.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `THẺ GIÁ THÀNH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan wire:model="pTk154"`, mặc định **`154`** |
+| 5 | Mã SPCT | ✅ `pMa_SPCT` |
+| 6 | Chi tiết theo VT | ✅ checkbox `pCt_vt` (0/1) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/co/rpt/corptgt01 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã SPCT | Chi tiết theo VT
+default pTk154=154, kỳ 2026-01-01..2026-12-31 → "6 dòng dữ liệu"
+pCt_vt=1 → "6 dòng dữ liệu" (không lỗi)
+```
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset); đa tiền tệ (báo cáo
+giá thành chỉ VND).
+
+### Ghi chú
+
+- Bug **wrapper thiếu tham số** lần thứ 2 (sau `AsGLRptTH01` task 144).
+- `pTk154` kiểu NVARCHAR(20) chứ không phải BIT.
