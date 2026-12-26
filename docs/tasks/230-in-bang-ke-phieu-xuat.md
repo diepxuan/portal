@@ -172,3 +172,58 @@ Route::prefix('catalog/in/baocao')
 | Livewire component | `catalog::in.rpt.inrptbkx04` render thật |
 | Dữ liệu | **1 dòng / 31 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/in/reports/inrptbkx04-*.webp`
+với UI Portal.
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `inrptbkx04-bang-ke-phieu-xuat-loc.webp` — **21 field**:
+Mẫu báo cáo `1. Bảng kê phiếu xuất kho` | Tiêu đề | Kỳ báo cáo (tháng 11 +
+01/11/2026–30/11/2026) | **Loại phiếu xuất** | **Loại giao dịch** | **Nhóm theo**
+| C/từ từ số – đến số | Mã kho xuất | Mã vật tư | Mã nhóm vật tư | Tài khoản vật tư
+| **Tài khoản ĐỨ** | Mã khách hàng | Mã hợp đồng | **S/P công trình** | Mã bộ phận
+| Mã phí | Mã lô | **Theo ĐVT** | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### Việc đã làm
+
+1. **Filter view** viết lại theo đúng thứ tự field ảnh (trước đây label thô:
+   `pNgay1`, `pSoct1`, `PMa_nhvt`… — **20 label thô**).
+2. **Component** thêm:
+   - `pMau = '02'` (sysReportInfo oleh menu 14.20.20), `pTieu_de = 'BẢNG KÊ PHIẾU XUẤT KHO'`
+   - `pLoaiNt` radio VND/NT + `updatedPLoaiNt()` khoá ô Mã ngoại tệ
+   - `syncTimer()` + `mount()` đồng bộ kỳ từ `component.timer`
+   - **`submit()` cắt 300 dòng** — SP trả **4.566 dòng** (~22–27s) → snapshot quá lớn
+3. Input dùng component chuẩn: `input-indmkho`, `input-indmvt`, `input-indmnhvt`,
+   `input-taikhoan` (×2), `input-bophan`, `input-khachhang`.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/in/rpt/inrptbkx04 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Loại phiếu xuất | Loại giao dịch
+  | Nhóm theo | C/từ từ số | Mã kho xuất | Mã vật tư | Mã nhóm vật tư
+  | Tài khoản vật tư | Tài khoản ĐỨ | Mã lô | Theo ĐVT | Mã khách hàng
+  | Mã hợp đồng | S/P công trình | Mã bộ phận | Mã phí | Mã ngoại tệ | VND | Ngoại tệ
+
+kỳ 2026-11, ptk_vt=331, pMa_kh=CCNHUNGGOI → "1 dòng dữ liệu"
+kỳ 2026-11 (không lọc) → "300 dòng dữ liệu" (SP 4.566, cắt 300)
+cột: # | Ngày ct | Số ct | Diễn giải | Mã Vt | Tên Vt | ĐVT | Số lượng | Đơn giá | Thành tiền
+```
+
+### SP `asINRptBKX04` (21 tham số)
+
+| | |
+|---|---:|
+| Số dòng (cty 001, kỳ 2026-11, không lọc) | **4.566** |
+| Thời gian | ~22–27s |
+
+### Ghi chú
+
+- `sysReportInfo`: 3 menu active (`14.20.20` mau 02, `18.20.20` mau 01,
+  `20.30.14` mau 01) — dùng chung SP; task 455/456 là alias CO/FA.
+- Kỳ 2026-12 (mặc định) trả 0 dòng → phải đặt kỳ 2026-11 mới thấy dữ liệu.
