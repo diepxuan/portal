@@ -219,3 +219,65 @@ Cùng lý do với task 303, 327: công ty 001 dùng **Nhật ký chung**, khôn
 | `GLRptBK01` | 1 (header) |
 
 **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptctgs02-chung-tu-ghi-so-loc.webp`:
+Mẫu báo cáo `1. Chứng từ ghi sổ` | Tiêu đề `CHỨNG TỪ GHI SỔ`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Chứng từ từ số → đến số** | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 3 BUG ĐÃ SỬA (đều là `pCtu2`)
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | Component **không khai báo property `pCtu2`** | docblock nói có "6 tham số" nhưng class chỉ khai báo `pCtu1` |
+| 2 | `procedurePayload()` **không truyền `pCtu2`** | gửi 4/5 |
+| 3 | Wrapper `AsGLRptCTGS02` gửi **4/5** tham số | **thiếu `pCtu2`** — SP có `@pCtu2 NVARCHAR(12)=''` |
+
+Filter lại bind `wire:model="pCtu2"` → ô "đến số" **vô dụng (bug im lặng)**.
+
+**Đã sửa:** thêm property `pCtu2`; payload gửi `pCtu2`; wrapper thêm `'pCtu2' => $paramObj->pCtu2 ?? ''`.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `CHỨNG TỪ GHI SỔ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Chứng từ từ số | ✅ `pCtu1` |
+| 5 | **Chứng từ đến số** | ✅ `pCtu2` (mới) |
+| 6 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_Nt` + `pLoaiNt` (**UI-only** — SP không có `@pMa_Nt`) |
+
+### ⚠️ 0 dòng — chứng minh nguyên nhân
+
+SP `asGLRptCTGS02` lọc `glct.so_lo BETWEEN @pCtu1 AND @pCtu2` rồi cập nhật
+`dien_giai` từ bảng **`glctgs`**:
+
+| Bảng | Số dòng |
+|---|---:|
+| `GlCtGs` | **0** |
+| `GlDmCtgs` | 52 |
+
+→ Công ty 001 dùng Nhật ký chung, không dùng Chứng từ ghi sổ → báo cáo luôn
+0 dòng (đã test `pCtu2` = `''`, `'zzzzzz'`, `'zzzzzzzzzzzz'`) — **không phải bug code**.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptctgs02 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chứng từ từ số | Mã ngoại tệ | VND | Ngoại tệ
+hasCtu2=true, pCtu2="" → set 'zzzzzzzzzzzz' OK
+kỳ 2026-12-01..2026-12-31 → 0 dòng, errorMessage=null
+```
+
+### Ghi chú
+
+- Doc cũ ghi *"procedures.md chỉ ghi 5 (thiếu pCtu2)"* — sai: **SP thật có 5 tham
+  số gồm `@pCtu2`**; `procedures.md` ghi 5 (thiếu pCtu2) là **docs sai**, wrapper
+  cũng chỉ gửi 4 → cả hai đều thiếu.
