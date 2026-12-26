@@ -280,3 +280,96 @@ Wrapper cũ gửi **31 tham số** (thừa 8: `pSysMsg1`, `pSysMsg2`, `pMa_nt`,
 
 > Dữ liệu ít (1 dòng) nhưng **không lỗi** — chứng tỏ wrapper đúng.
 > Công ty 001 có ít phiếu nhập trong kỳ này.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `inrptbkn04-bang-ke-phieu-nhap-loc.webp`: Mẫu báo cáo `1. Bảng kê phiếu nhập kho`
+| Tiêu đề `BẢNG KÊ PHIẾU NHẬP KHO` | Kỳ báo cáo (tháng 11 + 01/11–30/11/2026)
+| **Loại phiếu nhập** (`Tất cả`) | **Loại giao dịch** (`Tất cả`)
+| **Theo nhóm** (8 lựa chọn) | **Chứng từ số → Đến số** | **Mã kho** | **Mã vật tư**
+| **Nhóm vật tư** | **Mã nhóm vật tư** | **Tài khoản vật tư** | **Tài khoản ĐƯ**
+| **Mã khách** | **Mã bộ phận** | **Mã hợp đồng** | **Mã phí** | **Mã SPCT** | **Mã lô**
+| **Theo ĐVT** (`Chứng từ`) | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### ⚠️ BUG: `pNgay1`/`pNgay2` để `null` → SP trả **1 dòng rỗng**
+
+| Payload | Số dòng (cty 001, kỳ 2026-11) |
+|---|---:|
+| `pNgay1/2 = null` | **1** |
+| `''` + lọc `pMa_vt='RNW9F1620'` | **24 dòng / 31 cột** |
+| `''` + `pMa_vt=''` (tất cả) | **3405 dòng** → cap 300 |
+
+**Đã sửa:** `pNgay1/pNgay2` `?string = null` → `string = ''`; thêm `pMau`,
+`pTieu_de` = `BẢNG KÊ PHIẾU NHẬP KHO`, `component.timer` + `syncTimer()`;
+cap **300 dòng** (3405 → 300).
+
+### 🔑 `@pGroupType` — **8 lựa chọn** (form gốc `cboTheo_nhom`)
+
+| Key | Nhãn | |
+|---|---|---|
+| `""` | (Không nhóm) | mặc định |
+| `Ma_KH` | Nhà cung cấp | (hoa/thường đúng như form gốc) |
+| `MA_BP` | Bộ phận | |
+| `Ma_HD` | Hợp đồng | |
+| `Ma_SPCT` | Sản phẩm, công trình | |
+| `MA_NX` | Dạng nhập xuất | |
+| `MA_VT` | Vật tư | |
+| `STT_REC` | Chứng từ | |
+
+→ khớp `CASE @pGroupType WHEN ...` trong SP `asINRptBKN04`.
+
+### 🔑 `@pLoai_pn` / `@pLoai_gd` / `@pDVT`
+
+| Param | Giá trị |
+|---|---|
+| `@pLoai_pn` | `''` Tất cả · `IN1` · `IN4` · `PO3` · `PO7` · `SO4` (`asGetVoucherInfoByNXT @pNxt='1'`) |
+| `@pLoai_gd` | `'0'` Tất cả (SP: `IF @pLoai_gd='0' SET @pLoai_gd=''`); nguồn `GetDmMagd` |
+| `@pDVT` | `0` Chứng từ · `1` Tồn Kho · `2` Mua · `3` Bán (form gốc `cboTheo_dvt`) |
+
+### Tham số SP — 23/23
+
+`@pMa_cty, @pNgay1, @pNgay2, @pSoct1, @pSoct2, @pLoai_pn, @pMa_Hd, @pMa_kh,
+@pMa_vt, @pMa_kho, @pMa_vitri, @pMa_bp, @pMa_nx, @pTK_VT, @pTK_Du, @pMa_NhVT,
+@pMa_lo, @pMa_phi, @pMa_spct, @pMa_NT, @pDVT, @pGroupType, @pLoai_gd`
+= `LoadData()` (CompanyID, `txtNgay1`, `txtNgay2`, `txtSo_Ct1`, `txtSo_Ct2`,
+`cboLoai_pn`, `txtMa_hd`, `txtMa_kh`, `txtMa_vt`, `txtMa_kho`, `txtMa_vtri`,
+`txtMa_bp`, `txtMa_d_nx`, `txtMa_TKVT`, `txtTK_du`, `txtMa_nhvt`, `txtMa_lo`,
+`txtMa_Phi`, `txtMa_spct`, `txtMa_Nt`, `cboTheo_dvt`, `cboTheo_nhom`,
+`cboLoai_gd`).
+
+### Giao diện theo ảnh (19 field)
+
+Mẫu báo cáo · Tiêu đề `BẢNG KÊ PHIẾU NHẬP KHO` · Kỳ báo cáo (`component.timer`) ·
+**Loại phiếu nhập** (6) · **Loại giao dịch** · **Theo nhóm** (8) ·
+**Chứng từ số → Đến số** · **Mã kho** · **Mã vật tư** · **Nhóm vật tư** ·
+**Tài khoản vật tư** · **Tài khoản ĐƯ** · **Mã khách** · **Mã bộ phận** ·
+**Mã hợp đồng** · **Mã phí** · **Mã SPCT** · **Mã lô** · **Theo ĐVT** (4) ·
+Mã ngoại tệ + radio VND/Ngoại tệ.
+
+→ Trước đây filter chỉ 14 ô (`wire:model`), thiếu Mẫu báo cáo / Tiêu đề / timer /
+Loại phiếu nhập / Loại giao dịch / Theo nhóm / ĐVT; 13 label thô.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/in/rpt/inrptbkn04 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Loại phiếu nhập
+  | Loại giao dịch | Theo nhóm | Chứng từ số | Mã kho | Mã vật tư | Nhóm vật tư
+  | Tài khoản vật tư | Tài khoản ĐƯ | Mã khách | Mã bộ phận | Mã hợp đồng
+  | Mã phí | Mã SPCT | Mã lô | Theo ĐVT | Mã ngoại tệ | VND | Ngoại tệ
+default: pGroupType='', pLoai_gd='', pDVT=0, pMa_NT=VND
+submit kỳ 11/2026 (pMa_vt='') → "300 dòng dữ liệu" (cap từ 3405)
+submit kỳ 11/2026 pMa_vt=RNW9F1620 → 24 dòng
+```
+
+### Ghi chú
+
+- 4 menu cùng SP `asINRptBKN04`: 14.20.14 · 16.20.08 · 18.20.14 · 20.30.08
+  (tất cả `ma_mau=01`).
+- `@pGroupType` có `Ma_KH`/`Ma_HD`/`Ma_SPCT` **hoa/thường đúng như form gốc**
+  (không phải `MA_KH`).
+- `pMa_vitri` (Mã vị trí) ảnh chưa hiện → giữ hidden để payload đủ 23 tham số.
