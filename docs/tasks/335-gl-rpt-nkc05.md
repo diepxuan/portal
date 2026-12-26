@@ -186,3 +186,70 @@ Route::get('/catalog/gl/socai/nkc05', [Nkc05::class, 'render'])
 | Livewire component | `catalog::gl.rpt.glrptnkc05` render thật |
 | Dữ liệu | **1 dòng / 30 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptnkc05-*.webp`
++ `simba-docs/asia/gl/reports/GLRptNkc05.md` với UI Portal.
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptnkc05-so-nhat-ky-mua-hang-loc.webp`:
+Mẫu báo cáo `1. Sổ nhật ký mua hàng` | Tiêu đề `SỔ NHẬT KÝ MUA HÀNG`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **TK hàng hoá `156`** | **TK NVL `152`** | **TK kho khác `153,151`**
+| **TK phải trả `331,111,112`** | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 Xác nhận mapping tham số SP (OBJECT_DEFINITION asGLRptNKC05)
+
+```sql
+@pDs_Tk_hh   -> g.tk     (TK hàng hoá)
+@pDs_Tk_Nvl  -> g.tk     (TK nguyên vật liệu)
+@pDs_Tk_khac -> g.tk     (TK kho khác)
+@pDs_Tk_pt   -> g.tk_du  (TK phải trả — đối ứng)
+```
+
+### Default theo ảnh → hiệu quả dữ liệu
+
+| Cấu hình | Số dòng (cty 001, kỳ 2026-12) |
+|---|---:|
+| **default theo ảnh** (`hh=156, Nvl=152, khac=153,151, pt=331,111,112`) | **9** |
+| để trống hết | 1 (chỉ dòng tổng) |
+
+→ Trước đây component để `null` hết → chỉ ra 1 dòng tổng; giờ default theo ảnh
+ra **9 dòng**.
+
+### Giao diện theo ảnh (đã làm)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ NHẬT KÝ MUA HÀNG` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | TK hàng hoá | ✅ `input-taikhoan` multiple, mặc định `156` |
+| 5 | TK NVL | ✅ mặc định `152` |
+| 6 | TK kho khác | ✅ mặc định `153,151` |
+| 7 | TK phải trả | ✅ mặc định `331,111,112` |
+| 8 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_Nt` + `pLoaiNt` |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc05 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | TK hàng hoá | TK NVL
+        | TK kho khác | TK phải trả | Mã ngoại tệ | VND | Ngoại tệ
+default: hh=156, nvl=152, khac=153,151, pt=331,111,112
+submit kỳ 2026-12-01..2026-12-31 → "9 dòng dữ liệu"
+cột: # | Ngày ghi sổ | Số CT | Ngày CT | Diễn giải | TK nợ (HH&NVL)
+     | TK nợ khác | TK có | Tiền HH | Tiền NVL | Tiền khác | Phải trả
+     | Mã NCC | Tên NCC | Hợp đồng
+```
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, dòng tổng `bold` (Tổng phát sinh 453 481 003), format `vi-VN`,
+radio VND/NT, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).
