@@ -107,3 +107,56 @@ class CCDTB03ReportService
 ### ⚠️ 0 dòng
 
 Không có dữ liệu kỳ này. **Không phải bug code** — component + wrapper đều không lỗi.
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbctccdtb03-thuc-hien-dau-tu-loc.webp`:
+Mẫu báo cáo `1. Thực hiện đầu tư` | Tiêu đề `THỰC HIỆN ĐẦU TƯ`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026)
+| **Tài khoản `241`** | **Bậc tài khoản `6`**.
+
+### Default theo ảnh → hiệu quả dữ liệu (cty 001, kỳ 2026-01)
+
+| `pTk` | `pBac` | Số dòng |
+|---|---|---:|
+| **`241`** | **`6`** (ảnh) | **1** (13 cột) |
+| `241211` | `6` | 0 |
+| `241` | `''` | 0 |
+| `null` (component cũ) | `null` | 0 |
+
+→ Component cũ để `null` hết → **0 dòng**; default theo ảnh ra **1 dòng**.
+
+### Giao diện theo ảnh (5 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `THỰC HIỆN ĐẦU TƯ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan wire:model="pTk"`, mặc định **`241`** |
+| 5 | Bậc tài khoản | ✅ `pBac` number, mặc định **`6`** (SP `@pBac int = 6`) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctccdtb03 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Bậc tài khoản
+default pTk=241, pBac=6
+submit kỳ 2026-01-01..2026-01-31 → "1 dòng dữ liệu"
+```
+
+### Ghi chú
+
+SP `asGLRptBCTCCDTb03` (5 tham số): `@pTk` default `241211`, `@pBac INT = 6`.
+`@pBac` là **INT** (không phải string) → payload cast `(int) $this->pBac`.
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset); đa tiền tệ (SP không có
+tham số mã NT).
