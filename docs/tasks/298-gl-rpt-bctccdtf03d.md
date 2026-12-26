@@ -187,3 +187,63 @@ Route::get('/catalog/gl/baocao/bctccdtf03d', [Bctccdtf03d::class, 'render'])
 | Livewire component | `catalog::gl.rpt.glrptbctccdtf03d` render thật |
 | Dữ liệu | **0 dòng** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP + form gốc đối chiếu
+
+Ảnh `glrptbctccdtf03d-chi-phi-ban-quan-ly-du-an-loc.webp`;
+form gốc `frmGLRptBCTCCDTF03D.cs` (`LoadData()` — 4 tham số).
+
+| Field ảnh | Tham số SP |
+|---|---|
+| Mẫu báo cáo | sysReportInfo |
+| Tiêu đề `CHI PHÍ BÁN QUẢN LÝ DỰ ÁN` | `pTieu_de` |
+| Kỳ báo cáo | `pNgay1` / `pNgay2` |
+| **Tài khoản `241`** | `pTk` (`MyMenuInfo.par1`) |
+
+### Tham số SP — khớp 4/4
+
+`asGLRptBCTCCDTf03D`: `@pMa_cty, @pNgay1, @pNgay2, @pTk` = `LoadData()`
+(CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`).
+
+Form gốc `txtTk.Text = MyMenuInfo.par1` — mặc định **`241`** theo ảnh.
+
+### Giao diện theo ảnh (3 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `CHI PHÍ BÁN QUẢN LÝ DỰ ÁN` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Tài khoản** | ✅ `input-taikhoan wire:model="pTk"`, mặc định **`241`** |
+
+→ Trước đây 3 label thô (`pNgay1`, `pNgay2`, `pTk`) + chưa timer.
+
+### Dữ liệu thật (cty 001, kỳ 2026-01)
+
+| `pTk` | Số dòng |
+|---|---:|
+| **`241`** (ảnh) | **1** (9 cột) |
+| `2411` | 0 |
+| `''` (bỏ trống) | **75** |
+
+cty 002 kỳ 2026-01 `pTk=''` → 45 dòng.
+
+→ Mặc định `241` theo ảnh ra **1 dòng**; bỏ trống ra **75 dòng**.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctccdtf03d → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản
+default pTk=241, kỳ 2026-01-01..2026-01-31
+submit → "1 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- `pTk` là tiền tố tài khoản (`LIKE @pTk + '%'`) — `241` gom toàn bộ TK 241x.
+- Trước đây component để `null` hết → SP trả 75 dòng (chưa lọc TK).
