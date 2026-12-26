@@ -130,3 +130,64 @@ Dòng dữ liệu đầu tiên: `ten_kh = "#GLRpt_TPS"` — đây là dòng tiê
 
 > Đây là báo cáo **đầu tiên verify được cả dữ liệu thật** (các báo cáo trước trả 0 dòng
 > vì công ty 001 không có dữ liệu kế toán trong kỳ mặc định).
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbct02-bang-ke-hoa-don-ban-ra-loc.webp`:
+Mẫu báo cáo `1. Bảng kê hoá đơn, chứng từ hàng hoá, dịch vụ bán ra`
+| Tiêu đề `BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Thuế suất `0.00`** | **Tài khoản thuế `331`** | **Tài khoản đ/ư** | **Mã bộ phận**.
+
+### 🔑 BUG ĐÃ SỬA: Thuế suất mặc định **10 → 0.00**
+
+Form gốc `txtThue_suat.Text = "0.00"` + ảnh `0.00`; component cũ để `10`.
+**Đã sửa** `pThue_suat = 0.0`; `pTk` mặc định **`331`** theo ảnh.
+
+### 🔑 `Mã bộ phận` — UI-only (SP không có tham số)
+
+Form gốc có `txtMa_Bp` + gửi trong `LoadData()` (7 input), nhưng SP thật
+`asGLRptBCT02` chỉ **6 tham số** (`@pMa_cty, @pNgay1, @pNgay2, @pThue_suat,
+@pTk, @pTk_du`) — kiểm `INFORMATION_SCHEMA.PARAMETERS`, `ma_bp` xuất hiện **0 lần**
+trong SP. → Portal hiển thị ô "Mã bộ phận" nhưng **không truyền** (UI-only, đúng
+thực tế SP).
+
+### Giao diện theo ảnh (6 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Thuế suất** | ✅ `pThue_suat` = **0.00** (mặc định) |
+| 5 | **Tài khoản thuế** | ✅ `input-taikhoan`, mặc định **`331`** |
+| 6 | **Tài khoản đ/ư** | ✅ `input-taikhoan` |
+| — | **Mã bộ phận** | ✅ `input-bophan` (**UI-only**) |
+
+→ Trước đây 5 label thô + chưa timer.
+
+### Dữ liệu thật
+
+| Cty | Kỳ | Số dòng |
+|---|---|---:|
+| **001** | 2026-12 | **1** (có dữ liệu thật — như doc cũ) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbct02 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Thuế suất | Tài khoản thuế
+  | Tài khoản đ/ư | Mã bộ phận
+default: pThue_suat=0, pTk=331
+submit kỳ 2026-12 → "1 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- Doc cũ ghi "BCT02 chỉ 6 tham số, không có `pMa_bp`/`pMau_bc`" — **đúng**; nay
+  bổ sung ghi chú UI-only cho `Mã bộ phận`.
+- `cboMau_bc` form gốc cũng không phải tham số SP → `pMau` giữ UI-only.
