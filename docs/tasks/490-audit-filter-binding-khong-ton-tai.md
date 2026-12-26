@@ -19,8 +19,8 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 |---|---:|
 | Filter kiểm tra | **86** |
 | Có `wire:model` KHÔNG tồn tại | **18** |
-| Đã sửa | **9** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563, `corptgt02` #574, `corptgt03182502` #575, `glrptctgs02` #576, `arrptbk01` #577, `arrptbccn04` #578) |
-| **Còn lại** | **9** |
+| Đã sửa | **10** (thêm `glrptbctccdtf03a` #579) |
+| **Còn lại** | **8** |
 
 ### 17 filter còn lỗi binding
 
@@ -30,7 +30,7 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 | 2 | ~~`corptgt02`~~ | ~~`pTk`~~ → **ĐÃ SỬA #574** | CO |
 | 3 | ~~`corptgt03182502`~~ | ~~`pTk`~~ → **ĐÃ SỬA #575** | CO |
 | 4 | ~~`glrptbcpt03`~~ | ~~`pGroup`~~ → **ĐÃ SỬA #573** | GL |
-| 5 | `glrptbctccdtf03a` | `pTk_xaylap`, `pTk_Thietbi`, `pTk_boithuong`, `pTk_QLDA`, `pTk_TuVan` | GL |
+| 5 | ~~`glrptbctccdtf03a`~~ | ~~`pTk_xaylap`, `pTk_Thietbi`, `pTk_boithuong`, `pTk_QLDA`, `pTk_TuVan`~~ → **ĐÃ SỬA #579** (SP dùng `pTk_xl`, `pTk_tb`, `pTk_bt`, `pTk_ql`, `pTk_tv`) | GL |
 | 6 | ~~`glrptctgs02`~~ | ~~`pCtu2`~~ → **ĐÃ SỬA #576** | GL |
 | 7 | ~~`glrptth01`~~ | ~~`pma_nhhd`, `pnhom_kh`, `pNo_co`, `pGroup`, `pBcNt`~~ → **ĐÃ SỬA #563** | GL |
 | 8 | `porptbcpt03` | `pMa_DKTT` | PO |
