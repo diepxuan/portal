@@ -406,3 +406,93 @@ Wrapper gốc có **24 tham số**. Lần lượt SP báo:
 | Submit | **1 dòng, 9 cột** |
 | 9 cột | `bold`, `has_sysmsg`, `ma_group`, `ten_group`, `ma_nt`, ... |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptth01-*.webp`
++ `simba-docs/asia/gl/reports/GLRptTH01.md` với UI Portal.
+
+### Ảnh SimbaERP đối chiếu
+
+| Ảnh | Nội dung |
+|---|---|
+| `glrptth01-tong-hop-phat-sinh-nhom-loc.webp` | Mẫu báo cáo `1. Tổng hợp phát sinh nhóm theo chỉ tiêu`, Tiêu đề, Kỳ báo cáo Tháng 12, **Nhóm theo = Khách hàng**, Chứng từ số → đến số, Tài khoản `331`, **Nợ có = 0 - Tất cả**, Tài khoản đ/ư, Mã khách hàng, P.loại KH1/2/3, Mã hợp đồng, Mã nhóm HĐ, Mã bộ phận, Mã phí, Mã SPCT, Mã lô, Mã chứng từ, Diễn giải, Mã ngoại tệ + radio VND/Ngoại tệ |
+| `glrptth01-tong-hop-phat-sinh-nhom-ket-qua.webp` | tab Kết quả |
+| `glrptth01-...-ca-nam-loc.webp` / `-ket-qua.webp` | kỳ Cả năm |
+
+### 🔑 BUG LỚN ĐÃ SỬA: wrapper thiếu 4 tham số
+
+SP `asGLRptTH01` có **23 tham số** (đối chiếu `INFORMATION_SCHEMA.PARAMETERS`),
+nhưng `AsGLRptTH01` chỉ gửi **19** → thiếu:
+
+| Tham số | Ý nghĩa | Giá trị hợp lệ |
+|---|---|---|
+| `pNo_co` | Nợ/Có | `''` tất cả · `'1'` chỉ nợ · `'2'` chỉ có |
+| `pma_nhhd` | Mã nhóm hợp đồng | lọc `sidmhd.ma_nhhd` |
+| `pGroup` | **Nhóm theo** | `TK_DU`, `MA_KH`, `MA_BP`, `MA_HD`, `MA_PHI`, `MA_SPCT`, `TK` |
+| `pBcNt` | Loại tiền | `''` VND · `'1'` ngoại tệ |
+
+→ Trước đây **không chọn được "Nhóm theo"** (luôn dùng default `TK_DU` của SP).
+
+**Đã bổ sung vào wrapper** + component + view.
+
+### Hiệu quả của `pGroup` (cty 001, kỳ 2026, ptk='')
+
+| `pGroup` | Số dòng |
+|---|---:|
+| `TK_DU` (default) | **13** |
+| `TK` | **13** |
+| `MA_KH` | **350** |
+| `MA_KH` + `ptk='331'` | **39** |
+| `TK` + `ptk='331'` | **2** |
+| `TK_DU` + `ptk='331'` | **6** |
+
+### Giao diện theo ảnh SimbaERP
+
+Mẫu báo cáo | Tiêu đề | Kỳ báo cáo (timer) | **Nhóm theo** (select 7 option)
+| Chứng từ số (đến số) | Mã chứng từ | Tài khoản (`input-taikhoan`)
+| **Nợ có** (`0 - Tất cả` / `1 - Phát sinh nợ` / `2 - Phát sinh có`)
+| Tài khoản đ/ư | Mã khách hàng (`input-khachhang`) | P.loại KH1/2/3
+| Mã hợp đồng | Mã nhóm HĐ | Mã bộ phận (`input-bophan`) | Mã phí | Mã SPCT | Mã lô
+| Diễn giải | Mã ngoại tệ + radio VND/Ngoại tệ
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptth01 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Nhóm theo | Chứng từ số | Mã chứng từ
+  | Tài khoản | Nợ có | Tài khoản đ/ư | Mã khách hàng | P.loại KH1/2/3
+  | Mã hợp đồng | Mã nhóm HĐ | Mã bộ phận | Mã phí | Mã SPCT | Mã lô
+  | Diễn giải | Mã ngoại tệ | VND | Ngoại tệ
+
+pGroup=TK_DU, ptk=331 → "6 dòng dữ liệu" (Mã nhóm, Tên nhóm, PS nợ, PS có)
+pGroup=MA_KH, ptk=''   → "350 dòng dữ liệu"
+```
+
+### Đối chiếu §2.8.2 (14 hạng mục)
+
+| # | Hạng mục | Trang chuẩn | Trang này |
+|---:|---|---|---|
+| 1 | Component render thật | ✅ | ✅ |
+| 2 | Route 200 | ✅ | ✅ |
+| 3 | Submit dữ liệu đúng kỳ | ✅ | ✅ 6 / 350 dòng |
+| 4 | Bộ chọn kỳ | ✅ | ✅ mới |
+| 5 | Label cột tiếng Việt | ✅ | ✅ `Mã nhóm, Tên nhóm, PS nợ, PS có` |
+| 6 | Sticky header | ✅ | ✅ |
+| 7 | Cột `#` | ✅ | ✅ |
+| 8 | Màu dòng `bold` | ✅ | ✅ |
+| 9 | Click dòng → chi tiết | ✅ | ❌ SP 1 resultset |
+| 10 | Định dạng số `vi-VN` | ✅ | ✅ |
+| 11 | Số tiền theo loại tiền tệ | ✅ | ✅ radio VND/NT |
+| 12 | Xuất Excel | ✅ | ✅ |
+| 13 | Empty state | ✅ | ✅ |
+| 14 | `errorMessage` | ✅ | ✅ |
+
+### Ghi chú
+
+- `simba-docs/asia/gl/reports/GLRptTH01.md` liệt kê Nhóm theo là "KH/TK/TK_Du/BP/HD/Phi/SPCT"
+  nhưng SP thật nhận `MA_KH`, `TK`, `TK_DU`, `MA_BP`, `MA_HD`, `MA_PHI`, `MA_SPCT`
+  (đọc `OBJECT_DEFINITION`). UI dùng đúng giá trị SP.
+- `pdien_giai` lọc `a.dien_giai LIKE ...` — cần nhập đúng chuỗi.

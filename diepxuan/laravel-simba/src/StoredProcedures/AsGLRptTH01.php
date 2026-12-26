@@ -43,7 +43,11 @@ class AsGLRptTH01
             'pdien_giai' => $paramObj->pdien_giai ?? null,
             'pma_bp' => $paramObj->pma_bp ?? null,
             'pma_spct' => $paramObj->pma_spct ?? null,
-            'pma_lo' => $paramObj->pma_lo ?? null
+            'pNo_co' => $paramObj->pNo_co ?? '',
+            'pma_nhhd' => $paramObj->pma_nhhd ?? '',
+            'pma_lo' => $paramObj->pma_lo ?? null,
+            'pGroup' => $paramObj->pGroup ?? 'TK_DU',
+            'pBcNt' => $paramObj->pBcNt ?? ''
         ], $connection);
     }
 }
