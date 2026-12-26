@@ -170,3 +170,81 @@ Route::get('/catalog/gl/baocao/bctc02', [Bctc02::class, 'render'])
 | Livewire component | `catalog::gl.rpt.glrptbctc02` render thật |
 | Dữ liệu | **146 dòng / 16 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptbctc02-*.webp`
++ `simba-docs/asia/gl/reports/GLRptBctc02.md` với UI Portal.
+
+### Ảnh SimbaERP đối chiếu
+
+| Ảnh | Nội dung |
+|---|---|
+| `glrptbctc02-bang-can-doi-ke-toan-loc.webp` | Mẫu báo cáo `1. Bảng cân đối kế toán`, **Tiêu đề `BẢNG CÂN ĐỐI KẾ TOÁN`**, **Kỳ báo cáo = 31/12/2026** (1 ô ngày, KHÔNG dải ngày), checkbox **`Chỉ lên cho các chỉ tiêu có số liệu`**, nút `Thực hiện`, `KB Công thức` |
+| `glrptbctc02-bang-can-doi-ke-toan-ket-qua.webp` | tab Kết quả — Stt, Chỉ tiêu, Mã số, Tài khoản, Số cuối kỳ, Số đầu kỳ |
+
+`GLRptBctc02.md` §2.1.2 ghi rõ: `cboKyBc`, `txtNgay1`, `txtMa_Nt`, `optVND`,
+`optNt` đều **Visible=false** — chỉ dùng **1 ngày** (`txtNgay2`) + checkbox
+`chkChiTieuCoSoLieu`. Báo cáo **không hỗ trợ đa tiền tệ**.
+
+### 🔑 BUG ĐÃ SỬA: `pQd_cdkt` để `null` → SP dùng default `'200'` (SAI chế độ kế toán)
+
+`simba-docs` §3.2 bước 1: tham số [1] = **`CompanyInformations.Qd_cdkt`**
+= `syscompany.qd_cdkt` (cty 001 = **`48`**, cty 002 = `48`).
+
+Component cũ để `pQd_cdkt = null` → SP rơi về default `'200'` → **146 dòng**
+(chế độ TT 200) thay vì **94 dòng** (chế độ QĐ 48).
+
+| `pQd_cdkt` | pChiTieuCoSoLieu=0 | =1 |
+|---|---:|---:|
+| **`'48'`** (đúng syscompany) | **94** | **42** |
+| `'200'` (default SP) | 146 | 39 |
+| `null` (trước khi sửa) | 146 | 39 |
+| `''` | 0 | 0 |
+
+**Đã sửa:** component đọc `\CatalogService::company()->qd_cdkt` khi ô trống.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` mặc định `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG CÂN ĐỐI KẾ TOÁN` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` — **chỉ lấy `timer['to']`** (1 ngày cuối kỳ) |
+| 4 | Chỉ lên cho các chỉ tiêu có số liệu | ✅ checkbox `pChiTieuCoSoLieu` (0/1) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctc02 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chỉ lên cho các chỉ tiêu có số liệu
+pNgay=2026-12-31, pChiTieuCoSoLieu=0 → "94 dòng dữ liệu"
+pNgay=2026-12-31, pChiTieuCoSoLieu=1 → "42 dòng dữ liệu"
+cột: # | Stt | Chỉ tiêu | Mã số | Tài khoản | Số cuối kỳ | Số đầu kỳ | TM
+```
+
+### Đối chiếu §2.8.2
+
+| # | Hạng mục | Trang chuẩn | Trang này |
+|---:|---|---|---|
+| 1 | Component render thật | ✅ | ✅ |
+| 2 | Route 200 | ✅ | ✅ |
+| 3 | Submit đúng kỳ | ✅ | ✅ 94 / 42 dòng |
+| 4 | Bộ chọn kỳ | ✅ | ✅ (1 ngày cuối kỳ) |
+| 5 | Label cột tiếng Việt | ✅ | ✅ |
+| 6 | Sticky header | ✅ | ✅ |
+| 7 | Cột `#` | ✅ | ✅ |
+| 8 | Màu dòng `bold` | ✅ | ✅ |
+| 9 | Click dòng → chi tiết | ✅ | ❌ SP 1 resultset |
+| 10 | Định dạng số `vi-VN` | ✅ | ✅ |
+| 11 | Số tiền theo loại tiền tệ | ✅ | ❌ báo cáo **chỉ VND** (docs: optNt ẩn) |
+| 12 | Xuất Excel | ✅ | ✅ |
+| 13 | Empty state | ✅ | ✅ |
+| 14 | `errorMessage` | ✅ | ✅ |
+
+### Ghi chú
+
+- `KB Công thức` (cmdBS → `frmGLMauBS01`) **chưa port** — cần task riêng.
+- **2 mẫu** `sysReportInfo` (`01` + `02`) + `09` = `asGLRptBCTC02_CheckSL` (chưa port).
