@@ -121,3 +121,67 @@ class BaocaoTienmatNganhang extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug `Carpttmnh06` (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `carpttmnh06-so-chi-tiet-tien-vay-loc.webp`:
+Mẫu báo cáo `1. Sổ chi tiết tiền vay` | Tiêu đề `SỔ CHI TIẾT TIỀN VAY`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026) | **Tài khoản**
+| **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+### ⚠️ BUG: `pNgay1`/`pNgay2` để `null` → SP **SQL ERROR**
+
+```
+Cannot insert the value NULL into column 'ngay_ct',
+table 'tempdb.dbo....' column does not allow nulls
+```
+
+(SP tạo bảng tạm với cột `ngay_ct` **NOT NULL**)
+
+| Payload | Số dòng (cty 001, kỳ 2026-01) |
+|---|---:|
+| `pNgay1/2 = null` | **SQL ERROR** |
+| `pTk='111'` | **544 dòng / 28 cột** → cap 300 |
+| `pTk=''` | **5245 dòng** → cap 300 |
+
+**Đã sửa:** `pNgay1/2` `?string = null` → `string = ''`; thêm `pMau`,
+`pTieu_de` = `SỔ CHI TIẾT TIỀN VAY`, `pLoaiNt` radio, `component.timer` +
+`syncTimer()`, cap **300 dòng** (544→300, 5245→300).
+
+### Tham số SP — 6/6
+
+`@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pTk, @pMa_Ku, @pMa_Nt` = `LoadData()`
+(CompanyID, `txtNgay1`, `txtNgay2`, `txtMa_TK`, `txtMa_ku`, `txtMa_Nt`).
+
+### Giao diện theo ảnh (3 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ CHI TIẾT TIỀN VAY` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Tài khoản** | ✅ `input-taikhoan wire:model="pTk"` |
+| 5 | **Mã ngoại tệ** + radio | ✅ `pMa_Nt` + `pLoaiNt` VND/Ngoại tệ |
+
+→ Trước đây 5 label thô (`Từ ngày`, `Đến ngày`, `Mã khế ước`, `Tài khoản`,
+`Mã ngoại tệ`).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/ca/rpt/carpttmnh06 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Tài khoản
+  | Mã ngoại tệ | VND | Ngoại tệ
+default: pTk='', pMa_Nt=VND, kỳ 2026-01-01..2026-01-31
+submit pTk='111' → "300 dòng dữ liệu" (cap từ 544), errorMessage=null
+```
+
+### Ghi chú
+
+- `pMa_Ku` (Mã khế ước) form gốc có nhưng ảnh chưa hiện → giữ hidden để payload
+  đủ 6 tham số.
+- `pMa_Nt=''` → 5245 dòng; `pTk='111'` → 544 dòng.
