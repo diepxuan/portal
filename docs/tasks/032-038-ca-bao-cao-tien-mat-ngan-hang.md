@@ -121,3 +121,69 @@ class BaocaoTienmatNganhang extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug `Carpttmnh02` (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `carpttmnh02-so-tien-gui-ngan-hang.webp`:
+Mẫu báo cáo `1. Sổ tiền gửi ngân hàng` | Tiêu đề `SỔ TIỀN GỬI NGÂN HÀNG`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026) | **Tài khoản `112`**
+| **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+### 🔑 BUG 1: `pTk` mặc định **`331`** (SAI — TK phải trả)
+
+Phải là **`112`** (TK tiền gửi ngân hàng) theo:
+- **`sysMenu.par2`** menu 04.20.05 = **`112`** (đối chiếu `SELECT menuid, par2 FROM sysMenu WHERE menuid LIKE '04.20.%'` → `04.20.02 par2=111`, **`04.20.05 par2=112`**)
+- ảnh `Tài khoản 112`
+- form gốc `frmCARptTMNH01.cs` dòng 240: `txtTk.Text = base.MyMenuInfo.par2`
+
+→ **Đã sửa:** `public string $pTk = '112';` (trước: `'331'`).
+
+### 🔑 BUG 2: `pNgay1`/`pNgay2` để `null` → SP **SQL ERROR**
+
+```
+Cannot insert the value NULL into column 'Ngay_ct',
+table 'tempdb.dbo....' column does not allow nulls
+```
+
+| Payload | Số dòng (cty 001, kỳ 2026-01) |
+|---|---:|
+| `pNgay1/2 = null` | **SQL ERROR** |
+| **`pTk='112'`** (đúng) | **29 dòng / 25 cột** |
+| `pTk='331'` | 81 dòng |
+| `pTk=''` | **5245 dòng** → cap 300 |
+
+**Đã sửa:** `pNgay1/2` `?string = null` → `string = ''`; thêm `pMau`,
+`pTieu_de` = `SỔ TIỀN GỬI NGÂN HÀNG`, `component.timer` + `syncTimer()`;
+cap **300 dòng** (5245→300).
+
+### Giao diện theo ảnh (4 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ TIỀN GỬI NGÂN HÀNG` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Tài khoản** | ✅ `input-taikhoan`, mặc định **`112`** |
+| 5 | **Mã ngoại tệ** + radio | ✅ `pMa_Nt` + `pLoaiNt` VND/Ngoại tệ |
+
+→ Trước đây 3 field (`Kỳ báo cáo`, `Tài khoản`, `Mã ngoại tệ`) — thiếu Mẫu báo
+cáo / Tiêu đề.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/ca/rpt/carpttmnh02 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Tài khoản
+  | Mã ngoại tệ | VND | Ngoại tệ
+default pTk=112, pMa_Nt=VND, kỳ 2026-01-01..2026-01-31
+submit → "29 dòng dữ liệu", errorMessage=null, KHÔNG 500
+```
+
+### Ghi chú
+
+- **`sysMenu.par2`** là nguồn xác nhận tài khoản mặc định cho các báo cáo CA
+  (04.20.02 = 111, 04.20.05 = 112). `Carpttmnh01` đã đúng `111`.
