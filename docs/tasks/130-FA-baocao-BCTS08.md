@@ -93,3 +93,64 @@ Chuyen doi chuc nang bao cao bien dong tai san 08 tu .NET sang PHP Laravel.
 | Livewire component | `catalog::fa.rpt.farptbcts08` render thật |
 | Dữ liệu | **0 dòng** |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + nâng cấp UI (2026-12-26)
+
+FA module **chưa có ảnh** → đối chiếu **form gốc** `frmFARptBCTS08.cs`
+(decompiled).
+
+### Tham số SP — khớp 6/6 (7 kể cả OUTPUT)
+
+| SP `asFARptBCTS08` | Form gốc `LoadData()` |
+|---|---|
+| `@pMa_cty` | CompanyID |
+| `@pNgay1` | `txtNgay1` |
+| `@pNgay2` | `txtNgay2` |
+| `@pMa_tscd` | `txtMa_ts` |
+| `@pMa_nhts` | `txtMa_nhts` |
+| `@pMa_bpsd` | `txtMa_bpsd` |
+| `@pRet INT = 0 OUTPUT` | (không có trong form — OUTPUT, có default) |
+
+→ Wrapper 6 tham số là đủ: `pRet` có default `0` (OUTPUT trả mã lỗi),
+không phải tham số bắt buộc.
+
+### Giao diện theo form gốc (6 field + radio)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | **Báo cáo** (form gốc `cboMau_bc` — label "Báo cáo") | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `TÌNH HÌNH TÀI SẢN CỐ ĐỊNH` |
+| 3 | Kỳ báo cáo (từ ngày → đến ngày) | ✅ `pNgay1` / `pNgay2` + `syncTimer()` |
+| 4 | **Mã tài sản** | ✅ `pMa_tscd` |
+| 5 | **Mã nhóm tài sản** | ✅ `pMa_nhts` |
+| 6 | **Mã bộ phận sử dụng** | ✅ `pMa_bpsd` |
+| — | radio VND/Ngoại tệ | ✅ `pLoaiNt` (chỉ UI) |
+
+→ Trước đây 5 label thô (`pNgay1`, `pNgay2`, `pMa_bpsd`, `pMa_tscd`, `pMa_nhts`)
+và component để `null` hết.
+
+### Dữ liệu thật
+
+| Cty | Kỳ | Số dòng |
+|---|---|---:|
+| **001** | 2026 (mặc định) | **0** (không có TSCĐ) |
+| **002** | 2026 | **1** (15 cột) |
+| 001 | 2020–2026 | 0 |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/fa/rpt/farptbcts08 → HTTP 200
+labels: Báo cáo | Tiêu đề | Kỳ báo cáo | Mã tài sản | Mã nhóm tài sản
+  | Mã bộ phận sử dụng | Loại tiền | VND | Ngoại tệ
+default pNgay1/2 = 2026-12-01..2026-12-31 (timer)
+submit → 0 dòng, "Chưa có dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- Output param `@pRet` không gửi — wrapper `ProcedureCaller` chỉ nhận INPUT;
+  SP có `INT = 0` default nên gọi 6 tham số chạy bình thường (không lỗi).
+- Doc cũ ghi **"6 tham số"** — SP thật 7 (6 input + 1 OUTPUT).
