@@ -186,3 +186,60 @@ Route::get('/catalog/gl/socai/nkc04', [Nkc04::class, 'render'])
 | Livewire component | `catalog::gl.rpt.glrptnkc04` render thật |
 | Dữ liệu | **1 dòng / 27 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptnkc04-so-nhat-ky-ban-hang-loc.webp`:
+Mẫu báo cáo `1. Sổ nhật ký bán hàng` | Tiêu đề `SỔ NHẬT KÝ BÁN HÀNG`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **TKDT hàng hoá `5111`** | **TKDT thành phẩm `5112`** | **TKDT dịch vụ `5113`**
+| **TK phải thu `131,111,112`** | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 Mapping xác nhận (OBJECT_DEFINITION asGLRptNKC04)
+
+```sql
+@pDs_Tk_Pt    -> g.tk     (TK phải thu — 131,111,112)
+@pDs_Tk_Dt_Hh -> g.tk_du  (TKDT hàng hoá — 5111)
+@pDs_Tk_Dt_Tp -> g.tk_du  (TKDT thành phẩm — 5112)
+@pDs_Tk_Dt_Dv -> g.tk_du  (TKDT dịch vụ — 5113)
+```
+
+### Default theo ảnh → hiệu quả dữ liệu
+
+| Cấu hình | Số dòng (cty 001, kỳ 2026-12) |
+|---|---:|
+| **default theo ảnh** (`hh=5111, tp=5112, dv=5113, pt=131,111,112`) | **137** (0,8s) |
+| component cũ (null hết) | 0 |
+
+### Giao diện theo ảnh (7 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ NHẬT KÝ BÁN HÀNG` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | TKDT hàng hoá | ✅ `input-taikhoan multiple`, mặc định `5111` |
+| 5 | TKDT thành phẩm | ✅ mặc định `5112` |
+| 6 | TKDT dịch vụ | ✅ mặc định `5113` |
+| 7 | TK phải thu | ✅ mặc định `131,111,112` |
+| 8 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_Nt` + `pLoaiNt` |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc04 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | TKDT hàng hoá | TKDT thành phẩm
+  | TKDT dịch vụ | TK phải thu | Mã ngoại tệ | VND | Ngoại tệ
+defaults: 5111 / 5112 / 5113 / 131,111,112
+submit kỳ 2026-12-01..2026-12-31 → "137 dòng dữ liệu"
+```
+
+### Ghi chú
+
+Đối chiếu §2.8.2: đủ component, route 200, submit đúng kỳ, timer, **label cột tiếng
+Việt**, sticky header, cột `#`, format `vi-VN`, radio VND/NT, xuất Excel, empty
+state, `errorMessage`. Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).
