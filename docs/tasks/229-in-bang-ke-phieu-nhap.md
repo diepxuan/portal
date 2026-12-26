@@ -291,7 +291,7 @@ Wrapper cũ gửi **31 tham số** (thừa 8: `pSysMsg1`, `pSysMsg2`, `pMa_nt`,
 | Tiêu đề `BẢNG KÊ PHIẾU NHẬP KHO` | Kỳ báo cáo (tháng 11 + 01/11–30/11/2026)
 | **Loại phiếu nhập** (`Tất cả`) | **Loại giao dịch** (`Tất cả`)
 | **Theo nhóm** (8 lựa chọn) | **Chứng từ số → Đến số** | **Mã kho** | **Mã vật tư**
-| **Nhóm vật tư** | **Mã nhóm vật tư** | **Tài khoản vật tư** | **Tài khoản ĐƯ**
+| **Nhóm vật tư** | **Tài khoản vật tư** | **Tài khoản ĐƯ**
 | **Mã khách** | **Mã bộ phận** | **Mã hợp đồng** | **Mã phí** | **Mã SPCT** | **Mã lô**
 | **Theo ĐVT** (`Chứng từ`) | Mã ngoại tệ + radio VND/Ngoại tệ.
 
