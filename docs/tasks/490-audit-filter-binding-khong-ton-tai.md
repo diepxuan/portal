@@ -19,16 +19,16 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 |---|---:|
 | Filter kiểm tra | **86** |
 | Có `wire:model` KHÔNG tồn tại | **18** |
-| Đã sửa | **4** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563) |
-| **Còn lại** | **14** |
+| Đã sửa | **6** (`glrptnkc07` #570, `corptgt01` #572, `glrptbcpt03` #573, `glrptth01` #563, `corptgt02` #574, `corptgt03182502` #575) |
+| **Còn lại** | **12** |
 
 ### 17 filter còn lỗi binding
 
 | # | Filter | Property thiếu | Module |
 |---:|---|---|---|
 | 1 | ~~`corptgt01`~~ | ~~`pTk`~~ → **ĐÃ SỬA #572** (SP dùng `pTk154`) | CO |
-| 2 | `corptgt02` | `pTk` → SP dùng `pTk154` | CO |
-| 3 | `corptgt03182502` | `pTk` → SP dùng `pTk154` | CO |
+| 2 | ~~`corptgt02`~~ | ~~`pTk`~~ → **ĐÃ SỬA #574** | CO |
+| 3 | ~~`corptgt03182502`~~ | ~~`pTk`~~ → **ĐÃ SỬA #575** | CO |
 | 4 | ~~`glrptbcpt03`~~ | ~~`pGroup`~~ → **ĐÃ SỬA #573** | GL |
 | 5 | `glrptbctccdtf03a` | `pTk_xaylap`, `pTk_Thietbi`, `pTk_boithuong`, `pTk_QLDA`, `pTk_TuVan` | GL |
 | 6 | `glrptctgs02` | `pCtu2` | GL |
@@ -58,8 +58,8 @@ Livewire component (như bug `pNhom_tk` ở task 337) — ô nhập liệu bị 
 | Filter | Property filter | Tên SP THẬT | Hậu quả |
 |---|---|---|---|
 | `corptgt01` | `pTk` | **`pTk154`** | truyền `pTk` → `@pTk is not a parameter` |
-| `corptgt02` | `pTk` | **`pTk154`** | như trên |
-| `corptgt03182502` | `pTk` | `pTk154` (suy luận) | như trên |
+| ~~`corptgt02`~~ | ~~`pTk`~~ | **`pTk154`** (#574) | đã sửa |
+| ~~`corptgt03182502`~~ | ~~`pTk`~~ | **`pTk154`** (#575) | đã sửa |
 
 → 3 filter CO **cùng họ** dùng tên `pTk` trong khi SP `asCORptGt01/02` nhận `@pTk154`.
 Wrapper `AsCORptGt01` cũng **thiếu hẳn `pTk154`** (gửi 5/6) — cùng loại bug
