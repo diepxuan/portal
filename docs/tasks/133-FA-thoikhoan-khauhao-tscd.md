@@ -165,6 +165,40 @@ Route::prefix('catalog/fa')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.config.thoikh` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fathoikhts` + route `fa.vch.fathoikhts`, verify browser thật (200, 8 cột, **0 dòng** — đúng dữ liệu: `asFAGetThoiKHTS` WHERE `is_tkh=1`). CRUD chưa port.
 - **Route:** `fa.config.thoikh`
 - **Note:** Không execute side-effect khi chưa audit payload.
+
+---
+
+## Port component (2026-12-27) — task 133 → task 513 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Fa\Vch\Fathoikhts` — đọc `asFAGetThoiKHTS` (**2 tham số** `@pMa_cty, @pMa_ts`), filter `pMa_ts`
+- View `fa/vch/fathoikhts.blade.php` (**8 cột**): Mã TS · Tên tài sản · ĐVT ·
+  Ngày bắt đầu KH · Ngày tạm ngừng · Nguyên giá · Số lượng
+- Route `fa.vch.fathoikhts` (menu `20.10.14`)
+- Task doc: Status **SHELL_ONLY → DONE**
+
+### Dữ liệu thật (cty 001)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `asFAGetThoiKHTS` (`pMa_cty='001', pMa_ts=''`) | **0** |
+
+**Lý do 0**: SP WHERE `is_tkh = 1` → `FaDmTs` 1 dòng (cty 002) chưa tạm ngừng KH.
+
+### SP khác (từ DLL)
+
+`asFAChkThoiKHTS`, `asFAUpdThoiKHTS`, `asFADelThoiKHTS`, `asFaDelDungKH`.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/fa/vch/fathoikhts → 200
+component catalog::fa.vch.fathoikhts
+headers: # | Mã TS | Tên tài sản | ĐVT | Ngày bắt đầu KH | Ngày tạm ngừng
+  | Nguyên giá | Số lượng
+rows: 0 ("Không có tài sản tạm ngừng khấu hao nào."), errorMessage=null
+```
