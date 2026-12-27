@@ -86,6 +86,39 @@ class NhomsanphamCongtrinh extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `co.dict.codmnhspct` ton tai nhung la `SimbaPage` shell (chua co Livewire component). Chua co man hinh CRUD.
+- **Status:** DONE (2026-12-27) — component `Co\Dict\Codmnhspct` + route `co.dict.codmnhspct`, verify browser thật (200, 13 cột, 0 dòng — đúng dữ liệu). CRUD chưa port (SP `asCOInsDMNHSPCT`/`asCOUpdDMNHSPCT`/`asCODelDMNHSPCT` có sẵn).
 - **Route:** `co.dict.codmnhspct` (truoc ghi sai la `co.dmnhspct`)
 - **Source:** SimbaDictionaryRegistry / SimbaRouteRegistry.
+
+---
+
+## Port component (2026-12-27) — task 041 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Co\Dict\Codmnhspct` — đọc `asCOGetDMNHSPCT` (**3 tham số**
+  `@pMa_cty, @pma_nhspct, @pStruct`)
+- View `co/dict/codmnhspct.blade.php` (**13 cột**: Mã nhóm SP · Tên nhóm SP ·
+  Cấp · Nhóm mẹ · Tên nhóm mẹ · Công SL · Ghi chú · KSD · Ngày tạo · Người tạo ·
+  Ngày sửa cuối · Người sửa cuối)
+- Route `co.dict.codmnhspct` (auto-register theo convention)
+
+### Dữ liệu thật (cty 001)
+
+| Nguồn | Số dòng |
+|---|---:|
+| Bảng `CoDmNhSpct` | **0** |
+| `asCOGetDMNHSPCT @pMa_cty='001',@pma_nhspct='',@pStruct='0'` | **0** |
+
+### Ghi nhận CRUD chưa port
+
+SP có sẵn: `asCOInsDMNHSPCT`, `asCOUpdDMNHSPCT`, `asCODelDMNHSPCT`.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/co/dict/codmnhspct → 200
+headers: # | Mã nhóm SP | Tên nhóm SP | Cấp | Nhóm mẹ | Tên nhóm mẹ | Công SL
+  | Ghi chú | KSD | Ngày tạo | Người tạo | Ngày sửa cuối | Người sửa cuối
+rows: 0 ("Không tìm thấy nhóm sản phẩm nào.")
+```
