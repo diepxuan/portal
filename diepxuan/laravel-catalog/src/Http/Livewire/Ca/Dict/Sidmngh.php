@@ -40,6 +40,12 @@ class Sidmngh extends Component
             'ten_ngh' => $item->ten_ngh ?? '',
             'ghi_chu' => $item->ghi_chu ?? '',
             'ksd' => (bool) ($item->ksd ?? false),
+            // 4 cot audit theo anh SimbaERP SIDmNgh
+            // (`asSIGetDMNGH` tra du cdate/cuser/ldate/luser)
+            'cdate' => $item->cdate ?? null,
+            'cuser' => $item->cuser ?? '',
+            'ldate' => $item->ldate ?? null,
+            'luser' => $item->luser ?? '',
         ]);
 
         return view('catalog::ca.dict.sidmngh', [
