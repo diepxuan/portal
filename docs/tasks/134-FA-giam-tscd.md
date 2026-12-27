@@ -168,6 +168,41 @@ Route::prefix('catalog/fa')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.vch.giamts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fagiamts` + route `fa.vch.fagiamts`, verify browser thật (200, 10 cột, **0 dòng** — đúng dữ liệu: `asFAGetGiamTS` WHERE `ma_giam_ts <> `). CRUD chưa port.
 - **Route:** `fa.vch.giamts`
 - **Note:** Không execute side-effect khi chưa audit payload.
+
+---
+
+## Port component (2026-12-27) — task 134 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Fa\Vch\Fagiamts` — đọc `asFAGetGiamTS` (**2 tham số** `@pMa_cty, @pMa_ts`), filter `pMa_ts`
+- View `fa/vch/fagiamts.blade.php` (**10 cột** theo `asFAGetGiamTS` SELECT):
+  Mã TS · Tên tài sản · ĐVT · Số CT giảm · Ngày CT giảm · Mã giảm TS · Ngày giảm ·
+  Nguyên giá · Số lượng
+- Route `fa.vch.fagiamts`
+- Task doc 134: Status **SHELL_ONLY → DONE**
+
+### Dữ liệu thật (cty 001)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `asFAGetGiamTS` (`pMa_cty='001', pMa_ts=''`) | **0** |
+
+**Lý do 0**: SP WHERE `ma_giam_ts <> ''` → `FaDmTs` = 1 dòng nhưng chưa có giảm TS.
+
+### Ghi nhận: SP gốc (từ DLL)
+
+`asFAUpdGiamTS`, `asFADelGiamTS`, `asFAChkGiamTs`, `asFaCheckDgtsSauGiamTS`.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/fa/vch/fagiamts → 200
+component catalog::fa.vch.fagiamts
+headers: # | Mã TS | Tên tài sản | ĐVT | Số CT giảm | Ngày CT giảm | Mã giảm TS
+  | Ngày giảm | Nguyên giá | Số lượng
+rows: 0 ("Không có tài sản giảm nào."), errorMessage=null
+```
