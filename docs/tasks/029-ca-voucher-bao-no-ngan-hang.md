@@ -35,26 +35,26 @@ Nhap chung tu bao no ngan hang (Uy nhiem chi).
 
 | Bang | Mo ta |
 |------|-------|
-| CA3PH | Bao no NH header |
-| CA3CT | Bao no NH chi tiet |
+| **CaPh1** | Bao no NH header |
+| **CaCt1** | Bao no NH chi tiet |
 
 ## Cấu trúc dữ liệu
 
 | Bảng | Mô tả | Loại |
 |------|--------|------|
-| CA3PH | Báo nợ NH header | Header |
-| CA3CT | Báo nợ NH chi tiết | Detail |
+| **CaPh1** | Báo nợ NH header | Header |
+| **CaCt1** | Báo nợ NH chi tiết | Detail |
 
 ## Stored Procedures
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CA3PH_Get` | Lấy danh sách báo nợ |
-| `CA3PH_Insert` | Thêm báo nợ header |
-| `CA3PH_Update` | Cập nhật báo nợ header |
-| `CA3PH_Delete` | Xóa báo nợ header |
-| `CA3CT_Insert` | Thêm dòng chi tiết |
-| `CA3CT_Delete` | Xóa dòng chi tiết |
+| `asCAFilt1` (list) | Lấy danh sách báo nợ |
+| `asCAInsPH1` / `asCAUpdPH1` / `asCADelPH1` (CA3 dùng chung CaPh1) | Thêm báo nợ header |
+| `asCAUpdPH1` | Cập nhật báo nợ header |
+| `asCADelPH1` | Xóa báo nợ header |
+| `asCAInsCT1` | Thêm dòng chi tiết |
+| `asCADelCT1` | Xóa dòng chi tiết |
 
 ## Business Logic
 
@@ -91,7 +91,7 @@ class BaonoNganhang extends Component
 
 - [x] Phan tich DLL
 - [ ] Tim kiem mapping SP
-- [ ] Tao Model CA3PH, CA3CT
+- [x] Model: **CaPh1/CaCt1** (KHONG phai CA3PH/CA3CT — da sua 2026-12-27)
 - [ ] Tao Livewire BaonoNganhang
 - [ ] Tao View
 - [ ] Test CRUD
@@ -416,3 +416,32 @@ AsPostCaPh2_glct::call([
 ### Portal implementation status
 
 - **Status:** NOT A TASK (meta/doc file, skipped)
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP SAI (2026-12-27 — task 534)
+
+Spec cũ ghi **bảng `CA3PH`/`CA3CT`** và **SP `CA3PH_Get`, `CA3PH_Insert`,
+`CA3PH_Update`, `CA3PH_Delete`, `CA3CT_Insert`, `CA3CT_Delete`** — **KHÔNG TỒN
+TẠI** trong DB Simba.
+
+### Tên thật (từ `sysVoucherInfo` + `sysDAOInfo`)
+
+| | Spec cũ (sai) | Tên đúng |
+|---|---|---|
+| Bảng header | `CA3PH` | **`CaPh1`** |
+| Bảng chi tiết | `CA3CT` | **`CaCt1`** |
+| SP danh sách | `CA3PH_Get` | **`asCAFilt1`** (2 tham số `@pKeyPh, @pKeyCt`) |
+| SP header get/ins/upd/del | `CA3PH_Insert`... | **asCAGetPH1/asCAInsPH1/asCAUpdPH1/asCADelPH1** |
+| SP detail get/ins/upd/del | `CA3CT_Insert`... | **asCAGetCT1/asCAInsCT1/asCAUpdCT1/asCADelCT1** |
+
+### Dữ liệu thật (cty 001)
+
+| Bảng | Số dòng |
+|---|---:|
+| `CaPh1` | 78.819 (CA1) + 325 (CA3) |
+
+### Component Portal
+
+`Ca\Vch\Cavchca3` + `Ca\Vch\Cavchca3Edit` — verify browser 2026-12-27
+(task 523).

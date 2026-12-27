@@ -50,28 +50,28 @@ Nhap chung tu chi tien mat/chuyen khoan (Phieu chi).
 
 | Bang | Mo ta |
 |------|-------|
-| CA2PH | Phieu chi header |
-| CA2CT | Phieu chi chi tiet |
+| **CaPh2** | Phieu chi header |
+| **CaCt2** | Phieu chi chi tiet |
 | CA2TAIN | Thuế đầu vào |
 
 ## Cấu trúc dữ liệu
 
 | Bảng | Mô tả | Loại |
 |------|--------|------|
-| CA2PH | Phiếu chi header | Header |
-| CA2CT | Phiếu chi chi tiết | Detail |
+| **CaPh2** | Phiếu chi header | Header |
+| **CaCt2** | Phiếu chi chi tiết | Detail |
 | CA2TAIN | Thuế đầu vào | Tax |
 
 ## Stored Procedures
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CA2PH_Get` | Lấy danh sách phiếu chi |
-| `CA2PH_Insert` | Thêm phiếu chi header |
-| `CA2PH_Update` | Cập nhật phiếu chi header |
-| `CA2PH_Delete` | Xóa phiếu chi header |
-| `CA2CT_Insert` | Thêm dòng chi tiết |
-| `CA2CT_Delete` | Xóa dòng chi tiết |
+| `asCAFilt2` (list) | Lấy danh sách phiếu chi |
+| `asCAInsPH2` / `asCAUpdPH2` / `asCADelPH2` | Thêm phiếu chi header |
+| `asCAUpdPH2` | Cập nhật phiếu chi header |
+| `asCADelPH2` | Xóa phiếu chi header |
+| `asCAInsCT2` | Thêm dòng chi tiết |
+| `asCADelCT2` | Xóa dòng chi tiết |
 
 ## Business Logic
 
@@ -132,3 +132,32 @@ class Phieuchi extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP SAI (2026-12-27 — task 534)
+
+Spec cũ ghi **bảng `CA2PH`/`CA2CT`** và **SP `CA2PH_Get`, `CA2PH_Insert`,
+`CA2PH_Update`, `CA2PH_Delete`, `CA2CT_Insert`, `CA2CT_Delete`** — **KHÔNG TỒN
+TẠI** trong DB Simba.
+
+### Tên thật (từ `sysVoucherInfo` + `sysDAOInfo`)
+
+| | Spec cũ (sai) | Tên đúng |
+|---|---|---|
+| Bảng header | `CA2PH` | **`CaPh2`** |
+| Bảng chi tiết | `CA2CT` | **`CaCt2`** |
+| SP danh sách | `CA2PH_Get` | **`asCAFilt2`** (2 tham số `@pKeyPh, @pKeyCt`) |
+| SP header get/ins/upd/del | `CA2PH_Insert`... | **asCAGetPH2/asCAInsPH2/asCAUpdPH2/asCADelPH2** |
+| SP detail get/ins/upd/del | `CA2CT_Insert`... | **asCAGetCT2/asCAInsCT2/asCAUpdCT2/asCADelCT2** |
+
+### Dữ liệu thật (cty 001)
+
+| Bảng | Số dòng |
+|---|---:|
+| `CaPh2` | 2.390 (CA2) + 2.181 (CA4) |
+
+### Component Portal
+
+`Ca\Vch\Cavchca2` + `Ca\Vch\Cavchca2Edit` — verify browser 2026-12-27
+(task 525).

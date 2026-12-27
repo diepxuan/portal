@@ -50,27 +50,27 @@ Nhap chung tu thu tien mat/chuyen khoan (Phieu thu).
 
 | Bang | Mo ta |
 |------|-------|
-| CA1PH | Phieu thu header |
-| CA1CT | Phieu thu chi tiet |
+| **CaPh1** | Phieu thu header |
+| **CaCt1** | Phieu thu chi tiet |
 
 ## Cấu trúc dữ liệu
 
 | Bảng | Mô tả | Loại |
 |------|--------|------|
-| CA1PH | Phiếu thu header | Header |
-| CA1CT | Phiếu thu chi tiết | Detail |
+| **CaPh1** | Phiếu thu header | Header |
+| **CaCt1** | Phiếu thu chi tiết | Detail |
 
 ## Stored Procedures
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CA1PH_Get` | Lấy danh sách phiếu thu |
-| `CA1PH_Insert` | Thêm phiếu thu header |
-| `CA1PH_Update` | Cập nhật phiếu thu header |
-| `CA1PH_Delete` | Xóa phiếu thu header |
-| `CA1CT_Insert` | Thêm dòng chi tiết |
-| `CA1CT_Update` | Cập nhật dòng chi tiết |
-| `CA1CT_Delete` | Xóa dòng chi tiết |
+| `asCAFilt1` (list) | Lấy danh sách phiếu thu |
+| `asCAInsPH1` / `asCAUpdPH1` / `asCADelPH1` | Thêm phiếu thu header |
+| `asCAUpdPH1` | Cập nhật phiếu thu header |
+| `asCADelPH1` | Xóa phiếu thu header |
+| `asCAInsCT1` | Thêm dòng chi tiết |
+| `asCAUpdCT1` | Cập nhật dòng chi tiết |
+| `asCADelCT1` | Xóa dòng chi tiết |
 
 ## Business Logic
 
@@ -131,3 +131,32 @@ class Phieuthu extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP SAI (2026-12-27 — task 534)
+
+Spec cũ ghi **bảng `CA1PH`/`CA1CT`** và **SP `CA1PH_Get`, `CA1PH_Insert`,
+`CA1PH_Update`, `CA1PH_Delete`, `CA1CT_Insert`, `CA1CT_Delete`** — **KHÔNG TỒN
+TẠI** trong DB Simba.
+
+### Tên thật (từ `sysVoucherInfo` + `sysDAOInfo`)
+
+| | Spec cũ (sai) | Tên đúng |
+|---|---|---|
+| Bảng header | `CA1PH` | **`CaPh1`** |
+| Bảng chi tiết | `CA1CT` | **`CaCt1`** |
+| SP danh sách | `CA1PH_Get` | **`asCAFilt1`** (2 tham số `@pKeyPh, @pKeyCt`) |
+| SP header get/ins/upd/del | `CA1PH_Insert`... | **asCAGetPH1/asCAInsPH1/asCAUpdPH1/asCADelPH1** |
+| SP detail get/ins/upd/del | `CA1CT_Insert`... | **asCAGetCT1/asCAInsCT1/asCAUpdCT1/asCADelCT1** |
+
+### Dữ liệu thật (cty 001)
+
+| Bảng | Số dòng |
+|---|---:|
+| `CaPh1` | 78.819 (CA1) + 325 (CA3) |
+
+### Component Portal
+
+`Ca\Vch\Cavchca1` + `Ca\Vch\Cavchca1Edit` — verify browser 2026-12-27
+(task 524).
