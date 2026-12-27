@@ -341,3 +341,19 @@ Route::prefix('catalog/in/danhmuc')
 - **Kết quả browser (Playwright + Chromium 147 headless):** HTTP 200, table render, 0 page error — title "Nhóm hàng hóa, vật tư [SimbaERP]"
 - **Không có page error.**
 - **Trạng thái:** DONE — đủ điều kiện chuyển sang phase 1 (phát triển thêm cho Portal).
+
+
+---
+
+## Cập nhật (2026-12-27 — task 550): bổ sung CRUD + 16 cột theo ảnh SimbaERP
+
+Đối chiếu ảnh `indmnhvt-nhom-vat-tu.webp` + `indmnhvt-nhom-vat-tu-moi.webp`:
+- Lưới **16 cột** + nút **Mới/Sửa/Xoá/Đổi mã/In**; modal Mới **11 control**
+- Portal trước: read-only bảng thô (không CRUD, không Đổi mã, thiếu `Cấp`/`STT nhóm`)
+
+SP: `asINGetDMNHVT`(3) → **106 dòng cty 001**; `asINInsDMNHVT`/`asINUpdDMNHVT`(16),
+`asINDelDMNHVT`(3); `asDoiMa`(5, `MA_NHVT`/`INDMNHVT`, sidmma có
+`indmnhvt.ma_nhvt` + `indmnhvt.nhom_me` + `indmvt.ma_nhvt`).
+
+Verify browser: `/simba/in/dict/indmnhvt` → 200, 17 cột (+#), **106 dòng**,
+modal `Nhóm hàng hóa, vật tư [Mới]` 12 label.
