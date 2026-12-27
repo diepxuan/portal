@@ -217,3 +217,39 @@ Route::prefix('catalog/co')
 - **Status:** DONE (component) — `Co\Rpt\Corptgt01` + route `co.rpt.corptgt01`, verify browser 2026-11-26: **6 dòng / 16 cột**
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+---
+
+## Rà soát ảnh SimbaERP (2026-12-27) — task 521
+
+Ảnh: `simba-docs/images/asia/co/reports/corptgt01-the-gia-thanh-loc.webp` +
+form gốc `frmCORptGt01.cs`.
+
+### 🔑 Phát hiện
+
+1. **Thiếu Mẫu báo cáo + Tiêu đề** — ảnh có "Mẫu báo cáo: 1. Thẻ giá thành" +
+   "Tiêu đề: THẾ GIÁ THÀNH" (form gốc `cboMau_bc`, `txtTieu_De`).
+2. **Field chết `pTk`**: filter view có `wire:model="pTk"` nhưng component
+   **KHÔNG có property `pTk`** → gõ vào không có tác dụng gì.
+   → SP param thật là **`@pTk154`** (form gốc `txtTk`, default "154").
+3. **`pCt_vt` sai kiểu**: ảnh là **checkbox "Chi tiết theo VT"** (form gốc
+   `chkCt_vt.Checked`), view cũ để **textbox**.
+4. Nhãn đều là **tên tham số thô** (`pNgay1`, `pMa_SPCT`, `pTk`, `pCt_vt`).
+5. **Wrapper `AsCORptGt01` thiếu `pTk154`** (SP có **6 tham số**, wrapper gửi 5).
+6. `LoadData()` = (CompanyID, txtNgay1, txtNgay2, txtMA_SPCT, txtTk, chkCt_vt.Checked).
+
+### Đã sửa
+
+- Wrapper: thêm `pTk154`
+- Component: `pTk154` (default **154**), `pCt_vt` bool, `pMau`, `pTieu_de`,
+  `initialiseFilters()` (kỳ = cả năm)
+- View: nhãn tiếng Việt theo ảnh (Mẫu báo cáo · Tiêu đề · Kỳ báo cáo ·
+  Tài khoản · Mã SPCT · Chi tiết theo VT)
+
+### Verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/co/rpt/corptgt01 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã SPCT | Chi tiết theo VT
+pTk154: 154, pNgay1: 2026-01-01, pNgay2: 2026-12-31, pCt_vt: false, errorMessage: null
+```

@@ -218,3 +218,30 @@ Route::prefix('catalog/co')
 - **Status:** DONE (component) — `Co\Rpt\Corptgt02` + route `co.rpt.corptgt02`, verify browser 2026-11-26: **0 dòng**
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
+
+---
+
+## Rà soát ảnh SimbaERP (2026-12-27) — task 521
+
+Ảnh: `simba-docs/images/asia/co/reports/corptgt02-bang-tinh-gia-thanh-san-pham-loc.webp`.
+
+### 🔑 Phát hiện
+
+1. Thiếu **Mẫu báo cáo** + **Tiêu đề** ("BẢNG GIÁ THÀNH SẢN PHẨM").
+2. Field chết **`pTk`** → đúng ra **`pTk154`** (Tài khoản default **154**).
+3. **Wrapper `AsCORptGt02` thiếu `pTk154`** (SP 5 tham số, wrapper gửi 4).
+4. Nhãn dùng tên tham số thô.
+5. `LoadData()` = (CompanyID, txtNgay1, txtNgay2, txtMA_SPCT, txtTk).
+
+### Đã sửa
+
+- Wrapper thêm `pTk154`; component thêm `pTk154` (default 154), `pMau`,
+  `pTieu_de`, `initialiseFilters()` (kỳ = cả năm); view nhãn tiếng Việt.
+
+### Verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/co/rpt/corptgt02 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã SPCT
+pTk154: 154, errorMessage: null
+```

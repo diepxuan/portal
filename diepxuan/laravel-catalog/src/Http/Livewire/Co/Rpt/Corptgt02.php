@@ -19,6 +19,24 @@ class Corptgt02 extends AbstractReport
 
     public ?string $pMa_SPCT = null;
 
+    /** Tài khoản 154 (txtTk — SP param @pTk154). */
+    public string $pTk154 = '';
+
+    /** Mẫu báo cáo (cboMau_bc). */
+    public string $pMau = '';
+
+    /** Tiêu đề (txtTieu_De). */
+    public string $pTieu_de = 'Bảng tính giá thành sản phẩm';
+
+    protected function initialiseFilters(): void
+    {
+        $this->pNgay1 ??= now()->startOfYear()->toDateString();
+        $this->pNgay2 ??= now()->endOfYear()->toDateString();
+        if ('' === trim($this->pTk154)) {
+            $this->pTk154 = '154';
+        }
+    }
+
     protected function spClass(): string
     {
         return AsCORptGt02::class;
@@ -34,6 +52,7 @@ class Corptgt02 extends AbstractReport
             'pNgay1' => $this->pNgay1,
             'pNgay2' => $this->pNgay2,
             'pMa_SPCT' => $this->pMa_SPCT,
+            'pTk154' => trim($this->pTk154),
         ];
     }
 
