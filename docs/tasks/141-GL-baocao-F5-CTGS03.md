@@ -234,3 +234,59 @@ Route::prefix('gl/reports')
 - **Status:** SHELL_ONLY — route `gl.task.141` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `gl.task.141` hoặc GL report dynamic registry nếu có metadata.
 - **Note:** Shell/read-only; process/write không execute khi chưa audit payload.
+
+---
+
+## Port màn hình F5 — GLRptF5CTGS03 (menu 02.80.41) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Gl\Rpt\Glrptf5ctgs03` + route `gl.rpt.glrptf5ctgs03`,
+  verify browser thật 2026-12-27 (**1,374 dòng → cap 300**)
+- **Menu:** `02.80.41` — "F5 - Sổ cái chứng từ ghi sổ"
+- **DLL:** `GLRptF5CTGS03.dll` — `frmGLRptF5CTGS03 : frmDrilldownReport`
+- **SP:** `asGLRptF5CTGS03` — **7 tham số**
+
+### 🔑 Menu F5 có `sysMenu.type = ''` → không tự sinh route
+
+Thêm override thủ công:
+
+```php
+'02.80.41' => [
+    'route_name'  => 'gl.rpt.glrptf5ctgs03',
+    'url'         => '/simba/gl/rpt/glrptf5ctgs03',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### Tham số SP — 7/7 (wrapper đã đủ, không cần sửa)
+
+`@pMa_cty, @pNgay1, @pNgay2, @pNgay_lo, @pSo_lo, @pTk, @pTk_du`.
+
+### Dữ liệu thật (cty 001)
+
+| Kỳ | `pNgay_lo`/`pSo_lo` | `pTk` | Số dòng |
+|---|---|---|---:|
+| **2026-12-01..2026-12-31** | `''`/`''` | `''` | **1374 / 35 cột** → cap 300 |
+| 2026-01-01..2026-12-31 | `''`/`''` | `''` | **42.292** → cap 300 |
+| `''` | `2026-12-01`/`2026-12-31` | `''` | **0** |
+| 2026-12-01..2026-12-31 | `''`/`''` | `131` | 443 |
+
+→ bắt buộc có khoảng ngày `pNgay1..pNgay2`.
+
+### Giao diện (6 field)
+
+Tiêu đề `SỔ CÁI CHỨNG TỪ GHI SỔ` · Kỳ báo cáo (`component.timer` + `syncTimer`) ·
+Ngày lô (`x-input-date`) · Số lô · Tài khoản (`input-taikhoan`) · Tài khoản đ/ư
+(`input-taikhoan`)
+
+Form gốc là **drilldown** (`frmDrilldownReport`) → Portal dựng filter từ 7 tham số SP.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptf5ctgs03 → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Ngày lô | Số lô | Tài khoản | Tài khoản đ/ư
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "300 dòng dữ liệu" (cap từ 1,374), errorMessage=null, KHÔNG 500
+```
