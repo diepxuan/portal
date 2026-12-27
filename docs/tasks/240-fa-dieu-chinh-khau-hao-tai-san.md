@@ -173,6 +173,48 @@ class DieuChinhKhauHao extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.vch.dieuchinhkh` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `Fa\Vch\Faadjustkhts` + route `fa.vch.faadjustkhts`, verify browser thật (200, 9 cột, **0 dòng** cty 001 — SP `asFAGetKhTs` cty 002 năm 2020 tháng 3 = **1 dòng**). CRUD chưa port.
 - **Route:** `fa.vch.dieuchinhkh`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+---
+
+## Port component (2026-12-27) — task 240 → task 514 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Fa\Vch\Faadjustkhts` — đọc `asFAGetKHTS` (**4 tham số**
+  `@pMa_cty, @pNam, @pThang, @pMa_ts`), filter `pMa_ts`, chọn Năm/Tháng
+  (mặc định năm/tháng hiện tại)
+- View `fa/vch/faadjustkhts.blade.php` (**9 cột**): Mã TS · Tên tài sản ·
+  Mã đánh giá · Nguyên giá · KH tháng · GT đã KH · GT còn lại · Sửa KH
+- Route `fa.vch.faadjustkhts` (menu `20.10.26`)
+- Task doc: Status **SHELL_ONLY → DONE**
+
+### 🔑 Nguồn binding (sysDictionaryComplexInfo)
+
+code_name `MA_FADCKH`, menuid `20.10.26` → `table_name = FAKHTS`,
+`dllname = FAAdjustKHTS` → get_sp **`asFAGetKhTs`** (4 tham số).
+
+### Dữ liệu thật
+
+| Tham số | Số dòng | Cột |
+|---|---:|---:|
+| cty 001, năm 2020/tháng 3 | **0** | — |
+| cty 002, năm 2020/tháng 3 | **1** | 30 |
+
+(`FaKhts` có 1 dòng — cty 002, nam 2020, thang 3.)
+
+### SP khác
+
+`asFAChkThoiKHTS`, `asFAUpdKHTS`, `asFaDelDungKH` … (chưa port).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/fa/vch/faadjustkhts → 200
+component catalog::fa.vch.faadjustkhts
+headers: # | Mã TS | Tên tài sản | Mã đánh giá | Nguyên giá | KH tháng
+  | GT đã KH | GT còn lại | Sửa KH
+rows: 0 (cty 001), pNam=2026 pThang=12, errorMessage=null
+```
