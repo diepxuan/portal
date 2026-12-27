@@ -149,3 +149,61 @@ Route::get('/catalog/gl/baocao/f5ctgs02', [F5ctgs02::class, 'render'])
 
 - **Status:** SHELL_ONLY — route `gl.task.312` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `gl.task.312`
+
+---
+
+## Port màn hình F5 — GLRptF5CTGS02 (menu 02.80.38) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Gl\Rpt\Glrptf5ctgs02` + route `gl.rpt.glrptf5ctgs02`,
+  verify browser thật 2026-12-27 (**10 dòng / 9 cột**)
+- **Menu:** `02.80.38` — "F5 - Chứng từ ghi sổ"
+- **DLL:** `GLRptF5CTGS02.dll` — `frmGLRptF5CTGS02 : frmDrilldownReport`
+- **SP:** `asGLRptF5CTGS02` — **5 tham số**
+
+### 🔑 Phát hiện: menu F5 có `sysMenu.type = ''`
+
+Giống task 486/487/311: `SimbaMenuRouteMetadata.sourceTypeFor()` trả `null` →
+**không tự sinh route** → thêm override thủ công:
+
+```php
+'02.80.38' => [
+    'route_name'  => 'gl.rpt.glrptf5ctgs02',
+    'url'         => '/simba/gl/rpt/glrptf5ctgs02',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### Tham số SP — 5/5
+
+`@pMa_cty, @pNgay1, @pNgay2, @pNgay_lo, @pSo_lo` (mẫu trong SP: `'001',
+'01/01/2012', '01/31/2012', '01/31/2012', 'BC.000000001'`).
+
+### Dữ liệu thật (cty 001)
+
+| Kỳ | `pNgay_lo`/`pSo_lo` | Số dòng |
+|---|---|---:|
+| **2026-12-01..2026-12-31** | `''`/`''` | **10 / 9 cột** |
+| 2026-01-01..2026-12-31 | `''`/`''` | 19 |
+| `''` | `2026-12-01`/`2026-12-31` | **0** |
+| `''` | `''`/`''` | **0** |
+
+→ bắt buộc có khoảng ngày `pNgay1..pNgay2`; `pNgay_lo`/`pSo_lo` là bộ lọc bổ sung.
+
+### Giao diện (4 field)
+
+Tiêu đề `CHỨNG TỪ GHI SỔ` · Kỳ báo cáo (`component.timer` + `syncTimer`) ·
+Ngày lô (`x-input-date`) · Số lô
+
+Form gốc là **drilldown** (`frmDrilldownReport`) → không có form lọc riêng; Portal
+dựng filter từ 5 tham số SP.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptf5ctgs02 → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Ngày lô | Số lô
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "10 dòng dữ liệu", errorMessage=null, KHÔNG 500
+```
