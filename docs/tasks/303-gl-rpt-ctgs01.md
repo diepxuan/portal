@@ -207,3 +207,69 @@ công ty 001 dùng hình thức Nhật ký chung.
 
 > Component đã đúng, wrapper đã đúng. Khi có công ty dùng CTGS thì báo cáo
 > sẽ tự có dữ liệu.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-27)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptctgs01-so-dang-ky-chung-tu-ghi-so-loc.webp` (menu 02.20.11):
+Mẫu báo cáo `1. Sổ đăng ký chứng từ ghi sổ`
+| Tiêu đề `SỔ ĐĂNG KÝ CHỨNG TỪ GHI SỔ`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+### ⚠️ BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **`pNgay1`/`pNgay2` = `null`** | → `string = ''` + `component.timer` + `syncTimer()` |
+| 2 | **thiếu Mẫu báo cáo / Tiêu đề / timer** | ảnh có đủ 4 khối |
+| 3 | **thiếu Mã ngoại tệ + radio VND/Ngoại tệ** | form gốc có `txtMa_Nt`, `lblMa_nt` |
+| 4 | **2 label thô** (`Từ ngày`, `Đến ngày`) | thay bằng 4 field theo ảnh |
+
+### Tham số SP — 3/3
+
+`@pMa_cty, @pNgay_ct1, @pNgay_ct2` = `LoadData()` (CompanyID, `txtNgay1`,
+`txtNgay2`).
+
+⚠️ Form gốc `LoadData()` **gửi thêm `txtMa_Nt` (4 giá trị)** nhưng SP
+`asGLRptCTGS01` **chỉ có 3 tham số** — **không có `@pMa_Nt`** → Portal hiển thị
+ô `Mã ngoại tệ` + radio (UI-only, disable khi chọn VND), **không gửi payload**
+(không bịa tham số).
+
+### ⚠️ Dữ liệu thật: **0 dòng** — bảng `glctgs` TRỐNG
+
+| Bảng | Số dòng |
+|---|---:|
+| **`glctgs`** | **0** |
+| `glct` | 812.042 |
+
+SP `asGLRptCTGS01` SUM `glctgs` theo `ngay_lo`/`so_lo` → bảng trống → **0 dòng**
+mọi kỳ 2026 (đúng dữ liệu, KHÔNG phải lỗi). Test 2026-12, 2026-01..12, `null`
+— đều 0 dòng.
+
+### Giao diện theo ảnh (4 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ ĐĂNG KÝ CHỨNG TỪ GHI SỔ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Mã ngoại tệ** + radio | ✅ `pMa_Nt` + `pLoaiNt` (UI-only, disable khi VND) |
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptctgs01 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Mã ngoại tệ
+  | VND | Ngoại tệ
+default: pMau=01, pMa_Nt=VND, kỳ 2026-12-01..2026-12-31
+submit → 0 dòng, errorMessage=null, KHÔNG 500
+```
+
+### Ghi chú
+
+- Cùng họ `GLRptCTGS02` (menu 02.20.14) — cả hai đọc `glctgs` (trống) nên đều 0 dòng.
+- `pMa_Nt` không gửi payload — nếu SP sau này thêm tham số thì bật lại.
