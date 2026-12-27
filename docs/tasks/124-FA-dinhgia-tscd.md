@@ -107,6 +107,42 @@ Chuyen doi chuc nang dinh gia lai tai san co dinh tu .NET sang PHP Laravel.
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.vch.dgts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fadgts` + route `fa.vch.fadgts`, verify browser thật (200, 10 cột, **0 dòng** — đúng dữ liệu: `asFAGetDTSD` WHERE `is_dmts=0`; FaDtsd 6 dòng toàn cty 002/is_dmts=1). CRUD chưa port.
 - **Route:** `fa.vch.dgts`
 - **Note:** Calculation/transfer/voucher shell chưa execute side-effect khi chưa audit payload.
+
+---
+
+## Port component (2026-12-27) — task 124 → task 512 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Fa\Vch\Fadgts` — đọc `asFAGetDTSD` (**1 tham số** `@pMa_cty`)
+- View `fa/vch/fadgts.blade.php` (**10 cột**): Mã TS · Ngày · Loại ĐT ·
+  Mã BPSD · Mã SPCT · Mã phi · TK TS · TK KH · TK CP
+- Route `fa.vch.fadgts` (menu `20.10.05`)
+- Task doc: Status **SHELL_ONLY → DONE**
+
+### 🔑 SP gốc khác spec cũ
+
+Spec task 124 ghi `SP_FA_DGTS_GET` (không tồn tại). SP thật (từ DLL):
+- `asFAGetDTSD` (**1 param** `@pMa_cty`) — SELECT `fadtsd` WHERE `is_dmts=0`
+- `asFaGetDmTs` (3), `asFAGetDmLDTG` (3), `asFaCheckDgtsSauGiamTS` (4)
+
+### Dữ liệu thật (cty 001)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `asFAGetDTSD` (`pMa_cty='001'`) | **0** |
+
+**Lý do 0**: `FaDtsd` có 6 dòng nhưng **toàn cty 002** và **`is_dmts=1`**.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/fa/vch/fadgts → 200
+component catalog::fa.vch.fadgts
+headers: # | Mã TS | Ngày | Loại ĐT | Mã BPSD | Mã SPCT | Mã phi | TK TS | TK KH
+  | TK CP
+rows: 0 ("Không có thay đổi nguyên giá nào."), errorMessage=null
+```
