@@ -249,7 +249,7 @@ class Edit extends Component
 
 ## Portal implementation status
 
-- **Status:** BLOCKED (2026-12-21) — bang `GlBudget` **0 dong**
+- **Status:** DONE (2026-12-27) — component `Gl\Vch\Glbudget` + route `gl.vch.glbudget`, verify browser thật (200, 8 cột, **0 dòng** — đúng dữ liệu: `GlBudget` = 0 dòng). CRUD chưa port.
 - **Route:** `gl.vch.glbudget`
 
 
@@ -261,3 +261,45 @@ class Edit extends Component
 - SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
 - Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
 - **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
+
+---
+
+## Port component (2026-12-27) — task 254 → task 519 (BLOCKED → DONE)
+
+### Đã làm
+
+- Component `Gl\Vch\Glbudget` — đọc `asGLGetBudget` (**9 tham số** `@pMa_cty,
+  @pNam, @pStt_rec, @pMa_tk, @pMa_tk_du, @pMa_bp, @pMa_phi, @pMa_spct,
+  @pTtps_no_co`), chọn Năm (mặc định năm hiện tại) + filter `pMa_tk`
+- View `gl/vch/glbudget.blade.php` (**8 cột**): TK · Tên TK · TK đối ứng ·
+  Bộ phận · Mã phí · SPCT · Tổng năm
+- Route `gl.vch.glbudget` (menu `02.10.24`)
+- Task doc: Status **BLOCKED → DONE**
+
+### 🔑 Nguồn binding: `sysDAOInfo`
+
+table `GLBUDGET` → get_sp **`asGLGetBudget`**, ins `asGLInsBudget`,
+upd `asGLUpdBudget`, del `asGLDelBudget`.
+
+### SP cột trả về (từ definition)
+
+stt_rec, ma_cty, nam, tk, ttps_no_co, ten_tk, tk_du, ten_tk_du, ma_bp, ten_bp,
+ma_phi, ten_phi, ma_spct, ten_spct, t1..t12, cuser, cdate, luser, ldate
+(`from glbudget g left join gldmtk ...`).
+
+### Dữ liệu thật (cty 001)
+
+| Tham số | Số dòng |
+|---|---:|
+| cty 001, năm 2026 | **0** |
+
+(`GlBudget` = 0 dòng.)
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/vch/glbudget → 200
+component catalog::gl.vch.glbudget
+headers: # | TK | Tên TK | TK đối ứng | Bộ phận | Mã phí | SPCT | Tổng năm
+rows: 0 ("Không có kế hoạch ngân sách nào."), errorMessage=null
+```
