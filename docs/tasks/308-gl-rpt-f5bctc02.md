@@ -157,3 +157,53 @@ Route::get('/catalog/gl/baocao/f5bctc02', [F5bctc02::class, 'render'])
 
 - **Status:** SHELL_ONLY — route `gl.task.308` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `gl.task.308`
+
+---
+
+## Port màn hình F5 — GLRptF5BCTC02 (menu 02.80.11) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Gl\Rpt\Glrptf5bctc02` + route `gl.rpt.glrptf5bctc02`,
+  verify browser thật 2026-12-27 (**10 dòng / 8 cột**)
+- **Menu:** `02.80.11` — "F5 - Bảng cân đối kế toán - tổng cộng"
+- **DLL:** `GLRptF5BCTC02.dll` — `frmGLRptF5BCTC02 : frmDrilldownReport`
+- **SP:** `asGLRptF5BCTC02` — **4 tham số**
+
+### 🔑 Menu F5 có `sysMenu.type = ''` → không tự sinh route
+
+```php
+'02.80.11' => [
+    'route_name'  => 'gl.rpt.glrptf5bctc02',
+    'url'         => '/simba/gl/rpt/glrptf5bctc02',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### Tham số SP — 4/4 (wrapper đã đủ)
+
+`@pma_cty, @pTk, @pNgay1, @pNgay2` — ⚠️ **`pma_cty`** chữ thường `cty`.
+
+### Dữ liệu thật (cty 001)
+
+| Kỳ | `pTk` | Số dòng / cột |
+|---|---|---:|
+| **2026-12-01..2026-12-31** | `''` | **10 / 8** |
+| 2026-12-01..2026-12-31 | `131` | 5 |
+| 2026-01-01..2026-12-31 | `''` | 13 |
+
+### Giao diện (4 field)
+
+Tiêu đề `BẢNG CÂN ĐỐI KẾ TOÁN - TỔNG CỘNG` · Kỳ báo cáo (`component.timer` +
+`syncTimer`) · Tài khoản (`input-taikhoan`)
+
+Form gốc là **drilldown** (`frmDrilldownReport`) → Portal dựng filter từ 4 tham số SP.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptf5bctc02 → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Tài khoản
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "10 dòng dữ liệu", errorMessage=null, KHÔNG 500
+```
