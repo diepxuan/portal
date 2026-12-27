@@ -235,8 +235,8 @@ Mẫu báo cáo `1. Chứng từ ghi sổ` | Tiêu đề `CHỨNG TỪ GHI SỔ`
 
 | # | Bug | Chi tiết |
 |---:|---|---|
-| 1 | **wrapper `AsGLRptCTGS02` thiếu `pCtu2`** | SP có **5 tham số** `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2`; wrapper chỉ gửi 4 → SQL Server lỗi *"expects parameter '@pCtu2'"* (đã thêm) |
-| 2 | **component thiếu property `$pCtu2`** | filter vẫn bind `wire:model="pCtu2"` (ô "đến số") nhưng component không có property → giá trị không bao giờ tới SP; đã thêm property + payload |
+| 1 | **wrapper `AsGLRptCTGS02` thiếu `pCtu2`** | SP có **5 tham số** `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2`; wrapper chỉ gửi 4. ⚠️ **ĐÍNH CHÍNH**: `@pCtu2 NVARCHAR(12) = ''` **có default** → gọi thiếu **KHÔNG lỗi SQL**, SP **âm thầm dùng default `''`** → bộ lọc "đến số" của người dùng bị **bỏ qua** (luôn tra `''`). Đã thêm `pCtu2` |
+| 2 | **component thiếu property `$pCtu2`** | filter bind `wire:model="pCtu2"` (ô "đến số") nhưng component **không có property** → Livewire không nhận giá trị, không bao giờ tới SP; đã thêm property + payload |
 | 3 | **`pNgay_ct1/pNgay_ct2/pCtu1` để `null`** | → `string = ''` + `component.timer` + `syncTimer()` |
 
 **Đã sửa thêm:** `pMau` = `'01'`, `pTieu_de` = `CHỨNG TỪ GHI SỔ`; filter 4 ô →
@@ -286,3 +286,28 @@ submit → 0 dòng dữ liệu, errorMessage=null, KHÔNG 500
 - **3 mẫu cùng DLL**: menu 02.20.14 (CTGS02) + CTGS01/CTGS03/CTGS05 (DLL khác).
 - Wrapper `AsGLRptCTGS02` trước đây bị **procedures.md ghi thiếu pCtu2** — đã
   ghi rõ trong docstring component.
+
+
+---
+
+### ĐÍNH CHÍNH kỹ thuật (2026-12-27, cùng ngày)
+
+Sau khi kiểm chứng lại bằng `ProcedureCaller::call('asGLRptCTGS02', ...)`:
+
+| Lời gọi | Kết quả thật |
+|---|---|
+| **4 key** (wrapper cũ, thiếu `pCtu2`) | **0 dòng — KHÔNG LỖI** (vì `@pCtu2 NVARCHAR(12) = ''` **có default**) |
+| **5 key** (wrapper mới) | 0 dòng |
+
+→ **KHÔNG** phải *"expects parameter '@pCtu2'"* như ghi ban đầu. Bug thật là
+**bộ lọc "đến số" bị bỏ qua âm thầm** (SP dùng default `''`).
+
+**Bài học audit:** `INFORMATION_SCHEMA.PARAMETERS.has_default_value` của SQL Server
+**luôn = 0** với default viết trong T-SQL (`@p NVARCHAR(12) = ''`) — chỉ đúng với
+default khai báo bằng `sp_bindefault`. → Muốn biết tham số có default phải **parse
+`OBJECT_DEFINITION`**, không dùng `has_default_value`.
+
+→ Vì vậy "audit 18 wrapper thiếu tham số" ở đợt 82 là **danh sách ứng viên**, KHÔNG
+phải 18 bug lỗi SQL: chỉ những SP **không có default** (vd `asGLRptBCPT02` — cả 5
+tham số đều không default → lỗi thật; `asGLRptCTGS02` — `pCtu1/pCtu2` có default)
+mới gây lỗi.
