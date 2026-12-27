@@ -175,7 +175,7 @@ Route::prefix('catalog/fa')
 
 ### Đã làm
 
-- Component `Fa\Vch\Fathoikhts` — đọc `asFAGetThoiKHTS` (**2 tham số** `@pMa_cty, @pMa_ts`), filter `pMa_ts`
+- Component `Fa\Vch\Fathoikhts` — đọc `asFaGetDungKH` (**1 tham số** `@pMa_cty`) — `fadungkh`
 - View `fa/vch/fathoikhts.blade.php` (**8 cột**): Mã TS · Tên tài sản · ĐVT ·
   Ngày bắt đầu KH · Ngày tạm ngừng · Nguyên giá · Số lượng
 - Route `fa.vch.fathoikhts` (menu `20.10.14`)
@@ -185,9 +185,9 @@ Route::prefix('catalog/fa')
 
 | Nguồn | Số dòng |
 |---|---:|
-| `asFAGetThoiKHTS` (`pMa_cty='001', pMa_ts=''`) | **0** |
+| `asFaGetDungKH` (`pMa_cty='001'`) | **0** |
 
-**Lý do 0**: SP WHERE `is_tkh = 1` → `FaDmTs` 1 dòng (cty 002) chưa tạm ngừng KH.
+**Lý do 0**: `FaDungKh` = **0 dòng** (cty 001).
 
 ### SP khác (từ DLL)
 
@@ -202,3 +202,19 @@ headers: # | Mã TS | Tên tài sản | ĐVT | Ngày bắt đầu KH | Ngày t�
   | Nguyên giá | Số lượng
 rows: 0 ("Không có tài sản tạm ngừng khấu hao nào."), errorMessage=null
 ```
+
+### 🔑 BUG 2 (2026-12-27): dùng SAI SP — sửa lại
+
+| | SP cũ (sai) | SP đúng |
+|---|---|---|
+| Nguồn | suy từ DLL (`asFAGetThoiKHTS`) | **`sysDictionaryComplexInfo`** (`MA_THOIKHTS`, menuid `20.10.14`, table **`FADUNGKH`**) |
+| get_sp | `asFAGetThoiKHTS` | **`asFaGetDungKH`** (1 param `@pMa_cty`) |
+| Cột | ma_ts, ten_ts, dvt, ngay_tkh... | **ma_cty, ma_ts, ngay_dung_kh, ngay_kh_lai, dien_giai, cdate, cuser, ldate, luser** (`fadungkh`) |
+| Số dòng | 0 | **0** (`FaDungKh` = 0 dòng) |
+
+### 🐞 BUG WRAPPER: `AsFaGetDungKH::call()` gửi THỪA `pStruct`
+
+SP `asFaGetDungKH` chỉ có **1 tham số** `@pMa_cty`; wrapper lại gửi thêm
+`pStruct` → SQL lỗi **"has too many arguments specified"**. **Fix**: bỏ `pStruct`.
+
+**Cột hiển thị mới (5)**: Mã TS · Ngày dừng KH · Ngày KH lại · Diễn giải.
