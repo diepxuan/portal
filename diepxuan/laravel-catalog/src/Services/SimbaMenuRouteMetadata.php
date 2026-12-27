@@ -62,6 +62,14 @@ final class SimbaMenuRouteMetadata
             'url'         => '/simba/gl/rpt/glrptf5nkc07',
             'source_type' => self::TYPE_REPORT,
         ],
+        // Task 255: menu 02.20.05 co sysMenu.type='4' (REPORT) nhung day la man
+        // hinh CHUNG TU (frmGLDKCTGS — dang ky CTGS), component o Gl\Vch\Gldkctgs
+        // -> map thu cong sang `gl.vch.gldkctgs`.
+        '02.20.05' => [
+            'route_name'  => 'gl.vch.gldkctgs',
+            'url'         => '/simba/gl/vch/gldkctgs',
+            'source_type' => self::TYPE_VOUCHER,
+        ],
     ];
 
     private ?array $routes = null;
