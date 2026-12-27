@@ -1,7 +1,9 @@
-<h4 class="border-t border-gray-200 pt-2 text-sm font-semibold text-gray-800">Mẫu thuyết minh</h4>
+{{-- Thuyết minh báo cáo tài chính — menu 02.50.20 (GLRptTMBCTC).
+     Thứ tự + nhãn theo ảnh SimbaERP `glrpttmbctc-thuyet-minh-bctc-loc.webp`:
+     Báo cáo (mẫu) | Tiêu đề | Kỳ báo cáo. --}}
 
 <div class="grid grid-cols-3 items-center gap-4">
-    <label class="text-right text-sm text-gray-700">Mẫu báo cáo</label>
+    <label class="text-right text-sm text-gray-700">Báo cáo</label>
     <div class="col-span-2">
         <select class="w-full max-w-[240px] rounded-md border-gray-300 px-2 py-1 text-sm" wire:model="pMa_mau">
             <option value="I">I — Bảng cân đối kế toán</option>
@@ -40,19 +42,18 @@
     </div>
 </div>
 
-<h4 class="border-t border-gray-200 pt-2 text-sm font-semibold text-gray-800">Kỳ báo cáo</h4>
-
 <div class="grid grid-cols-3 items-center gap-4">
-    <label class="text-right text-sm text-gray-700">Từ ngày</label>
+    <label class="text-right text-sm text-gray-700">Tiêu đề</label>
     <div class="col-span-2">
-        <x-input-date class="w-full max-w-[200px] px-2 py-1 text-sm" wire:model="pNgay1" />
-        <x-input-error for="pNgay1" class="mt-1" />
+        <input type="text" class="w-full max-w-[460px] rounded-md border-gray-300 px-2 py-1 text-sm" wire:model="pTieu_de" />
     </div>
 </div>
+
 <div class="grid grid-cols-3 items-center gap-4">
-    <label class="text-right text-sm text-gray-700">Đến ngày</label>
+    <label class="text-right text-sm text-gray-700">Kỳ báo cáo</label>
     <div class="col-span-2">
-        <x-input-date class="w-full max-w-[200px] px-2 py-1 text-sm" wire:model="pNgay2" />
+        @livewire('catalog::component.timer', key('glrpttmbctc-timer'))
+        <x-input-error for="pNgay1" class="mt-1" />
         <x-input-error for="pNgay2" class="mt-1" />
     </div>
 </div>
