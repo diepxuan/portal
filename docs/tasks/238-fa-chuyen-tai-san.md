@@ -186,6 +186,44 @@ class ChuyenTaisan extends Component
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.vch.chuyents` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fachuyents201017` + route `fa.vch.fachuyents201017` (menu 20.10.17), verify browser thật (200, 10 cột, **0 dòng** — đúng dữ liệu: `asFAGetDTSD` WHERE `is_dmts=0`). CRUD chưa port.
 - **Route:** `fa.vch.chuyents`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+---
+
+## Port component (2026-12-27) — task 238 → task 516 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Fa\Vch\Fachuyents201017` — đọc `asFAGetDTSD` (**1 tham số**
+  `@pMa_cty`), filter `pMa_ts`
+- View `fa/vch/fachuyents201017.blade.php` (**10 cột**): Mã TS · Ngày chuyển ·
+  Loại chuyển · Mã BPSD · Mã SPCT · Mã phi · TK TS · TK KH · TK CP
+- Route `fa.vch.fachuyents201017` (menu `20.10.17`) — **có suffix menuid**
+  vì 2 menu (20.10.08 + 20.10.17) cùng DLL `FAChuyenTS`
+- Task doc: Status **SHELL_ONLY → DONE**
+
+### 🔑 Nguồn binding
+
+`sysDictionaryComplexInfo` code_name `FAChuyenTS` (menuid 20.10.08) →
+`table_name = FADTSD`, `dllname = FAChuyenTS` → get_sp **`asFAGetDTSD`**
+(1 param `@pMa_cty`) — `SELECT ... FROM fadtsd WHERE ma_cty = @pMa_cty AND is_dmts = 0`.
+
+### Dữ liệu thật (cty 001)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `asFAGetDTSD` (`pMa_cty='001'`) | **0** |
+
+**Lý do 0**: `FaDtsd` 6 dòng nhưng **toàn cty 002** và **`is_dmts=1`**.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/fa/vch/fachuyents201017 → 200
+component catalog::fa.vch.fachuyents201017
+headers: # | Mã TS | Ngày chuyển | Loại chuyển | Mã BPSD | Mã SPCT | Mã phi
+  | TK TS | TK KH | TK CP
+rows: 0 ("Không có chuyển tài sản nào."), errorMessage=null
+```
