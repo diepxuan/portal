@@ -31,6 +31,11 @@ class Sidmnhhd extends Component
             'ma_nhhd' => $item->ma_nhhd ?? $item->MA_NHHD ?? '',
             'ten_nhhd' => $item->ten_nhhd ?? $item->TEN_NHHD ?? '',
             'ksd' => (bool) ($item->ksd ?? $item->KSD ?? false),
+            // 4 cot audit theo anh SimbaERP SIDmNhHd
+            'cdate' => $item->cdate ?? $item->CDATE ?? null,
+            'cuser' => $item->cuser ?? $item->CUSER ?? '',
+            'ldate' => $item->ldate ?? $item->LDATE ?? null,
+            'luser' => $item->luser ?? $item->LUSER ?? '',
         ]);
 
         if ('' !== $this->search) {

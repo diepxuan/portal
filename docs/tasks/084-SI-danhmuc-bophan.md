@@ -215,3 +215,44 @@ Route::prefix('catalog/si/danhmuc')
 | `/simba/in/dict/sidmnhhd` | 200 | `catalog::in.dict.sidmnhhd` | **4** | Nhóm hợp đồng - Kho |
 
 Dòng đầu: `B001 / Bán hàng trong nước`.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 084 (SIDmNhHd)
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/si/sidmnhhd-nhom-hop-dong.webp`.
+
+### Danh sách (ảnh) — 7 cột (ảnh trống, 0 dòng)
+
+| Cột ảnh | Portal trước | Sau |
+|---|---|---|
+| Mã nhóm HĐ | ✅ | ✅ |
+| Tên nhóm HĐ | ✅ | ✅ |
+| KSD | ✅ | ✅ |
+| **Ngày tạo** | ❌ | ✅ |
+| **Người tạo** | ❌ | ✅ |
+| **Ngày sửa cuối** | ❌ | ✅ |
+| **Người sửa cuối** | ❌ | ✅ |
+
+### 🔑 BUG ĐÃ SỬA: thiếu 4 cột audit
+
+Component `Sidmnhhd` chỉ map 3 field `ma_nhhd/ten_nhhd/ksd` → view thiếu 4 cột.
+Đã map thêm `cdate/cuser/ldate/luser` (hỗ trợ cả tên UPPER/LOWER từ SP) + thêm 4
+cột (format ngày `d/m/Y`), `colspan` 4→8.
+
+`asSIGetDMNHHD` (cty 001) → **0 dòng** — ảnh cũng trống → khớp.
+
+### Form gốc (ảnh) — ghi nhận chưa port
+
+Ảnh có nút **Mới/Sửa/Xoá/Đổi mã/Thoát** + ô tìm → **CRUD chưa port**.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/dict/sidmnhhd → 200
+headers: # | Mã nhóm | Tên nhóm hợp đồng | KSD | Ngày tạo | Người tạo
+  | Ngày sửa cuối | Người sửa cuối
+rows: 0 ("Không tìm thấy nhóm hợp đồng nào.") — KHỚP ẢNH TRỐNG
+```
