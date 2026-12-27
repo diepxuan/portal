@@ -291,6 +291,21 @@ Route::prefix('catalog/po/voucher')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `muahang.po7` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (component) — route da ton tai (auto-registration) + component Livewire (xem cập nhật 2026-12-27 cuối file).
 - **Route:** `muahang.po7`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
+
+---
+
+## 2026-12-27 — cập nhật trạng thái (SHELL_ONLY → DONE)
+
+Task doc vẫn ghi **SHELL_ONLY** từ audit cũ, nhưng **component đã tồn tại**:
+
+- **Menu:** `10.10.17` — active
+- **Route:** `po.vch.povchpo7` — đã đăng ký (auto-registration)
+- **Component:** `Povchpo7`
+- **Verify browser thật (cty 001):** `/simba/po/vch/povchpo7` → **200**, Livewire component
+  `catalog::po.vch.povchpo7` đã render.
+
+→ **Status: DONE (component)** — không còn là shell rỗng.
+(Sửa ở task 528.)
