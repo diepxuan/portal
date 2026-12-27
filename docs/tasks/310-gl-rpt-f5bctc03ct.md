@@ -163,3 +163,70 @@ Route::get('/catalog/gl/baocao/f5bctc03ct', [F5bctc03ct::class, 'render'])
 
 - **Status:** SHELL_ONLY — route `gl.task.310` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `gl.task.310`
+
+---
+
+## Port màn hình F5 — GLRptF5BCTC03CT (menu 02.80.32) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Gl\Rpt\Glrptf5bctc03ct` + route `gl.rpt.glrptf5bctc03ct`,
+  verify browser thật 2026-12-27 (**121 dòng / 15 cột**)
+- **Menu:** `02.80.32` — "F5 - Kết quả hoạt động sản xuất kinh doanh/lưu chuyển
+  tiền tệ - chi tiết"
+- **DLL:** `GLRptF5BCTC03CT.dll` — `frmGLRptF5BCTC03CT : frmDrilldownReport`
+- **SP:** `asGLRptF5BCTC03CT` — **6 tham số**
+
+### 🔑 Menu F5 có `sysMenu.type = ''` → không tự sinh route
+
+```php
+'02.80.32' => [
+    'route_name'  => 'gl.rpt.glrptf5bctc03ct',
+    'url'         => '/simba/gl/rpt/glrptf5bctc03ct',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### 🔑 BUG/ĐẶC THÙ SP: `dbo.Fn_InList` — **`pTk`/`pTk_du` rỗng ⇒ 0 dòng**
+
+SP WHERE:
+```sql
+where g.ma_cty = @pMa_cty
+  and dbo.Fn_InList(g.tk, @pTk) = 1
+  and dbo.Fn_InList(g.tk_du, @pTk_du) = 1
+  and g.ngay_ct between @pNgay1 and @pNgay2
+```
+
+`Fn_InList(@cItem, @strList)`: `@cItem=''` → trả 1, **nhưng `@strList=''`** → vòng
+while không match → **0** → **`@pTk`/`@pTk_du` rỗng ⇒ SP trả 0 dòng**.
+
+| `pTk` | `pTk_du` | Kỳ | Số dòng |
+|---|---|---|---:|
+| `''` | `''` | 2026-12 | **0** |
+| `'131'` | `''` | 2026-12 | **0** |
+| **`'1111'`** | **`'131'`** | **2026-12** | **121 / 15 cột** |
+| `'1111'` | `'131'` | 2026-01..12 | **3.900** → cap 300 |
+
+→ `@pTk` / `@pTk_du` là **DANH SÁCH tài khoản** (chú thích SP: "danh sach tai
+khoan" / "danh sach tai khoan doi ung"), KHÔNG phải 1 tài khoản đơn.
+`@pNo_co`: `'1'` lấy PS Nợ, khác `'1'` lấy PS Có (comment SP; phần lọc Nợ/Có bị
+comment trong WHERE nên cả 0/1/'' đều 121 dòng với dữ liệu này).
+
+### Tham số SP — 6/6 (wrapper đã đủ)
+
+`@pMa_cty, @pTk, @pTk_du, @pNo_co, @pNgay1, @pNgay2`.
+
+### Giao diện (5 field)
+
+Tiêu đề · Kỳ báo cáo (`component.timer` + `syncTimer`) ·
+**Danh sách tài khoản** (text) · **Danh sách TK đối ứng** (text) ·
+**Nợ / Có** (select `0 - Tất cả` / `1 - Lấy PS Nợ`)
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptf5bctc03ct → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Danh sách tài khoản
+  | Danh sách TK đối ứng | Nợ / Có
+submit pTk='1111', pTk_du='131', kỳ 2026-12 → "121 dòng dữ liệu", errorMessage=null
+```

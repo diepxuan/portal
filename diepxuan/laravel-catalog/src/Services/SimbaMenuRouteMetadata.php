@@ -62,6 +62,13 @@ final class SimbaMenuRouteMetadata
             'url'         => '/simba/gl/rpt/glrptf5nkc07',
             'source_type' => self::TYPE_REPORT,
         ],
+        // Task 310: menu F5 `type=''` -> map thu cong (Gl\Rpt\Glrptf5bctc03ct —
+        // F5 KQHD SXKD / luu chuyen tien te - chi tiet).
+        '02.80.32' => [
+            'route_name'  => 'gl.rpt.glrptf5bctc03ct',
+            'url'         => '/simba/gl/rpt/glrptf5bctc03ct',
+            'source_type' => self::TYPE_REPORT,
+        ],
     ];
 
     private ?array $routes = null;
