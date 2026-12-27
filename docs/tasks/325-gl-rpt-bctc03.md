@@ -184,3 +184,52 @@ Wrapper gốc có **10 nhóm tham số trùng tên** (khác hoa thường):
 
 Có thể cần `pQd_cdkt` (quyết định chế độ kế toán) và các ngày cụ thể.
 **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 325
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptbctc03-bao-cao-kqhd-kinh-doanh-{loc,ket-qua,chi-tieu}.webp`
++ form gốc `frmGlRptBctc03.cs`.
+
+### Form gốc (ảnh) — 6 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/01→31/01/2026 | tháng + 2 ngày |
+| 4 | **Kỳ trước** | 01/01→31/01/2025 | tháng + 2 ngày |
+| 5 | **Mã bộ phận** | | `txtMa_Bp` |
+| 6 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+
+`LoadData()` = (CompanyID, `Qd_cdkt`, `txtNgay1`, `txtNgay2`, `txtNgay01`,
+`txtNgay02`, `MyReportInfo.ma_mau`, `txtMa_Bp`, `txtMa_Nt`) — **9 tham số**;
+**`pDest` KHÔNG gửi từ form**.
+
+### 🔑 3 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (pNgay_Ct1, pMau, pQd_cdkt, pDest…) | đổi sang **nhãn tiếng Việt theo ảnh** (thêm nhãn "Kỳ trước") |
+| 3 | **`pDest` hiện trên filter** | không có trên form + nguy hiểm (INSERT) → **ẨN** |
+| 4 | **Thiếu default** | `pQd_cdkt` từ `company()->qd_cdkt`, `pNgay_Ct1/2` = đầu/cuối tháng, **`pNgay_Ct01/02` = đầu/cuối tháng năm trước**, `pMau='01'`, `pMa_Nt='VND'` |
+
+### Dữ liệu thật (cty 001, `pQd_cdkt='48'`, `pNgay_Ct1/2` 2026-12, `pNgay_Ct01/02` 2025-12, `pMau='01'`, `pMa_Nt='VND'`, `pDest=''`)
+
+| Trạng thái | Số dòng |
+|---|---:|
+| **Trước khi sửa** (thiếu default/nhãn) | **0** |
+| **Sau khi sửa** | **20** |
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbctc03 → 200
+component catalog::gl.rpt.glrptbctc03
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Kỳ trước | Mã bộ phận | Mã ngoại tệ
+submit → "20 dòng dữ liệu", errorMessage=null
+```
