@@ -179,3 +179,40 @@ Wrapper truyền **4 tham số**: `pMa_Cty`, `pNgay1`, `pNgay2`, `pMau`
 | Bấm "Thực hiện" | SP gọi **thành công**, không `errorMessage` |
 | Số dòng | **0** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 319
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptbct04-to-khai-thue-tndn-tam-tinh-{loc,ket-qua,chi-tieu}.webp`.
+
+### Form gốc (ảnh) — 3 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | `cboMau_bc` |
+| 2 | **Tiêu đề** | "TỜ KHAI THUẾ THU NHẬP DOANH NGHIỆP TẠM TÍNH" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+
++ nút **KB Công thức** (cmdBS — chưa port).
+
+### 🔑 2 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Tiêu đề** | thêm `pTieu_de` (component đã có `pMau`) |
+| 2 | **Nhãn "Từ ngày"/"Đến ngày"** | ảnh ghi **"Kỳ báo cáo"** (tháng + cặp ngày) → đổi nhãn |
+
++ thêm default `pNgay1`/`pNgay2` (đầu/cuối tháng), `submit()` cap 300 dòng.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbct04 → 200
+component catalog::gl.rpt.glrptbct04
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "28 dòng dữ liệu", errorMessage=null
+```
