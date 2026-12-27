@@ -360,7 +360,13 @@ Route::prefix('catalog/ar/baocao')
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route shell/read-only report)\n- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor\n- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route shell/read-only report)
+- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor
+- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.
+
 
 
 ## Portal implementation (2026-11-25)

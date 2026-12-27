@@ -293,7 +293,12 @@ Route::prefix('catalog/ap/bao-cao')
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route shell exists)\n- **Note:** Shell/route đã map, chưa execute SP ngoài scope nếu chưa đủ payload/side effect.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route shell exists)
+- **Note:** Shell/route đã map, chưa execute SP ngoài scope nếu chưa đủ payload/side effect.
+
 
 
 ---
