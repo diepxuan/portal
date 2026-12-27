@@ -300,7 +300,7 @@ SP: `if (@pLoai_bc='1' or @pLoai_bc='2') ... ` / `if @pLoai_bc = '4'` (nhóm the
 
 ### Giao diện theo ảnh (11 field)
 
-Mẫu báo cáo · Tiêu đề `NHẬP XUẤT TỒN` · Kỳ báo cáo (`component.timer`) ·
+Mẫu báo cáo · Tiêu đề `TỔNG HỢP NHẬP XUẤT TỒN` · Kỳ báo cáo (`component.timer`) ·
 **Mã kho** · **Mã vật tư** · **Nhóm vật tư** · **Mã TKVT** · **Đơn vị tính**
 (`Kho/Mua/Bán`) · ☑ **Tính phát sinh điều chuyển**
 
