@@ -23,6 +23,10 @@
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Mã NT</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Ngày tỷ giá</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-right font-medium text-gray-500">Tỷ giá</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Ngày tạo</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Người tạo</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Ngày sửa</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Người sửa</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,9 +36,13 @@
                         <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->ma_nt }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->ngay_tg }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-right tabular-nums">{{ number_format((float) $item->ty_gia, 2) }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->cdate ? \Illuminate\Support\Carbon::parse($item->cdate)->format('d/m/Y') : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->cuser }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->ldate ? \Illuminate\Support\Carbon::parse($item->ldate)->format('d/m/Y') : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->luser }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="px-3 py-8 text-center text-gray-500">Không có tỷ giá nào.</td></tr>
+                    <tr><td colspan="8" class="px-3 py-8 text-center text-gray-500">Không có tỷ giá nào.</td></tr>
                 @endforelse
             </tbody>
         </table>

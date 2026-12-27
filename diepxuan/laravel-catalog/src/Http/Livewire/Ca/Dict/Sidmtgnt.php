@@ -35,6 +35,12 @@ class Sidmtgnt extends Component
             'ma_nt' => $item->ma_nt ?? '',
             'ngay_tg' => isset($item->ngay_tg) ? substr((string) $item->ngay_tg, 0, 10) : '',
             'ty_gia' => $item->ty_gia ?? 0,
+            // 4 cot audit theo anh SimbaERP SIDmTgNt
+            // (`asSIGetDMTGNT` tra du cdate/cuser/ldate/luser)
+            'cdate' => $item->cdate ?? null,
+            'cuser' => $item->cuser ?? '',
+            'ldate' => $item->ldate ?? null,
+            'luser' => $item->luser ?? '',
         ]);
 
         return view('catalog::ca.dict.sidmtgnt', [

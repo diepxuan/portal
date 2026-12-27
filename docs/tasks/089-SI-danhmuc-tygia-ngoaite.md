@@ -254,3 +254,46 @@ DONE (2026-12-21) — component `Ca\Dict\Sidmtgnt` (route `ca.dict.sidmtgnt`), v
 
 - Component/route đã được port ở task trước (xem task doc liên quan).
 - Verify browser thật trên `http://portal.diepxuan.corp/simba`.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 089
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/si/sidmtgnt-ty-gia-ngoai-te.webp` (+ `-moi.webp`).
+
+### Danh sách (ảnh) — 7 cột
+
+| Cột ảnh | Portal trước | Sau |
+|---|---|---|
+| Mã ntệ | ✅ | ✅ |
+| Ngày tỷ giá | ✅ | ✅ |
+| Tỷ giá | ✅ | ✅ |
+| **Ngày tạo** | ❌ | ✅ |
+| **Người tạo** | ❌ | ✅ |
+| **Ngày sửa** | ❌ | ✅ |
+| **Người sửa** | ❌ | ✅ |
+
+### 🔑 BUG ĐÃ SỬA: thiếu 4 cột audit
+
+SP `asSIGetDMTGNT` **đã trả đủ 8 cột** (`ma_cty, ma_nt, ngay_tg, ty_gia, cdate,
+cuser, ldate, luser`) — **29 dòng** cty 001; component `Sidmtgnt` chỉ map 3 field
+`ma_nt/ngay_tg/ty_gia` → view thiếu 4 cột. Đã map thêm 4 + thêm 4 cột (format
+ngày `d/m/Y`), `colspan` 4→8.
+
+### Form gốc (ảnh) — ghi nhận chưa port
+
+Ảnh có nút **Mới/Sửa/Xoá/Thoát** → **CRUD chưa port** (task 089 read-only).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/ca/dict/sidmtgnt → 200
+headers: # | Mã NT | Ngày tỷ giá | Tỷ giá | Ngày tạo | Người tạo | Ngày sửa
+  | Người sửa
+firstRow: CNY | 2018-10-24 | 3,350.00 | 24/10/2018 | TRANTHIOANH | 24/10/2018
+  | TRANTHIOANH       ← KHỚP ẢNH (ảnh: CNY / 24/10/2018 / 3,350.00 /
+                       24/10/2018 / TRANTHIOANH / 24/10/2018 / TRANTHIOANH)
+rows: 30 (29 dữ liệu + 1)
+```
