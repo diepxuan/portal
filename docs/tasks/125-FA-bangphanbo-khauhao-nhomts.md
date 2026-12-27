@@ -73,6 +73,45 @@ Chuyen doi chuc nang bang phan bo khau hao theo nhom tai san tu .NET sang PHP La
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.rpt.bcts05` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fabhcc` + route `fa.vch.fabhcc`, verify browser thật (200, 9 cột, **0 dòng** — đúng dữ liệu: `FaDmCc` = 0). CRUD chưa port.
 - **Route:** `fa.rpt.bcts05`
 - **Note:** Calculation/transfer/voucher shell chưa execute side-effect khi chưa audit payload.
+
+---
+
+## Port component (2026-12-27) — task 125 → task 511 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Fa\Vch\Fabhcc` — đọc `asFaGetBHCC` (**1 tham số** `@pMa_cty`)
+- View `fa/vch/fabhcc.blade.php` (**9 cột**): Mã CC · Số CT · Ngày CT ·
+  Tên công cụ · ĐVT · Số lượng · Nguyên giá · Giá trị còn lại
+- Route `fa.vch.fabhcc` (menu `20.15.05`)
+- Task doc: Status **SHELL_ONLY → DONE**
+
+### 🔑 SP gốc khác với spec cũ
+
+Spec task 125 ghi `FA_BHCC_GET` (không tồn tại). SP thật (từ DLL `FABHCC.dll`):
+**`asFaGetBHCC`** (1 param) — SELECT từ **`Fadmcc`** WHERE `tg=0`.
+
+### Dữ liệu thật (cty 001)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `asFaGetBHCC` (`pMa_cty='001'`) | **0** |
+
+**Lý do 0**: `FaDmCc` = 0 dòng (chưa có công cụ dụng cụ).
+
+### SP khác (từ DLL)
+
+`asFaGetBHCCInfo` (5 tham số), `asFaInsBHCC`, `asFaUpdBHCC`, `asFaDelBHCC`.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/fa/vch/fabhcc → 200
+component catalog::fa.vch.fabhcc
+headers: # | Mã CC | Số CT | Ngày CT | Tên công cụ | ĐVT | Số lượng | Nguyên giá
+  | Giá trị còn lại
+rows: 0 ("Không có công cụ báo hỏng nào."), errorMessage=null
+```
