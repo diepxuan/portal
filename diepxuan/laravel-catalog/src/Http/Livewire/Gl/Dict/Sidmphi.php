@@ -43,6 +43,11 @@ class Sidmphi extends Component
             'ma_phi' => $item->ma_phi ?? '',
             'ten_phi' => $item->ten_phi ?? '',
             'ksd' => (bool) ($item->ksd ?? false),
+            // 4 cot audit theo anh SimbaERP SIDmPhi
+            'cdate' => $item->cdate ?? null,
+            'cuser' => $item->cuser ?? '',
+            'ldate' => $item->ldate ?? null,
+            'luser' => $item->luser ?? '',
         ]);
 
         if ('' !== $this->pMa_phi) {

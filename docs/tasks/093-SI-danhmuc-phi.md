@@ -207,3 +207,45 @@ Route::prefix('catalog/si/danhmuc')
 - Browser `/simba/gl/dict/sidmphi179004` và `/simba/gl/dict/sidmphi901020`:
   HTTP 200, component đúng alias, header "Khoản mục phí", **7 kết quả**
   dòng đầu `AN / Ăn uống`
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 093 (SIDmPhi)
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/si/sidmphi-khoan-muc-phi{.webp,-moi.webp,-sua.webp}` + `sidmphi-doi-ma.webp`.
+
+### Danh sách (ảnh) — 7 cột
+
+| Cột ảnh | Portal trước | Sau |
+|---|---|---|
+| Mã phí | ✅ ("Mã khoản mục") | ✅ |
+| Tên phí | ✅ ("Tên khoản mục phí") | ✅ |
+| KSD | ✅ | ✅ |
+| **Ngày tạo** | ❌ | ✅ |
+| **Người tạo** | ❌ | ✅ |
+| **Ngày sửa cuối** | ❌ | ✅ |
+| **Người sửa cuối** | ❌ | ✅ |
+
+### 🔑 BUG ĐÃ SỬA: thiếu 4 cột audit
+
+SP `asSIGetDMPHI` **đã trả đủ 8 cột** (`ma_cty, ma_phi, ten_phi, ksd, cdate, cuser,
+ldate, luser`) — **7 dòng** cty 001; component `Sidmphi` chỉ map 3 field
+`ma_phi/ten_phi/ksd` → view thiếu 4 cột. Đã map thêm 4 + thêm 4 cột (format ngày
+`d/m/Y`), `colspan` 4→8.
+
+### Form gốc (ảnh) — ghi nhận chưa port
+
+Ảnh có nút **Mới/Sửa/Xoá/Đổi mã/Thoát** + ô tìm → **CRUD chưa port**.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/dict/sidmphi → 200
+headers: # | Mã khoản mục | Tên khoản mục phí | KSD | Ngày tạo | Người tạo
+  | Ngày sửa cuối | Người sửa cuối
+firstRow: AN | Ăn uống | 22/06/2022 | DUCTN | 22/06/2022 | DUCTN
+  ← KHỚP ẢNH (ảnh: AN / Ăn uống / 22/06/2022 / DUCTN / 22/06/2022 / DUCTN)
+rows: 8 (7 dữ liệu + 1)
+```
