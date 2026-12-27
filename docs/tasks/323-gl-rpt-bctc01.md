@@ -174,3 +174,50 @@ Báo cáo cần `pMau` (mẫu báo cáo) và `pTk`/`pBac_tk`/`pTk_sc` có giá t
 đúng cấu hình. Để trống → SP trả rỗng.
 
 **Cần:** người dùng quen SimbaERP xác nhận giá trị đúng.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 323
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptbctc01-bang-can-do-so-phat-sinh-{loc,ket-qua}.webp`
++ form gốc `frmGlRptBctc01.cs`.
+
+### Form gốc (ảnh) — 7 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | — | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG CÂN ĐỐI SỐ PHÁT SINH" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4 | **Tài khoản** | **331** | `txtTk` |
+| 5 | **In đến bậc** | **9** | `txtBac` |
+| 6 | **Lên cho tk sổ cái** | ☐ | **checkbox** `chkTK_sc` |
+| 7 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+
+`LoadData()` = (CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`, `txtBac`,
+**`chkTK_sc.Checked`**, `txtMa_Nt`) → SP 7 tham số `@pMa_cty, @Ngay_ct1,
+@Ngay_ct2, @pTk, @pBac_tk, @pTk_sc, @pMa_nt`.
+
+### 🔑 4 BUG ĐÃ SỬA (theo ảnh + form)
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (Ngay_ct1, pTk, pBac_tk, pTk_sc, pMa_nt) | đổi hết sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **`pTk_sc` là textbox, không phải checkbox** | form gốc là `chkTK_sc.Checked` (boolean) → đổi sang checkbox |
+| 4 | **Thiếu default** `pTk='331'`, `pBac_tk='9'`, `pMa_nt='VND'`, ngày đầu/cuối tháng | đúng ảnh |
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbctc01 → 200
+component catalog::gl.rpt.glrptbctc01
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | In đến bậc
+  | Lên cho tk sổ cái | Mã ngoại tệ
+default: pTk=331, pBac_tk=9, pMa_nt=VND, Ngay_ct1/2 = đầu/cuối tháng
+submit → "2 dòng dữ liệu", errorMessage=null
+```
+
+**TRƯỚC khi sửa**: 0 dòng (do thiếu `pTk='331'`/`pBac_tk='9'`) → **SAU khi sửa: 2 dòng**.
