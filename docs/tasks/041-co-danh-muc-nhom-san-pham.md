@@ -36,10 +36,10 @@ Quan ly danh muc nhom san pham cong trinh - phan loai san pham de bao cao gia th
 
 | SP Name | Mô tả |
 |---------|-------|
-| `DMNHSPCT_Get` | Lấy danh sách nhóm SP |
-| `DMNHSPCT_Insert` | Thêm nhóm SP |
-| `DMNHSPCT_Update` | Cập nhật nhóm SP |
-| `DMNHSPCT_Delete` | Xóa nhóm SP |
+| `asCOGetDMNHSPCT` | Lấy danh sách nhóm SP |
+| `asCOInsDMNHSPCT` | Thêm nhóm SP |
+| `asCOUpdDMNHSPCT` | Cập nhật nhóm SP |
+| `asCODelDMNHSPCT` | Xóa nhóm SP |
 
 ## Business Logic
 
@@ -89,3 +89,13 @@ class NhomsanphamCongtrinh extends Component
 - **Status:** SHELL_ONLY — route `co.dict.codmnhspct` ton tai nhung la `SimbaPage` shell (chua co Livewire component). Chua co man hinh CRUD.
 - **Route:** `co.dict.codmnhspct` (truoc ghi sai la `co.dmnhspct`)
 - **Source:** SimbaDictionaryRegistry / SimbaRouteRegistry.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại** trong DB Simba: `DMNHSPCT_Get`, `DMNHSPCT_Insert`, `DMNHSPCT_Update`, `DMNHSPCT_Delete`.
+DLL `CODMNHSPCT.dll` → bảng **`CoDmNhSpct`** (0 dòng), SP `asCOGetDMNHSPCT` / `asCOInsDMNHSPCT` / `asCOUpdDMNHSPCT` / `asCODelDMNHSPCT` (từ `sysDAOInfo`).
+
+Tên bảng đúng: **`CoDmNhSpct`** (0 dòng cty 001).

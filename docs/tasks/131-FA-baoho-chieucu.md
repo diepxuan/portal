@@ -80,9 +80,9 @@ class Baohochieurcu extends Component
 
 | SP Name | Mô tả |
 |---------|-------|
-| `FA_DGTS_Get` | Lay danh sach bao ho chieu cu |
-| `FA_DGTS_Insert` | Them bao ho chieu cu |
-| `FA_DGTS_Update` | Cap nhat bao ho chieu cu |
+| `asfaGetDmTs1` | Lay danh sach bao ho chieu cu |
+| `asfaInsDmTs1` | Them bao ho chieu cu |
+| `asfaUpdDmTs1` | Cap nhat bao ho chieu cu |
 
 ## Dependencies
 
@@ -108,3 +108,13 @@ class Baohochieurcu extends Component
 - **Status:** SHELL_ONLY — route `fa.vch.dgts-old` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.dgts-old`
 - **Note:** Calculation/transfer/voucher shell chưa execute side-effect khi chưa audit payload.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại** trong DB Simba: `FA_DGTS_Get`, `FA_DGTS_Insert`, `FA_DGTS_Update`.
+DLL `FADGTS.dll` (shared task 124) → `sysDictionaryComplexInfo` code_name `MA_TS1` menuid 20.10.05, table **`fadmts1`**, get_sp **`asfaGetDmTs1`** (1 param `@pMa_cty`) + `asfaInsDmTs1` / `asfaUpdDmTs1` / `asfaDelDmTs1`. **Không** phải `FA_DGTS_Get`.
+
+Tên bảng đúng: **`fadmts1`** (`sysDictionaryComplexInfo` code_name `MA_TS1`).

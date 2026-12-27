@@ -48,10 +48,10 @@ Quan ly so du dau ky khe uoc vay - thong tin da vay, da thanh toan.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CADKU_Get` | Lấy danh sách công nợ đầu kỳ KU |
-| `CADKU_Insert` | Thêm công nợ đầu kỳ KU |
-| `CADKU_Update` | Cập nhật công nợ đầu kỳ KU |
-| `CADKU_Delete` | Xóa công nợ đầu kỳ KU |
+| `ascaGetcdku` | Lấy danh sách công nợ đầu kỳ KU |
+| `ascaInscdku` | Thêm công nợ đầu kỳ KU |
+| `ascaUpdcdku` | Cập nhật công nợ đầu kỳ KU |
+| `ascaDelcdku` | Xóa công nợ đầu kỳ KU |
 
 ## Business Logic
 
@@ -103,3 +103,11 @@ class Congnokhe uoc extends Component
 - **Status:** SHELL_ONLY — route `task.shell.022` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `task.shell.022`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại**: `CADKU_Get`, `CADKU_Insert`, `CADKU_Update`, `CADKU_Delete`.
+DLL `CACDKU.dll` → bảng **`CaCdKu`** (0 dòng cty 001); SP `ascaGetcdku`/`ascaInscdku`/`ascaUpdcdku`/`ascaDelcdku` (từ `sysDAOInfo` CACDKU).

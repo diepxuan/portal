@@ -30,10 +30,10 @@ Chuyen doi chuc nang danh muc kho tu .NET sang PHP Laravel.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `DMKHO_Get` | Lay danh sach kho |
-| `DMKHO_Insert` | Them kho |
-| `DMKHO_Update` | Cap nhat kho |
-| `DMKHO_Delete` | Xoa kho |
+| `asINGetDMKHO` | Lay danh sach kho |
+| `asINInsDMKHO` | Them kho |
+| `asINUpdDMKHO` | Cap nhat kho |
+| `asINDelDMKHO` | Xoa kho |
 
 ## Business Logic
 
@@ -98,3 +98,13 @@ class Danhmuckho extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại** trong DB Simba: `DMKHO_Get`, `DMKHO_Insert`, `DMKHO_Update`, `DMKHO_Delete`.
+DLL `INDMKHO.dll` → bảng **`InDmKho`** (21 dòng), SP `asINGetDMKHO` / `asINInsDMKHO` / `asINUpdDMKHO` / `asINDelDMKHO` (từ `sysDAOInfo`).
+
+Tên bảng đúng: **`InDmKho`** (21 dòng cty 001).
