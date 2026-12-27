@@ -28,7 +28,11 @@ class AsGLRptCTGS02
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pNgay_ct1' => $paramObj->pNgay_ct1 ?? null,
             'pNgay_ct2' => $paramObj->pNgay_ct2 ?? null,
-            'pCtu1' => $paramObj->pCtu1 ?? null
+            'pCtu1' => $paramObj->pCtu1 ?? null,
+            // ⚠️ BUG ĐÃ SỬA (2026-12-27): thiếu 'pCtu2' → SP asGLRptCTGS02 có
+            // 5 tham số (@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2);
+            // thiếu pCtu2 → SQL Server lỗi "expects parameter '@pCtu2'".
+            'pCtu2' => $paramObj->pCtu2 ?? null,
         ], $connection);
     }
 }

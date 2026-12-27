@@ -219,3 +219,70 @@ Cùng lý do với task 303, 327: công ty 001 dùng **Nhật ký chung**, khôn
 | `GLRptBK01` | 1 (header) |
 
 **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + sửa 3 bug (2026-12-27)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptctgs02-chung-tu-ghi-so-loc.webp`:
+Mẫu báo cáo `1. Chứng từ ghi sổ` | Tiêu đề `CHỨNG TỪ GHI SỔ`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Chứng từ từ số → đến số** | **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+### 🔑 3 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **wrapper `AsGLRptCTGS02` thiếu `pCtu2`** | SP có **5 tham số** `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2`; wrapper chỉ gửi 4 → SQL Server lỗi *"expects parameter '@pCtu2'"* (đã thêm) |
+| 2 | **component thiếu property `$pCtu2`** | filter vẫn bind `wire:model="pCtu2"` (ô "đến số") nhưng component không có property → giá trị không bao giờ tới SP; đã thêm property + payload |
+| 3 | **`pNgay_ct1/pNgay_ct2/pCtu1` để `null`** | → `string = ''` + `component.timer` + `syncTimer()` |
+
+**Đã sửa thêm:** `pMau` = `'01'`, `pTieu_de` = `CHỨNG TỪ GHI SỔ`; filter 4 ô →
+**6 field** theo ảnh (thêm Mẫu báo cáo / Tiêu đề / timer / radio).
+
+### ⚠️ `@pMa_Nt` — UI-only (SP không có tham số)
+
+Form gốc `frmGLRptCTGS02.LoadData()` gửi 6 giá trị (có `txtMa_Nt`), **nhưng SP
+`asGLRptCTGS02` không có `@pMa_Nt`** — bị comment: `--@pMa_Nt nvarchar(3)`.
+→ Ảnh có ô `Mã ngoại tệ` + radio VND/Ngoại tệ, nhưng Portal **không gửi payload**
+(hiển thị disable để không bịa tham số).
+
+### Tham số SP — 5/5
+
+`@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2` = `LoadData()` (bỏ `txtMa_Nt`).
+
+### Dữ liệu thật
+
+| Bảng | Số dòng |
+|---|---:|
+| **`glctgs`** | **0** (bảng TRỐNG) |
+| `glct(001)` | 811.740 (2016-09-30 .. 2026-12-23) |
+
+SP `asGLRptCTGS02` đọc `glct` LEFT/INNER JOIN `glctgs` theo `so_lo`/`ngay_lo` →
+**0 dòng** với mọi kỳ 2026 — **đúng dữ liệu, KHÔNG phải lỗi**.
+
+### Giao diện theo ảnh (6 field)
+
+Mẫu báo cáo · Tiêu đề `CHỨNG TỪ GHI SỔ` · Kỳ báo cáo (`component.timer`) ·
+**Chứng từ từ số → đến số** · **Mã ngoại tệ** + radio VND/Ngoại tệ (UI-only)
+
+→ Trước đây 4 ô (`Từ ngày`, `Đến ngày`, `Số chứng từ`, `Mã ngoại tệ`); thiếu
+Mẫu báo cáo / Tiêu đề / timer.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptctgs02 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Chứng từ từ số
+  | Mã ngoại tệ | VND | Ngoại tệ
+default: pCtu2='', kỳ 2026-12-01..2026-12-31
+submit → 0 dòng dữ liệu, errorMessage=null, KHÔNG 500
+```
+
+### Ghi chú
+
+- **3 mẫu cùng DLL**: menu 02.20.14 (CTGS02) + CTGS01/CTGS03/CTGS05 (DLL khác).
+- Wrapper `AsGLRptCTGS02` trước đây bị **procedures.md ghi thiếu pCtu2** — đã
+  ghi rõ trong docstring component.
