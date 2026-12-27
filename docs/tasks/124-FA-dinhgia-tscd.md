@@ -126,16 +126,16 @@ Chuyen doi chuc nang dinh gia lai tai san co dinh tu .NET sang PHP Laravel.
 ### 🔑 SP gốc khác spec cũ
 
 Spec task 124 ghi `SP_FA_DGTS_GET` (không tồn tại). SP thật (từ DLL):
-- `asFAGetDTSD` (**1 param** `@pMa_cty`) — SELECT `fadtsd` WHERE `is_dmts=0`
+- **`asFaGetDMTS1`** (**1 param** `@pMa_cty`) — `fadmts1` JOIN `fadmts` (`sysDictionaryComplexInfo` code_name `MA_TS1`, table `fadmts1`)
 - `asFaGetDmTs` (3), `asFAGetDmLDTG` (3), `asFaCheckDgtsSauGiamTS` (4)
 
 ### Dữ liệu thật (cty 001)
 
 | Nguồn | Số dòng |
 |---|---:|
-| `asFAGetDTSD` (`pMa_cty='001'`) | **0** |
+| `asFaGetDMTS1` (`pMa_cty='001'`) | **0** |
 
-**Lý do 0**: `FaDtsd` có 6 dòng nhưng **toàn cty 002** và **`is_dmts=1`**.
+**Lý do 0**: `FaDmTs1` = **0 dòng** (cty 001). `FaDtsd` 6 dòng là dữ liệu **chuyển tài sản** (FAChuyenTS), không phải FADGTS.
 
 ### Bằng chứng verify browser thật (2026-12-27, cty 001)
 
@@ -146,3 +146,18 @@ headers: # | Mã TS | Ngày | Loại ĐT | Mã BPSD | Mã SPCT | Mã phi | TK TS
   | TK CP
 rows: 0 ("Không có thay đổi nguyên giá nào."), errorMessage=null
 ```
+
+### 🔑 BUG 2 (2026-12-27): dùng SAI SP — sửa lại
+
+| | SP cũ (sai) | SP đúng |
+|---|---|---|
+| Nguồn | suy từ DLL (`asFAGetDTSD`) | **`sysDictionaryComplexInfo`** (`MA_TS1`, menuid `20.10.05`, table **`fadmts1`**) |
+| get_sp | `asFAGetDTSD` | **`asFaGetDMTS1`** (1 param) |
+| Cột | ma_ts/ngay/loai_dt/is_dmts/ma_bpsd/tk_* | ma_ts, ten_ts, ma_ts_tgng, dien_giai, tang_giam, ma_ldtg, so_ct, ngay_ct, ngay_tg, ngay_gt_cl, ngay_bdkh, st_kh, tl_kh, so_luong, ng_*_n1..4, t_ng_gia, gt_kh_*, t_gt_kh, gt_cl_*, t_gt_cl, kh_th_*, t_kh_th, sua_kh, is_giam, is_tkh, cdate, cuser, ldate, luser, ksd |
+| Số dòng | 0 (sai nguồn) | **0** (`FaDmTs1` = 0 dòng) |
+
+**Cột hiển thị mới (10)**: Mã TS · Tên tài sản · Mã đánh giá · Số CT ·
+Ngày CT · Ngày tăng/giảm · Tăng/giảm · Nguyên giá · GT còn lại.
+
+**`FaDtsd` là của FAChuyenTS** (`is_dmts=0`) — không phải FADGTS
+(`sysDictionaryComplexInfo` code_name `FAChuyenTS` menuid 20.10.08, table `FADTSD`).
