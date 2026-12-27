@@ -455,3 +455,42 @@ Route::prefix('catalog/in/chungtu')
 - **Status:** SHELL_ONLY — route `in.vch.in2` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `in.vch.in2`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+---
+
+## Port màn hình — INVchIN2 (menu 14.10.05) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `In\Vch\Invchin2` + route `in.vch.invchin2`,
+  verify browser thật 2026-12-27 (**0 kết quả — INPH2 trống**)
+- **Menu:** `14.10.05` — "Phiếu xuất kho" (`type = 1`)
+- **DLL:** `INVchIN2.dll`
+
+### SP nguồn
+
+| SP | Tham số | Bảng |
+|---|---|---|
+| `asINFilt2` | `@pKeyPh, @pKeyCt` | **`INPH2`** |
+| `asINGetCT2` | `@pMa_cty, @pStt_rec, @pStruct` (**có pStruct**, khác `asINGetCt3`/`asINGetCt5` chỉ 2) | **`INCT2`** |
+
+⚠️ `asINGetCT2` có **3 tham số** (`pStruct`, mặc định `'0'`) — wrapper truyền `pStruct = '0'`.
+
+### ⚠️ Dữ liệu thật: **INPH2 rỗng (0 dòng)**
+
+`InPh2` = 0, `InCt2` = 0 → lưới rỗng là **đúng dữ liệu** (nhóm IN1/IN2/IN5/IN6
+đều trống, chỉ IN3 có data — task 466).
+
+### Giao diện
+
+Pattern `Invchin3` (task 466): header (Mã đối tượng + Tìm kiếm + số kết quả) +
+lưới chứng từ 8 cột + lưới chi tiết 7 cột.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/in/vch/invchin2 → 200
+component catalog::in.vch.invchin2
+errorMessage = null, KHÔNG 500
+"0 kết quả (hiển thị 0)"
+```
