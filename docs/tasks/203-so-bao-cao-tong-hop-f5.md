@@ -323,3 +323,59 @@ Route::prefix('catalog/so')
 - **Status:** SHELL_ONLY — route `so.rpt F5 shell` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `so.rpt F5 shell`
 - **Note:** Voucher/report/dictionary route shell; write execute chỉ mở khi payload audit đủ.
+
+---
+
+## Port màn hình F5 — SORptF5TH0 (menu 06.80.14) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `So\Rpt\Sorptf5th0` + route `so.rpt.sorptf5th0`,
+  verify browser thật 2026-12-27 (**474 dòng / 31 cột** → cap 300)
+- **Menu:** `06.80.14` — "F5 - Các báo cáo tổng hợp của phân hệ bán hàng"
+- **DLL:** `SORptF5TH0.dll` — `frmSORptF5TH0 : frmDrilldownReport`
+- **SP:** `asSORptF5TH0` — **28 tham số**
+
+### 🔑 Menu F5 `sysMenu.type = ''` → không tự sinh route
+
+```php
+'06.80.14' => [
+    'route_name'  => 'so.rpt.sorptf5th0',
+    'url'         => '/simba/so/rpt/sorptf5th0',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### Tham số SP — 28/28 (wrapper đã đủ)
+
+`@pMa_cty, @pNgay1, @pNgay2, @pMa_ct, @pMa_kh, @pMa_nhkh, @pMa_plkh1,
+@pMa_plkh2, @pMa_plkh3, @pMa_vt, @pMa_nhvt, @pTk_vt, @pMa_plvt1, @pMa_plvt2,
+@pMa_plvt3, @pMa_kho, @pMa_Bp, @pMa_Nvkd, @pMa_Hd, @pMa_nhhd, @pMa_Httt,
+@pHang_ban, @pkhuyen_mai, @pTra_ck, @pTra_lai, @pMa_nt, @pDvt, @pMa_tt`
+
+### 🔑 KHÁC `asSORptF5BCPT06` (task 202): TH0 **KHÔNG** có logic set `'-1'`
+
+| Combos | `asSORptF5BCPT06` | `asSORptF5TH0` |
+|---|---:|---:|
+| base (checkbox `''`) | **0 dòng** | **474 dòng** ✅ |
+| 3 checkbox `'1'` + `pTra_lai='0'` | 466 | 474 |
+
+→ TH0 KHÔNG có đoạn `IF cả 3 = '0' → '-1'`; để trống vẫn trả đủ **474 dòng / 31 cột**.
+
+### Giao diện (24+ field)
+
+Tiêu đề · Kỳ báo cáo (`component.timer` + `syncTimer`) · Mã chứng từ · Mã khách
+hàng · Nhóm khách hàng · P.loại KH 1/2/3 · Mã vật tư · Nhóm vật tư · TK vật tư ·
+P.loại VT 1/2/3 · Mã kho · Mã bộ phận · Mã nhân viên KD · Mã hợp đồng · Mã nhóm
+HĐ · Mã hình thức TT · Mã ngoại tệ · Theo ĐVT · Mã thanh toán · Hàng bán ·
+Khuyến mại · Trả chiết khấu · Hàng trả lại
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/rpt/sorptf5th0 → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Mã chứng từ | Mã khách hàng
+  | Nhóm khách hàng | P.loại KH 1..3 | Mã vật tư | Nhóm vật tư | TK vật tư …
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "300 dòng dữ liệu" (cap từ 474), errorMessage=null
+```
