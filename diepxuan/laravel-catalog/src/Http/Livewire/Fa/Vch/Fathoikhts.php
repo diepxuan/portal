@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Diepxuan\Catalog\Http\Livewire\Fa\Vch;
 
-use Diepxuan\Simba\StoredProcedures\AsFAGetThoiKHTS;
+use Diepxuan\Simba\StoredProcedures\AsFaGetDungKH;
 use Illuminate\View\View;
 use Livewire\Component;
 
@@ -14,11 +14,14 @@ use Livewire\Component;
  *
  * Route: `fa.vch.fathoikhts`.
  *
- * SP đọc: `asFAGetThoiKHTS` (**2 tham số** `@pMa_cty, @pMa_ts`) →
- * `Select ma_cty, ma_ts, ten_ts, dvt, ngay_bdkh, st_kh, so_luong, ngay_tang,
- *  ma_giam_ts, ngay_tkh, ngay_gt_cl, ngay_bdkh, t_ng_gia, luser from FaDmTs
- *  where ... and is_tkh = 1`
- * → cty 001: **0 dòng** (`FaDmTs` 1 dòng cty 002, chưa có `is_tkh=1`).
+ * 🔑 **Nguồn binding**: `sysDictionaryComplexInfo` (code_name `MA_THOIKHTS`,
+ * menuid `20.10.14`) → `table_name = FADUNGKH`, `dllname = FATHOIKHTS` →
+ * get_sp = **`asFaGetDungKH`** (**1 tham số** `@pMa_cty`) → SELECT
+ * `ma_cty, ma_ts, ngay_dung_kh, ngay_kh_lai, dien_giai, cdate, cuser, ldate,
+ * luser FROM fadungkh` → cty 001: **0 dòng** (`FaDungKh` = 0 dòng).
+ *
+ * 🐞 **BUG wrapper** `AsFaGetDungKH`: gửi thừa `pStruct` (SP chỉ có `@pMa_cty`)
+ * → "too many arguments" → đã fix (chỉ gửi `pMa_cty`).
  *
  * Form gốc: `frmFAThoiKHTS` (frmDMComplexView). SP khác (từ DLL):
  * `asFAChkThoiKHTS`, `asFAUpdThoiKHTS`, `asFADelThoiKHTS`, `asFaDelDungKH`.
@@ -32,9 +35,8 @@ class Fathoikhts extends Component
     public function render(): View
     {
         try {
-            $rows = AsFAGetThoiKHTS::call([
+            $rows = AsFaGetDungKH::call([
                 'pMa_cty' => (string) \CatalogService::company()->id,
-                'pMa_ts' => $this->pMa_ts,
             ]);
             $this->errorMessage = null;
         } catch (\Throwable $e) {
@@ -44,24 +46,21 @@ class Fathoikhts extends Component
         }
 
         $items = collect($rows)->map(static fn ($item) => (object) [
+            'ma_cty' => $item->ma_cty ?? '',
             'ma_ts' => $item->ma_ts ?? '',
-            'ten_ts' => $item->ten_ts ?? '',
-            'dvt' => $item->dvt ?? '',
-            'ngay_bdkh' => $item->ngay_bdkh ?? null,
-            'st_kh' => $item->st_kh ?? 0,
-            'so_luong' => $item->so_luong ?? 0,
-            'ngay_tang' => $item->ngay_tang ?? null,
-            'ma_giam_ts' => $item->ma_giam_ts ?? '',
-            'ngay_tkh' => $item->ngay_tkh ?? null,
-            'ngay_gt_cl' => $item->ngay_gt_cl ?? null,
-            't_ng_gia' => $item->t_ng_gia ?? 0,
+            'ngay_dung_kh' => $item->ngay_dung_kh ?? null,
+            'ngay_kh_lai' => $item->ngay_kh_lai ?? null,
+            'dien_giai' => $item->dien_giai ?? '',
+            'cdate' => $item->cdate ?? null,
+            'cuser' => $item->cuser ?? '',
+            'ldate' => $item->ldate ?? null,
             'luser' => $item->luser ?? '',
         ]);
 
         if ('' !== $this->pMa_ts) {
             $s = mb_strtolower($this->pMa_ts);
             $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_ts), $s)
-                || str_contains(mb_strtolower((string) $it->ten_ts), $s))->values();
+                || str_contains(mb_strtolower((string) $it->dien_giai), $s))->values();
         }
 
         return view('catalog::fa.vch.fathoikhts', [
