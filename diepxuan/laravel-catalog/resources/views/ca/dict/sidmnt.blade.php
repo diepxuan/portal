@@ -25,6 +25,11 @@
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Mã NT</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Tên ngoại tệ</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-center font-medium text-gray-500">KSD</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Ngày tạo</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Người tạo</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Ngày sửa cuối</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Người sửa cuối</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">ma_cty</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,9 +39,14 @@
                         <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->ma_nt }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-900">{{ $item->ten_nt }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $item->ksd ? 'x' : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->cdate ? \Illuminate\Support\Carbon::parse($item->cdate)->format('d/m/Y') : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->cuser }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->ldate ? \Illuminate\Support\Carbon::parse($item->ldate)->format('d/m/Y') : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->luser }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs text-gray-500">{{ $item->ma_cty }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="px-3 py-8 text-center text-gray-500">Không có ngoại tệ nào.</td></tr>
+                    <tr><td colspan="9" class="px-3 py-8 text-center text-gray-500">Không có ngoại tệ nào.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -39,6 +39,13 @@ class Sidmnt extends Component
             'ma_nt' => $item->ma_nt ?? '',
             'ten_nt' => $item->ten_nt ?? '',
             'ksd' => (bool) ($item->ksd ?? false),
+            // 4 cot audit + ma_cty theo anh SimbaERP SIDmNt
+            // (`asSIGetDMNT` tra du ma_cty + cdate/cuser/ldate/luser)
+            'ma_cty' => $item->ma_cty ?? '',
+            'cdate' => $item->cdate ?? null,
+            'cuser' => $item->cuser ?? '',
+            'ldate' => $item->ldate ?? null,
+            'luser' => $item->luser ?? '',
         ]);
 
         return view('catalog::ca.dict.sidmnt', [
