@@ -170,3 +170,68 @@ Route::get('/catalog/gl/baocao/bctc02', [Bctc02::class, 'render'])
 | Livewire component | `catalog::gl.rpt.glrptbctc02` render thật |
 | Dữ liệu | **146 dòng / 16 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 324
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptbctc02-bang-can-doi-ke-toan-{loc,ket-qua}.webp`
++ form gốc `frmGlRptBctc02.cs`.
+
+### Form gốc (ảnh) — 4 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG CÂN ĐỐI KẾ TOÁN" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 31/12/2026 | **1 ô ngày** `txtNgay2` |
+| 4 | **Chỉ lên cho các chỉ tiêu có số liệu** | ☐ | checkbox `chkChiTieuCoSoLieu` |
+
++ nút **KB Công thức** (cmdBS — chưa port, xem KB Công thức plan).
+
+`LoadData()` = (CompanyID, **`CompanyInformations.Qd_cdkt`**, `txtNgay2`,
+**`chkChiTieuCoSoLieu.Checked`**, **`MyReportInfo.ma_mau`**) — **5 tham số**.
+`pDest` **KHÔNG** có trên form.
+
+### 🔑 `pDest` — ĐÍCH GHI (INSERT `GLFinReportData`)
+
+Từ `OBJECT_DEFINITION`:
+
+```sql
+if @pDest = '' or @pDest is null
+    SELECT ... FROM #result     -- CHẾ ĐỘ ĐỌC → 94 dòng / 16 cột
+else
+    insert GLFinReportData (Id, ma_cty, Rep_id, stt, ma_so, tien0, tien, ...)
+    select @pDest as id, @pma_cty, 'CDKT', ...   -- CHẾ ĐỘ GHI → 1 dòng / 1 cột
+```
+
+→ **`pDest='X'` ⇒ 1 dòng / 1 cột** (không phải kết quả báo cáo).
+
+### 🔑 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (pMau, pQd_cdkt, pNgay, pChiTieuCoSoLieu, pDest) | đổi sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **`pChiTieuCoSoLieu` textbox** | form gốc `chkChiTieuCoSoLieu.Checked` → đổi sang **checkbox** |
+| 4 | **`pDest` hiện trên filter** | không có trên form + nguy hiểm (INSERT) → **ẨN**, mặc định `''` |
+| 5 | **Thiếu default** `pQd_cdkt`, `pNgay`, `pMau='01'`, `pChiTieuCoSoLieu='0'` | `initialiseFilters()` lấy `company()->qd_cdkt` |
+
+### Dữ liệu thật (cty 001, `pQd_cdkt='48'`, `pNgay='2026-12-31'`, `pDest=''`, `pMau='01'`)
+
+| `pChiTieuCoSoLieu` | Số dòng / cột |
+|---|---:|
+| **0** | **94 / 16** |
+| 1 | 42 / 16 |
+| `pDest='X'` | 1 / 1 (chế độ ghi) |
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbctc02 → 200
+component catalog::gl.rpt.glrptbctc02
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chỉ lên cho các chỉ tiêu có số liệu
+submit → "94 dòng dữ liệu", errorMessage=null
+```
