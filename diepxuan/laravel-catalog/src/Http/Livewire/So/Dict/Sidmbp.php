@@ -45,6 +45,12 @@ class Sidmbp extends Component
             'ma_bp' => $item->ma_bp ?? '',
             'ten_bp' => $item->ten_bp ?? '',
             'ksd' => (bool) ($item->ksd ?? false),
+            // 4 cot audit theo anh SimbaERP SIDmBp
+            // (+ `asSIGetDMBP` tra du cdate/cuser/ldate/luser)
+            'cdate' => $item->cdate ?? null,
+            'cuser' => $item->cuser ?? '',
+            'ldate' => $item->ldate ?? null,
+            'luser' => $item->luser ?? '',
         ]);
 
         if ('' !== $this->pMa_bp) {
