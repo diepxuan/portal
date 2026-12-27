@@ -177,3 +177,46 @@ Có thể lần chậm trước là do:
 | Page error | **0** |
 
 **26 cột:** `ma_kh`, `stt_rec`, `ma_ct`, `ngay_ct`, `ngay_lct`, ...
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 336
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptnkc06-so-chi-tiet-tai-khoan-{loc,ket-qua}.webp`
++ form gốc `frmGlRptNkc06.cs`.
+
+### Form gốc (ảnh) — 5 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "SỔ CHI TIẾT TÀI KHOẢN" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4 | **Tài khoản** | — | **BẮT BUỘC** (`ValidData` = `ChkEmtyTextBox(txtTk)`) |
+| 5 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+
+`LoadData()` = (CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`, `txtMa_Nt`) → SP
+`asGLRptNKC06` **5 tham số**: `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pTk, @pMa_Nt`.
+
+### 🔑 4 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (`pNgay_ct1`, `pTk`, `pMa_Nt`) | đổi sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **KHÔNG validate `pTk` bắt buộc** | form gốc `ValidData()` = `ChkEmtyTextBox(txtTk)` → thêm `validateReport()`: `pTk → required` |
+| 4 | **Thiếu default** `pMa_Nt='VND'`, ngày đầu/cuối tháng | `initialiseFilters()` |
+
++ thêm `submit()` cap 300 dòng.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc06 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ
+default: pTk=null, pMa_Nt=VND
+BỎ TRỐNG pTk → submit → hiện "Phải nhập Tài khoản." (hasMsg=true), 0 dòng
+pTk='131' → submit → "300 dòng dữ liệu" (cap), errorMessage=null
+```
