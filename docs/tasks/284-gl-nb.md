@@ -122,7 +122,7 @@ class GLNB extends Model
 
 ## Portal implementation status
 
-- **Status:** BLOCKED (2026-12-21) — bang `GlNb` **0 dong**
+- **Status:** DONE (2026-12-27) — component `Gl\Vch\Glnb` + route `gl.vch.glnb`, verify browser thật (200, 10 cột, **0 dòng** — đúng dữ liệu: `GlNb` = 0 dòng). CRUD chưa port.
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
@@ -135,3 +135,42 @@ class GLNB extends Model
 - SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
 - Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
 - **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
+
+---
+
+## Port component (2026-12-27) — task 284 → task 518 (BLOCKED → DONE)
+
+### Đã làm
+
+- Component `Gl\Vch\Glnb` — đọc `asGLGetNB` (**3 tham số** `@pMa_cty, @pStt_rec, @pStruct`)
+- View `gl/vch/glnb.blade.php` (**10 cột**): Số CT · Ngày CT · TK · Diễn giải ·
+  Mã NT · PS Nợ · PS Nợ NT · PS Có · PS Có NT
+- Route `gl.vch.glnb` (menu `02.10.17`)
+- Task doc: Status **BLOCKED → DONE**
+
+### 🔑 Nguồn binding: `sysDAOInfo`
+
+table `GLNB` → get_sp **`asGLGetNB`**, ins `asGLInsNB`, upd `asGLUpdNB`,
+del `asGLDelNB`.
+
+### Dữ liệu thật (cty 001)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `GlNb` | **0** |
+| `asGLGetNB` (`pMa_cty='001', pStt_rec='', pStruct='0'`) | **0** |
+
+### Bảng `GlNb` (17 cột)
+
+ma_cty, ma_ct, stt_rec, so_ct, ngay_ct, ma_nt, ty_gia, tk, dien_giai, ps_co,
+ps_co_nt, ps_no, ps_no_nt, luser, ldate, cuser, cdate
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/vch/glnb → 200
+component catalog::gl.vch.glnb
+headers: # | Số CT | Ngày CT | TK | Diễn giải | Mã NT | PS Nợ | PS Nợ NT
+  | PS Có | PS Có NT
+rows: 0 ("Không có chứng từ ngoại bảng nào."), errorMessage=null
+```
