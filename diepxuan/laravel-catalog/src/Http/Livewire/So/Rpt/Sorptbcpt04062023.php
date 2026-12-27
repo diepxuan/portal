@@ -9,7 +9,20 @@ use Diepxuan\Simba\StoredProcedures\AsSORptBCPT04;
 use Illuminate\Contracts\View\View;
 
 /**
- * SORptBCPT04 — 28 tham so.
+ * Task 054 — SO: Báo cáo doanh số theo bộ phận bán hàng (SORptBCPT04).
+ *
+ * 🔑 RÀ SOÁT ẢNH `sorptbcpt04-doanh-so-bo-phan-ban-hang-loc.webp` + form gốc
+ * `frmSORptBCPT04.cs`:
+ *   - **Thiếu Mẫu báo cáo + Tiêu đề** ("BÁO CÁO DOANH SỐ THEO BỘ PHẬN BÁN HÀNG").
+ *   - **Nhãn tiếng Việt** theo ảnh (trước toàn tên tham số thô).
+ *   - **`Trừ: Hàng bán trả lại`** = checkbox (`ChkTra_lai`), không phải textbox.
+ *   - Ảnh có 18 field; filter cũ có 27 (gồm các field không hiển thị trên ảnh
+ *     như `pMa_tt`, `pType`, `pkhuyen_mai`, `pTra_ck`, `pHang_ban`,
+ *     `pMa_vitri`/`pMa_SPCT`...).
+ *
+ * ⚠️ LƯU Ý: SP `asSORptBCPT04` có **28 tham số**; component + wrapper đều đúng 28.
+ * Ảnh chỉ hiển thị 18 field → Portal giữ 18 field giống ảnh; các field còn lại
+ * (`pkhuyen_mai`, `pTra_ck`, `pHang_ban`, `pMa_TT`, `pType`) dùng default SP.
  */
 class Sorptbcpt04062023 extends AbstractReport
 {
@@ -67,6 +80,19 @@ class Sorptbcpt04062023 extends AbstractReport
 
     public ?string $pType = null;
 
+    /** Mẫu báo cáo (cboMau_bc). */
+    public string $pMau = '01';
+
+    /** Tiêu đề báo cáo (txtTieu_De). */
+    public string $pTieu_de = 'BÁO CÁO DOANH SỐ THEO BỘ PHẬN BÁN HÀNG';
+
+    protected function initialiseFilters(): void
+    {
+        $this->pNgay1 ??= now()->startOfMonth()->toDateString();
+        $this->pNgay2 ??= now()->endOfMonth()->toDateString();
+        $this->pMa_NT ??= 'VND';
+    }
+
     protected function spClass(): string
     {
         return AsSORptBCPT04::class;
@@ -107,6 +133,18 @@ class Sorptbcpt04062023 extends AbstractReport
             'pMa_lo' => $this->pMa_lo,
             'pType' => $this->pType,
         ];
+    }
+
+    /**
+     * Gioi han 300 dong (nhat quan cac report khac).
+     */
+    public function submit(): void
+    {
+        parent::submit();
+
+        if (count($this->rows) > 300) {
+            $this->rows = array_slice($this->rows, 0, 300);
+        }
     }
 
     public function render(): View

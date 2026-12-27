@@ -415,3 +415,53 @@ Route::prefix('catalog/so/reports')
 ### ⚠️ 0 dòng — không có dữ liệu
 
 Module SO không có dữ liệu kỳ này. **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 054 (SORptBCPT04)
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/so/reports/sorptbcpt04-doanh-so-bo-phan-ban-hang-{loc,ket-qua}.webp`
+(+ `-doanh-so-nhan-vien-ban-hang-*`) + form gốc `frmSORptBCPT04.cs`.
+
+### Form gốc (ảnh) — 18 field
+
+| Nhãn ảnh | Ghi chú |
+|---|---|
+| **Mẫu báo cáo** · **Tiêu đề** ("BÁO CÁO DOANH SỐ THEO BỘ PHẬN BÁN HÀNG") · **Kỳ báo cáo** | 01/12→31/12/2026 |
+| Mã khách hàng · P.loại KH 1/2/3 | |
+| Mã hợp đồng · Nhóm hợp đồng | |
+| Mã vật tư · Nhóm vật tư · P.loại VT 1/2/3 | |
+| Mã bộ phận · Mã NVKD · Hình thức TT | |
+| Mã kho · Mã lô · Mã SPCT (`pMa_vitri`) | |
+| **Trừ: Hàng bán trả lại** (checkbox) | `ChkTra_lai` |
+| **Mã ngoại tệ** | VND / Ngoại tệ (radio) |
+
+### 🔑 3 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (27 field) | đổi sang **nhãn tiếng Việt theo ảnh** (22 field) |
+| 3 | **`pTra_lai` là textbox** | ảnh: checkbox "Trừ: Hàng bán trả lại" (`ChkTra_lai`) → đổi sang **checkbox** |
+
++ default `pMa_NT='VND'`, ngày đầu/cuối tháng; `submit()` cap 300 dòng.
+
+### Ghi chú: SP 28 tham số, ảnh chỉ hiện 18 field
+
+Component + wrapper đều **đúng 28**; ảnh không hiện `pkhuyen_mai`, `pTra_ck`,
+`pHang_ban`, `pMa_TT`, `pType` → Portal dùng default SP cho các param này.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/rpt/sorptbcpt04062023 → 200
+component catalog::so.rpt.sorptbcpt04062023
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Mã khách hàng | P.loại KH 1
+  | P.loại KH 2 | P.loại KH 3 | Mã hợp đồng | Nhóm hợp đồng | Mã vật tư
+  | Nhóm vật tư | P.loại VT 1 | P.loại VT 2 | P.loại VT 3 | Mã bộ phận
+  | Mã NVKD | Hình thức TT | Mã kho | Mã lô | Mã SPCT | Trừ | Mã ngoại tệ
+default: pNgay1=2026-12-01, pMa_NT=VND
+submit → 0 dòng, errorMessage=null
+```
