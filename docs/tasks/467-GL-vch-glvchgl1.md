@@ -55,3 +55,21 @@ dien_giai, ps_co, ps_co_nt, ps_no, ps_no_nt, nh_dk, ma_ku, ten_ku, ma_lo, ...`
 
 - Cột đúng là `tk` + `tk_cn` (không phải `tk_du` như nhiều module khác).
 - `AsGLGetCt1` wrapper có `RequiredCompany::from()` (per PR #474).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 592): thêm CRUD (Mới/Sửa/Xoá) + fix 1 wrapper
+
+`Gl\Vch\Glvchgl1Edit` + nút Mới/In/Sửa/Xoá (task 592).
+DLL `frmGlVchGL1 : frmVoucher` — cmdAdd/cmdEdit/cmdDelete/cmdCopy/cmdPrint
+visible; KHÔNG có cmdChgCode.
+SP: `asGLInsPH1`(**22**), `asGLUpdPH1`(**22**, pLUser), `asGLDelPh1`(4),
+`asGLInsCT1`(**20**), `asGLDelCT1`(3), `asGLGetPH1`(4), `asGLGetCT1`(3).
+🐛 **1 wrapper bug**: `AsGLDelPh1` (thiếu `pRet` output).
+Dữ liệu thật cty 001: **GLPH1 = 29 dòng**, **GLCT1 = 58 dòng**; mới nhất
+`stt_rec=001wGL10000013799197 / so_ct=00007 / 2017-06-30 / t_tien=1.660.000 /
+post2gl=1`.
+Verify 3 route: list 200 (29 rows, Mới/In/Sửa/Xoá), create 200 (14 field),
+edit 200 (00007/2017-06-30/VND/1/1660000, **2 detail rows**).
+Còn thiếu: tab Thuế vào/Thuế ra, checkbox Ngoại tệ chung, nút Copy.
