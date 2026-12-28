@@ -49,3 +49,21 @@ gia_ton, tk_vt, so_luong, gia, tien, ts_gtgt, thue_gtgt, tt, ma_kho, ten_kho, ..
 ## Ghi chú
 
 - Cùng pattern Filt SP với task 463 (PO4): `pKeyPh`/`pKeyCt` là đoạn SQL WHERE.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 586): thêm CRUD (Mới/Sửa/Xoá)
+
+`Po\Vch\Povchpo5Edit` + nút Mới/In/Sửa/Xoá (task 586).
+SP: `asPOInsPH5` (**34**), `asPOUpdPH5` (**33**), `asPODelPH5` (4),
+`asPOInsCT5` (**40**), `asPODelCT5` (3), `asPOGetPH5` (4), `asPOGetCT5` (3);
+class PHP xoá là **`AsPoDelPh5`** (mixed case).
+🐛 **5 wrapper bug**: `AsPOInsPH5` (thiếu `pRet` output), `AsPOUpdPH5`,
+`AsPOInsCT5`, `AsPODelCT5`, `AsPoDelPh5` (pRet dạng input) → output.
+Dữ liệu thật cty 001: POPH5 = **26 dòng**, POCT5 = **106 dòng**; mới nhất
+`so_ct=00014 / CCEVERON / 2024-11-01 / "lui hàng 01/11/2024"`,
+`tk_thue=33311`.
+Verify 3 route: list 200 (26 rows, btns Mới/In/Sửa/Xoá), create 200 (16 label),
+edit 200 (CCEVERON / 00014 / 2024-11-01, 1 detail row).
+Còn thiếu: tab Hạch toán + hộp tìm kiếm nâng cao.
