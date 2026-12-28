@@ -19,6 +19,13 @@
                 class="mt-1 w-full rounded-md border-gray-300 py-2 pl-3 pr-10 text-sm shadow-sm" />
         </div>
         <span class="ml-auto text-xs text-gray-500">{{ $total }} kết quả</span>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ simbaroute('so.vch.sovchso4.create') }}"
+                class="rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">Mới</a>
+            <button type="button"
+                class="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                onclick="window.print()">In</button>
+        </div>
     </div>
 
     @if ($errorMessage)
@@ -38,6 +45,7 @@
                     <th class="border-b border-gray-200 px-3 py-2 text-right font-medium text-gray-500">Tiền</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-right font-medium text-gray-500">Thuế</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-right font-medium text-gray-500">Tổng TT</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-right font-medium text-gray-500"></th>
                 </tr>
             </thead>
             <tbody>
@@ -53,9 +61,17 @@
                         <td class="border-b border-gray-100 px-3 py-2 text-right tabular-nums">{{ number_format((float) $item->t_tien, 2) }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-right tabular-nums">{{ number_format((float) $item->t_thue, 2) }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-right tabular-nums">{{ number_format((float) $item->t_tt, 2) }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-right" wire:click.stop>
+                            <div class="inline-flex gap-1">
+                                <a href="{{ simbaroute('so.vch.sovchso4.edit', ['id' => $item->stt_rec]) }}"
+                                    class="rounded border border-gray-300 px-2 py-1 text-xs text-gray-700 hover:bg-gray-50">Sửa</a>
+                                <a href="{{ simbaroute('so.vch.sovchso4.edit', ['id' => $item->stt_rec]) }}"
+                                    class="rounded border border-red-300 px-2 py-1 text-xs text-red-700 hover:bg-red-50">Xoá</a>
+                            </div>
+                        </td>
                     </tr>
                 @empty
-                    <tr><td colspan="9" class="px-3 py-8 text-center text-gray-500">Không tìm thấy phiếu nhập hàng bán trả lại nào.</td></tr>
+                    <tr><td colspan="10" class="px-3 py-8 text-center text-gray-500">Không tìm thấy phiếu nhập hàng bán trả lại nào.</td></tr>
                 @endforelse
             </tbody>
         </table>

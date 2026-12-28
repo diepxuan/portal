@@ -51,3 +51,21 @@ Cột chi tiết đúng: ma_cty, stt_rec, stt_rec0, ma_vt, ten_vt, dvt, so_luong
 - Cùng pattern Filt SP với PO4 (task 463) / PO5 (task 464):
   `pKeyPh`/`pKeyCt` là **đoạn SQL WHERE**.
 - `asSOGetCT4` trả cột `gia` + `tien` (khác PO4 dùng `tien0`).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 587): thêm CRUD (Mới/Sửa/Xoá) + cap 300 dòng
+
+`So\Vch\Sovchso4Edit` + nút Mới/In/Sửa/Xoá (task 587).
+SP: `asSOInsPH4` (**57**), `asSOUpdPH4` (**55**), `asSODelPH4` (4),
+`asSOInsCT4` (**52**), `asSODelCT4` (3), `asSOGetPH4` (4), `asSOGetCT4` (3).
+🐛 **5 wrapper bug**: `AsSOInsPH4` (thiếu `pRet` output), `AsSOUpdPH4`,
+`AsSODelPH4`, `AsSOInsCT4`, `AsSODelCT4` (pRet dạng input) → output.
+⚠️ 2 lỗi runtime: `AsGetSoCt::call()` trả **string** (không phải Collection);
+list cty 001 = **4.130 dòng** → 30s timeout → **cap 300 dòng** hiển thị.
+Dữ liệu thật: SOPH4 = **4.130 dòng**, SOCT4 = **6.186 dòng**; mới nhất
+`so_ct=00126 / 3LUHN / 2026-12-13 / "lui hàng xe 05605" / t_tt=350.000`.
+Verify 3 route: list 200 (300 rows, Mới/In/Sửa/Xoá), create 200 (18 label),
+edit 200 (3LUHN/00126/2026-12-13, 1 detail row).
+Còn thiếu: tab Hạch toán/Thuế gtgt + hộp tìm kiếm nâng cao.
