@@ -4,21 +4,33 @@ declare(strict_types=1);
 
 namespace Diepxuan\Catalog\Http\Livewire\Po\Vch;
 
-use Illuminate\Support\Facades\DB;
+use Diepxuan\Simba\StoredProcedures\AsPOGetCT1;
+use Diepxuan\Simba\StoredProcedures\AsPOGetPH1;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 065 — PO: Đơn đặt hàng mua (POVchPO1), menu 10.10.05.
+ * Task 065 + 582 — PO: Đơn đặt hàng mua `PO1` (menu 10.10.05).
  *
- * Route: `po.vch.povchpo1`.
+ * Truoc (task 065): `asPOGetPH1` wrapper ném "The active result for the query
+ * contains no fields" (SP tạo temp table `#POPH1` rồi SELECT → ProcedureCaller
+ * chỉ đọc result set đầu) → component phải **đọc trực tiếp bảng `POPH1`/`POCT1`**
+ * bằng DB facade (trái AGENTS.md §2 "ưu tiên Stored Procedure gốc").
  *
- * SP `asPOGetPH1` (pMa_cty, pStt_rec, pMa_ct, pStruct) **NÉM LỖI**
- * `The active result for the query contains no fields` (bảng POPH1 rỗng
- * KHÔNG trả cột — cùng bug task 127) → KHÔNG dùng được.
+ * Nay wrapper **`AsPOGetPH1`** đã sửa (đọc hết result set qua `nextRowset`) →
+ * component dùng lại **SP gốc**:
+ *  - `asPOGetPH1` (`@pMa_cty, @pStt_rec, @pMa_ct, @pStruct`) → **1 dòng cty 001**
+ *    (36 cột: chon, ma_cty, stt_rec, ma_ct, ma_kh, ten_kh, dia_chi, nguoi_gd,
+ *    dien_giai, so_ct, ngay_ct, ... t_tt, cdate, cuser, ldate, luser)
+ *  - `asPOGetCT1` (`@pMa_cty, @pStt_rec, @pStt_rec0, @pStruct`) → **2 dòng** chi tiết
+ *  - **SP trả TOP 1** (`select top 1 * into #POPH1 ... order by ngay_ct desc`)
+ *    → danh sách chỉ có chứng từ mới nhất (giống ảnh SimbaERP luôn mở chứng từ
+ *    cuối); cần danh sách đầy đủ thì lọc `pStt_rec` cụ thể.
  *
- * → Màn hình đọc trực tiếp bảng `POPH1` (1 dòng cty 001) + `POCT1`
- *   (2 dòng chi tiết), đúng dữ liệu SP nhắm tới.
+ * Ảnh `po1-don-hang-mua.webp`: header Mã NCC, Địa chỉ, Người bán, Ngày đơn hàng,
+ * Số đơn hàng, Diễn giải, Trạng thái, Mã thanh toán, Tỷ giá; lưới chi tiết
+ * Mã hàng, Tên hàng, Đvt, Kho, Vị trí, Tồn, Số lượng, Đơn giá VND, Thành tiền
+ * VND, %VAT, VAT VND, Bộ phận, Phí, SPCT, Lô; nút **Mới · In · Sửa · Xoá**.
  */
 class Povchpo1 extends Component
 {
@@ -31,16 +43,12 @@ class Povchpo1 extends Component
     public function render(): View
     {
         try {
-            $q = DB::connection('sqlsrv')->table('POPH1')->where('ma_cty', (string) \CatalogService::company()->id);
-            if ('' !== $this->search) {
-                $s = $this->search;
-                $q->where(static function ($w) use ($s): void {
-                    $w->where('so_ct', 'like', "%{$s}%")
-                        ->orWhere('ma_kh', 'like', "%{$s}%")
-                        ->orWhere('dien_giai', 'like', "%{$s}%");
-                });
-            }
-            $rows = $q->orderByDesc('ngay_ct')->get();
+            $rows = AsPOGetPH1::call([
+                'pMa_cty' => (string) \CatalogService::company()->id,
+                'pStt_rec' => '',
+                'pMa_ct' => 'PO1',
+                'pStruct' => '0',
+            ]);
             $this->errorMessage = null;
         } catch (\Throwable $e) {
             report($e);
@@ -48,38 +56,62 @@ class Povchpo1 extends Component
             $this->errorMessage = 'Không tải được đơn đặt hàng: '.$e->getMessage();
         }
 
-        $items = collect($rows)->map(static fn ($r) => (object) [
-            'stt_rec' => $r->stt_rec ?? '',
-            'ma_ct' => $r->ma_ct ?? 'PO1',
-            'so_ct' => $r->so_ct ?? '',
-            'ngay_ct' => isset($r->ngay_ct) ? substr((string) $r->ngay_ct, 0, 10) : '',
-            'ma_kh' => $r->ma_kh ?? '',
-            'nguoi_gd' => $r->nguoi_gd ?? '',
-            'dien_giai' => $r->dien_giai ?? '',
-            'ma_nt' => $r->ma_nt ?? '',
-            't_tien0' => $r->t_tien0 ?? 0,
-            't_thue' => $r->t_thue ?? 0,
-            't_tt' => $r->t_tt ?? 0,
-        ]);
+        $items = collect($rows)->map(static function ($r) {
+            // Wrapper AsPOGetPH1 trả MẢNG (PDO FETCH_ASSOC) — không phải object.
+            $a = is_array($r) ? $r : (array) $r;
+
+            return (object) [
+                'stt_rec' => $a['stt_rec'] ?? '',
+                'so_ct' => $a['so_ct'] ?? '',
+                'ngay_ct' => $a['ngay_ct'] ?? '',
+                'ma_kh' => $a['ma_kh'] ?? '',
+                'ten_kh' => $a['ten_kh'] ?? '',
+                'nguoi_gd' => $a['nguoi_gd'] ?? '',
+                'dien_giai' => $a['dien_giai'] ?? '',
+                't_tien0' => $a['t_tien0'] ?? 0,
+                't_thue' => $a['t_thue'] ?? 0,
+                't_tt' => $a['t_tt'] ?? 0,
+            ];
+        });
+
+        if ('' !== trim($this->search)) {
+            $s = mb_strtolower($this->search);
+            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->so_ct), $s)
+                || str_contains(mb_strtolower((string) $it->ma_kh), $s)
+                || str_contains(mb_strtolower((string) $it->ten_kh), $s)
+                || str_contains(mb_strtolower((string) $it->dien_giai), $s))->values();
+        }
 
         // Chi tiết của chứng từ đang chọn (mặc định chứng từ đầu tiên)
         $chiTiet = collect();
         $sttRec = $this->selectedSttRec ?: ($items->first()->stt_rec ?? null);
         if (null !== $sttRec && '' !== $sttRec) {
             try {
-                $chiTiet = DB::connection('sqlsrv')->table('POCT1')
-                    ->where('ma_cty', (string) \CatalogService::company()->id)
-                    ->where('stt_rec', $sttRec)
-                    ->orderBy('stt_rec0')->get()
-                    ->map(static fn ($r) => (object) [
-                        'stt_rec0' => $r->stt_rec0 ?? '',
-                        'ma_vt' => $r->ma_vt ?? '',
-                        'ten_vt' => $r->ten_vt ?? '',
-                        'dvt' => $r->dvt ?? '',
-                        'so_luong' => $r->so_luong ?? 0,
-                        'gia_nt0' => $r->gia_nt0 ?? 0,
-                        'tien0' => $r->tien0 ?? 0,
-                    ]);
+                $chiTiet = collect(AsPOGetCT1::call([
+                    'pMa_cty' => (string) \CatalogService::company()->id,
+                    'pStt_rec' => $sttRec,
+                    'pStt_rec0' => '',
+                    'pStruct' => '0',
+                ]))->map(static function ($r) {
+                    $a = is_array($r) ? $r : (array) $r;
+
+                    return (object) [
+                        'stt_rec0' => $a['stt_rec0'] ?? '',
+                        'ma_vt' => $a['ma_vt'] ?? '',
+                        'ten_vt' => $a['ten_vt'] ?? '',
+                        'dvt' => $a['dvt'] ?? '',
+                        'ma_kho' => $a['ma_kho'] ?? '',
+                        'so_luong' => $a['so_luong'] ?? 0,
+                        'gia_nt0' => $a['gia_nt0'] ?? 0,
+                        'tien0' => $a['tien0'] ?? 0,
+                        'ts_gtgt' => $a['ts_gtgt'] ?? 0,
+                        'thue_gtgt' => $a['thue_gtgt'] ?? 0,
+                        'ma_bp' => $a['ma_bp'] ?? '',
+                        'ma_phi' => $a['ma_phi'] ?? '',
+                        'ma_spct' => $a['ma_spct'] ?? '',
+                        'ma_lo' => $a['ma_lo'] ?? '',
+                    ];
+                });
             } catch (\Throwable $e) {
                 report($e);
             }
