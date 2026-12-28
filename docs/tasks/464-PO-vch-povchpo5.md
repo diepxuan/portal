@@ -49,3 +49,16 @@ gia_ton, tk_vt, so_luong, gia, tien, ts_gtgt, thue_gtgt, tt, ma_kho, ten_kho, ..
 ## Ghi chú
 
 - Cùng pattern Filt SP với task 463 (PO4): `pKeyPh`/`pKeyCt` là đoạn SQL WHERE.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 602): lưới chi tiết 17 cột theo ảnh
+
+Ảnh `po5-phieu-xuat-tra-lai-ncc.webp` có 16 cột chi tiết; Portal trước chỉ 7 cột.
+`asPOGetCT5` trả `ma_kho, ts_gtgt, thue_gtgt, ma_lo, ma_hd, ma_bp, ma_phi,
+ma_spct, so_pn`; ⚠️ **không có `ton_kho`** → bổ sung từ `Indmvt` (giống PO1/PO4).
+Đã map + hiển thị lưới 17 cột.
+Verify browser: detailRow `BGGSC16 / Bộ ga gối phủ sochi cotton 16 / Bộ / K1 /
+tồn 1 / 10.0000 / 564,820.00 / 5,648,200.00`.
+Còn thiếu: tab Hạch toán, checkbox "Phiếu xuất giá đích danh", nút "Chọn HĐ".
