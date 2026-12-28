@@ -55,3 +55,17 @@ dien_giai, ps_co, ps_co_nt, ps_no, ps_no_nt, nh_dk, ma_ku, ten_ku, ma_lo, ...`
 
 - Cột đúng là `tk` + `tk_cn` (không phải `tk_du` như nhiều module khác).
 - `AsGLGetCt1` wrapper có `RequiredCompany::from()` (per PR #474).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 604): lưới chi tiết 8 cột theo ảnh
+
+Ảnh `glvchgl1-phieu-ke-toan.webp` có 7 cột chi tiết: `TK / Mã KH / Tên khách /
+Ps nợ VND / Ps có VND / Diễn giải / ĐK`. Portal trước hiển thị 6 cột cũ
+(`TK / TK công nợ / Diễn giải / PS nợ / PS có`).
+`asGLGetCT1` trả đủ `ma_kh, ten_kh, nh_dk` → đã map + hiển thị lưới 8 cột
+(colspan empty 6 → 8); bỏ cột `TK công nợ` (không có trong ảnh).
+Verify browser: detailRow `331 / CCGHOME / Ghome / 3,140,000.00 / 0.00 /
+công ty hỗ trợ cước xe / 1`.
+Còn thiếu: tab Thuế vào/Thuế ra, checkbox Ngoại tệ chung.
