@@ -294,3 +294,18 @@ Route::prefix('catalog/po/voucher')
 - **Status:** SHELL_ONLY — route `muahang.po7` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `muahang.po7`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 600): lưới chi tiết đầy đủ 17 cột theo ảnh
+
+Ảnh `po1-don-hang-mua.webp` có 16 cột chi tiết; Portal trước chỉ 7 cột (thiếu
+Kho, Vị trí, Tồn, Đơn giá VND, Thành tiền VND, %VAT, VAT VND, Bộ phận, Phí, SPCT,
+Lô, Hợp đồng).
+`asPOGetCT1` trả đủ các cột này (join `Indmvt` cho `ton_kho`).
+Đã map thêm `ma_kho, ma_vitri, ton_kho` (LEFT JOIN Indmvt), `gia0, ts_gtgt,
+thue_gtgt, ma_bp, ma_phi, ma_spct, ma_lo, ma_hd`.
+Verify browser: detailHeaders 17 cột; detailRow `EBM2022EST20035 / Chăn bốn mùa
+EST20035 200x220 / Cái / KCC / tồn 1 / 2.0000`.
+⚠️ `AsPOGetCt1::call()` vẫn lỗi `$paramObj` (fix ở PR #777 chưa merge) → DB facade.
