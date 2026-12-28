@@ -57,3 +57,21 @@ tk_no, tk_vt, ma_vt, ten_vt, dvt, gia_ton, so_luong, gia, tien, ...
   (3 tham số có `pStruct`).
 - **Hiệu năng:** `asINFilt3` mất ~22,6s cho 22.898 dòng → đã cắt hiển thị 300
   dòng, nhưng SP gốc vẫn chậm. Cần tối ưu SP nếu dùng thường xuyên.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 590): thêm CRUD (Mới/Sửa/Xoá)
+
+`In\Vch\Invchin3Edit` + nút Mới/In/Sửa/Xoá (task 590).
+SP: `asINInsPH3` (**25**), `asINUpdPH3` (**25**), `asINDelPH3` (4),
+`asINInsCT3` (**26**), `asINDelCt3` (3), `asINGetPh3` (4), `asINGetCT3` (2).
+⚠️ Tên class: **`AsINGetPh3`** + **`AsINGetCt3`** (chữ `h`/`t` thường — Linux
+case-sensitive); xoá chi tiết **`AsINDelCt3`**.
+🐛 **4 wrapper bug**: `AsINInsPH3` (thiếu `pRet` output), `AsINUpdPH3`,
+`AsINDelPH3`, `AsINInsCT3`.
+Dữ liệu thật: **INPH3 = 22.935 dòng**, **INCT3 = 715.065 dòng**; mới nhất
+`so_ct=PXCK23576 / so_pn=PNK00001 / XE03166 / Xe 03166 / 2026-12-28 / t_so_luong=59`.
+Verify 3 route: list 200 (300 rows, Mới/In/Sửa/Xoá, 22-38s), create 200 (12 label),
+edit 200 (XE03166/PXCK23576, **15 detail rows**).
+⚠️ List vẫn chậm vì `asINFilt3` trả 22.935 dòng không phân trang.
