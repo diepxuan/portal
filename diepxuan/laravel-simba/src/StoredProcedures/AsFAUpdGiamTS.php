@@ -33,6 +33,7 @@ class AsFAUpdGiamTS
             'pSo_ct_giam' => $paramObj->pSo_ct_giam ?? null,
             'pNgay_ct_giam' => $paramObj->pNgay_ct_giam ?? null,
             'pUser' => $paramObj->pUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
