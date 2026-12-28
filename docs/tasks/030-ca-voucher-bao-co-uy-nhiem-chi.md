@@ -763,3 +763,14 @@ class Phieubaono extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+
+---
+
+## Đính chính (2026-12-28 — task 612)
+
+`asGLRptNKC03` **CÓ** trả `tk_no`/`tk_co`; nguyên nhân cột TK rỗng trên danh
+sách CA là model `GlCt` thiếu accessor `tk`/`tk_du` (view đọc `$glCt->tk` →
+NULL). Đã sửa ở task 612 (PR riêng, thêm `tk()`/`tkDu()` fallback
+`tk_no`/`tk_co`). Sau khi task 612 merge, có thể khôi phục cột `TK ghi có`
+cho danh sách CA3 để đối chiếu đủ 2 cột như CA1/CA2.
