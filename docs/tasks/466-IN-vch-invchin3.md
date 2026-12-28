@@ -57,3 +57,20 @@ tk_no, tk_vt, ma_vt, ten_vt, dvt, gia_ton, so_luong, gia, tien, ...
   (3 tham số có `pStruct`).
 - **Hiệu năng:** `asINFilt3` mất ~22,6s cho 22.898 dòng → đã cắt hiển thị 300
   dòng, nhưng SP gốc vẫn chậm. Cần tối ưu SP nếu dùng thường xuyên.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 598): hộp **Tìm kiếm** nâng cao (17 tiêu chí)
+
+Ảnh `in3-tim-kiem.webp` có dialog `frmInVchIN3Find : frmVoucherFind`.
+Thêm vào `In\Vch\Invchin3`: 19 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+`$keyPh` (INPH3): `ngay_ct`, `so_ct`, **`t_tien_nt`** (Tag riêng theo DLL dòng 989),
+`ma_gd` (Loại phiếu xuất — `cboMa_gd`), `nguoi_gd`, `dien_giai`, `ma_kh`.
+`$keyCt` (INCT3): `ma_khox, ma_khon, ma_lo, ma_vt, tk_no, tk_vt, ma_hd, ma_bp,
+ma_phi, ma_spct`.
+⚠️ `txtTk_co` → label "TK có" → `tk_vt`; `txtTk_vt` → label "TK nợ" → `tk_no`.
+Dữ liệu thật: INPH3 (IN3) = 22.940 dòng, INCT3 = 715.168 dòng; lọc `>= 2026-12-01`
+→ 136 dòng.
+Verify browser: panel 17 label + 4 button; `ngay_ct >= 2026-12-01` → Nhận →
+total **22934 → 136**, panel đóng.
