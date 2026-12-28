@@ -654,3 +654,19 @@ Route::prefix('catalog/so')
   + View `sovchso3-edit`: `:value="$pTk_pt|$pTk_thue|$pTk_ck_ds"`; `_grid-chitiet`: `:value="$row['ma_vt']|$row['ma_kho']"`.
   + `Sovchso3Edit::loadInvoice()` bổ sung `pGh_no` lấy từ danh mục khách hàng (theo `simba-docs/asia/so/vouchers/SO3.md` — gh_no là field hiển thị từ DMKH qua GetKhInfo, không lưu trên PH).
   - Verify live `001wSO30000000633055/edit` (curl SSR): seed lookup `KL/Khách lẻ`, `VND`, `111/Tiền mặt`, TK `131/33311/5211`, 17 dòng VT+KHO; snapshot header đầy đủ (`pDu13=-76414197`, tổng NT 23.750.002). Test: `Sovchso3Test` 8 tests / 33 assertions PASS.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 606): lưới chi tiết 16 cột theo ảnh
+
+Ảnh `so3-hoa-don-ban-hang.webp` có 15 cột chi tiết: `Mã hàng, Tên hàng, Đvt, Kho,
+Tồn, Số lượng, Giá VND, Tiền bán VND, %CK, CK VND, %VAT, VAT VND, Giá vốn VND,
+Tiền vốn VND, NVKD`. Portal trước hiển thị 10 cột NT.
+`AsSOGetCT3::normalizeDetail` đã đủ field (`ton_kho, gia2, tien2, tl_ck, tien_ck,
+ts_gtgt, thue_gtgt, gia, tien, ma_nvkd`); chỉ cần sửa view `sovchso3.blade.php`
+lưới chi tiết 10 → 16 cột.
+Verify browser: detailRow `CN3KG / Chăn lông 3kg / Cái / KXE01593 / tồn 1 / 3,00 /
+140.000,00 / 420.000,00 / 0,00 / 0,00 / 0,00 / 0,00 / 152.084,00 / 456.252,00`.
+⚠️ Giá vốn VND/Tiền vốn VND có dữ liệu thật (khác SO4 task 599).
+Còn thiếu: tab Hạch toán, checkbox Giá vốn đích danh/Chiết khấu sau thuế.
