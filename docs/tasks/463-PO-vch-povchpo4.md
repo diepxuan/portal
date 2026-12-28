@@ -54,3 +54,16 @@ SimbaERP .NET sang Portal.
 - Filt SP dùng dynamic SQL: `pKeyPh` phải là đoạn điều kiện như
   `ma_cty = '001' and ma_ct = 'PO4'` (escape single quote bằng `''`).
 - `asPOGetCt4` trả cột `tien0` (không phải `gia`) + `cp` (chi phí).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 594): hộp **Tìm kiếm** nâng cao (16 tiêu chí)
+
+Ảnh `po4-tim-kiem.webp` có dialog `frmPOVchPO4Find : frmVoucherFind`.
+Thêm vào `Po\Vch\Povchpo4`: 16 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+`$keyPh`: `ngay_ct`, `so_ct`, `t_tt_nt` (mặc định `.Tag="t_tt_nt"`), `ma_httt`,
+`nguoi_gd` (%..%), `dien_giai` (%..%), `ma_kh`.
+`$keyCt` (POCT4): `ma_kho, ma_vt, tk_vt, ma_lo, ma_hd, so_pn, ma_bp, ma_spct, ma_phi`.
+Verify browser: panel 16 label + 4 button; `ngay_ct >= 2022-01-01` → Nhận →
+total **40 → 17**, panel đóng.
