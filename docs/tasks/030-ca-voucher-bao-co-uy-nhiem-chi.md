@@ -763,3 +763,20 @@ class Phieubaono extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 611): lưới danh sách 7 cột đúng DLL/ảnh
+
+Ảnh `cavchca3-bao-co.webp` + DLL `frmCaVchCA3` (dòng 995-1010, 13 cột chi tiết).
+Portal trước có 8 cột với 2 cột sai (`TK ghi nợ`/`TK ghi có`) và không có
+`tk_du` từ SP.
+`asGLRptNKC03` KHÔNG trả `tk_du` → cột `TK ghi có` luôn rỗng → đã đổi
+`TK ghi nợ` + `TK ghi có` thành **`TK`** (1 cột).
+Lưới: `Ngày chứng từ, Số chứng từ, Diễn giải, Khách hàng, TK, Số phát sinh,
+Mã CT` (7 cột).
+Verify browser: th 7 cột; rows 3 (1 tổng + 2 chứng từ kỳ 12/2026).
+⚠️ **Form chi tiết CA3 chưa port** (chỉ có danh sách `Cavchca3`) — cần task riêng
+dùng SP `asCAInsCT3`/`asCAUpdPH3` + `asCAGetCT1` (trả `ten_kh, ten_tk, du13`).
+⚠️ CA3 lưu ở `CaPh1` (325 dòng) + chi tiết `CaCt1`.
