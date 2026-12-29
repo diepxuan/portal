@@ -16,6 +16,7 @@ Số tiền`) và header không hiện tên khách hàng.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Cavchca2Edit` render thêm `$pKh`/`$pTkCo`;
+- **API docs:** [api/028.md](../api/028.md) — sub-resource details CACT1 + 10 cột (2026-12-28)
   view `cavchca2-edit.blade.php` lưới chi tiết **4 → 9 cột** + header "Tài khoản
   có" + "Tên khách hàng"; verify browser thật
 
