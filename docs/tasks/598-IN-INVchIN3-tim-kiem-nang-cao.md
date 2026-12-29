@@ -10,6 +10,7 @@ Thông tin chi tiết). Portal trước đây chỉ có ô "Mã đối tượng"
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Invchin3` thêm panel filter 17 field +
+- **API docs:** [api/466.md](../api/466.md) — Tìm kiếm nâng cao 17 tiêu chí (GET list params) (2026-12-28)
   `toggleFilter/applyFilter/clearFilter/hasFilter`; verify browser thật
 
 ## 🔑 Ảnh SimbaERP (`in3-tim-kiem.webp`)

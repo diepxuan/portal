@@ -9,7 +9,7 @@ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `In\Vch\Invchin3` (route `in.vch.invchin3`)
-- **API docs:** [api/466.md](../api/466.md) — READ-ONLY + Mới/Sửa/Xoá (POST/PUT/DELETE) (2026-12-28)
+- **API docs:** [api/466.md](../api/466.md) — READ-ONLY + Mới/Sửa/Xoá + tìm kiếm nâng cao 17 tiêu chí (2026-12-28)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `INVchIN3.dll`
 - **SP:** `asINFilt3` (danh sách) + `asINGetCt3` (chi tiết)

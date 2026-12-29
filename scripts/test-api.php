@@ -246,6 +246,8 @@ $targets = [
     ['slug' => 'po.rpt.aprptbk01', 'path' => 'po/rpt/aprptbk01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 598: IN3 tim kiem nang cao - filter ngay_ct1 (22937 -> 1906).
+    ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01'],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
     ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 596: SO4 tim kiem nang cao - filter ngay_ct1.
