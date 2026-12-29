@@ -187,7 +187,8 @@ $targets = [
     ['slug' => 'so.rpt.arrptbccn01sl', 'path' => 'so/rpt/arrptbccn01sl', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
     ['slug' => 'so.rpt.arrptbccn01063038', 'path' => 'so/rpt/arrptbccn01063038', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
     // Task 027/028/030/040: bao cao/doc chi doc (CA vch + CO proc).
-    ['slug' => 'ca.vch.cavchca1', 'path' => 'ca/vch/cavchca1', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 608: CA1 them sub-resource details (CACT1).
+    ['slug' => 'ca.vch.cavchca1', 'path' => 'ca/vch/cavchca1', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
     ['slug' => 'ca.vch.cavchca2', 'path' => 'ca/vch/cavchca2', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'ca.vch.cavchca4', 'path' => 'ca/vch/cavchca4', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     // Codd1181011: bang rong (browser that 2 dong 'Khong co du lieu') -> minRows=0
@@ -385,7 +386,17 @@ foreach ($targets as $t) {
 
     // ---- GET show (lấy bản ghi đầu tiên) ----
     if ($rows > 0 && empty($t['list_only'])) {
+        // Một số report (vd CA1) có dòng đầu stt_rec='' (dòng tổng/tiêu đề) ->
+        // chọn dòng đầu có ít nhất một candidate key không rỗng.
         $first = $json['data'][0];
+        $pickKey = static function (array $row, array $cands): ?string {
+            foreach ($cands as $c) {
+                if (isset($row[$c]) && '' !== (string) $row[$c]) {
+                    return (string) $row[$c];
+                }
+            }
+            return null;
+        };
 
         // Khoá theo convention: ma_kh / tk / ma_ku / ma_cp / ma_plkh+loai / ma_nhkh / ma_vt / ma_nhom / ma_spct
         $key = null;
@@ -408,6 +419,7 @@ foreach ($targets as $t) {
             'po.vch.povchpo5' => ['stt_rec'],
             'po.vch.povchpo4' => ['stt_rec'],
             'po.vch.povchpo7' => ['stt_rec'],
+            'ca.vch.cavchca1' => ['stt_rec'],
             'po.vch.povchpo3' => ['stt_rec'],
             'po.vch.povchpo1' => ['stt_rec'],
             'so.vch.sotaout'  => ['stt_rec'],
@@ -429,6 +441,19 @@ foreach ($targets as $t) {
             }
         }
 
+        // Nếu dòng đầu không có key (vd report có dòng tổng), quét các dòng sau.
+        if (null === $key) {
+            foreach ($json['data'] as $rowCandidate) {
+                if (!is_array($rowCandidate)) { continue; }
+                $k = $pickKey($rowCandidate, $candidates);
+                if (null !== $k) {
+                    $first = $rowCandidate;
+                    $key = $k;
+                    break;
+                }
+            }
+        }
+
         // Cac danh muc co khoa composite dung field `key` do API tra:
         //   ardmplkh  -> {ma_plkh}-{loai}
         //   podmgiuama-> {ma_vt}::{ngay_ad}::{ma_nt}
@@ -436,7 +461,10 @@ foreach ($targets as $t) {
             $key = (string) $first['key'];
         }
 
-        if (null !== $key) {
+        // Mot so man report chi co index + details, KHONG co route show/{id} (vd CA1).
+        $noShow = !empty($t['no_show']);
+
+        if (null !== $key && !$noShow) {
             [$code2, $body2, $time2] = apiCall('GET', $url . '/' . rawurlencode($key), $token, null, $tHeaders);
             $ok2 = 200 === $code2;
 
@@ -479,8 +507,7 @@ foreach ($targets as $t) {
     // ---- 404 cho mã không tồn tại ----
     // Bao cao list_only KHONG co route show -> bo qua check 404,
     // nhung VAN test 401 ben duoi.
-    if (empty($t['list_only'])) {
-        // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
+    if (empty($t['list_only']) && empty($t['no_show'])) {     // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
         // 422 (invalid key), nên phải dùng key HỢP LỆ nhưng không tồn tại.
         $bogus = match ($t['slug']) {
             'so.dict.ardmplkh'   => 'ZZZNO-1',
