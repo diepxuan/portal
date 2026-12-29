@@ -59,6 +59,12 @@ final class AdvancedSearchApiTest extends ApiTestCase
                 'ngay_ct1', 'ngay_ct2', 'so_ct1', 'so_ct2', 'so_tien1', 'so_tien2',
                 'ma_kh', 'tk', 'ma_bp', 'ma_phi', 'ma_hd', 'ma_spct', 'ma_lo', 'dien_giai',
             ]],
+            // Task 598: IN3 — 17 tiêu chí (frmInVchIN3Find)
+            'IN3 tìm kiếm nâng cao' => ['In', 'Vch', 'Invchin3', '466', [
+                'ngay_ct1', 'ngay_ct2', 'so_ct1', 'so_ct2', 'so_tien1', 'so_tien2',
+                'ma_kh', 'ma_gd', 'nguoi_gd', 'dien_giai', 'ma_khox', 'ma_khon',
+                'ma_lo', 'ma_vt', 'tk_no', 'tk_vt', 'ma_hd', 'ma_bp', 'ma_phi', 'ma_spct',
+            ]],
         ];
     }
 
