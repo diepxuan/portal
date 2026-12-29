@@ -163,7 +163,8 @@ $targets = [
     // Task 455/456/457: 7 base + vai alias
     ['slug' => 'in.rpt.inrptbkn04', 'path' => 'in/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'in.rpt.inrptbkx04', 'path' => 'in/rpt/inrptbkx04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
-    ['slug' => 'in.rpt.inrptthn02', 'path' => 'in/rpt/inrptthn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    // Task 616: THN02 val() null -> '' - phai co dong chi tiet (truoc chi 1 dong tong).
+    ['slug' => 'in.rpt.inrptthn02', 'path' => 'in/rpt/inrptthn02', 'minRows' => 5, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-12-01&ngay2=2026-12-31&tk_vt=1561&ma_nt=VND'],
     ['slug' => 'in.rpt.inrptthx02', 'path' => 'in/rpt/inrptthx02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'gl.rpt.glrptnkc05', 'path' => 'gl/rpt/glrptnkc05', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     ['slug' => 'co.rpt.inrptbkn04', 'path' => 'co/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],

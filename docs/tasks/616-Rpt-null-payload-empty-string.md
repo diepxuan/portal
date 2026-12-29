@@ -45,6 +45,7 @@ component report sinh theo pattern `?string ... = null` sẽ gặp.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — thêm `AbstractReport::normalizePayload()`
+- **API docs:** [api/455.md](../api/455.md) — API THN02 val() null -> '' (2026-12-28)
   chuyển mọi giá trị `null` thành `''` trước khi gọi SP (cả nhánh thường lẫn
   Master-Detail `callWithDataSets`); verify browser THN02.
 
