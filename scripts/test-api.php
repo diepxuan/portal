@@ -250,6 +250,8 @@ $targets = [
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01'],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
     ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 606: SO3 hoa don ban hang (81021 dong) - API moi.
+    ['slug' => 'so.vch.sovchso3',  'path' => 'so/vch/sovchso3',  'minRows' => 5, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 596: SO4 tim kiem nang cao - filter ngay_ct1.
     ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Vch master-detail: 26 dong, khong phan trang.
@@ -402,6 +404,7 @@ foreach ($targets as $t) {
             'gl.vch.glvchgl1' => ['stt_rec'],
             'in.vch.invchin3' => ['stt_rec'],
             'so.vch.sovchso4' => ['stt_rec'],
+            'so.vch.sovchso3' => ['stt_rec'],
             'po.vch.povchpo5' => ['stt_rec'],
             'po.vch.povchpo4' => ['stt_rec'],
             'po.vch.povchpo7' => ['stt_rec'],
