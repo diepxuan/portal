@@ -11,6 +11,7 @@ Portal (task 463) mới hiển thị 7 cột → bổ sung 7 cột.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Povchpo4` map thêm 7 field, view lưới chi tiết
+- **API docs:** [api/463.md](../api/463.md) — DetailResource bổ sung 9 field lưới 15 cột (2026-12-28)
   15 cột (14 ảnh + #); verify browser thật
 
 ## 🔑 Bằng chứng SP `asPOGetCT4` + DLL
