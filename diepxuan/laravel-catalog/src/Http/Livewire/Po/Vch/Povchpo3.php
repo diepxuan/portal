@@ -243,8 +243,7 @@ class Povchpo3 extends Component
             'tien_nt0' => (float) ($row['tien_nt0'] ?? 0),
             'thue_gtgt_nt' => (float) ($row['thue_gtgt_nt'] ?? 0),
             'tt_nt' => (float) ($row['tt_nt'] ?? 0),
-<<<<<<< HEAD
-            // Task 607 — PO7 (hoá đơn mua hàng nhập khẩu) hiển thị thêm bộ cột
+// Task 607 — PO7 (hoá đơn mua hàng nhập khẩu) hiển thị thêm bộ cột
             // ngoại tệ + thuế NK/TTĐB theo ảnh `po7-hoa-don-mua-hang-nhap-khau.webp`.
             'ma_nt' => (string) ($row['ma_nt'] ?? ''),
             'gia0' => (float) ($row['gia0'] ?? 0),
@@ -257,11 +256,6 @@ class Povchpo3 extends Component
             'ts_ttdb' => (float) ($row['ts_ttdb'] ?? 0),
             'thue_ttdb_nt' => (float) ($row['thue_ttdb_nt'] ?? 0),
             'thue_ttdb' => (float) ($row['thue_ttdb'] ?? 0),
-=======
-            'gia0' => (float) ($row['gia0'] ?? 0),
-            'tien0' => (float) ($row['tien0'] ?? 0),
-            'cp' => (float) ($row['cp'] ?? 0),
->>>>>>> origin/main
             'ts_gtgt' => (float) ($row['ts_gtgt'] ?? 0),
             'thue_gtgt' => (float) ($row['thue_gtgt'] ?? 0),
         ];
