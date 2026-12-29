@@ -1,5 +1,7 @@
 # Task 319: GlRptBCT04
 
+**API docs:** [api/319.md](../api/319.md) — READ-ONLY list asGLRptBCT04 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
