@@ -9,7 +9,7 @@ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Po\Vch\Povchpo5` (route `po.vch.povchpo5`)
-- **API docs:** [api/464.md](../api/464.md) — READ-ONLY 3 endpoint master-detail (2026-12-12)
+- **API docs:** [api/464.md](../api/464.md) — READ-ONLY + tìm kiếm nâng cao 15 tiêu chí (2026-12-28)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `POVchPO5.dll`
 - **SP:** `asPOFilt5` (danh sách) + `asPOGetCT5` (chi tiết)
@@ -62,3 +62,12 @@ ma_spct, so_pn`; ⚠️ **không có `ton_kho`** → bổ sung từ `Indmvt` (gi
 Verify browser: detailRow `BGGSC16 / Bộ ga gối phủ sochi cotton 16 / Bộ / K1 /
 tồn 1 / 10.0000 / 564,820.00 / 5,648,200.00`.
 Còn thiếu: tab Hạch toán, checkbox "Phiếu xuất giá đích danh", nút "Chọn HĐ".
+
+## Cập nhật (2026-12-28 — task 595): hộp **Tìm kiếm** nâng cao (15 tiêu chí)
+
+Ảnh `po5-tim-kiem.webp` có dialog `frmPOVchPO5Find : frmVoucherFind`.
+Thêm vào `Po\Vch\Povchpo5`: 15 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+`$keyPh`: `ngay_ct`, `so_ct`, `t_tt_nt`, `ma_httt`, `nguoi_gd` (%..%), `dien_giai` (%..%), `ma_kh`.
+`$keyCt` (POCT5): `ma_kho, ma_vt, tk_vt, ma_lo` (Tag `MA_LO`), `ma_hd, ma_bp, ma_spct, ma_phi`.
+Verify browser: panel 15 label + 4 button; `ngay_ct >= 2023-01-01` → Nhận →
+total **26 → 9**, panel đóng.
