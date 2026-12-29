@@ -250,6 +250,8 @@ $targets = [
     ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 26, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail: 40 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 40, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 594: PO4 tim kiem nang cao - filter ngay_ct1.
+    ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Task 484: hoa don MH nhap khau (PO7) - 2 dong (alias extends Povchpo3, MA_CT='PO7').
     ['slug' => 'po.vch.povchpo7',  'path' => 'po/vch/povchpo7',  'minRows' => 2, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 065: don dat hang mua PO1 (1 dong header, 2 dong chi tiet).
