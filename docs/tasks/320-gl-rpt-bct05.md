@@ -1,5 +1,7 @@
 # Task 320: GlRptBCT05
 
+**API docs:** [api/320.md](../api/320.md) — READ-ONLY list asGLRptBCT05 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
