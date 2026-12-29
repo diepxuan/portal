@@ -43,7 +43,6 @@ final class VchMasterDetailApiTest extends ApiTestCase
     {
         // [module, kind, PascalSlug, taskId, resource chính, field header]
         return [
-            'phiếu kế toán GL1' => ['Gl', 'Vch', 'Glvchgl1', '467', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 't_tt']],
             'phiếu nhập hàng trả lại SO4' => ['So', 'Vch', 'Sovchso4', '465', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tt']],
             'phiếu xuất trả lại PO5'      => ['Po', 'Vch', 'Povchpo5', '464', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tien']],
             'phiếu chi phí mua hàng PO4'  => ['Po', 'Vch', 'Povchpo4', '463', 'stt_rec', ['stt_rec', 'stt_rec0', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tt']],

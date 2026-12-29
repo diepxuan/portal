@@ -46,6 +46,8 @@ final class VchWriteApiTest extends ApiTestCase
             'phiếu xuất điều chuyển IN3' => ['In', 'Vch', 'Invchin3', '466', 'Moi+Sua+Xoa (header + chi tiet)', true],
             // Task 591: FADMTS — Mới + Sửa + Xoá (cty 002, save() insert|update)
             'Sổ TSCĐ FADMTS' => ['Fa', 'Vch', 'Fadmts', '473', 'Moi+Sua+Xoa (cty 002)', true],
+            // Task 592: GL1 — Mới + Sửa + Xoá (header + chi tiết)
+            'phiếu kế toán GL1' => ['Gl', 'Vch', 'Glvchgl1', '467', 'Moi+Sua+Xoa (header + chi tiet)', true],
         ];
     }
 
