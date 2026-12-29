@@ -298,6 +298,18 @@ Route::prefix('catalog/po/voucher')
 
 ---
 
+## Cập nhật (2026-12-28 — task 600): lưới chi tiết đầy đủ 17 cột theo ảnh
+
+Ảnh `po1-don-hang-mua.webp` có 16 cột chi tiết; Portal trước chỉ 7 cột (thiếu
+Kho, Vị trí, Tồn, Đơn giá VND, Thành tiền VND, %VAT, VAT VND, Bộ phận, Phí, SPCT,
+Lô, Hợp đồng).
+`asPOGetCT1` trả đủ các cột này (join `Indmvt` cho `ton_kho`).
+Đã map thêm `ma_kho, ma_vitri, ton_kho` (LEFT JOIN Indmvt), `gia0, ts_gtgt,
+thue_gtgt, ma_bp, ma_phi, ma_spct, ma_lo, ma_hd`.
+Verify browser: detailHeaders 17 cột; detailRow `EBM2022EST20035 / Chăn bốn mùa
+EST20035 200x220 / Cái / KCC / tồn 1 / 2.0000`.
+⚠️ `AsPOGetCt1::call()` vẫn lỗi `$paramObj` (fix ở PR #777 chưa merge) → DB facade.
+
 ## Cập nhật (2026-12-28 — task 593): hộp **Tìm kiếm** nâng cao (13 tiêu chí)
 
 Ảnh `po1-tim-kiem.webp` có dialog `frmPOVchPO1Find : frmVoucherFind`
