@@ -12,6 +12,7 @@ Giá NT / Thành tiền NT / Thuế NT / Tổng NT`) → port lại đúng 11 c�
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Povchpo3::normalizePoDetail` map thêm 5 field;
+- **API docs:** [api/069.md](../api/069.md) — API PO3 mới (list/show/details) + detail 12 cột (2026-12-28)
   view lưới chi tiết 12 cột (11 ảnh + #); verify browser thật
 
 ## 🔑 Bằng chứng DLL + SP

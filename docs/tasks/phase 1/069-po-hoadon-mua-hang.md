@@ -9,6 +9,7 @@ Chuyển đổi chứng từ **Phiếu nhập mua hàng (PO3)** từ Simba .NET 
 ## Trạng thái hiện tại
 
 - **Status:** DONE — refactor Phase A-E hoàn tất, push lên PR #251 ngày 2026-07-18
+- **API docs:** [api/069.md](../api/069.md) — READ-ONLY list/show/details (PO3/PO7) (2026-12-28)
 - **Verify 2026-11-17** (Playwright + Chromium, browser thật — không dùng CLI/DB):
   + `/simba/po/vch/povchpo3` → HTTP **200**, title `Hoá đơn mua hàng trong nước [SimbaERP]`,
     7 Livewire component, có table, **0 console error**.
