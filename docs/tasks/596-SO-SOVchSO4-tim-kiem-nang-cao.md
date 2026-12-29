@@ -10,6 +10,7 @@ bổ sung đủ **16 tiêu chí** theo `frmSoVchSO4Find : frmVoucherFind`.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Sovchso4` thêm panel filter 16 field +
+- **API docs:** [api/465.md](../api/465.md) — Tìm kiếm nâng cao 16 tiêu chí (GET list params) (2026-12-28)
   `toggleFilter/applyFilter/clearFilter/hasFilter`; verify browser thật
 
 ## 🔑 Bằng chứng DLL

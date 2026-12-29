@@ -246,6 +246,8 @@ $targets = [
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
     ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 596: SO4 tim kiem nang cao - filter ngay_ct1.
+    ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Vch master-detail: 26 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 26, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 595: PO5 tim kiem nang cao - filter ngay_ct1 (14 dong tu 2020).
