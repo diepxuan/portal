@@ -12,6 +12,7 @@ Portal (task 464) mới hiển thị 7 cột → bổ sung 9 cột.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Povchpo5` map thêm 9 field (ton_kho bổ sung từ
+- **API docs:** [api/464.md](../api/464.md) — detail ton_kho Indmvt + 17 cột (2026-12-28)
   `Indmvt`), view lưới chi tiết 17 cột (16 ảnh + #); verify browser thật
 
 ## 🔑 Bằng chứng SP `asPOGetCT5` + DLL
