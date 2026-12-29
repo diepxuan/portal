@@ -12,6 +12,7 @@ Thành tiền`) — thiếu Kho xuất, Kho nhập, Tk nợ, Tk có.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Invchin3` map thêm 6 field, view lưới chi tiết
+- **API docs:** [api/466.md](../api/466.md) — DetailResource bổ sung 6 field lưới 11 cột (2026-12-28)
   11 cột (10 ảnh + #); verify browser thật
 
 ## 🔑 Bằng chứng SP `asINGetCt3`
