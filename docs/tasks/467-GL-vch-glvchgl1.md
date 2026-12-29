@@ -9,7 +9,7 @@ Port màn hình **Phiếu kế toán** (menu `02.10.02`, DLL `GLVchGL1`) từ Si
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Vch\Glvchgl1` (route `gl.vch.glvchgl1`)
-- **API docs:** [api/467.md](../api/467.md) — READ-ONLY + Mới/Sửa/Xoá (POST/PUT/DELETE) (2026-12-28)
+- **API docs:** [api/467.md](../api/467.md) — READ-ONLY + CRUD + tìm kiếm nâng cao 11 tiêu chí (2026-12-28)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `GLVchGL1.dll`
 - **SP:** `asGLFilt1` (danh sách) + `asGLGetCt1` (chi tiết)

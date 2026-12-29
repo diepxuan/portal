@@ -54,6 +54,11 @@ final class AdvancedSearchApiTest extends ApiTestCase
                 'ma_kh', 'ma_httt', 'nguoi_gd', 'dien_giai', 'ma_lo', 'tk_tl',
                 'tk_gv', 'ma_nvkd', 'ma_vt', 'ma_hd', 'ma_kho', 'tk_vt', 'ma_bp',
             ]],
+            // Task 597: GL1 — 11 tiêu chí (frmGlVchGL1Find)
+            'GL1 tìm kiếm nâng cao' => ['Gl', 'Vch', 'Glvchgl1', '467', [
+                'ngay_ct1', 'ngay_ct2', 'so_ct1', 'so_ct2', 'so_tien1', 'so_tien2',
+                'ma_kh', 'tk', 'ma_bp', 'ma_phi', 'ma_hd', 'ma_spct', 'ma_lo', 'dien_giai',
+            ]],
         ];
     }
 

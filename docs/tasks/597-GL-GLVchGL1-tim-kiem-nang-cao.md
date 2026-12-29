@@ -10,6 +10,7 @@
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Gl\Vch\Glvchgl1` thêm panel filter 11 field +
+- **API docs:** [api/467.md](../api/467.md) — Tìm kiếm nâng cao 11 tiêu chí (GET list params) (2026-12-28)
   `toggleFilter/applyFilter/clearFilter/hasFilter`; verify browser thật
 
 ## 🔑 Ảnh SimbaERP (`glvchgl1-tim-kiem.webp`)
