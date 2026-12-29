@@ -9,7 +9,7 @@ Port màn hình **Phiếu kế toán** (menu `02.10.02`, DLL `GLVchGL1`) từ Si
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Vch\Glvchgl1` (route `gl.vch.glvchgl1`)
-- **API docs:** [api/467.md](../api/467.md) — READ-ONLY 3 endpoint master-detail (2026-12-12)
+- **API docs:** [api/467.md](../api/467.md) — READ-ONLY + CRUD + tìm kiếm nâng cao 11 tiêu chí (2026-12-28)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `GLVchGL1.dll`
 - **SP:** `asGLFilt1` (danh sách) + `asGLGetCt1` (chi tiết)
@@ -69,3 +69,28 @@ Ps nợ VND / Ps có VND / Diễn giải / ĐK`. Portal trước hiển thị 6 
 Verify browser: detailRow `331 / CCGHOME / Ghome / 3,140,000.00 / 0.00 /
 công ty hỗ trợ cước xe / 1`.
 Còn thiếu: tab Thuế vào/Thuế ra, checkbox Ngoại tệ chung.
+
+## Cập nhật (2026-12-28 — task 597): hộp **Tìm kiếm** nâng cao (11 tiêu chí)
+
+Ảnh `glvchgl1-tim-kiem.webp` có dialog `frmGlVchGL1Find : frmVoucherFind`.
+Thêm vào `Gl\Vch\Glvchgl1`: 11 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+`$keyPh`: `ngay_ct`, `so_ct`, `t_tt_nt`.
+`$keyCt` (GLCT1 — đúng semantics `asGLFilt1`): `ma_kh, tk, ma_bp, ma_phi, ma_hd,
+ma_spct, ma_lo` (like đầu chuỗi) + `dien_giai` (`%..%`).
+Verify browser: panel 11 label + 4 button; `ngay_ct >= 2017-06-01` → Nhận →
+total **29 → 5**, panel đóng.
+
+## Cập nhật (2026-12-28 — task 592): thêm CRUD (Mới/Sửa/Xoá) + fix 1 wrapper
+
+`Gl\Vch\Glvchgl1Edit` + nút Mới/In/Sửa/Xoá (task 592).
+DLL `frmGlVchGL1 : frmVoucher` — cmdAdd/cmdEdit/cmdDelete/cmdCopy/cmdPrint
+visible; KHÔNG có cmdChgCode.
+SP: `asGLInsPH1`(**22**), `asGLUpdPH1`(**22**, pLUser), `asGLDelPh1`(4),
+`asGLInsCT1`(**20**), `asGLDelCT1`(3), `asGLGetPH1`(4), `asGLGetCT1`(3).
+🐛 **1 wrapper bug**: `AsGLDelPh1` (thiếu `pRet` output).
+Dữ liệu thật cty 001: **GLPH1 = 29 dòng**, **GLCT1 = 58 dòng**; mới nhất
+`stt_rec=001wGL10000013799197 / so_ct=00007 / 2017-06-30 / t_tien=1.660.000 /
+post2gl=1`.
+Verify 3 route: list 200 (29 rows, Mới/In/Sửa/Xoá), create 200 (14 field),
+edit 200 (00007/2017-06-30/VND/1/1660000, **2 detail rows**).
+Còn thiếu: tab Thuế vào/Thuế ra, checkbox Ngoại tệ chung, nút Copy.
