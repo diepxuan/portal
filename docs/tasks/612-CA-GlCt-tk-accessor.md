@@ -29,6 +29,7 @@ GlCt::getGLRptNKC03(...)->first data row: tk=NULL tk_du=NULL tk_no='1111' tk_co=
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — thêm 2 accessor `tk()` + `tkDu()` trong
+- **API docs:** [api/030.md](../api/030.md) — API 4 CA list bổ sung alias `tk`/`tk_du` (2026-12-28)
   `Diepxuan\Catalog\Models\Simba\GlCt` map `tk_no`/`tk_co`; verify CLI + browser.
 
 ## Đã làm
