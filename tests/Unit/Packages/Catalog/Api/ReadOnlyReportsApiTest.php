@@ -52,8 +52,6 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'tính giá IN'         => ['In', 'Vch', 'Incalcgias', '480'],
             // Task 099: thong ke cap nhat chung tu (bang LogCt)
             'thống kê cập nhật CT' => ['Si', 'Vch', 'Sirptlogct', '099'],
-            // Task 079: hoa don GTGT dau vao (bang Tain)
-            'hoá đơn GTGT ĐV'     => ['Po', 'Vch', 'Potain', '079'],
             // Task 004: so du dau ky cong no KH (2 module SO+PO, asARGetCDKH)
             'số dư ĐK công nợ'    => ['So', 'Proc', 'Arcdkh', '004'],
             // Task 362: quan ly nguoi dung (bang SysUserInfo)

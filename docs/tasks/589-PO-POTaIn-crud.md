@@ -10,6 +10,7 @@ Task 079 mới xem được danh sách (đọc trực tiếp bảng `Tain` vì `
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Po\Vch\PotainEdit` (create/delete) +
+- **API docs:** [api/079.md](../api/079.md) — Mới (POST asInsTaIn) + Xoá (DELETE asDelTain) + show (2026-12-28)
   nút Mới/In + cột Xem/Xoá; verify browser thật **3 route** 200
 
 ## 🔑 Bằng chứng DLL

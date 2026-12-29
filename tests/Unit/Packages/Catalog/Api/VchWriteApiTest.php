@@ -38,7 +38,10 @@ final class VchWriteApiTest extends ApiTestCase
         // [module, kind, PascalSlug, taskId, ghi chu]
         return [
             // Task 588: SOTaOut — Mới + Xoá (KHÔNG có asUpdTAOUT -> khong co update)
+            // Task 588: SOTaOut — Mới + Xoá (KHÔNG có asUpdTAOUT -> khong co update)
             'SOTaOut (Mới + Xoá)' => ['So', 'Vch', 'Sotaout', '061', 'chi Moi + Xoa (khong co SP update)'],
+            // Task 589: POTaIn — Mới + Xem/Xoá (KHÔNG có asUpdTAin -> khong co update)
+            'POTaIn (Mới + Xoá)'  => ['Po', 'Vch', 'Potain', '079', 'chi Moi + Xoa (khong co SP update)'],
         ];
     }
 
