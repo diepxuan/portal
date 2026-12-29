@@ -74,6 +74,7 @@ class AsDelTAOUT
         return ProcedureCaller::call('asDelTAOUT', [
             'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsDelTAOUT'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
