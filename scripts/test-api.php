@@ -156,6 +156,9 @@ $targets = [
     // arrptbccn05063026: kỳ 2024-2026 rất chậm (2m17s) -> dùng kỳ 2026 (~30s).
     ['slug' => 'so.rpt.arrptbccn05063026', 'path' => 'so/rpt/arrptbccn05063026', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'ca.rpt.glrptbk01', 'path' => 'ca/rpt/glrptbk01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+
+    // Task 615: TMNH06 so chi tiet tien vay - API moi (loc VND, ky 12/2026).
+    ['slug' => 'ca.rpt.carpttmnh06', 'path' => 'ca/rpt/carpttmnh06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-12-01&ngay_ct2=2026-12-31&loai_nt=VND'],
     ['slug' => 'so.rpt.glrptnkc04', 'path' => 'so/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
     // Task 455/456/457: 7 base + vai alias
     ['slug' => 'in.rpt.inrptbkn04', 'path' => 'in/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],

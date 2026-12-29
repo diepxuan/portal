@@ -27,6 +27,7 @@ component `Carpttmnh02::updatedPLoaiNt`) đã có sẵn pattern này.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — clone pattern CA02 sang CA06; verify browser.
+- **API docs:** [api/032.md](../api/032.md) — API TMNH06 mới: list + lọc VND/Ngoại tệ + sentinel ngày (2026-12-28)
 
 ## Đã làm
 
