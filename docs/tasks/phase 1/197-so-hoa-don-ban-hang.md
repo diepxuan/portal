@@ -637,6 +637,7 @@ Route::prefix('catalog/so')
 ## Portal implementation status
 
 - **Status:** DONE (list + edit CRUD)
+- **API docs:** [api/197.md](../../api/197.md) — READ-ONLY list/show/details (SO3) (2026-12-28)
 - **Verify 2026-11-17** (Playwright + Chromium, browser thật — không dùng CLI/DB):
   + `/simba/so/vch/sovchso3` → HTTP **200**, title `Hoá đơn bán hàng [SimbaERP]`, 7 Livewire, **0 console error**.
   + `/simba/so/vch/sovchso3/001wSO30000000633055/edit` → load đầy đủ, guard khóa sổ hoạt động (xem task 360).
