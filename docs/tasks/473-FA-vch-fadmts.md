@@ -9,7 +9,7 @@ SimbaERP .NET sang Portal.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Fa\Vch\Fadmts` (route `fa.vch.fadmts`)
-- **API docs:** [api/473.md](../api/473.md) — READ-ONLY 2 endpoint (2026-12-12)
+- **API docs:** [api/473.md](../api/473.md) — READ-ONLY + Mới/Sửa/Xoá (POST/PUT/DELETE) (2026-12-28)
 - **DLL:** `FADMTS.dll`
 - **SP:** `asFaGetDMTS` (pMa_cty, pMa_ts, pStruct)
 

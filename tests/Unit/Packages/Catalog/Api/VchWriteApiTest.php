@@ -44,6 +44,8 @@ final class VchWriteApiTest extends ApiTestCase
             'POTaIn (Mới + Xoá)'  => ['Po', 'Vch', 'Potain', '079', 'chi Moi + Xoa (khong co SP update)', false],
             // Task 590: IN3 — Mới + Sửa + Xoá (header + chi tiết)
             'phiếu xuất điều chuyển IN3' => ['In', 'Vch', 'Invchin3', '466', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 591: FADMTS — Mới + Sửa + Xoá (cty 002, save() insert|update)
+            'Sổ TSCĐ FADMTS' => ['Fa', 'Vch', 'Fadmts', '473', 'Moi+Sua+Xoa (cty 002)', true],
         ];
     }
 
@@ -89,14 +91,16 @@ final class VchWriteApiTest extends ApiTestCase
 
         // Tìm bản ghi: `find()` (đơn giản) hoặc `findBySttRec()` (master-detail).
         self::assertTrue(
-            str_contains($query, 'function find(') || str_contains($query, 'function findBySttRec('),
-            'Query phải có find() hoặc findBySttRec()'
+            str_contains($query, 'function find(') || str_contains($query, 'function findBySttRec(')
+                || str_contains($query, 'function findByCode('),
+            'Query phải có find(), findBySttRec() hoặc findByCode()'
         );
 
         // Thêm bản ghi: `insert()` (đơn giản) hoặc `saveHeader()` (master-detail).
         self::assertTrue(
-            str_contains($query, 'function insert(') || str_contains($query, 'function saveHeader('),
-            'Query phải có insert() hoặc saveHeader()'
+            str_contains($query, 'function insert(') || str_contains($query, 'function saveHeader(')
+                || str_contains($query, 'function save('),
+            'Query phải có insert(), saveHeader() hoặc save()'
         );
 
         self::assertStringContainsString('function delete', $query, 'Query phải có delete()');

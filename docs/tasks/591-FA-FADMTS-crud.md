@@ -9,6 +9,7 @@ Task 473/244 mới xem được danh sách. DLL `FADMTS` cho phép **Mới · S�
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Fa\Vch\FadmtsEdit` (create/edit/delete) +
+- **API docs:** [api/473.md](../api/473.md) — Mới/Sửa/Xoá (asFaInsDMTS/asFaUpdDMTS/asFaDelDMTS) (2026-12-28)
   nút Mới/Sửa/Xoá; verify browser thật **3 route** 200 (cty 002)
 
 ## 🔑 Bằng chứng DLL
