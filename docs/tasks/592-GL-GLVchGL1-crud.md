@@ -10,6 +10,7 @@ port create/edit/delete.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Gl\Vch\Glvchgl1Edit` (create/edit/delete) +
+- **API docs:** [api/467.md](../api/467.md) — Mới/Sửa/Xoá (asGLInsPH1/asGLUpdPH1/asGLDelPh1 + asGLInsCt1) (2026-12-28)
   nút Mới/In/Sửa/Xoá; verify browser thật **3 route** 200
 
 ## 🔑 Ảnh SimbaERP (`glvchgl1-phieu-ke-toan.webp`)
