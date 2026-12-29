@@ -133,6 +133,8 @@ $targets = [
     ['slug' => 'co.dict.codmpb',   'path' => 'co/dict/codmpb',   'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
     // Vch master-detail: 29 phieu @001, key `stt_rec`, co sub-resource details.
     ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 29, 'write' => false, 'details' => true],
+    // Task 597: GL1 tim kiem nang cao - filter ngay_ct1 (29 -> 5).
+    ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2017-06-01'],
     // Rpt bao cao: 26 dong ca 2 cty, co columns dong.
     ['slug' => 'gl.rpt.gldmctgs',  'path' => 'gl/rpt/gldmctgs',  'minRows' => 26, 'write' => false, 'report' => true],
     // Fa rpt: ky hien tai 0 dong; ky 2020 @002 = 2 dong.

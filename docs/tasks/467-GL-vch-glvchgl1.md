@@ -9,7 +9,7 @@ Port màn hình **Phiếu kế toán** (menu `02.10.02`, DLL `GLVchGL1`) từ Si
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `Gl\Vch\Glvchgl1` (route `gl.vch.glvchgl1`)
-- **API docs:** [api/467.md](../api/467.md) — READ-ONLY + Mới/Sửa/Xoá (POST/PUT/DELETE) (2026-12-28)
+- **API docs:** [api/467.md](../api/467.md) — READ-ONLY + CRUD + tìm kiếm nâng cao 11 tiêu chí (2026-12-28)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `GLVchGL1.dll`
 - **SP:** `asGLFilt1` (danh sách) + `asGLGetCt1` (chi tiết)
@@ -58,6 +58,16 @@ dien_giai, ps_co, ps_co_nt, ps_no, ps_no_nt, nh_dk, ma_ku, ten_ku, ma_lo, ...`
 
 
 ---
+
+## Cập nhật (2026-12-28 — task 597): hộp **Tìm kiếm** nâng cao (11 tiêu chí)
+
+Ảnh `glvchgl1-tim-kiem.webp` có dialog `frmGlVchGL1Find : frmVoucherFind`.
+Thêm vào `Gl\Vch\Glvchgl1`: 11 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+`$keyPh`: `ngay_ct`, `so_ct`, `t_tt_nt`.
+`$keyCt` (GLCT1 — đúng semantics `asGLFilt1`): `ma_kh, tk, ma_bp, ma_phi, ma_hd,
+ma_spct, ma_lo` (like đầu chuỗi) + `dien_giai` (`%..%`).
+Verify browser: panel 11 label + 4 button; `ngay_ct >= 2017-06-01` → Nhận →
+total **29 → 5**, panel đóng.
 
 ## Cập nhật (2026-12-28 — task 592): thêm CRUD (Mới/Sửa/Xoá) + fix 1 wrapper
 
