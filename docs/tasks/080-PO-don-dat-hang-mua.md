@@ -294,3 +294,18 @@ Route::prefix('catalog/po/voucher')
 - **Status:** SHELL_ONLY — route `muahang.po7` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `muahang.po7`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 593): hộp **Tìm kiếm** nâng cao (13 tiêu chí)
+
+Ảnh `po1-tim-kiem.webp` có dialog `frmPOVchPO1Find : frmVoucherFind`
+("Thông tin chung" + "Thông tin chi tiết").
+Thêm vào `Po\Vch\Povchpo1`: 16 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+Điều kiện: `ngay_ct` (từ/đến), `so_ct` (between/>=/<=), `t_tt_nt` (từ/đến),
+`ma_kh`/`nguoi_gd`/`dien_giai` (like — `dien_giai`/`nguoi_gd` dùng `%..%` theo DLL),
+7 tiêu chí chi tiết (`ma_kho, ma_vt, ma_hd, ma_bp, ma_phi, ma_spct, so_pdn`) qua
+`whereExists` trên `POCT1`.
+Verify browser: nút Tìm kiếm → panel 13 label + 4 button; `Mã hàng=EBM` → Nhận →
+total 3 → 1.

@@ -133,6 +133,8 @@ $targets = [
     ['slug' => 'co.dict.codmpb',   'path' => 'co/dict/codmpb',   'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
     // Vch master-detail: 29 phieu @001, key `stt_rec`, co sub-resource details.
     ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 29, 'write' => false, 'details' => true],
+    // Task 597: GL1 tim kiem nang cao - filter ngay_ct1 (29 -> 5).
+    ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2017-06-01'],
     // Rpt bao cao: 26 dong ca 2 cty, co columns dong.
     ['slug' => 'gl.rpt.gldmctgs',  'path' => 'gl/rpt/gldmctgs',  'minRows' => 26, 'write' => false, 'report' => true],
     // Fa rpt: ky hien tai 0 dong; ky 2020 @002 = 2 dong.
@@ -214,9 +216,11 @@ $targets = [
     // Task 099: thong ke cap nhat chung tu (bang LogCt, 91907 dong, phan trang).
     ['slug' => 'si.vch.sirptlogct', 'path' => 'si/vch/sirptlogct', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     // Task 079: hoa don GTGT dau vao (bang Tain, 79 dong, 46 cot).
-    ['slug' => 'po.vch.potain', 'path' => 'po/vch/potain', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 079 + 589: POTaIn 79 dong; API da co show (stt_rec) + POST/DELETE.
+    ['slug' => 'po.vch.potain', 'path' => 'po/vch/potain', 'minRows' => 50, 'write' => false, 'report' => true, 'stt_rec_key' => true],
     // Task 061: hoa don dau ra (asGetTAOUT, 84952 dong, 39 cot, phan trang).
-    ['slug' => 'so.vch.sotaout', 'path' => 'so/vch/sotaout', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 061 + 588: SOTaOut 84.952 dong; API da co show (stt_rec) + POST/DELETE.
+    ['slug' => 'so.vch.sotaout', 'path' => 'so/vch/sotaout', 'minRows' => 50, 'write' => false, 'report' => true, 'stt_rec_key' => true],
     // Task 004: so du dau ky cong no KH (asARGetCDKH, 351 dong, 24 cot).
     ['slug' => 'so.proc.arcdkh', 'path' => 'so/proc/arcdkh', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'po.proc.arcdkh', 'path' => 'po/proc/arcdkh', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
@@ -244,14 +248,22 @@ $targets = [
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
     ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 596: SO4 tim kiem nang cao - filter ngay_ct1.
+    ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Vch master-detail: 26 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 26, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 595: PO5 tim kiem nang cao - filter ngay_ct1 (14 dong tu 2020).
+    ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Vch master-detail: 40 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 40, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 594: PO4 tim kiem nang cao - filter ngay_ct1.
+    ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Task 484: hoa don MH nhap khau (PO7) - 2 dong (alias extends Povchpo3, MA_CT='PO7').
     ['slug' => 'po.vch.povchpo7',  'path' => 'po/vch/povchpo7',  'minRows' => 2, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 065: don dat hang mua PO1 (1 dong header, 2 dong chi tiet).
     ['slug' => 'po.vch.povchpo1',  'path' => 'po/vch/povchpo1',  'minRows' => 1, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 593: PO1 tim kiem nang cao (13 tieu chi) - test filter ngay + ma_kh.
+    ['slug' => 'po.vch.povchpo1',  'path' => 'po/vch/povchpo1',  'minRows' => 0, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01&ma_kh=CCEVERON'],
     // Glcdtk: 112 dong (nam 2026), loc ?nam=
     ['slug' => 'gl.proc.glcdtk',   'path' => 'gl/proc/glcdtk',   'minRows' => 100, 'write' => false],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
@@ -390,6 +402,8 @@ foreach ($targets as $t) {
             'po.vch.povchpo4' => ['stt_rec'],
             'po.vch.povchpo7' => ['stt_rec'],
             'po.vch.povchpo1' => ['stt_rec'],
+            'so.vch.sotaout'  => ['stt_rec'],
+            'po.vch.potain'   => ['stt_rec'],
             'gl.dict.gldmkc'  => ['id'],
             'co.vch.copb'     => ['id'],
             'co.dict.codmpb'  => ['id'],
