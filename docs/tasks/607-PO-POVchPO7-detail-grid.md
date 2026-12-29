@@ -13,6 +13,7 @@ Portal (task 484, alias PO3) hiển thị 10 cột NT → bổ sung đủ bộ c
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Povchpo3` render thêm `$maCt`; view shared
+- **API docs:** [api/484.md](../api/484.md) — PO7 detail đủ bộ cột CNY + NK/TTĐB (pass-through POCT3) (2026-12-28)
   `povchpo3.blade.php` dùng `@if (($maCt ?? 'PO3') === 'PO7')` để render 23 cột
   (22 ảnh + #) cho PO7 và giữ nguyên 10 cột cho PO3; verify browser thật
 
