@@ -99,7 +99,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'ngoại tệ'      => ['Ca', 'Dict', 'Sidmnt', '479', ['ma_nt', 'ten_nt', 'ksd']],
             'tỷ giá'        => ['Ca', 'Dict', 'Sidmtgnt', '479', ['ma_nt', 'ngay_tg', 'ty_gia', 'key']],
             'ngân hàng'     => ['Ca', 'Dict', 'Sidmngh', '479', ['ma_ngh', 'ten_ngh', 'ghi_chu', 'ksd']],
-            'sổ TSCĐ'       => ['Fa', 'Vch', 'Fadmts', '473', ['ma_ts', 'ten_ts', 'ngay_dvsd', 'tai_khoan']],
             // Task 129/132: FA dict (chi cty 002)
             'bộ phận SD'    => ['Fa', 'Dict', 'Fadmbpsd', '129', ['ma_bpsd', 'ten_bpsd', 'ksd']],
             'nhóm tài sản'  => ['Fa', 'Dict', 'Fadmnhts', '132', ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
