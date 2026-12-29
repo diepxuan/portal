@@ -9,6 +9,7 @@ có **Mới · In · Sửa · Xoá** + form nhập đầy đủ → port create/
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `In\Vch\Invchin3Edit` (create/edit/delete) +
+- **API docs:** [api/466.md](../api/466.md) — Mới/Sửa/Xoá (asINInsPH3/asINUpdPH3/asINDelPH3 + asINInsCT3) (2026-12-28)
   nút Mới/In/Sửa/Xoá; verify browser thật **3 route** 200
 
 ## 🔑 Ảnh SimbaERP (`in3-phieu-xuat-dieu-chuyen-kho.webp`)
