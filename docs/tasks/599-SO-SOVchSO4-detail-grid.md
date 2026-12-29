@@ -11,6 +11,7 @@ Mã hàng, Tên hàng, Đvt, **Kho**, **Tồn**, Số lượng, **Giá VND**, **
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Sovchso4` map thêm 11 field từ `asSOGetCT4`,
+- **API docs:** [api/465.md](../api/465.md) — DetailResource bổ sung 11 field lưới 15 cột (2026-12-28)
   view lưới chi tiết 15 cột; verify browser thật
 
 ## 🔑 Bằng chứng SP `asSOGetCT4` (cty 001, `001wSO40000000774832`)
