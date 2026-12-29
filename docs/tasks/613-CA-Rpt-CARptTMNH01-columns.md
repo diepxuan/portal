@@ -31,6 +31,7 @@ Diễn giải | Khách hàng | Thu | Chi | Tồn | Mã CT`.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — sửa accessor `ngayLct` + view 9 → 9 cột
+- **API docs:** [api/032.md](../api/032.md) — API thêm `ngay_lct_dmy` sentinel 1900-01-01 -> ' / / ' (2026-12-28)
   (bỏ Khách hàng, thêm Ngày lập CT, đổi nhãn Ngày ghi sổ/Số CT); verify CLI +
   browser thật.
 
