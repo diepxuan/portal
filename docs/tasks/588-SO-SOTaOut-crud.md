@@ -10,6 +10,7 @@ Task 061 mới xem được danh sách (đọc trực tiếp `EXEC asGetTAOUT` b
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `So\Vch\SotaoutEdit` (create/delete) +
+- **API docs:** [api/061.md](../api/061.md) — Mới (POST asInsTAOUT) + Xoá (DELETE asDelTAOUT) + show (2026-12-28)
   nút Mới/In + cột Xem/Xoá; verify browser thật **3 route** 200
 
 ## 🔑 Ảnh SimbaERP (`sotaout-vao-hoa-don-gtgt-dau-ra.webp`)
