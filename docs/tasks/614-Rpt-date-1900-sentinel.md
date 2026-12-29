@@ -43,6 +43,7 @@ row0: 1 | 01/01/1900 | | 01/01/1900 | Dư đầu kỳ | | 0 | 0 | -2 459 995 951
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — xử lý sentinel trong `SimbaNumberFormat::
+- **API docs:** [api/032.md](../api/032.md) — API TMNH02 thêm ngay_ct_dmy/ngay_lct_dmy sentinel (2026-12-28)
   formatDate()`; verify CLI + browser thật report 02.
 
 ## Đã làm
