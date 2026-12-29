@@ -10,6 +10,7 @@ cơ bản → bổ sung đủ 13 tiêu chí theo `frmPOVchPO1Find : frmVoucherFi
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Povchpo1` thêm panel filter 13 field +
+- **API docs:** [api/065.md](../api/065.md) — Tìm kiếm nâng cao 13 tiêu chí (GET list params) (2026-12-28)
   actions `toggleFilter/applyFilter/clearFilter`; verify browser thật
 
 ## 🔑 Ảnh SimbaERP (`po1-tim-kiem.webp`)
