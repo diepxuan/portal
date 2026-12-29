@@ -254,6 +254,8 @@ $targets = [
     ['slug' => 'po.vch.povchpo7',  'path' => 'po/vch/povchpo7',  'minRows' => 2, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 065: don dat hang mua PO1 (1 dong header, 2 dong chi tiet).
     ['slug' => 'po.vch.povchpo1',  'path' => 'po/vch/povchpo1',  'minRows' => 1, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 593: PO1 tim kiem nang cao (13 tieu chi) - test filter ngay + ma_kh.
+    ['slug' => 'po.vch.povchpo1',  'path' => 'po/vch/povchpo1',  'minRows' => 0, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01&ma_kh=CCEVERON'],
     // Glcdtk: 112 dong (nam 2026), loc ?nam=
     ['slug' => 'gl.proc.glcdtk',   'path' => 'gl/proc/glcdtk',   'minRows' => 100, 'write' => false],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
