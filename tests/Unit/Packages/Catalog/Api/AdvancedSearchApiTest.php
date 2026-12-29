@@ -36,6 +36,12 @@ final class AdvancedSearchApiTest extends ApiTestCase
                 'ma_kh', 'nguoi_gd', 'dien_giai', 'ma_kho', 'ma_vt', 'ma_hd',
                 'ma_bp', 'ma_phi', 'ma_spct', 'so_pdn',
             ]],
+            // Task 594: PO4 — 16 tiêu chí (frmPOVchPO4Find)
+            'PO4 tìm kiếm nâng cao' => ['Po', 'Vch', 'Povchpo4', '463', [
+                'ngay_ct1', 'ngay_ct2', 'so_ct1', 'so_ct2', 'so_tien1', 'so_tien2',
+                'ma_kh', 'ma_httt', 'nguoi_gd', 'dien_giai', 'ma_kho', 'ma_vt',
+                'tk_vt', 'ma_lo', 'ma_hd', 'so_pn', 'ma_bp', 'ma_spct', 'ma_phi',
+            ]],
         ];
     }
 
