@@ -159,7 +159,9 @@ $targets = [
 
     // Task 615: TMNH06 so chi tiet tien vay - API moi (loc VND, ky 12/2026).
     ['slug' => 'ca.rpt.carpttmnh06', 'path' => 'ca/rpt/carpttmnh06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-12-01&ngay_ct2=2026-12-31&loai_nt=VND'],
-    ['slug' => 'so.rpt.glrptnkc04', 'path' => 'so/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+
+    // Task 617: TMNH02 so tien gui ngan hang, mac dinh tk=112 (16 dong ky 12/2026).
+    ['slug' => 'ca.rpt.carpttmnh02', 'path' => 'ca/rpt/carpttmnh02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'tk=112&ngay_ct1=2026-12-01&ngay_ct2=2026-12-31'],    ['slug' => 'so.rpt.glrptnkc04', 'path' => 'so/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
     // Task 455/456/457: 7 base + vai alias
     ['slug' => 'in.rpt.inrptbkn04', 'path' => 'in/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'in.rpt.inrptbkx04', 'path' => 'in/rpt/inrptbkx04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],

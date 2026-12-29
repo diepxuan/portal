@@ -47,6 +47,7 @@ spname `asCARptTMNH02`, rptname `CATMNH021.rpt`.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — đổi mặc định `pTk` từ `'331'` sang `'112'`,
+- **API docs:** [api/032.md](../api/032.md) — API TMNH02 mặc định `tk=112` (2026-12-28)
   có comment ghi quy tắc Sếp + bằng chứng; verify browser.
 
 ## Đã làm
