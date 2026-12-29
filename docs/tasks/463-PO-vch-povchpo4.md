@@ -58,6 +58,16 @@ SimbaERP .NET sang Portal.
 
 ---
 
+## Cập nhật (2026-12-28 — task 601): lưới chi tiết 15 cột theo ảnh
+
+Ảnh `po4-phieu-chi-phi-mua-hang.webp` có 14 cột chi tiết; Portal trước chỉ 7 cột.
+`asPOGetCt4` trả đủ `ma_kho, ma_nt, ma_lo, ma_hd, ma_bp, ma_phi, ma_spct, so_pn`
++ `cp/tien0`.
+Đã map thêm 8 field; view lưới chi tiết 7 → 15 cột.
+Verify browser: detailRow `CN8KGHQ / Chăn 8 kg HQ / Cái / K3 / 10.0000 / VND /
+5,900,000.00 / 60,344.00 / HDMH00031`.
+Còn thiếu: tab Chi phí/Hạch toán/Thuế gtgt + checkbox Chọn HĐ.
+
 ## Cập nhật (2026-12-28 — task 594): hộp **Tìm kiếm** nâng cao (16 tiêu chí)
 
 Ảnh `po4-tim-kiem.webp` có dialog `frmPOVchPO4Find : frmVoucherFind`.
