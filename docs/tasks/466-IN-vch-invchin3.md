@@ -61,6 +61,18 @@ tk_no, tk_vt, ma_vt, ten_vt, dvt, gia_ton, so_luong, gia, tien, ...
 
 ---
 
+## Cập nhật (2026-12-28 — task 605): lưới chi tiết 11 cột theo ảnh
+
+Ảnh `in3-phieu-xuat-dieu-chuyen-kho.webp` có 10 cột chi tiết: `Mã hàng, Tên hàng,
+Đvt, Kho xuất, Kho nhập, Số lượng, Giá VND, Thành tiền VND, Tk nợ, Tk có`.
+Portal trước 7 cột (`Mã VT / Tên vật tư / ĐVT / Số lượng / Đơn giá / Thành tiền`).
+`asINGetCt3` trả đủ `ma_khox, ten_khox, ma_khon, ten_khon, tk_no, tk_vt`.
+Đã map thêm 6 field; view lưới chi tiết 7 → 11 cột (colspan empty 7 → 11).
+Verify browser: detailRow `CNHEM / Chăn hè màu / Cái / KXE03166 / K2 / 2.0000 /
+300,000.00 / 600,000.00 / 1561 / 1561`.
+⚠️ SP trả `tk_no` + `tk_vt` (ảnh ghi "Tk có" → hiển thị `tk_vt`).
+⚠️ Cột "Tồn" của ảnh không có (`tonx/tonn/ton_all` = CAST(0)).
+
 ## Cập nhật (2026-12-28 — task 598): hộp **Tìm kiếm** nâng cao (17 tiêu chí)
 
 Ảnh `in3-tim-kiem.webp` có dialog `frmInVchIN3Find : frmVoucherFind`.
