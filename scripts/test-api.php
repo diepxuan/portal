@@ -191,6 +191,8 @@ $targets = [
     ['slug' => 'ca.vch.cavchca1', 'path' => 'ca/vch/cavchca1', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
     ['slug' => 'ca.vch.cavchca2', 'path' => 'ca/vch/cavchca2', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
     ['slug' => 'ca.vch.cavchca4', 'path' => 'ca/vch/cavchca4', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
+    // Task 611: CA3 bao co - API moi (list ky 2026 + details CACT1).
+    ['slug' => 'ca.vch.cavchca3', 'path' => 'ca/vch/cavchca3', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     // Codd1181011: bang rong (browser that 2 dong 'Khong co du lieu') -> minRows=0
     // va KHONG co columns (rows=0) -> report=false.
     ['slug' => 'co.proc.codd1181011', 'path' => 'co/proc/codd1181011', 'minRows' => 0, 'write' => false, 'list_only' => true],
@@ -328,6 +330,9 @@ $failures = 0;
 
 foreach ($targets as $t) {
     $url = "{$base}/api/v1/{$t['path']}";
+    // URL sạch (không kèm ?query) cho show/details/404 — tránh nối query rồi
+    // ghép /{key} thành URL sai (422).
+    $baseUrl = $url;
 
     // Mot so bao cao can tham so loc (vd ky 2020) -> target khai bao `query`.
     if (!empty($t['query'])) {
@@ -422,6 +427,7 @@ foreach ($targets as $t) {
             'ca.vch.cavchca1' => ['stt_rec'],
             'ca.vch.cavchca2' => ['stt_rec'],
             'ca.vch.cavchca4' => ['stt_rec'],
+            'ca.vch.cavchca3' => ['stt_rec'],
             'po.vch.povchpo3' => ['stt_rec'],
             'po.vch.povchpo1' => ['stt_rec'],
             'so.vch.sotaout'  => ['stt_rec'],
@@ -467,7 +473,7 @@ foreach ($targets as $t) {
         $noShow = !empty($t['no_show']);
 
         if (null !== $key && !$noShow) {
-            [$code2, $body2, $time2] = apiCall('GET', $url . '/' . rawurlencode($key), $token, null, $tHeaders);
+            [$code2, $body2, $time2] = apiCall('GET', $baseUrl . '/' . rawurlencode($key), $token, null, $tHeaders);
             $ok2 = 200 === $code2;
 
             $results[] = [
@@ -487,7 +493,7 @@ foreach ($targets as $t) {
 
     // ---- Sub-resource details (master-detail) ----
     if (!empty($t['details']) && null !== $key) {
-        [$codeD, $bodyD, $timeD] = apiCall('GET', $url . '/' . rawurlencode($key) . '/details', $token, null, $tHeaders);
+        [$codeD, $bodyD, $timeD] = apiCall('GET', $baseUrl . '/' . rawurlencode($key) . '/details', $token, null, $tHeaders);
         $jsonD = json_decode($bodyD, true);
         $rowsD = \is_array($jsonD) ? \count($jsonD['data'] ?? []) : -1;
         $okD = 200 === $codeD && $rowsD > 0;
@@ -518,7 +524,7 @@ foreach ($targets as $t) {
             'ca.dict.sidmtgnt'   => 'ZZZNO::2026-01-01',
             default              => '__KHONG_TON_TAI__',
         };
-        [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token, null, $tHeaders);
+        [$code3, , $time3] = apiCall('GET', $baseUrl . '/' . rawurlencode($bogus), $token, null, $tHeaders);
         $ok3 = 404 === $code3;
 
         $results[] = [
