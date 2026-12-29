@@ -1,5 +1,7 @@
 # Task 337: GlRptNkc07
 
+**API docs:** [api/487.md](../api/487.md) — READ-ONLY Glrptf5nkc07 (asGLRptF5NKC07) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
