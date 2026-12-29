@@ -11,6 +11,7 @@ Portal (task 467) hiển thị 6 cột cũ (`TK / TK công nợ / Diễn giải 
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28) — `Glvchgl1` map thêm `ma_kh, ten_kh, nh_dk`;
+- **API docs:** [api/467.md](../api/467.md) — DetailResource bổ sung ma_kh/ten_kh/nh_dk lưới 8 cột (2026-12-28)
   view lưới chi tiết 8 cột (7 ảnh + #); verify browser thật
 
 ## 🔑 Bằng chứng SP `asGLGetCT1`
