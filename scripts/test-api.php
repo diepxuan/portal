@@ -214,9 +214,11 @@ $targets = [
     // Task 099: thong ke cap nhat chung tu (bang LogCt, 91907 dong, phan trang).
     ['slug' => 'si.vch.sirptlogct', 'path' => 'si/vch/sirptlogct', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     // Task 079: hoa don GTGT dau vao (bang Tain, 79 dong, 46 cot).
-    ['slug' => 'po.vch.potain', 'path' => 'po/vch/potain', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 079 + 589: POTaIn 79 dong; API da co show (stt_rec) + POST/DELETE.
+    ['slug' => 'po.vch.potain', 'path' => 'po/vch/potain', 'minRows' => 50, 'write' => false, 'report' => true, 'stt_rec_key' => true],
     // Task 061: hoa don dau ra (asGetTAOUT, 84952 dong, 39 cot, phan trang).
-    ['slug' => 'so.vch.sotaout', 'path' => 'so/vch/sotaout', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 061 + 588: SOTaOut 84.952 dong; API da co show (stt_rec) + POST/DELETE.
+    ['slug' => 'so.vch.sotaout', 'path' => 'so/vch/sotaout', 'minRows' => 50, 'write' => false, 'report' => true, 'stt_rec_key' => true],
     // Task 004: so du dau ky cong no KH (asARGetCDKH, 351 dong, 24 cot).
     ['slug' => 'so.proc.arcdkh', 'path' => 'so/proc/arcdkh', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'po.proc.arcdkh', 'path' => 'po/proc/arcdkh', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
@@ -390,6 +392,8 @@ foreach ($targets as $t) {
             'po.vch.povchpo4' => ['stt_rec'],
             'po.vch.povchpo7' => ['stt_rec'],
             'po.vch.povchpo1' => ['stt_rec'],
+            'so.vch.sotaout'  => ['stt_rec'],
+            'po.vch.potain'   => ['stt_rec'],
             'gl.dict.gldmkc'  => ['id'],
             'co.vch.copb'     => ['id'],
             'co.dict.codmpb'  => ['id'],
