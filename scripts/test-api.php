@@ -189,7 +189,7 @@ $targets = [
     // Task 027/028/030/040: bao cao/doc chi doc (CA vch + CO proc).
     // Task 608: CA1 them sub-resource details (CACT1).
     ['slug' => 'ca.vch.cavchca1', 'path' => 'ca/vch/cavchca1', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
-    ['slug' => 'ca.vch.cavchca2', 'path' => 'ca/vch/cavchca2', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'ca.vch.cavchca2', 'path' => 'ca/vch/cavchca2', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
     ['slug' => 'ca.vch.cavchca4', 'path' => 'ca/vch/cavchca4', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     // Codd1181011: bang rong (browser that 2 dong 'Khong co du lieu') -> minRows=0
     // va KHONG co columns (rows=0) -> report=false.
@@ -420,6 +420,7 @@ foreach ($targets as $t) {
             'po.vch.povchpo4' => ['stt_rec'],
             'po.vch.povchpo7' => ['stt_rec'],
             'ca.vch.cavchca1' => ['stt_rec'],
+            'ca.vch.cavchca2' => ['stt_rec'],
             'po.vch.povchpo3' => ['stt_rec'],
             'po.vch.povchpo1' => ['stt_rec'],
             'so.vch.sotaout'  => ['stt_rec'],
