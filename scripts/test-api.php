@@ -262,6 +262,8 @@ $targets = [
     ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Task 484: hoa don MH nhap khau (PO7) - 2 dong (alias extends Povchpo3, MA_CT='PO7').
     ['slug' => 'po.vch.povchpo7',  'path' => 'po/vch/povchpo7',  'minRows' => 2, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 603: PO3 hoa don mua hang trong nuoc (4304 dong) - API moi (base cua PO7).
+    ['slug' => 'po.vch.povchpo3',  'path' => 'po/vch/povchpo3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 065: don dat hang mua PO1 (1 dong header, 2 dong chi tiet).
     ['slug' => 'po.vch.povchpo1',  'path' => 'po/vch/povchpo1',  'minRows' => 1, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 593: PO1 tim kiem nang cao (13 tieu chi) - test filter ngay + ma_kh.
@@ -403,6 +405,7 @@ foreach ($targets as $t) {
             'po.vch.povchpo5' => ['stt_rec'],
             'po.vch.povchpo4' => ['stt_rec'],
             'po.vch.povchpo7' => ['stt_rec'],
+            'po.vch.povchpo3' => ['stt_rec'],
             'po.vch.povchpo1' => ['stt_rec'],
             'so.vch.sotaout'  => ['stt_rec'],
             'po.vch.potain'   => ['stt_rec'],
