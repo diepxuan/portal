@@ -17,6 +17,7 @@ không có form chi tiết CA3.
 ## Trạng thái
 
 - **Status:** DONE (2026-12-28, phần danh sách) — view `cavchca3.blade.php`
+- **API docs:** [api/030.md](../api/030.md) — API CA3 mới list + details CACT1 (2026-12-28)
   đổi 2 cột `TK ghi nợ`/`TK ghi có` thành `TK` (bỏ `tk_du`); verify browser thật.
   **Form chi tiết CA3 chưa có** (chỉ có `Cavchca3` danh sách) → task riêng.
 
