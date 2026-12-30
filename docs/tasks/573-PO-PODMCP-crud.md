@@ -1,5 +1,7 @@
 # Task 573: PODMCP — Bổ sung CRUD + Đổi mã + 9 cột theo DLL (bỏ pagination)
 
+- **API docs:** [api/063.md](../api/063.md) — CRUD PO DmCP (asPOIns/Upd/DelDMCP) (2026-12-28)
+
 ## Nhóm: PO — chi phí mua hàng (menu 10.90.14)
 
 ## Mục tiêu
