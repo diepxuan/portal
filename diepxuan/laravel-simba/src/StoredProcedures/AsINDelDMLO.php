@@ -33,7 +33,7 @@ class AsINDelDMLO
         return ProcedureCaller::call('asINDelDMLO', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_lo' => $paramObj->pMa_lo ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 
