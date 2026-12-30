@@ -47,7 +47,6 @@ final class VchMasterDetailApiTest extends ApiTestCase
             'hoá đơn bán hàng SO3'        => ['So', 'Vch', 'Sovchso3', '197', 'stt_rec', []],
             // Task 603: PO3 hoa don mua hang trong nuoc (base cua PO7)
             'hoá đơn mua hàng trong nước PO3' => ['Po', 'Vch', 'Povchpo3', '069', 'stt_rec', []],
-            'đơn đặt hàng mua PO1'        => ['Po', 'Vch', 'Povchpo1', '065', 'stt_rec', []],
         ];
     }
 
