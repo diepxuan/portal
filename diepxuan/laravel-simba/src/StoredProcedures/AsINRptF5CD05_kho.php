@@ -40,10 +40,7 @@ class AsINRptF5CD05_kho
             'pNgay' => $paramObj->pNgay ?? null,
             'pMa_nt' => $paramObj->pMa_nt ?? null,
             'pdvt' => $paramObj->pdvt ?? null,
-            'pMa_lo' => $paramObj->pMa_lo ?? null,
-            'pNxt' => $paramObj->pNxt ?? null,
-            'pNgay1' => $paramObj->pNgay1 ?? null,
-            'pNgay2' => $paramObj->pNgay2 ?? null
+            'pMa_lo' => $paramObj->pMa_lo ?? null
         ], $connection);
     }
 
@@ -70,7 +67,7 @@ class AsINRptF5CD05_kho
      * @param mixed $ma_kho
      * @return Collection
      */
-    public static function callWithParams(string $Ma_cty = null, string $Ma_vt = null, string $Ma_kho = null, string $Ma_vitri = null, string $Tk_vt = null, string $Ma_nhvt = null, string $Ngay = null, string $Ma_nt = null, string $dvt = null, string $Ma_lo = null, mixed $Nxt = null, mixed $Ngay1 = null, mixed $Ngay2 = null, string $SysMsg1 = null, string $SysMsg2 = null, string $SysMsg3 = null, string $SysMsg4 = null, mixed $ma_kho = null): Collection
+    public static function callWithParams(string $Ma_cty = null, string $Ma_vt = null, string $Ma_kho = null, string $Ma_vitri = null, string $Tk_vt = null, string $Ma_nhvt = null, string $Ngay = null, string $Ma_nt = null, string $dvt = null, string $Ma_lo = null, mixed $ma_kho = null): Collection
     {
         $params = [
             'pMa_cty' => $Ma_cty,
@@ -83,13 +80,6 @@ class AsINRptF5CD05_kho
             'pMa_nt' => $Ma_nt,
             'pdvt' => $dvt,
             'pMa_lo' => $Ma_lo,
-            'pNxt' => $Nxt,
-            'pNgay1' => $Ngay1,
-            'pNgay2' => $Ngay2,
-            'pSysMsg1' => $SysMsg1,
-            'pSysMsg2' => $SysMsg2,
-            'pSysMsg3' => $SysMsg3,
-            'pSysMsg4' => $SysMsg4,
             'pma_kho' => $ma_kho
         ];
 
