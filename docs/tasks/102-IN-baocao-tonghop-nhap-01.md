@@ -217,6 +217,7 @@ Route::prefix('catalog/in/reports')
 ## Portal implementation status
 
 - **Status:** DONE — component `In\Rpt\Inrptthn01` + route `in.rpt.inrptthn01`, verify browser 2026-11-25 (**1163 dòng dữ liệu thật**)
+- **API docs:** [api/456.md](../api/456.md) — READ-ONLY asINRptTHN01 (2026-12-28)
 - **Route:** `in.rpt.inrptthn01`
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
