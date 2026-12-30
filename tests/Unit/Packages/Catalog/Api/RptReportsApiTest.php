@@ -65,6 +65,8 @@ final class RptReportsApiTest extends ApiTestCase
             'F5 tồn cuối kỳ'   => ['In', 'Rpt', 'Inrptf5cd05', '500', []],
             // Task 499: F5 tong hop nhap/xuat - so chi tiet vat tu (PR #668).
             'F5 tổng hợp NX'   => ['In', 'Rpt', 'Inrptf5ct01', '499', []],
+            // Task 498: F5 bang can doi phat sinh cong no (PR #667).
+            'F5 BCCN'          => ['So', 'Rpt', 'Arrptf5bccn', '498', []],
             // Task 320: To khai quyet toan thue TNDN (PR #685).
             'quyết toán TNDN'  => ['Gl', 'Rpt', 'Glrptbct05', '320', []],
             // Task 289: Bang can doi ke toan theo ky (PR #675).
