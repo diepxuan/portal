@@ -1,5 +1,7 @@
 # Task 577: FADMLDTS — Bổ sung CRUD + Đổi mã + 9 cột theo DLL
 
+- **API docs:** [api/242.md](../api/242.md) — CRUD FA DmLyDoTangGiam (asFaIns/Upd/DelDMLDTG) (2026-12-28)
+
 ## Nhóm: FA — lý do tăng giảm tài sản (menu 20.90.05)
 
 ## Mục tiêu

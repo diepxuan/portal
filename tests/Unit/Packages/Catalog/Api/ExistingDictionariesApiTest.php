@@ -45,6 +45,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'kho'          => ['In', 'Dict', 'Indmkho', '100', 5, ['ma_kho', 'ten_kho', 'ksd', 'tel']],
             // Task 581: but toan phan bo CRUD (PR #774).
             'bút toán PB'  => ['Co', 'Dict', 'Codmpb', '462', 5, ['id', 'ten_bt', 'tk_pb', 'ksd']],
+            // Task 577: ly do tang giam TS CRUD (PR #770).
+            'lý do tăng giảm' => ['Fa', 'Dict', 'Fadmldts', '242', 5, ['ma_ldtg', 'ten_ldtg', 'tg', 'ksd']],
         ];
     }
 
@@ -109,7 +111,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'bộ phận SD'    => ['Fa', 'Dict', 'Fadmbpsd', '129', ['ma_bpsd', 'ten_bpsd', 'ksd']],
             'nhóm tài sản'  => ['Fa', 'Dict', 'Fadmnhts', '132', ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
             'phân bổ CP'    => ['Co', 'Vch', 'Copb', '468', ['id', 'tk_nhan_pb', 'ten_tk', 'he_so', 'tien_nhan']],
-            'lý do tăng giảm' => ['Fa', 'Dict', 'Fadmldts', '242', ['ma_ldtg', 'ten_ldtg', 'tg', 'ksd']],
             'số dư ĐK TK'   => ['Gl', 'Proc', 'Glcdtk', '471', ['tk', 'ten_tk', 'du_no', 'du_co']],
             'khai báo CT'   => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
             'nhóm hợp đồng' => ['So', 'Dict', 'Sidmnhhd', '084', ['ma_nhhd', 'ten_nhhd', 'ksd']],
