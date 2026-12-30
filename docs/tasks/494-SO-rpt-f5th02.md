@@ -1,3 +1,5 @@
+**API docs:** [api/494.md](../api/494.md) — READ-ONLY asSORptF5TH02 (2026-12-28)
+
 # Task 494: SO — F5 Tổng hợp bán hàng theo kỳ (SORptF5TH02)
 
 ## Nhóm: SO (Bán hàng)

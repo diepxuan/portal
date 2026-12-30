@@ -260,6 +260,8 @@ $targets = [
     // Task 019: bang ke hoa don phai tra (58 dong ky 12/2026, 1560 dong ca nam).
     // Task 078: PORptF5TH0 F5 tong hop mua hang.
     // Task 203: SORptF5TH0 F5 tong hop ban hang.
+    // Task 494: SORptF5TH02 F5 tong hop ban hang theo ky.
+    ['slug' => 'so.rpt.sorptf5th02', 'path' => 'so/rpt/sorptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'so.rpt.sorptf5th0', 'path' => 'so/rpt/sorptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Task 067: PORptBCPT03 mua hang hai chi tieu.
     // Task 499: INRptF5CT01 F5 tong hop nhap/xuat.
