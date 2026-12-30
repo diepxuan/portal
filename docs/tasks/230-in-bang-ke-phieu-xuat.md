@@ -155,6 +155,7 @@ Route::prefix('catalog/in/baocao')
 ## Portal implementation status
 
 - **Status:** DONE (component) — `In\Rpt\Inrptbkx04` + route `in.rpt.inrptbkx04`, verify browser 2026-11-25: **1 dòng / 31 cột**
+- **API docs:** [api/455.md](../api/455.md) — READ-ONLY asINRptBKX04 (2026-12-28)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
