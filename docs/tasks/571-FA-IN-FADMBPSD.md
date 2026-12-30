@@ -1,5 +1,7 @@
 # Task 571: FADMBPSD — Bổ sung CRUD + Đổi mã + 7 cột + alias IN (theo ảnh SimbaERP)
 
+- **API docs:** [api/129.md](../api/129.md) — CRUD FA/IN DmBPSD (asFAIns/Upd/DelDMBPSD) (2026-12-28)
+
 ## Nhóm: FA/IN — bộ phận sử dụng công cụ (2 menu: 20.90.08 FA / 14.90.29 IN)
 
 ## Mục tiêu
