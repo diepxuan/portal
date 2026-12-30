@@ -1,6 +1,7 @@
 # Task 010: ARRptBCCN04
 
 - **Status:** DONE (component) — `So\Rpt\Arrptbccn04` + route `so.rpt.arrptbccn04`, verify browser 2026-11-25: 0 dòng
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Arrptbccn04 (2026-12-28)
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
 
@@ -383,3 +384,75 @@ Route::prefix('catalog/ar/baocao')
 Không có dữ liệu với công ty 001 ở mọi kỳ đã thử (2026, 2024, 2020, dải 2000-2030).
 
 **Không phải bug code** — component + wrapper đúng, submit không lỗi.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `arrptbccn04-bang-can-doi-phat-sinh-cong-no-mot-tai-khoan-loc.webp`:
+Mẫu báo cáo `1. Bảng cân đối phát sinh công nợ một tài khoản nhóm theo chi tiết`
+| Tiêu đề `BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN NHÓM THEO CHI TIẾT`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Tài khoản** | **Nhóm theo** (Khách hàng) | **Chi tiết theo** (Hợp đồng)
+| **Mã hợp đồng** | Mã khách hàng | **P.Loại KH1** | **P.Loại KH2** | **P.Loại KH3**
+| **Mã bộ phận** | **Mã SPCT** | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 BUG ĐÃ SỬA: 4 binding chết (tên property `PascalCase` vs `camelCase`)
+
+Filter cũ bind **`pTk`, `pNgay1`, `pNgay2`, `pMa_kh`** — component khai báo tên
+khác (**`Tk`, `Ngay1`, `Ngay2`, `ma_kh`**) → **4 ô lọc vô dụng** (bug im lặng,
+không 500).
+
+**Đã sửa:** view dùng đúng tên property; thêm các field còn thiếu theo ảnh.
+
+### Giao diện theo ảnh (13 field + 2 select)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` (`Ngay1`/`Ngay2`) |
+| 4 | Tài khoản | ✅ `input-taikhoan wire:model="Tk"`, mặc định `131` |
+| 5 | **Nhóm theo** | ✅ select `MA_KH`/`MA_HD`/`MA_BP`/`MA_SPCT` |
+| 6 | **Chi tiết theo** | ✅ select `MA_HD`/`MA_BP`/`MA_SPCT`, mặc định `MA_HD` (ảnh) |
+| 7 | Mã hợp đồng | ✅ `ma_hd` |
+| 8 | Mã khách hàng | ✅ `input-khachhang wire:model="ma_kh"` |
+| 9-11 | P.Loại KH1/2/3 | ✅ `ma_plkh1/2/3` |
+| 12 | Mã bộ phận | ✅ `input-bophan wire:model="pMa_BP"` |
+| 13 | Mã SPCT | ✅ `pMa_SPCT` |
+| 14 | Mã ngoại tệ + radio | ✅ `ma_nt` + `pLoaiNt` |
+
+### Dữ liệu thật (cty 001, kỳ 2026)
+
+| `pGroup` | `pDetail` | Số dòng |
+|---|---|---:|
+| `MA_KH` | `MA_KH` | **744** (5,8s) |
+| `MA_KH` | `MA_BP` | 754 (5,9s) |
+| `MA_BP` | `MA_KH` | 453 (5,6s) |
+| `MA_KH` | `MA_HD` (ảnh) | **0** |
+| `MA_SPCT` | `MA_KH` | 0 |
+
+**Lý do `pDetail=MA_HD` 0 dòng**: dữ liệu `glct` TK 131 năm 2026 có `ma_hd`
+**rỗng** (`ma_hd <> ''` = 0 trong 13.785 dòng) → nhóm/chi tiết theo hợp đồng
+không có gì. Nguồn bảng: `arcdkh` (3.246) + `ardmkh` (770) + `glct` (812.042).
+
+→ **Không phải bug code**; chọn `Chi tiết theo` = Khách hàng ra **744 dòng**.
+Đã thêm `submit()` cắt **300 dòng** (744 dòng quá lớn cho Livewire snapshot).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/so/rpt/arrptbccn04 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Nhóm theo
+  | Chi tiết theo | Mã hợp đồng | Mã khách hàng | P.Loại KH1 | P.Loại KH2
+  | P.Loại KH3 | Mã bộ phận | Mã SPCT | Mã ngoại tệ | VND | Ngoại tệ
+default: Tk=131, pGroup=MA_KH, pDetail=MA_HD
+kỳ 2026-01-01..2026-12-31 + pDetail=MA_KH → "300 dòng dữ liệu" (SP 744, cắt 300)
+```
+
+### Ghi chú
+
+Đây là bug **binding chết** thứ 5-8 (task 490) — nhóm AR/PO/CO dùng alias cùng
+component này (task 458).

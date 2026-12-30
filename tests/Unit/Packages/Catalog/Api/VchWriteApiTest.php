@@ -1,0 +1,140 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * @copyright  © 2019 Dxvn, Inc.
+ *
+ * @author     Tran Ngoc Duc <ductn@diepxuan.com>
+ *
+ * @lastupdate 2026-12-28
+ */
+
+namespace Tests\Unit\Packages\Catalog\Api;
+
+/**
+ * Guard cho các màn **VCH — chứng từ có GHI** (Mới/Sửa/Xoá).
+ *
+ * Khác `VchMasterDetailApiTest` (chỉ đọc):
+ * - `ReadOnlyReportsApiTest` yêu cầu KHÔNG có store/update/destroy.
+ * - Nhóm này yêu cầu CÓ store + destroy (hoặc store/update/destroy đủ CRUD).
+ *
+ * ## Bắt buộc (chốt bằng test)
+ *
+ * 1. `index()` + `show()` tồn tại (đọc).
+ * 2. `store()` tồn tại (thêm mới — đối xứng web Mới).
+ * 3. `destroy()` tồn tại (xoá — đối xứng web Xoá).
+ * 4. Query có `list()` + `columns()` + `find()` + `insert()` + `delete()`.
+ * 5. Có Resource cho form edit (`{Slug}EditResource.php`).
+ * 6. API docs tồn tại + task gốc có ref `**API docs:**`.
+ */
+final class VchWriteApiTest extends ApiTestCase
+{
+    /**
+     * @return array<string, array{0:string,1:string,2:string,3:string,4:string}>
+     */
+    public static function writeVoucherProvider(): array
+    {
+        // [module, kind, PascalSlug, taskId, ghi chu]
+        return [
+            // Task 588: SOTaOut — Mới + Xoá (KHÔNG có asUpdTAOUT -> khong co update)
+            // Task 588: SOTaOut — Mới + Xoá (KHÔNG có asUpdTAOUT -> khong co update)
+            'SOTaOut (Mới + Xoá)' => ['So', 'Vch', 'Sotaout', '061', 'chi Moi + Xoa (khong co SP update)', false],
+            // Task 589: POTaIn — Mới + Xem/Xoá (KHÔNG có asUpdTAin -> khong co update)
+            'POTaIn (Mới + Xoá)'  => ['Po', 'Vch', 'Potain', '079', 'chi Moi + Xoa (khong co SP update)', false],
+            // Task 590: IN3 — Mới + Sửa + Xoá (header + chi tiết)
+            'phiếu xuất điều chuyển IN3' => ['In', 'Vch', 'Invchin3', '466', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 591: FADMTS — Mới + Sửa + Xoá (cty 002, save() insert|update)
+            'Sổ TSCĐ FADMTS' => ['Fa', 'Vch', 'Fadmts', '473', 'Moi+Sua+Xoa (cty 002)', true],
+            // Task 592: GL1 — Mới + Sửa + Xoá (header + chi tiết)
+            'phiếu kế toán GL1' => ['Gl', 'Vch', 'Glvchgl1', '467', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 587: SO4 — Mới + Sửa + Xoá (header + chi tiết)
+            'phiếu nhập hàng bán trả lại SO4' => ['So', 'Vch', 'Sovchso4', '465', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 586: PO5 — Mới + Sửa + Xoá (header + chi tiết)
+            'phiếu xuất trả lại NCC PO5' => ['Po', 'Vch', 'Povchpo5', '464', 'Moi+Sua+Xoa (header + chi tiet)', true],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('writeVoucherProvider')]
+    public function testWriteVoucherApiIsComplete(
+        string $module,
+        string $kind,
+        string $slug,
+        string $taskId,
+        string $note,
+        bool $hasUpdate = false,
+    ): void {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertResourceExists($module, $kind, $slug);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $apiRoot = __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/';
+        $controller = (string) file_get_contents($apiRoot . "{$module}/{$kind}/{$slug}Controller.php");
+
+        self::assertStringContainsString('function index', $controller, 'phải có index()');
+        self::assertStringContainsString('function show', $controller, 'phải có show()');
+        self::assertStringContainsString('function store', $controller, 'phải có store() = thêm mới');
+        self::assertStringContainsString('function destroy', $controller, 'phải có destroy() = xoá');
+
+        // Resource cho form edit — bắt buộc với chứng từ đơn (không master-detail).
+        $editResource = __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Resources/V1/'
+            . "{$module}/{$kind}/{$slug}EditResource.php";
+        if (!str_contains($controller, 'SUB_RESOURCES')) {
+            self::assertFileExists($editResource, "Phải có Resource form edit: {$slug}EditResource.php");
+        }
+
+        // Query có đủ đọc + ghi.
+        $query = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Queries/'
+            . "{$module}/{$kind}/{$slug}Query.php"
+        );
+
+        foreach (['function list', 'function columns'] as $method) {
+            self::assertStringContainsString($method, $query, "Query phải có {$method}()");
+        }
+
+        // Tìm bản ghi: `find()` (đơn giản) hoặc `findBySttRec()` (master-detail).
+        self::assertTrue(
+            str_contains($query, 'function find(') || str_contains($query, 'function findBySttRec(')
+                || str_contains($query, 'function findByCode('),
+            'Query phải có find(), findBySttRec() hoặc findByCode()'
+        );
+
+        // Thêm bản ghi: `insert()` (đơn giản) hoặc `saveHeader()` (master-detail).
+        self::assertTrue(
+            str_contains($query, 'function insert(') || str_contains($query, 'function saveHeader(')
+                || str_contains($query, 'function save('),
+            'Query phải có insert(), saveHeader() hoặc save()'
+        );
+
+        self::assertStringContainsString('function delete', $query, 'Query phải có delete()');
+
+        // Sửa: CHỈ khi web có (hasUpdate) — SOTaOut/POTaIn không có SP update.
+        if ($hasUpdate) {
+            $hasUpdateMethod = str_contains($controller, 'function update');
+            self::assertTrue($hasUpdateMethod, 'Provider hasUpdate=true -> Controller phải có update()');
+        } else {
+            self::assertStringNotContainsString(
+                'function update',
+                $controller,
+                'Web không có Sửa -> Controller không được có update()'
+            );
+        }
+
+        // Master-detail: có details() + SUB_RESOURCES + DetailResource.
+        $isMasterDetail = str_contains($controller, 'SUB_RESOURCES');
+        if ($isMasterDetail) {
+            self::assertStringContainsString('function details', $controller, 'Master-detail phải có details()');
+            self::assertFileExists(
+                __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Resources/V1/'
+                . "{$module}/{$kind}/{$slug}DetailResource.php",
+                "Master-detail phải có {$slug}DetailResource.php"
+            );
+            foreach (['function deleteDetails', 'function insertDetail'] as $method) {
+                self::assertStringContainsString($method, $query, "Master-detail Query phải có {$method}()");
+            }
+        }
+    }
+}
