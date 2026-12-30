@@ -1,3 +1,5 @@
+**API docs:** [api/489.md](../api/489.md) — READ-ONLY asF5GLRptNKC06 (2026-12-28)
+
 # Task 489: GL — F5 Sổ chi tiết một tài khoản (F5GLRptNKC06)
 
 ## Nhóm: GL (Sổ cái tổng hợp)
