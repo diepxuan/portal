@@ -1,3 +1,5 @@
+**API docs:** [api/289.md](../api/289.md) — READ-ONLY asGLRptBCPT03 (2026-12-28)
+
 # Task 289: GLRptBCPT03
 
 ## Nhom: GL (So cai tong hop)
@@ -137,6 +139,28 @@ Mẫu báo cáo `1. Bảng cân đối kế toán theo kỳ` | Tiêu đề `BẢ
 
 Ảnh `-ket-qua.webp`: tab Kết quả có cột `ma_so, ngay, tien0, tien, chi_tieu, tm`.
 
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 289
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptbcpt03-bang-can-doi-ke-toan-theo-ky-loc.webp`
++ form gốc `frmGLRptBCPT03.cs`.
+
+### Form gốc (ảnh) — 5 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG CÂN ĐỐI KẾ TOÁN THEO THÁNG" | `txtTieu_De` |
+| 3 | **Loại** | "Theo tháng" | combo `cboLoai_bc` |
+| 4 | **Từ tháng** | 1 | `txtMonth` |
+| 5 | **Số kỳ** | 1 | `txtSo_ky` |
+
+`LoadData()` = (`MyReportInfo.ma_mau`, CompanyID, `txtMonth`,
+`SystemInformations.FinancialYear`, `txtSo_ky`, `cboLoai_bc.SelectedValue`)
+→ SP `asGLRptBCPT03` **6 tham số**: `@pmau, @pma_cty, @pThang, @pNam,
+@pSo_ky, @pLoai`.
+
 ### 🔑 2 BUG ĐÃ SỬA
 
 | # | Bug | Chi tiết |
@@ -185,3 +209,27 @@ submit → 0 dòng (glfinreportdata rỗng), "Chưa có dữ liệu", errorMessa
 cột `#`, format, xuất Excel, empty state, `errorMessage`. Thiếu: "Kỳ báo cáo
 (timer)" — báo cáo dùng tham số tháng/năm/số kỳ (theo ảnh); dữ liệu 0 dòng
 (nguồn `glfinreportdata` rỗng — chờ dữ liệu).
+
+| 1 | **Portal có field `pGroup` KHÔNG tồn tại trong SP** | SP chỉ 6 tham số → **bỏ `pGroup`** khỏi filter |
+| 2 | **Thiếu combo Loại (`pLoai`)** | form gốc `cboLoai_bc` → **thêm** (Theo tháng/quý/năm) |
+
++ thêm `pTieu_de`, default `pMau='01'`, `pThang=tháng hiện tại`,
+`pNam=năm`, `pSo_ky='1'`, `pLoai='1'`; cap 300 dòng.
+
+### 🚨 SP đọc `glfinreportdata` — phụ thuộc BCTC02
+
+Từ `OBJECT_DEFINITION`: `FROM glfinreportdata WHERE Id = @id` — bảng này được
+**`asGLRptBCTC02` ghi vào** khi `pDest` khác rỗng (task 324). Hiện
+`GlFinReportData` = **0 dòng** → BCPT03 trả 0 dòng là **đúng dữ liệu**.
+
+⚠️ **KHÔNG test `pDest` khác rỗng** — sẽ INSERT vào bảng thật (xem task 324 + plan đợt 126).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbcpt03 → 200
+component catalog::gl.rpt.glrptbcpt03
+labels: Mẫu báo cáo | Tiêu đề | Loại | Từ tháng | Số kỳ
+default: pMau=01, pThang=12, pNam=2026, pSo_ky=1, pLoai=1
+submit → 0 dòng, errorMessage=null
+```
