@@ -1,4 +1,6 @@
-# Task 203: SO-Bao-Cao-Tong-Hop-F5
+# Task 203: SORptF5TH0
+
+**API docs:** [api/203.md](../api/203.md) — READ-ONLY asSORptF5TH0 (2026-12-28)
 
 ## Nhom: SO (Sales Order - Don hang ban)
 
