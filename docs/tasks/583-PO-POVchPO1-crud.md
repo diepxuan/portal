@@ -1,5 +1,7 @@
 # Task 583: PO1 — Thêm màn hình **Mới / Sửa / Xoá** cho Đơn đặt hàng mua + fix 5 wrapper
 
+- **API docs:** [api/065.md](../api/065.md) — CRUD PO1 header+chi tiết (asPOIns/Upd/DelPH1/CT1) (2026-12-28)
+
 ## Nhóm: PO — đơn đặt hàng mua (menu 10.10.05)
 
 ## Mục tiêu
