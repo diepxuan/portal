@@ -9,6 +9,7 @@ Chuyển đổi chứng từ **Phiếu nhập mua hàng (PO3)** từ Simba .NET 
 ## Trạng thái hiện tại
 
 - **Status:** DONE — refactor Phase A-E hoàn tất, push lên PR #251 ngày 2026-07-18
+- **API docs:** [api/069.md](../api/069.md) — READ-ONLY list/show/details (PO3/PO7) (2026-12-28)
 - **Verify 2026-11-17** (Playwright + Chromium, browser thật — không dùng CLI/DB):
   + `/simba/po/vch/povchpo3` → HTTP **200**, title `Hoá đơn mua hàng trong nước [SimbaERP]`,
     7 Livewire component, có table, **0 console error**.
@@ -314,3 +315,20 @@ Xem: `diepxuan/laravel-simba/tests/Unit/As*Test.php`
 - **Audit 5:** 2026-07-18 — fetch server thật `povchpo3` xác nhận (1) shell metadata đang render, (2) route name thật là `po.vch.povchpo3` không suffix, (3) shell cũ `Muahang\Hoadonmua*` là dead code không có route bind, (4) đối chiếu DLL ↔ code cũ ↔ code mới, lập Phase A-F checklist theo PR review #251
 - **Audit 6:** 2026-07-18 — Phase A-E refactor code: xóa shell cũ, tạo `Po/Vch/Povchpo3*` + view + partial, uncomment route, update matrix. Push lên PR #251 commit `6f58a66fc`. CI 14/14 SUCCESS.
 - **Audit 7:** 2026-07-21 — Đồng bộ convention InputHttt/Chiphi/Ngoaite dùng `#[Modelable]` + `HasKsdFilter` trait; reset `pMa_httt/pTk_pt/pTk_thue` khi clear NCC; flash warning khi `fillTaiKhoanFromHttt` trả empty; đánh tick `[x]` Phase E auto-fill HTTT + Phase F tests đã làm ở PR #255.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 603): lưới chi tiết 12 cột theo ảnh
+
+Ảnh `po3-hoa-don-mua-hang-trong-nuoc.webp` có 11 cột chi tiết (VND):
+`Mã hàng, Tên hàng, Đvt, Kho, Tồn, Số lượng, Đơn giá VND, Thành tiền VND,
+Chi phí VND, %VAT, VAT VND`. Portal trước hiển thị 10 cột NT.
+`asPOFilt3` CT set trả đủ `ton_kho` (từ `Indmvt`), `gia0, tien0, cp, ts_gtgt,
+thue_gtgt, tt`.
+`Povchpo3::normalizePoDetail` thêm `ton_kho, gia0, tien0, cp, ts_gtgt, thue_gtgt`;
+view lưới chi tiết 10 → 12 cột.
+Verify browser: detailRow `RNW5F12 / Ruột nệm warmdream 5F 12 / Cái / KCC / tồn 1 /
+20,00 / 200.000,00 / 4.000.000,00 / 0,00 / 0,00 / 0,00`.
+Còn thiếu: tab Chi phí mua hàng / Hạch toán / Thuế gtgt, checkbox "Chiết khấu sau
+thuế", nút "Chọn đơn hàng".
