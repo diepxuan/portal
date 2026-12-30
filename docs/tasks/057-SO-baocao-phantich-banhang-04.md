@@ -395,6 +395,7 @@ Route::prefix('catalog/so/reports')
 
 - **Status:** DONE (component) — `So\Rpt\Sorptbcpt04062023` + route `so.rpt.sorptbcpt04062023`, verify browser 2026-11-25: **0 dòng**
 - **API docs:** [api/458.md](../api/458.md) — READ-ONLY Sorptbcpt04062023 (2026-12-28)
+- **API docs (F5):** [api/057.md](../api/057.md) — READ-ONLY Sorptf5bcpt04 (asSORptF5BCPT04) (2026-12-28)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
