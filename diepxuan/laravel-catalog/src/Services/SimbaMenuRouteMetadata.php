@@ -62,19 +62,31 @@ final class SimbaMenuRouteMetadata
             'url'         => '/simba/gl/rpt/glrptf5nkc07',
             'source_type' => self::TYPE_REPORT,
         ],
-        // Task 499: menu F5 `type=''` -> map thu cong (In\Rpt\Inrptf5ct01 —
-        // F5 Tong hop nhap/xuat - So chi tiet vat tu).
-        '14.80.10' => [
-            'route_name'  => 'in.rpt.inrptf5ct01',
-            'url'         => '/simba/in/rpt/inrptf5ct01',
+        // Task 501: menu F5 `type=''` -> map thu cong (In\Rpt\Inrptf5cd01 —
+        // F5 The kho / So chi tiet vat tu in tat ca).
+        '14.80.08' => [
+            'route_name'  => 'in.rpt.inrptf5cd01',
+            'url'         => '/simba/in/rpt/inrptf5cd01',
             'source_type' => self::TYPE_REPORT,
         ],
-        // 14.80.12 dung cung SP asINRptF5CT01. Neu trung route_name voi 14.80.10
-        // thi groupCount=2 -> route bi suffix thanh in.rpt.inrptf5ct01148010 (404
-        // o URL /simba/in/rpt/inrptf5ct01). Dat route_name RIENG cho 14.80.12.
-        '14.80.12' => [
-            'route_name'  => 'in.rpt.inrptf5ct01_148012',
-            'url'         => '/simba/in/rpt/inrptf5ct01148012',
+        // 14.80.09 dung cung SP asINRptF5CD01 -> route_name RIENG (tranh suffix).
+        '14.80.09' => [
+            'route_name'  => 'in.rpt.inrptf5cd01_148009',
+            'url'         => '/simba/in/rpt/inrptf5cd01148009',
+            'source_type' => self::TYPE_REPORT,
+        ],
+        // Task 203: menu F5 `type=''` -> map thu cong (So\Rpt\Sorptf5th0 —
+        // F5 Cac bao cao tong hop cua phan he ban hang).
+        '06.80.14' => [
+            'route_name'  => 'so.rpt.sorptf5th0',
+            'url'         => '/simba/so/rpt/sorptf5th0',
+            'source_type' => self::TYPE_REPORT,
+        ],
+        // Task 078: menu F5 `type=''` -> map thu cong (Po\Rpt\Porptf5th0 —
+        // F5 Cac bao cao tong hop cho phan he mua hang).
+        '10.80.05' => [
+            'route_name'  => 'po.rpt.porptf5th0',
+            'url'         => '/simba/po/rpt/porptf5th0',
             'source_type' => self::TYPE_REPORT,
         ],
     ];
@@ -452,7 +464,30 @@ final class SimbaMenuRouteMetadata
     {
         return [
             'name' => $menu->getDisplayName(),
-        ];
+            // Task 500: menu F5 `type=''` -> map thu cong (In\Rpt\Inrptf5cd05 —
+        // F5 Bao cao ton kho cuoi ky theo chi tieu).
+        '14.80.23' => [
+            'route_name'  => 'in.rpt.inrptf5cd05',
+            'url'         => '/simba/in/rpt/inrptf5cd05',
+            'source_type' => self::TYPE_REPORT,
+        ],
+
+        // Task 499: menu F5 `type=''` -> map thu cong (In\Rpt\Inrptf5ct01 —
+        // F5 Tong hop nhap/xuat - So chi tiet vat tu).
+        '14.80.10' => [
+            'route_name'  => 'in.rpt.inrptf5ct01',
+            'url'         => '/simba/in/rpt/inrptf5ct01',
+            'source_type' => self::TYPE_REPORT,
+        ],
+        // 14.80.12 dung cung SP asINRptF5CT01. Neu trung route_name voi 14.80.10
+        // thi groupCount=2 -> route bi suffix thanh in.rpt.inrptf5ct01148010 (404
+        // o URL /simba/in/rpt/inrptf5ct01). Dat route_name RIENG cho 14.80.12.
+        '14.80.12' => [
+            'route_name'  => 'in.rpt.inrptf5ct01_148012',
+            'url'         => '/simba/in/rpt/inrptf5ct01148012',
+            'source_type' => self::TYPE_REPORT,
+        ],
+    ];
     }
 
     private function hasCallableMetadata(SysMenu $menu): bool

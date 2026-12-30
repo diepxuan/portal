@@ -1,3 +1,5 @@
+**API docs:** [api/067.md](../api/067.md) — READ-ONLY asPORptBCPT03 (2026-12-28)
+
 # Task 067: PORptBCPT03
 
 ## Nhom: PO (Purchase Order - Don hang mua)
@@ -435,3 +437,70 @@ Form gốc **có** `txtMa_DKTT` nhưng SP thật **không có**.
 Nhất quán với task 066 (PORptTH02) — công ty 001 không phát sinh mua hàng.
 
 **Không phải bug code.**
+
+---
+
+## Rà soát form gốc + sửa bug (2026-12-26)
+
+### Form gốc decompiled — `frmPORptBCPT03.cs`
+
+Nguồn `simba-docs/decompiled/asia/PORptBCPT03.dll/AsiaErp.UserInterface/frmPORptBCPT03.cs`:
+
+| Combo | 5 giá trị |
+|---|---|
+| `cboNhom_Theo` | Nhà cung cấp · Bộ phận · Hợp đồng · Hình thức thanh toán · Vật tư |
+| `cboChi_Tiet_Theo` | Vật tư · Nhà cung cấp · Bộ phận · Hợp đồng · Hình thức thanh toán |
+
+Label (dòng 1661–2396): P.loại VT1/2/3 · P.loại NCC1/2/3 · **Nhóm theo** ·
+**Chi tiết theo** · Mã nhà CC · Mã nhóm NCC · Mã hợp đồng · Nhóm hợp đồng ·
+Mã kho · Mã vật tư · Nhóm vật tư · Mã HTTT · **Mã ĐKTT** · Mã vị trí · Mã lô ·
+Mã phí · Mã SPCT · checkbox "Hàng xuất trả lại nhà cung cấp".
+
+### 🔑 2 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | Wrapper `AsPORptBCPT03` gửi **25/26** tham số | **thiếu `pMa_tt`** (`@pMa_tt NVARCHAR(20)=''` — xác nhận `INFORMATION_SCHEMA`) |
+| 2 | Filter bind `wire:model="pMa_DKTT"` | property **không tồn tại** (`@pMa_DKTT` **không có** trong SP) |
+
+→ **Đã sửa:** thêm property `pMa_tt` + payload + wrapper; view đổi sang
+`wire:model="pMa_tt"` (label giữ **"Mã ĐKTT"** theo form gốc — SP dùng `pMa_tt`
+chính là mã điều khoản thanh toán).
+
+### Giao diện theo form gốc (27 field + 2 select)
+
+| Nhóm | Field |
+|---|---|
+| Nhóm/chi tiết | `pGroup` (5 lựa chọn) · `pDetail` (5 lựa chọn) |
+| NCC | Mã nhà CC · Mã nhóm NCC · P.loại NCC1/2/3 |
+| HĐ/TT | Mã hợp đồng · Nhóm hợp đồng · Mã HTTT · **Mã ĐKTT** (`pMa_tt`) |
+| Vật tư | Mã vật tư · Nhóm vật tư · P.loại VT1/2/3 · Mã kho · Mã vị trí · Mã lô |
+| Khác | Mã phí · Mã SPCT · Mã ngoại tệ · checkbox `pTra_lai` |
+
+### 🔑 DỮ LIỆU THẬT: **525 dòng** (doc cũ sai "0 dòng")
+
+| Cấu hình | Số dòng |
+|---|---:|
+| kỳ 2026-01-01..2026-12-31, `pGroup=MA_KH`, `pDetail=MA_VT` | **525** (0,2s) |
+| `pMa_HTTT='1'` | 0 (chỉ lọc đúng HTTT đó) |
+
+→ Doc cũ kết luận *"0 dòng — module PO không có dữ liệu"* là **SAI** (do gọi
+với tham số khác). Đã thêm `submit()` cắt **300 dòng**.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/po/rpt/porptbcpt03 → HTTP 200
+labels (27): Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Nhóm theo | Chi tiết theo
+  | Mã nhà CC | Mã nhóm NCC | P.loại NCC1..3 | Mã hợp đồng | Nhóm hợp đồng
+  | Mã HTTT | Mã ĐKTT | Mã vật tư | Nhóm vật tư | P.loại VT1..3 | Mã kho
+  | Mã vị trí | Mã lô | Mã phí | Mã SPCT | Mã ngoại tệ
+  | Hàng xuất trả lại nhà cung cấp
+default: pGroup=MA_KH, pDetail=MA_VT, pTra_lai=1
+submit kỳ 2026 → "300 dòng dữ liệu" (SP 525, cắt 300)
+```
+
+### Ghi chú
+
+Bug wrapper thiếu `pMa_tt` — cùng loại với `AsGLRptTH01`, `AsCORptGt01/02/03`,
+`AsGLRptBCTCCDTf03A`.
