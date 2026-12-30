@@ -1,5 +1,7 @@
 # Task 587: SO4 — Thêm màn hình **Mới / Sửa / Xoá** cho Phiếu nhập hàng bán bị trả lại + fix 5 wrapper
 
+- **API docs:** [api/465.md](../api/465.md) — CRUD SO4 header+chi tiết (asSOIns/Upd/DelPH4/CT4) (2026-12-28)
+
 ## Nhóm: SO — phiếu nhập hàng bán bị trả lại (menu 06.10.11)
 
 ## Mục tiêu

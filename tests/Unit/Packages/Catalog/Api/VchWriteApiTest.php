@@ -48,6 +48,8 @@ final class VchWriteApiTest extends ApiTestCase
             'Sổ TSCĐ FADMTS' => ['Fa', 'Vch', 'Fadmts', '473', 'Moi+Sua+Xoa (cty 002)', true],
             // Task 592: GL1 — Mới + Sửa + Xoá (header + chi tiết)
             'phiếu kế toán GL1' => ['Gl', 'Vch', 'Glvchgl1', '467', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 587: SO4 — Mới + Sửa + Xoá (header + chi tiết)
+            'phiếu nhập hàng bán trả lại SO4' => ['So', 'Vch', 'Sovchso4', '465', 'Moi+Sua+Xoa (header + chi tiet)', true],
         ];
     }
 
