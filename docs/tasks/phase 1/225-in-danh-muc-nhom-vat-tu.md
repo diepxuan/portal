@@ -341,3 +341,21 @@ Route::prefix('catalog/in/danhmuc')
 - **Kết quả browser (Playwright + Chromium 147 headless):** HTTP 200, table render, 0 page error — title "Nhóm hàng hóa, vật tư [SimbaERP]"
 - **Không có page error.**
 - **Trạng thái:** DONE — đủ điều kiện chuyển sang phase 1 (phát triển thêm cho Portal).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 578): CRUD + Đổi mã + 17 cột theo ảnh SimbaERP
+
+Ảnh `indmnhvt-nhom-vat-tu.webp` + `...-moi.webp`: **Mới · Sửa · Xoá · Đổi mã · In**
++ popup 12 field (Cộng số lượng, Cấp, TK...). DLL `frmINDMNHVT : frmDMView`
+**KHÔNG ẩn nút nào**; `frmINDMNHVTEdit`: `Ma_NhVt.Enabled = false` khi Sửa.
+Component trước (task 225) chỉ **read-only** qua `mount()`.
+SP: `asINGetDMNHVT`(3) → **cty 001 = 106 dòng**; `asINInsDMNHVT`/`asINUpdDMNHVT`
+(**16**), `asINDelDMNHVT`(3); `asDoiMa` (`MA_NHVT`/`INDMNHVT`; sidmma indmnhvt +
+indmvt).
+🐛 **3 wrapper bug**: `AsINInsDMNHVT`/`AsINUpdDMNHVT`/`AsINDelDMNHVT` truyền
+`pRet` dạng input → đổi thành output.
+
+Verify `/simba/in/dict/indmnhvt` → 200, 17 cột, **106 rows**, modal
+`Nhóm hàng hóa, vật tư [Mới]` 12 label.
