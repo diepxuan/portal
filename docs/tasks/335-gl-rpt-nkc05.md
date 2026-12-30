@@ -170,6 +170,7 @@ Route::get('/catalog/gl/socai/nkc05', [Nkc05::class, 'render'])
 ## Portal implementation status
 
 - **Status:** DONE (component) — `Gl\Rpt\Glrptnkc05` + route `gl.rpt.glrptnkc05`, verify browser 2026-11-25: **1 dòng / 30 cột**
+- **API docs:** [api/457.md](../api/457.md) — READ-ONLY Glrptnkc05 (2026-12-28)
 - **Route:** `gl.task.335`
 
 
@@ -186,3 +187,52 @@ Route::get('/catalog/gl/socai/nkc05', [Nkc05::class, 'render'])
 | Livewire component | `catalog::gl.rpt.glrptnkc05` render thật |
 | Dữ liệu | **1 dòng / 30 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 335
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptnkc05-so-nhat-ky-mua-hang-{loc,ket-qua}.webp`
++ form gốc `frmGlRptNkc05.cs`.
+
+### Form gốc (ảnh) — 8 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "SỔ NHẬT KÝ MUA HÀNG" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4 | **TK hàng hoá** | **156** | `txtDs_Tk_hh` |
+| 5 | **TK NVL** | **152** | `txtDs_Tk_nvl` |
+| 6 | **TK kho khác** | **153,151** | `txtDs_Tk_khac` |
+| 7 | **TK phải trả** | **331,111,112** | `txtDs_Tk_pt` |
+| 8 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+
+`LoadData()` = (CompanyID, `txtNgay1`, `txtNgay2`, `txtDs_Tk_pt`, `txtDs_Tk_hh`,
+`txtDs_Tk_nvl`, `txtDs_Tk_khac`, `txtMa_Nt`) → SP `asGLRptNKC05` **8 tham số**
+(`@pMa_Cty, @pNgay_Ct1, @pNgay_Ct2, @pDs_Tk_pt, @pDs_Tk_hh, @pDs_Tk_Nvl,
+@pDs_Tk_khac, @pMa_Nt`).
+
+⚠️ **Thứ tự tham số quan trọng**: pt → hh → nvl → khac.
+
+### 🔑 3 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (`pNgay_Ct1`, `pDs_Tk_pt`, `pMa_Nt`…) | đổi sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **Thiếu 4 default TK** | thêm `pDs_Tk_hh='156'`, `pDs_Tk_Nvl='152'`, `pDs_Tk_khac='153,151'`, `pDs_Tk_pt='331,111,112'`, `pMa_Nt='VND'`, ngày đầu/cuối tháng |
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc05 → 200
+component catalog::gl.rpt.glrptnkc05
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | TK hàng hoá | TK NVL |
+  TK kho khác | TK phải trả | Mã ngoại tệ
+default: pDs_Tk_hh=156, pDs_Tk_Nvl=152, pDs_Tk_khac='153,151',
+  pDs_Tk_pt='331,111,112', pMa_Nt=VND
+submit → "9 dòng dữ liệu", errorMessage=null
+```
