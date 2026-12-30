@@ -1,5 +1,7 @@
 # Task 559: SODMGIABAN — Port mới UI + CRUD Giá bán (hết BLOCKED)
 
+- **API docs:** [api/559.md](../api/559.md) — CRUD SoDmGiaBan, khoá composite :: (2026-12-28)
+
 ## Nhóm: SO — giá bán (menu 06.90.29)
 
 ## Mục tiêu

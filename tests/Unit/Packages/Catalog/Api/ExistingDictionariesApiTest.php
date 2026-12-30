@@ -57,6 +57,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'hợp đồng (IN)' => ['In', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
             // Task 560: nhom cong trinh CRUD (PR #753).
             'nhóm công trình' => ['Co', 'Dict', 'Codmnhspct', '560', 5, ['ma_nhspct', 'ten_nhspct', 'cap', 'ksd']],
+            // Task 559: gia ban CRUD (PR #752).
+            'giá bán'      => ['So', 'Dict', 'Sodmgiaban', '559', 4, ['ma_vt', 'ngay_ad', 'ma_nt', 'key']],
         ];
     }
 
