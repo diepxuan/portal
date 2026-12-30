@@ -1,3 +1,5 @@
+**API docs:** [api/308.md](../api/308.md) — READ-ONLY asGLRptF5BCTC02 (2026-12-28)
+
 # Task 308: GLRptF5BCTC02
 
 ## Nhom: GL (So cai tong hop)
