@@ -1,3 +1,5 @@
+**API docs:** [api/141.md](../api/141.md) — READ-ONLY asGLRptF5CTGS03 (2026-12-28)
+
 # Task 141: GLRptF5CTGS03
 
 ## Nhom: GL (General Ledger - So cai tong hop)
