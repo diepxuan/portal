@@ -59,6 +59,8 @@ final class RptReportsApiTest extends ApiTestCase
             'F5 tổng hợp bán'  => ['So', 'Rpt', 'Sorptf5th0', '203', []],
             // Task 320: To khai quyet toan thue TNDN (PR #685).
             'quyết toán TNDN'  => ['Gl', 'Rpt', 'Glrptbct05', '320', []],
+            // Task 289: Bang can doi ke toan theo ky (PR #675).
+            'cân đối KT theo kỳ' => ['Gl', 'Rpt', 'Glrptbcpt03', '289', []],
             'tổng hợp PS'     => ['Gl', 'Rpt', 'Glrptth01', '458', []],
             'sổ nhật ký bán'  => ['Gl', 'Rpt', 'Glrptnkc04', '458', []],
             'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],

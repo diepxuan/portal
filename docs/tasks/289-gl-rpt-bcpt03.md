@@ -1,3 +1,5 @@
+**API docs:** [api/289.md](../api/289.md) — READ-ONLY asGLRptBCPT03 (2026-12-28)
+
 # Task 289: GLRptBCPT03
 
 ## Nhom: GL (So cai tong hop)
