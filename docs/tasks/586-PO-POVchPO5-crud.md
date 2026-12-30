@@ -1,5 +1,7 @@
 # Task 586: PO5 — Thêm màn hình **Mới / Sửa / Xoá** cho Phiếu xuất trả lại NCC + fix 5 wrapper
 
+- **API docs:** [api/464.md](../api/464.md) — CRUD PO5 header+chi tiết (asPOIns/Upd/DelPH5/CT5) (2026-12-28)
+
 ## Nhóm: PO — phiếu xuất trả lại nhà cung cấp (menu 10.10.23)
 
 ## Mục tiêu
