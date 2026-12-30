@@ -1,5 +1,7 @@
 # Task 572: INDMVT — Bổ sung 4 cột theo ảnh SimbaERP (TK DTNB, TK TL, TK CK, Tên loại)
 
+- **API docs:** [api/355.md](../api/355.md) — CRUD IN DmVT (asINIns/Upd/DelDMVT), đã có trên main (2026-12-28)
+
 ## Nhóm: IN — danh mục vật tư (menu 14.90.02)
 
 ## Mục tiêu
