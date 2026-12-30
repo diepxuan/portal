@@ -1,3 +1,5 @@
+**API docs:** [api/067.md](../api/067.md) — READ-ONLY asPORptBCPT03 (2026-12-28)
+
 # Task 067: PORptBCPT03
 
 ## Nhom: PO (Purchase Order - Don hang mua)
