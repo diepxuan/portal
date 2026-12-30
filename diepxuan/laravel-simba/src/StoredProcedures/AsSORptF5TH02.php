@@ -39,7 +39,6 @@ class AsSORptF5TH02
             'pLoai_CT' => $paramObj->pLoai_CT ?? null,
             'pMa_nt' => $paramObj->pMa_nt ?? null,
             'pMa_vt' => $paramObj->pMa_vt ?? null,
-            'pKy' => $paramObj->pKy ?? null
         ], $connection);
     }
 
@@ -68,7 +67,6 @@ class AsSORptF5TH02
             'pLoai_CT' => $Loai_CT,
             'pMa_nt' => $Ma_nt,
             'pMa_vt' => $Ma_vt,
-            'pKy' => $Ky
         ];
 
         return self::call($params);
