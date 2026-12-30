@@ -1,5 +1,7 @@
 # Task 100: IN - Danh muc kho
 
+- **API docs:** [api/100.md](../api/100.md) — CRUD đầy đủ (task 579, 2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |

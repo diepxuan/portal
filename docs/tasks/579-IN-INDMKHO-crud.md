@@ -1,3 +1,5 @@
+**API docs:** [api/100.md](../api/100.md) — CRUD IN DmKho (asINIns/Upd/DelDMKHO) (2026-12-28)
+
 # Task 579: INDMKHO — Bổ sung CRUD + Đổi mã + 16 cột theo ảnh SimbaERP
 
 ## Nhóm: IN — danh mục kho hàng (menu 14.90.14)
