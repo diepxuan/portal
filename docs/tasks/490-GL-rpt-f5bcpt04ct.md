@@ -1,3 +1,5 @@
+**API docs:** [api/490.md](../api/490.md) — READ-ONLY asGLRptF5BCPT04CT (2026-12-28)
+
 # Task 490: GL — F5 Báo cáo KQHĐ SXKD theo kỳ - chi tiết (GLRptF5BCPT04CT)
 
 ## Nhóm: GL (Sổ cái tổng hợp)

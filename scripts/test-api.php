@@ -156,6 +156,8 @@ $targets = [
     ['slug' => 'gl.rpt.glrptth01', 'path' => 'gl/rpt/glrptth01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
 
     // Task 319: GLRptBCT04 to khai thue TNDN tam tinh.
+    // Task 490: GLRptF5BCPT04CT can danh sach TK (Fn_InList).
+    ['slug' => 'gl.rpt.glrptf5bcpt04ct', 'path' => 'gl/rpt/glrptf5bcpt04ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'nam=2026&thang1=1&thang2=12&tk=1111&tk_du=131&no_co=0'],
     ['slug' => 'gl.rpt.glrptbct04', 'path' => 'gl/rpt/glrptbct04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'gl.rpt.glrptnkc04', 'path' => 'gl/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
     ['slug' => 'so.rpt.arrptbccn02', 'path' => 'so/rpt/arrptbccn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2024-01-01&ngay2=2026-12-31'],
