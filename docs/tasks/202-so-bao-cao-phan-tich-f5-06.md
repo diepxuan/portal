@@ -1,3 +1,5 @@
+**API docs:** [api/202.md](../api/202.md) — READ-ONLY asSORptF5BCPT06 (2026-12-28)
+
 # Task 202: SO-Bao-Cao-Phan-Tich-F5-06
 
 ## Nhom: SO (Sales Order - Don hang ban)
