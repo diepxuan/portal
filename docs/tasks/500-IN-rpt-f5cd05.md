@@ -1,3 +1,5 @@
+**API docs:** [api/500.md](../api/500.md) — READ-ONLY asINRptF5CD05_kho (2026-12-28)
+
 # Task 500: IN — F5 Báo cáo tồn kho cuối kỳ theo chỉ tiêu (INRptF5CD05_kho)
 
 ## Nhóm: IN (Hàng tồn kho)
