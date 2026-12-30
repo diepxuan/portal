@@ -3,6 +3,7 @@
 ## Nhom: IN (Inventory)
 
 - **Status:** DONE (component) — `In\Rpt\Inrptthx02` + route `in.rpt.inrptthx02`; verify browser 2026-11-25: component render thật, submit không lỗi, **1 dòng header**
+- **API docs:** [api/455.md](../api/455.md) — READ-ONLY asINRptTHX02 (2026-12-28)
 - **Route:** `in.rpt.inrptthx02`
 - **Loai:** Báo cáo (Report)
 - **DLL:** INRptTHX02.dll
