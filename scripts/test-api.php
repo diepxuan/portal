@@ -264,6 +264,8 @@ $targets = [
     // Task 067: PORptBCPT03 mua hang hai chi tieu.
     // Task 499: INRptF5CT01 F5 tong hop nhap/xuat.
     // Task 498: ARRptF5BCCN F5 BCCN cong no.
+    // Task 497: SORptLaiLoHopDong F5 chi tiet lai lo theo hop dong.
+    ['slug' => 'so.rpt.sorptlailohopdong', 'path' => 'so/rpt/sorptlailohopdong', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'so.rpt.arrptf5bccn', 'path' => 'so/rpt/arrptf5bccn', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'in.rpt.inrptf5ct01', 'path' => 'in/rpt/inrptf5ct01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'po.rpt.porptbcpt03', 'path' => 'po/rpt/porptbcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
