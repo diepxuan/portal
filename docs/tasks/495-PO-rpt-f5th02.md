@@ -1,3 +1,5 @@
+**API docs:** [api/495.md](../api/495.md) — READ-ONLY asPORptF5TH02 (2026-12-28)
+
 # Task 495: PO — F5 Tổng hợp mua hàng theo kỳ (PORptF5TH02)
 
 ## Nhóm: PO (Mua hàng)

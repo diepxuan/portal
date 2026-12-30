@@ -271,6 +271,8 @@ $targets = [
     ['slug' => 'so.rpt.arrptf5bccn', 'path' => 'so/rpt/arrptf5bccn', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'in.rpt.inrptf5ct01', 'path' => 'in/rpt/inrptf5ct01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'po.rpt.porptbcpt03', 'path' => 'po/rpt/porptbcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    // Task 495: PORptF5TH02 F5 tong hop mua hang theo ky.
+    ['slug' => 'po.rpt.porptf5th02', 'path' => 'po/rpt/porptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'po.rpt.porptf5th0', 'path' => 'po/rpt/porptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.aprptbk01', 'path' => 'po/rpt/aprptbk01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
