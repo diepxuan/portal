@@ -27,6 +27,7 @@ class AsFaDelDMTS
         return ProcedureCaller::call('asFaDelDMTS', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_ts' => $paramObj->pMa_ts ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
