@@ -50,6 +50,8 @@ final class VchWriteApiTest extends ApiTestCase
             'phiếu kế toán GL1' => ['Gl', 'Vch', 'Glvchgl1', '467', 'Moi+Sua+Xoa (header + chi tiet)', true],
             // Task 587: SO4 — Mới + Sửa + Xoá (header + chi tiết)
             'phiếu nhập hàng bán trả lại SO4' => ['So', 'Vch', 'Sovchso4', '465', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 586: PO5 — Mới + Sửa + Xoá (header + chi tiết)
+            'phiếu xuất trả lại NCC PO5' => ['Po', 'Vch', 'Povchpo5', '464', 'Moi+Sua+Xoa (header + chi tiet)', true],
         ];
     }
 
