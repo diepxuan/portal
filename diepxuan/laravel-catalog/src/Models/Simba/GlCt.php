@@ -188,6 +188,35 @@ class GlCt extends SimbaModel
         );
     }
 
+    /**
+     * Task 612 — `asGLRptNKC03` / `asCARptTMNH01` / `asCARptTMNH02` trả
+     * `tk_no` + `tk_co` (không có `tk`/`tk_du`). Trước đây view CA1/CA2/CA3/CA4
+     * đọc `$glCt->tk` và `$glCt->tk_du` -> NULL -> cột TK luôn rỗng.
+     *
+     * Quy ước: `tk` = `tk_no` (TK ghi nợ / TK tiền), `tk_du` = `tk_co`
+     * (TK đối ứng / TK ghi có) — đúng nghĩa 2 cột "TK ghi nợ"/"TK ghi có" của
+     * danh sách báo cáo sổ nhật ký thu/chi.
+     */
+    protected function tk(): Attribute
+    {
+        return Attribute::get(
+            static fn ($value, array $attributes) => $value
+                ?? $attributes['tk']
+                ?? $attributes['tk_no']
+                ?? null
+        );
+    }
+
+    protected function tkDu(): Attribute
+    {
+        return Attribute::get(
+            static fn ($value, array $attributes) => $value
+                ?? $attributes['tk_du']
+                ?? $attributes['tk_co']
+                ?? null
+        );
+    }
+
     protected function psNo(): Attribute
     {
         return Attribute::get(
@@ -204,8 +233,21 @@ class GlCt extends SimbaModel
 
     protected function ngayLct(): Attribute
     {
+        // Task 613 — dòng "Dư đầu" của asCARptTMNH01 trả Ngay_lct = 1900-01-01;
+        // phải hiển thị ' / / ' giống ngayCt, không để lọt '01/01/1900'.
         return Attribute::get(
-            static fn ($value, array $attributes) => $value ? Carbon::parse($value)->format('d/m/Y') : null
+            static function ($value, array $attributes) {
+                $raw = $attributes['ngay_lct'] ?? $attributes['Ngay_lct'] ?? $value ?? null;
+                if (!$raw) {
+                    return null;
+                }
+                $date = Carbon::parse($raw);
+                if ($date->isSameDay(Carbon::create(1_900, 1, 1))) {
+                    return ' / / ';
+                }
+
+                return $date->format('d/m/Y');
+            }
         );
     }
 }
