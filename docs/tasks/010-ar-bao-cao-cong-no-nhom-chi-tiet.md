@@ -1,6 +1,7 @@
 # Task 010: ARRptBCCN04
 
 - **Status:** DONE (component) — `So\Rpt\Arrptbccn04` + route `so.rpt.arrptbccn04`, verify browser 2026-11-25: 0 dòng
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Arrptbccn04 (2026-12-28)
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
 
