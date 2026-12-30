@@ -1,3 +1,5 @@
+**API docs:** [api/499.md](../api/499.md) — READ-ONLY asINRptF5CT01 (2026-12-28)
+
 # Task 499: IN — F5 Tổng hợp nhập/xuất - Sổ chi tiết vật tư (INRptF5CT01)
 
 ## Nhóm: IN (Hàng tồn kho)
