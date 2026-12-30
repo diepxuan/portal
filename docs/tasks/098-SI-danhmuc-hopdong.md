@@ -1,5 +1,7 @@
 # Task 098: SIDMHD
 
+- **API docs:** [api/098.md](../api/098.md) — CRUD SiDmHd cho SO/PO/IN (asSIIns/Upd/DelDMHD) (2026-12-28)
+
 ## Nhom: SI (System Integration - He thong)
 
 ## Muc tieu

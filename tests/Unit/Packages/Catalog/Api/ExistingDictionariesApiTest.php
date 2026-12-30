@@ -51,6 +51,10 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'nhóm tài sản' => ['Fa', 'Dict', 'Fadmnhts', '132', 5, ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
             // Task 571: bo phan SD CRUD (PR #764).
             'bộ phận SD'   => ['Fa', 'Dict', 'Fadmbpsd', '129', 5, ['ma_bpsd', 'ten_bpsd', 'ksd']],
+            // Task 570: danh muc hop dong - 3 menu SO/PO/IN (PR #763).
+            'hợp đồng (SO)' => ['So', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
+            'hợp đồng (PO)' => ['Po', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
+            'hợp đồng (IN)' => ['In', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
         ];
     }
 
