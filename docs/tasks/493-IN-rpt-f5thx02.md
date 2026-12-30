@@ -1,3 +1,5 @@
+**API docs:** [api/493.md](../api/493.md) — READ-ONLY asINRptF5THX02 (2026-12-28)
+
 # Task 493: IN — F5 Tổng hợp hàng xuất kho hai chỉ tiêu (INRptF5THX02)
 
 ## Nhóm: IN (Hàng tồn kho)
