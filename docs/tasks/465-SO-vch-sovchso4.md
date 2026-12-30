@@ -9,7 +9,7 @@ Port màn hình **Phiếu nhập hàng bán bị trả lại** (menu `06.10.11`,
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Vch\Sovchso4` (route `so.vch.sovchso4`)
-- **API docs:** [api/465.md](../api/465.md) — READ-ONLY 3 endpoint, phân trang (2026-12-12)
+- **API docs:** [api/465.md](../api/465.md) — READ-ONLY + tìm kiếm nâng cao 16 tiêu chí (2026-12-28)
 - **Nguồn phát hiện:** rà `sysMenu` active=1 có route metadata nhưng chưa có component
 - **DLL:** `SOVchSO4.dll`
 - **SP:** `asSoFilt4` (danh sách) + `asSOGetCT4` (chi tiết)
@@ -55,17 +55,26 @@ Cột chi tiết đúng: ma_cty, stt_rec, stt_rec0, ma_vt, ten_vt, dvt, so_luong
 
 ---
 
-## Cập nhật (2026-12-28 — task 587): thêm CRUD (Mới/Sửa/Xoá) + cap 300 dòng
+## Cập nhật (2026-12-28 — task 599): lưới chi tiết đầy đủ 15 cột theo ảnh
 
-`So\Vch\Sovchso4Edit` + nút Mới/In/Sửa/Xoá (task 587).
-SP: `asSOInsPH4` (**57**), `asSOUpdPH4` (**55**), `asSODelPH4` (4),
-`asSOInsCT4` (**52**), `asSODelCT4` (3), `asSOGetPH4` (4), `asSOGetCT4` (3).
-🐛 **5 wrapper bug**: `AsSOInsPH4` (thiếu `pRet` output), `AsSOUpdPH4`,
-`AsSODelPH4`, `AsSOInsCT4`, `AsSODelCT4` (pRet dạng input) → output.
-⚠️ 2 lỗi runtime: `AsGetSoCt::call()` trả **string** (không phải Collection);
-list cty 001 = **4.130 dòng** → 30s timeout → **cap 300 dòng** hiển thị.
-Dữ liệu thật: SOPH4 = **4.130 dòng**, SOCT4 = **6.186 dòng**; mới nhất
-`so_ct=00126 / 3LUHN / 2026-12-13 / "lui hàng xe 05605" / t_tt=350.000`.
-Verify 3 route: list 200 (300 rows, Mới/In/Sửa/Xoá), create 200 (18 label),
-edit 200 (3LUHN/00126/2026-12-13, 1 detail row).
-Còn thiếu: tab Hạch toán/Thuế gtgt + hộp tìm kiếm nâng cao.
+Ảnh `so4-phieu-nhap-hang-ban-tra-lai.webp` có 15 cột chi tiết; Portal trước chỉ 7.
+`asSOGetCT4` trả đủ `ma_kho, ton_kho, gia2, tien2, tl_ck, tien_ck, ts_gtgt,
+thue_gtgt, tk_gv, ten_tk_gv, ma_nvkd, ten_nvkd`.
+⚠️ **Giá/Tiền bán nằm ở `gia2`/`tien2`** (không phải `gia`/`tien` = 0).
+Đã map + hiển thị lưới 15 cột
+(`# / Mã hàng / Tên hàng / Đvt / Kho / Tồn / Số lượng / Giá VND / Tiền bán VND /
+%CK / C.Khấu VND / %VAT / VAT VND / TK giá vốn / NVKD`).
+Verify browser: detailRow `CTD14 / Chiếu trúc đen 14 / Chiếc / KXE01593 / 1 /
+1.0000 / 460,000.00 / 460,000.00 / 632`.
+Còn thiếu: 2 cột `Giá vốn VND`/`Tiền vốn VND` (SP không trả tiền vốn).
+
+## Cập nhật (2026-12-28 — task 596): hộp **Tìm kiếm** nâng cao (16 tiêu chí)
+
+Ảnh `so4-tim-kiem.webp` có dialog `frmSoVchSO4Find : frmVoucherFind`.
+Thêm vào `So\Vch\Sovchso4`: 16 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+`$keyPh`: `ngay_ct`, `so_ct`, `t_tt_nt`, `ma_httt`, `nguoi_gd` (%..%), `dien_giai` (%..%), `ma_kh`.
+`$keyCt` (SOCT4): `ma_lo` (Tag `MA_LO`), `tk_tl`, `tk_gv`, `ma_nvkd`, `ma_vt`, `ma_hd`,
+`ma_kho`, `tk_vt`, `ma_bp`.
+Verify browser: panel 16 label + 4 button; `ngay_ct >= 2026-12-01` → Nhận →
+total **4130 → 6**, panel đóng.
+⚠️ `main` chưa có cap 300 dòng (cap nằm ở PR #780 task 587).
