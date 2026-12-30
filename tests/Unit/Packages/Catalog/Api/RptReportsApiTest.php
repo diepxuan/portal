@@ -49,6 +49,12 @@ final class RptReportsApiTest extends ApiTestCase
             'bán hàng 2 CT'   => ['So', 'Rpt', 'Sorptbcpt06', '460', ['ma_cty', 'ma_group', 'ten_group']],
             // Task 458: 10 base report (15 alias extends chung)
             'bảng kê CT GL'   => ['Gl', 'Rpt', 'Glrptbk01', '458', []],
+            // Task 293: Bang ke hoa don ban ra GLRptBCT02 (PR #683).
+            'bảng kê HĐ bán ra' => ['Gl', 'Rpt', 'Glrptbct02', '293', []],
+            // Task 319: To khai thue TNDN tam tinh (PR #684).
+            'tờ khai TNDN'     => ['Gl', 'Rpt', 'Glrptbct04', '319', []],
+            // Task 320: To khai quyet toan thue TNDN (PR #685).
+            'quyết toán TNDN'  => ['Gl', 'Rpt', 'Glrptbct05', '320', []],
             'tổng hợp PS'     => ['Gl', 'Rpt', 'Glrptth01', '458', []],
             'sổ nhật ký bán'  => ['Gl', 'Rpt', 'Glrptnkc04', '458', []],
             'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],
