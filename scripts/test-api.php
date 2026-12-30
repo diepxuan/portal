@@ -262,6 +262,8 @@ $targets = [
     // Task 203: SORptF5TH0 F5 tong hop ban hang.
     // Task 494: SORptF5TH02 F5 tong hop ban hang theo ky.
     // Task 493: INRptF5THX02 F5 tong hop hang xuat kho hai chi tieu.
+    // Task 492: INRptF5THN02 F5 tong hop hang nhap kho hai chi tieu.
+    ['slug' => 'in.rpt.inrptf5thn02', 'path' => 'in/rpt/inrptf5thn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'in.rpt.inrptf5thx02', 'path' => 'in/rpt/inrptf5thx02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'so.rpt.sorptf5th02', 'path' => 'so/rpt/sorptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'so.rpt.sorptf5th0', 'path' => 'so/rpt/sorptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
