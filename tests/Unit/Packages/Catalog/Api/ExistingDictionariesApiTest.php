@@ -119,11 +119,54 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'nhân viên KD'  => ['So', 'Dict', 'Sodmnvkd', '210', ['ma_nvkd', 'ten_nvkd', 'ksd']],
             // Task 211/243: thue suat (SO) + nguon von (FA)
             'thuế suất'     => ['So', 'Dict', 'Sodmts', '211', ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
-            'nguồn vốn'     => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
             // Task 106: danh muc lo hang (IN)
             // Task 208/068: hinh thuc thanh toan (SO/PO dung chung bang)
             'hình thức TT'  => ['So', 'Dict', 'Sodmhttt', '208', ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
         ];
+    }
+
+    /**
+     * Danh mục **edit-only**: chỉ có index + show + update (web chỉ nút Sửa,
+     * không Mới/Xoá) — vd FADMNV (task 575/243).
+     *
+     * @return array<string, array{0:string,1:string,2:string,3:string,4:array<int,string>}>
+     */
+    public static function editOnlyProvider(): array
+    {
+        return [
+            'nguồn vốn' => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
+        ];
+    }
+
+    /**
+     * Kiểm tra danh mục edit-only: có index/show/update, KHÔNG store/destroy.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('editOnlyProvider')]
+    public function testEditOnlyDictionaryApi(string $module, string $kind, string $slug, string $taskId, array $fields): void
+    {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertResourceExists($module, $kind, $slug);
+        $this->assertResourceFields($module, $kind, $slug, $fields);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $source = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        foreach (['function index', 'function show', 'function update'] as $method) {
+            self::assertStringContainsString($method, $source, "phải có {$method}()");
+        }
+
+        foreach (['function store', 'function destroy'] as $method) {
+            self::assertStringNotContainsString(
+                $method,
+                $source,
+                "Danh mục EDIT-ONLY không được có {$method}() — đối xứng web"
+            );
+        }
     }
 
     /**

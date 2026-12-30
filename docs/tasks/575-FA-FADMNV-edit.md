@@ -1,5 +1,7 @@
 # Task 575: FADMNV — Bổ sung Sửa + 8 cột (edit-only theo DLL)
 
+- **API docs:** [api/243.md](../api/243.md) — EDIT-ONLY: chỉ PUT (asFAUpdDMNV), không POST/DELETE (2026-12-28)
+
 ## Nhóm: FA — nguồn vốn (menu 20.90.02)
 
 ## Mục tiêu
