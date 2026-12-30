@@ -1,5 +1,7 @@
 # Task 581: CODMPB — Bổ sung CRUD (Mới/Sửa/Xoá) + 9 cột + fix 3 wrapper
 
+- **API docs:** [api/462.md](../api/462.md) — CRUD CO DmPB (asCOIns/Upd/DelDMPB) (2026-12-28)
+
 ## Nhóm: CO — bút toán phân bổ tự động (menu 18.90.20)
 
 ## Mục tiêu
