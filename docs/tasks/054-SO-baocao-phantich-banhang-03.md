@@ -399,6 +399,7 @@ Route::prefix('catalog/so/reports')
 ## Portal implementation status
 
 - **Status:** DONE (component) — `So\Rpt\Sorptbcpt03062020` + route `so.rpt.sorptbcpt03062020`, verify browser 2026-11-25: **0 dòng**, không lỗi
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Sorptbcpt03062020 (2026-12-28)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
