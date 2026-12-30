@@ -75,6 +75,20 @@ final class SimbaMenuRouteMetadata
             'url'         => '/simba/in/rpt/inrptf5cd01148009',
             'source_type' => self::TYPE_REPORT,
         ],
+        // Task 203: menu F5 `type=''` -> map thu cong (So\Rpt\Sorptf5th0 —
+        // F5 Cac bao cao tong hop cua phan he ban hang).
+        '06.80.14' => [
+            'route_name'  => 'so.rpt.sorptf5th0',
+            'url'         => '/simba/so/rpt/sorptf5th0',
+            'source_type' => self::TYPE_REPORT,
+        ],
+        // Task 078: menu F5 `type=''` -> map thu cong (Po\Rpt\Porptf5th0 —
+        // F5 Cac bao cao tong hop cho phan he mua hang).
+        '10.80.05' => [
+            'route_name'  => 'po.rpt.porptf5th0',
+            'url'         => '/simba/po/rpt/porptf5th0',
+            'source_type' => self::TYPE_REPORT,
+        ],
     ];
 
     private ?array $routes = null;
