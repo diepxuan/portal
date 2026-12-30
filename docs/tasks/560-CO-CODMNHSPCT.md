@@ -1,5 +1,7 @@
 # Task 560: CODMNHSPCT — Port mới Nhóm công trình + CRUD + fix 4 wrapper (SHELL_ONLY → DONE)
 
+- **API docs:** [api/560.md](../api/560.md) — CRUD CoDmNhspct (asCOIns/Upd/DelDMNHSPCT) (2026-12-28)
+
 ## Nhóm: CO — nhóm công trình (menu 18.90.08)
 
 ## Mục tiêu
