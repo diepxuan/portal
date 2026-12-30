@@ -1,3 +1,5 @@
+**API docs:** [api/497.md](../api/497.md) — READ-ONLY asSORptLaiLoHopDong (2026-12-28)
+
 # Task 497: SO — F5 Báo cáo chi tiết lãi lỗ theo hợp đồng (SORptLaiLoHopDong)
 
 ## Nhóm: SO (Bán hàng)
