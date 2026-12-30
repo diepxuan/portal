@@ -1,5 +1,7 @@
 # Task 078: PORptF5TH0
 
+**API docs:** [api/078.md](../api/078.md) — READ-ONLY asPORptF5TH0 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu

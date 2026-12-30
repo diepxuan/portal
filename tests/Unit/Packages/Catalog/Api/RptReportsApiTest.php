@@ -53,6 +53,8 @@ final class RptReportsApiTest extends ApiTestCase
             'bảng kê HĐ bán ra' => ['Gl', 'Rpt', 'Glrptbct02', '293', []],
             // Task 319: To khai thue TNDN tam tinh (PR #684).
             'tờ khai TNDN'     => ['Gl', 'Rpt', 'Glrptbct04', '319', []],
+            // Task 078: F5 tong hop mua hang (PR #653).
+            'F5 tổng hợp mua'  => ['Po', 'Rpt', 'Porptf5th0', '078', []],
             // Task 320: To khai quyet toan thue TNDN (PR #685).
             'quyết toán TNDN'  => ['Gl', 'Rpt', 'Glrptbct05', '320', []],
             'tổng hợp PS'     => ['Gl', 'Rpt', 'Glrptth01', '458', []],

@@ -258,6 +258,8 @@ $targets = [
     ['slug' => 'in.rpt.inrptctvt01142002', 'path' => 'in/rpt/inrptctvt01142002', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ma_vt=CUNHN16&ma_kho=KKCN&ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'in.rpt.inrptctvt01142029', 'path' => 'in/rpt/inrptctvt01142029', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ma_vt=CUNHN16&ma_kho=KKCN&ngay1=2026-01-01&ngay2=2026-12-31'],
     // Task 019: bang ke hoa don phai tra (58 dong ky 12/2026, 1560 dong ca nam).
+    // Task 078: PORptF5TH0 F5 tong hop mua hang.
+    ['slug' => 'po.rpt.porptf5th0', 'path' => 'po/rpt/porptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.aprptbk01', 'path' => 'po/rpt/aprptbk01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
