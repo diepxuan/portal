@@ -1,5 +1,7 @@
 # Task 578: INDMNHVT — Bổ sung CRUD + Đổi mã + 13 cột theo ảnh SimbaERP
 
+- **API docs:** [api/225.md](../api/225.md) — CRUD InDmNhomVT (asINIns/Upd/DelDMNHVT), đã có từ PR #560 (2026-12-28)
+
 ## Nhóm: IN — nhóm hàng hóa, vật tư (menu 14.90.05)
 
 ## Mục tiêu
