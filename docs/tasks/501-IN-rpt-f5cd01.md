@@ -1,3 +1,5 @@
+**API docs:** [api/501.md](../api/501.md) — READ-ONLY asINRptF5CD01 (2026-12-28)
+
 # Task 501: IN — F5 Thẻ kho/Sổ chi tiết vật tư in tất cả (INRptF5CD01)
 
 ## Nhóm: IN (Hàng tồn kho)
