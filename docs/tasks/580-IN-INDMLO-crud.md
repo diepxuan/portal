@@ -1,3 +1,5 @@
+**API docs:** [api/106.md](../api/106.md) — CRUD IN DmLo (asINIns/Upd/DelDMLO) (2026-12-28)
+
 # Task 580: INDMLO — Bổ sung CRUD + Đổi mã + 10 cột theo ảnh SimbaERP
 
 ## Nhóm: IN — danh mục lô hàng (menu 14.90.20)

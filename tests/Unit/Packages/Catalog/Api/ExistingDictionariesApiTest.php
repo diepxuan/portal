@@ -39,6 +39,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'chi phí MH'   => ['Po', 'Dict', 'Podmcp',   '063', 8, ['ma_cp', 'ten_cp', 'tt_pb']],
             'nhóm vật tư'  => ['In', 'Dict', 'Indmnhvt', '225', 8, ['ma_nhvt', 'ten_nhvt', 'cap', 'nhom_me']],
             'giá mua'      => ['Po', 'Dict', 'Podmgiamua', '431', 8, ['ma_vt', 'ngay_ad', 'ma_nt', 'key']],
+            // Task 580: lo hang CRUD (PR #773).
+            'lô hàng'      => ['In', 'Dict', 'Indmlo', '106', 5, ['ma_lo', 'ten_lo', 'han_dung', 'trang_thai', 'ksd']],
         ];
     }
 
@@ -114,7 +116,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'thuế suất'     => ['So', 'Dict', 'Sodmts', '211', ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
             'nguồn vốn'     => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
             // Task 106: danh muc lo hang (IN)
-            'lô hàng'       => ['In', 'Dict', 'Indmlo', '106', ['ma_lo', 'ten_lo', 'han_dung', 'trang_thai', 'ksd']],
             // Task 208/068: hinh thuc thanh toan (SO/PO dung chung bang)
             'hình thức TT'  => ['So', 'Dict', 'Sodmhttt', '208', ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
         ];
