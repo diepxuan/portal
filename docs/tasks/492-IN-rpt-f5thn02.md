@@ -1,3 +1,5 @@
+**API docs:** [api/492.md](../api/492.md) — READ-ONLY asINRptF5THN02 (2026-12-28)
+
 # Task 492: IN — F5 Tổng hợp hàng nhập kho hai chỉ tiêu (INRptF5THN02)
 
 ## Nhóm: IN (Hàng tồn kho)
