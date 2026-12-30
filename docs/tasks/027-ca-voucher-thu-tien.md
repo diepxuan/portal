@@ -131,3 +131,20 @@ class Phieuthu extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 608): lưới chi tiết 10 cột + header theo ảnh
+
+Ảnh `cavchca1-phieu-thu.webp` + DLL `frmCaVchCA1` (dòng 1029-1043) có 9 cột chi
+tiết hiển thị: `Tk có, Tên tài khoản có, Ps có, Ps có VNĐ, Mã KH, Tên khách, Dư,
+Diễn giải, B.phận, Phí, H.đồng, SPCT` (`Tỷ giá gs`, `Khế ước` Visible=false).
+Portal trước chỉ 4 cột (`TK Nợ / Diễn giải / Số dư / Số tiền`).
+`Cavchca1Edit::render()` truyền thêm `$pKh` + `$pTkCo`; view đổi header
+"TK nợ" → "Tài khoản có" và thêm dòng "Tên khách hàng"; lưới chi tiết 4 → 10 cột.
+Verify browser: th `Tk có | Diễn giải | Số dư | Ps có | Ps có VNĐ | Mã KH |
+B. phận | Phí | H. đồng | SPCT`; row0 `131 | 12.704.995 | 1.300.000 | 1.300.000 |
+4HAITHOI | XE03166`; tên khách `Hải Thới (4HAITHOI)`.
+Còn thiếu: cột `Tên tài khoản có`/`Tên khách`/`Dư` (SP `asCAGetCT1` có `ten_tk`,
+`ten_kh`, `du13`), nút Copy, tổng Thuế GTGT/Thanh toán.
