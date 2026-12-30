@@ -159,6 +159,8 @@ $targets = [
     // Task 490: GLRptF5BCPT04CT can danh sach TK (Fn_InList).
     // Task 489: F5GLRptNKC06 so chi tiet tai khoan.
     // Task 310: GLRptF5BCTC03CT can cap TK (Fn_InList).
+    // Task 488: F5ARRptBCCN02 F5 BCCN cong no.
+    ['slug' => 'gl.rpt.glrptf5bccn02', 'path' => 'gl/rpt/glrptf5bccn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'gl.rpt.glrptf5bctc03ct', 'path' => 'gl/rpt/glrptf5bctc03ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'tk=1111&tk_du=131&no_co=0'],
     ['slug' => 'gl.rpt.glrptf5nkc06', 'path' => 'gl/rpt/glrptf5nkc06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'gl.rpt.glrptf5bcpt04ct', 'path' => 'gl/rpt/glrptf5bcpt04ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'nam=2026&thang1=1&thang2=12&tk=1111&tk_du=131&no_co=0'],

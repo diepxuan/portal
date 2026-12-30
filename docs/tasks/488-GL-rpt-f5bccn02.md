@@ -1,3 +1,5 @@
+**API docs:** [api/488.md](../api/488.md) — READ-ONLY asF5ARRptBCCN02 (2026-12-28)
+
 # Task 488: GL — F5 Bảng cân đối phát sinh công nợ (F5ARRptBCCN02)
 
 ## Nhóm: GL (Sổ cái tổng hợp)
