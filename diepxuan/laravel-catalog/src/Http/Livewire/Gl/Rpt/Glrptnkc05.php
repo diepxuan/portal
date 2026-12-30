@@ -55,9 +55,6 @@ class Glrptnkc05 extends AbstractReport
     /** Radio chọn loại tiền: 'VND' hoặc 'NT' — điều khiển ô Mã ngoại tệ. */
     public string $pLoaiNt = 'VND';
 
-    /** Tiêu đề báo cáo. */
-    public string $pTieu_de = 'SỔ NHẬT KÝ MUA HÀNG';
-
     protected function initialiseFilters(): void
     {
         // Default ma TK theo ảnh glrptnkc05-so-nhat-ky-mua-hang-loc.webp
