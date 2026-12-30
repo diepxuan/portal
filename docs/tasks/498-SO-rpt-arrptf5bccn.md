@@ -1,3 +1,5 @@
+**API docs:** [api/498.md](../api/498.md) — READ-ONLY asARRptF5BCCN (2026-12-28)
+
 # Task 498: SO/AR — F5 Bảng cân đối phát sinh/Tổng hợp số dư công nợ (ARRptF5BCCN)
 
 ## Nhóm: SO (Bán hàng — công nợ phải thu)
