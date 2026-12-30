@@ -170,6 +170,7 @@ Route::get('/catalog/gl/socai/nkc05', [Nkc05::class, 'render'])
 ## Portal implementation status
 
 - **Status:** DONE (component) — `Gl\Rpt\Glrptnkc05` + route `gl.rpt.glrptnkc05`, verify browser 2026-11-25: **1 dòng / 30 cột**
+- **API docs:** [api/457.md](../api/457.md) — READ-ONLY Glrptnkc05 (2026-12-28)
 - **Route:** `gl.task.335`
 
 
