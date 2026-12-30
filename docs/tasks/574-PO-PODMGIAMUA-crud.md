@@ -1,5 +1,7 @@
 # Task 574: PODMGIAMUA — Bổ sung CRUD (Mới/Sửa/Xoá) cho danh mục giá mua
 
+- **API docs:** [api/431.md](../api/431.md) — CRUD P O DmGiaMua (asPOIns/Upd/DelDMGIA) (2026-12-28)
+
 ## Nhóm: PO — giá mua (menu 10.90.12)
 
 ## Mục tiêu
