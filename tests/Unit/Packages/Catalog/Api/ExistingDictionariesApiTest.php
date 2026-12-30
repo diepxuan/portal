@@ -41,6 +41,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'giá mua'      => ['Po', 'Dict', 'Podmgiamua', '431', 8, ['ma_vt', 'ngay_ad', 'ma_nt', 'key']],
             // Task 580: lo hang CRUD (PR #773).
             'lô hàng'      => ['In', 'Dict', 'Indmlo', '106', 5, ['ma_lo', 'ten_lo', 'han_dung', 'trang_thai', 'ksd']],
+            // Task 579: kho CRUD (PR #772).
+            'kho'          => ['In', 'Dict', 'Indmkho', '100', 5, ['ma_kho', 'ten_kho', 'ksd', 'tel']],
         ];
     }
 
