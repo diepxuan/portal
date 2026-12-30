@@ -52,6 +52,8 @@ final class VchWriteApiTest extends ApiTestCase
             'phiếu nhập hàng bán trả lại SO4' => ['So', 'Vch', 'Sovchso4', '465', 'Moi+Sua+Xoa (header + chi tiet)', true],
             // Task 586: PO5 — Mới + Sửa + Xoá (header + chi tiết)
             'phiếu xuất trả lại NCC PO5' => ['Po', 'Vch', 'Povchpo5', '464', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 585: PO4 — Mới + Sửa + Xoá (header + chi tiết, có chi phí cp)
+            'phiếu chi phí mua hàng PO4' => ['Po', 'Vch', 'Povchpo4', '463', 'Moi+Sua+Xoa (header + chi tiet)', true],
         ];
     }
 

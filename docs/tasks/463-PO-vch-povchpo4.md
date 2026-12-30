@@ -58,6 +58,20 @@ SimbaERP .NET sang Portal.
 
 ---
 
+## Cập nhật (2026-12-28 — task 585): thêm CRUD (Mới/Sửa/Xoá)
+
+`Po\Vch\Povchpo4Edit` + nút Mới/In/Sửa/Xoá (task 585).
+SP: `asPOInsPH4`/`asPOUpdPH4` (**35**), `asPODelPH4` (4), `asPOInsCT4` (**40**),
+`asPODelCT4` (3), `asPOGetPH4` (4), `asPOGetCT4` (3 — class PHP `AsPOGetCt4`).
+🐛 **3 wrapper bug**: `AsPOUpdPH4`/`AsPODelPH4`/`AsPOInsCT4` truyền `pRet` dạng
+input → đổi thành output.
+Dữ liệu thật cty 001: POPH4 = **40 dòng**, POCT4 = **238 dòng**; bản ghi mới nhất
+`so_ct=00031 / CPVANCHUYEN / 2022-08-07 / t_cp=6.475.000` (8 dòng chi tiết).
+Verify 3 route: list 200 (40 rows, 4 det, btns Mới/In/Sửa/Xoá), create 200
+(`Thêm phiếu chi phí mua hàng` 11 label), edit 200 (CPVANCHUYEN/00031/2022-08-07,
+**8 detail rows**).
+Còn thiếu: tab Chi phí/Hạch toán/Thuế gtgt + nút Chị tiền + hộp tìm kiếm nâng cao.
+
 ## Cập nhật (2026-12-28 — task 601): lưới chi tiết 15 cột theo ảnh
 
 Ảnh `po4-phieu-chi-phi-mua-hang.webp` có 14 cột chi tiết; Portal trước chỉ 7 cột.
