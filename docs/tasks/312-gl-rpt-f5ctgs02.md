@@ -1,3 +1,5 @@
+**API docs:** [api/312.md](../api/312.md) — READ-ONLY asGLRptF5CTGS02 (2026-12-28)
+
 # Task 312: GLRptF5CTGS02
 
 ## Nhom: GL (So cai tong hop)
