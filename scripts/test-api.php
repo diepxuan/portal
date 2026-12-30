@@ -164,6 +164,8 @@ $targets = [
     // Task 309: GLRptF5BCTC02CT so chi tiet chu T.
     // Task 141: GLRptF5CTGS03 so cai chung tu ghi so.
     // Task 312: GLRptF5CTGS02 chung tu ghi so.
+    // Task 311: GLRptF5CTGS01 so dang ky chung tu ghi so.
+    ['slug' => 'gl.rpt.glrptf5ctgs01', 'path' => 'gl/rpt/glrptf5ctgs01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'gl.rpt.glrptf5ctgs02', 'path' => 'gl/rpt/glrptf5ctgs02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'gl.rpt.glrptf5ctgs03', 'path' => 'gl/rpt/glrptf5ctgs03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'gl.rpt.glrptf5bctc02ct', 'path' => 'gl/rpt/glrptf5bctc02ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
