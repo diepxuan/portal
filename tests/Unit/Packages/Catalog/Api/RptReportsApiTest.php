@@ -87,6 +87,8 @@ final class RptReportsApiTest extends ApiTestCase
             'F5 BCPT04CT'      => ['Gl', 'Rpt', 'Glrptf5bcpt04ct', '490', []],
             // Task 489: F5 so chi tiet mot tai khoan (PR #649).
             'F5 NKC06'         => ['Gl', 'Rpt', 'Glrptf5nkc06', '489', []],
+            // Task 310: F5 BCTC03CT chi tiet KQHD/LCTT (PR #648).
+            'F5 BCTC03CT'      => ['Gl', 'Rpt', 'Glrptf5bctc03ct', '310', []],
             // Task 320: To khai quyet toan thue TNDN (PR #685).
             'quyết toán TNDN'  => ['Gl', 'Rpt', 'Glrptbct05', '320', []],
             // Task 289: Bang can doi ke toan theo ky (PR #675).
