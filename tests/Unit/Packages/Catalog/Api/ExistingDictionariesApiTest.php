@@ -49,6 +49,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'lý do tăng giảm' => ['Fa', 'Dict', 'Fadmldts', '242', 5, ['ma_ldtg', 'ten_ldtg', 'tg', 'ksd']],
             // Task 576: nhom tai san CRUD (PR #769).
             'nhóm tài sản' => ['Fa', 'Dict', 'Fadmnhts', '132', 5, ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
+            // Task 571: bo phan SD CRUD (PR #764).
+            'bộ phận SD'   => ['Fa', 'Dict', 'Fadmbpsd', '129', 5, ['ma_bpsd', 'ten_bpsd', 'ksd']],
         ];
     }
 
@@ -110,7 +112,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'tỷ giá'        => ['Ca', 'Dict', 'Sidmtgnt', '479', ['ma_nt', 'ngay_tg', 'ty_gia', 'key']],
             'ngân hàng'     => ['Ca', 'Dict', 'Sidmngh', '479', ['ma_ngh', 'ten_ngh', 'ghi_chu', 'ksd']],
             // Task 129/132: FA dict (chi cty 002)
-            'bộ phận SD'    => ['Fa', 'Dict', 'Fadmbpsd', '129', ['ma_bpsd', 'ten_bpsd', 'ksd']],
             'phân bổ CP'    => ['Co', 'Vch', 'Copb', '468', ['id', 'tk_nhan_pb', 'ten_tk', 'he_so', 'tien_nhan']],
             'số dư ĐK TK'   => ['Gl', 'Proc', 'Glcdtk', '471', ['tk', 'ten_tk', 'du_no', 'du_co']],
             'khai báo CT'   => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
