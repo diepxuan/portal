@@ -1,5 +1,7 @@
 # Task 576: FADMNHTS — Bổ sung CRUD (Mới/Sửa/Xoá) + 9 cột theo DLL
 
+- **API docs:** [api/132.md](../api/132.md) — CRUD FA DmNhomTS (asFAIns/Upd/DelDMNHTS) (2026-12-28)
+
 ## Nhóm: FA — nhóm tài sản (menu 20.90.11)
 
 ## Mục tiêu
