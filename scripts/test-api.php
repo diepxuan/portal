@@ -261,6 +261,8 @@ $targets = [
     // Task 078: PORptF5TH0 F5 tong hop mua hang.
     // Task 203: SORptF5TH0 F5 tong hop ban hang.
     ['slug' => 'so.rpt.sorptf5th0', 'path' => 'so/rpt/sorptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    // Task 067: PORptBCPT03 mua hang hai chi tieu.
+    ['slug' => 'po.rpt.porptbcpt03', 'path' => 'po/rpt/porptbcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.porptf5th0', 'path' => 'po/rpt/porptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.aprptbk01', 'path' => 'po/rpt/aprptbk01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
