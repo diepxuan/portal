@@ -1,5 +1,7 @@
 # Task 585: PO4 — Thêm màn hình **Mới / Sửa / Xoá** cho Phiếu chi phí mua hàng + fix 3 wrapper
 
+- **API docs:** [api/463.md](../api/463.md) — CRUD PO4 header+chi tiết+chi phí (asPOIns/Upd/DelPH4/CT4) (2026-12-28)
+
 ## Nhóm: PO — phiếu chi phí mua hàng (menu 10.10.20)
 
 ## Mục tiêu
