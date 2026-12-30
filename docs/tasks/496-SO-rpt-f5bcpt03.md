@@ -1,3 +1,5 @@
+**API docs:** [api/496.md](../api/496.md) — READ-ONLY asSORptF5BCPT03 (2026-12-28)
+
 # Task 496: SO — F5 Báo cáo chi tiết lãi lỗ theo mặt hàng (SORptF5BCPT03)
 
 ## Nhóm: SO (Bán hàng)
