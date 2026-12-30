@@ -30,7 +30,9 @@ class AsINInsPH3
         $paramObj = ParamHelper::fromArray($params);
         $connection = (new SModel())->getConnectionName();
 
-        return ProcedureCaller::call('asINInsPH3', $params, $connection);
+                $params['pRet'] = ['type' => 'INT', 'output' => true];
+
+return ProcedureCaller::call('asINInsPH3', $params, $connection);
     }
 
     /**
