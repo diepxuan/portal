@@ -234,6 +234,7 @@ Route::get('/catalog/in/baocao/bang-ke-phieu-nhap', [BangKePhieuNhap::class, 're
 ## Portal implementation status
 
 - **Status:** DONE — component `In\Rpt\Inrptbkn04` + route `in.rpt.inrptbkn04`, verify browser 2026-11-25
+- **API docs:** [api/455.md](../api/455.md) — READ-ONLY asINRptBKN04 (2026-12-28)
 - **Route:** `in.rpt.inrptbkn04`
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
