@@ -1,5 +1,7 @@
 # Task 506: PO — Hoá đơn mua dịch vụ (POVchPO6)
 
+- **API docs:** [api/506.md](../api/506.md) — READ-ONLY PO6 (asPOFilt6/asPOGetCT6) (2026-12-28)
+
 ## Nhóm: PO (Mua hàng) — chứng từ
 
 ## Mục tiêu

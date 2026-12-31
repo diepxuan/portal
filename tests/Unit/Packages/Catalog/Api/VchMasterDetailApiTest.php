@@ -47,6 +47,8 @@ final class VchMasterDetailApiTest extends ApiTestCase
             'hoá đơn bán hàng SO3'        => ['So', 'Vch', 'Sovchso3', '197', 'stt_rec', []],
             // Task 517: SO1 don dat hang (read-only, cty 001 = 0 dong)
             'đơn đặt hàng SO1'            => ['So', 'Vch', 'Sovchso1', '517', 'stt_rec', []],
+            // Task 506: PO6 hoa don mua dich vu (read-only)
+            'hoá đơn mua dịch vụ PO6'     => ['Po', 'Vch', 'Povchpo6', '506', 'stt_rec', []],
             // Task 603: PO3 hoa don mua hang trong nuoc (base cua PO7)
             'hoá đơn mua hàng trong nước PO3' => ['Po', 'Vch', 'Povchpo3', '069', 'stt_rec', []],
         ];
