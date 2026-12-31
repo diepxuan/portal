@@ -1,5 +1,7 @@
 # Task 551: GLDMKC — Bổ sung CRUD (Mới/Sửa/Xoá) + 11 cột theo ảnh SimbaERP
 
+- **API docs:** [api/470.md](../api/470.md) — CRUD GLDMKC bút toán kết chuyển (asGLIns/Upd/DelDMKC) (2026-12-28)
+
 ## Nhóm: GL/CO — bút toán kết chuyển tự động (2 menu: 02.90.05 GL / 18.90.17 CO)
 
 ## Mục tiêu
