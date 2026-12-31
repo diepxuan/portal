@@ -25,7 +25,9 @@ class AsDashSOHoaDonDenHan
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashSOHoaDonDenHan', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pSoNgayBaoTruoc' => $paramObj->pSoNgayBaoTruoc ?? null,
         ], $connection);
     }
 }

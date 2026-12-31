@@ -25,7 +25,7 @@ class AsGetMenuInfoAll
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetMenuInfoAll', [
-
+            'menu_id' => $paramObj->menu_id ?? null,
         ], $connection);
     }
 }

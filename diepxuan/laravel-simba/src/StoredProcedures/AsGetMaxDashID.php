@@ -25,7 +25,7 @@ class AsGetMaxDashID
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetMaxDashID', [
-
+            'pDashId' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
