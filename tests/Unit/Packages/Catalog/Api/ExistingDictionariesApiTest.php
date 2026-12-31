@@ -74,6 +74,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'tỷ giá' => ['Ca', 'Dict', 'Sidmtgnt', '479', 4, ['ma_nt', 'ngay_tg', 'ty_gia', 'key']],
             // Task 537: ngoai te CRUD (PR #730).
             'ngoại tệ' => ['Ca', 'Dict', 'Sidmnt', '479', 4, ['ma_nt', 'ten_nt', 'ksd']],
+            // Task 536: bo phan CRUD 3 module SO/GL/PO (PR #729).
+            'bộ phận (So)' => ['So', 'Dict', 'Sidmbp', '430', 4, ['ma_bp', 'ten_bp', 'ksd']],
             // Task 570: danh muc hop dong - 3 menu SO/PO/IN (PR #763).
             'hợp đồng (SO)' => ['So', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
             'hợp đồng (PO)' => ['Po', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
@@ -136,7 +138,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
     {
         return [
             'sản phẩm/công trình' => ['Co', 'Dict', 'Codmspct', '469', ['ma_spct', 'ten_spct', 'san_pham', 'ksd']],
-            'bộ phận (So)' => ['So', 'Dict', 'Sidmbp', '430', ['ma_bp', 'ten_bp', 'ksd']],
             // Task 129/132: FA dict (chi cty 002)
             'phân bổ CP'    => ['Co', 'Vch', 'Copb', '468', ['id', 'tk_nhan_pb', 'ten_tk', 'he_so', 'tien_nhan']],
             'số dư ĐK TK'   => ['Gl', 'Proc', 'Glcdtk', '471', ['tk', 'ten_tk', 'du_no', 'du_co']],
