@@ -70,6 +70,8 @@ final class VchWriteApiTest extends ApiTestCase
             'giảm tài sản FAGIAMTS' => ['Fa', 'Vch', 'Fagiamts', '562', 'Moi+Sua+Xoa (khoa ma_ts, khong master-detail)', true],
             // Task 561: GLNB — Chứng từ ngoại bảng NB1 (khoá stt_rec)
             'chứng từ ngoại bảng GLNB' => ['Gl', 'Vch', 'Glnb', '561', 'Moi+Sua+Xoa (khoa stt_rec, khong master-detail)', true],
+            // Task 558: GLBUDGET — Kế hoạch ngân sách 12 tháng (khoá stt_rec)
+            'kế hoạch ngân sách GLBUDGET' => ['Gl', 'Vch', 'Glbudget', '558', 'Moi+Sua+Xoa (khoa stt_rec, khong master-detail)', true],
         ];
     }
 
