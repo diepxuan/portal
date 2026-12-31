@@ -1,5 +1,7 @@
 # Task 249: FARptBCPT10
 
+- **API docs:** [api/249.md](../api/249.md) — READ-ONLY phân tích TSCĐ 10 (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
