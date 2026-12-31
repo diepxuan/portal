@@ -1,5 +1,7 @@
 # Task 250: FARptBCTS04
 
+- **API docs:** [api/250.md](../api/250.md) — READ-ONLY biến động TSCĐ 04 (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
