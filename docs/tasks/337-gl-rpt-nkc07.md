@@ -1,5 +1,7 @@
 # Task 337: GlRptNkc07
 
+**API docs:** [api/487.md](../api/487.md) — READ-ONLY Glrptf5nkc07 (asGLRptF5NKC07) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -179,3 +181,47 @@ Wrapper cũ gửi **6 tham số** nhưng SP chỉ nhận **5**:
 | Livewire component | `catalog::gl.rpt.glrptnkc07` render thật |
 | Dữ liệu | **3 dòng / 14 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 337
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptnkc07-so-chi-tiet-cua-mot-tai-khoan-{loc,ket-qua}.webp`
++ form gốc `frmGlRptNkc07.cs`.
+
+### Form gốc (ảnh) — 5 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "SỔ CHỮ T CỦA MỘT TÀI KHOẢN" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4 | **Tài khoản** | **331** | **BẮT BUỘC** (`ValidData` = `ChkEmtyTextBox(txtTk)`) |
+| 5 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+
+`LoadData()` = (CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`, `txtMa_Nt`) → SP
+`asGLRptNKC07` **5 tham số**: `@pMa_Cty, @Ngay_ct1, @Ngay_ct2, @pTk, @pMa_nt`.
+
+### 🔑 5 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (`Ngay_ct1`, `pTk`, `pMa_nt`) | đổi sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **KHÔNG validate `pTk` bắt buộc** | form gốc `ValidData()` = `ChkEmtyTextBox(txtTk)` → thêm `validateReport()` |
+| 4 | **Filter có field `pNhom_tk` KHÔNG tồn tại trong SP** | SP chỉ 5 tham số → **bỏ** |
+| 5 | **Thiếu default** `pTk='331'`, `pMa_nt='VND'`, ngày đầu/cuối tháng | `initialiseFilters()` (ảnh: Tài khoản = 331) |
+
++ `submit()` cap 300 dòng.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc07 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ
+default: pTk=331, pMa_nt=VND
+submit (default) → "10 dòng dữ liệu", errorMessage=null
+XOÁ TRỐNG pTk → submit → hiện "Phải nhập Tài khoản." (hasMsg=true), 0 dòng
+```
