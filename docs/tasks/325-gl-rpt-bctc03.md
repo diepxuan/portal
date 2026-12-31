@@ -1,5 +1,7 @@
 # Task 325: GlRptBctc03
 
+- **API docs:** [api/325.md](../api/325.md) — READ-ONLY BCTC03 (asGLRptBCTC03) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu

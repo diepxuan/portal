@@ -112,6 +112,8 @@ final class RptReportsApiTest extends ApiTestCase
             'cân đối PS BCTC01' => ['Gl', 'Rpt', 'Glrptbctc01', '323', []],
             // Task 324: bang can doi ke toan BCTC02 (PR #564).
             'cân đối KT BCTC02' => ['Gl', 'Rpt', 'Glrptbctc02', '324', []],
+            // Task 325: bao cao KQHD kinh doanh BCTC03 (PR #565).
+            'KQHĐ KD BCTC03'    => ['Gl', 'Rpt', 'Glrptbctc03', '325', []],
             'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],
             'thẻ kho'         => ['In', 'Rpt', 'Inrptctvt02142032', '458', []],
             'cân đối PS'      => ['So', 'Rpt', 'Arrptbccn02', '458', []],
