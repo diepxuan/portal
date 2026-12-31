@@ -1,5 +1,7 @@
 # Task 507: SO — Hoá đơn dịch vụ (SOVchSO5)
 
+- **API docs:** [api/507.md](../api/507.md) — READ-ONLY SO5 (asSoFilt5/asSOGetCT5) (2026-12-28)
+
 ## Nhóm: SO (Bán hàng) — chứng từ
 
 ## Mục tiêu
