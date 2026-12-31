@@ -1,5 +1,7 @@
 # Task 543: ARDMPLKH — Bổ sung 4 cột (KSD/Ngày tạo/Người tạo/Sửa cuối) + chức năng **Đổi mã** theo ảnh SimbaERP
 
+- **API docs:** [api/003.md](../api/003.md) — CRUD ArDmPlKh + 4 cột audit/Đổi mã (task 543) (2026-12-28)
+
 ## Nhóm: AR/SO/PO — phân loại khách hàng (2 menu: 06.90.11 / 10.90.25)
 
 ## Mục tiêu
