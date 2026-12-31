@@ -1,5 +1,7 @@
 # Task 323: GlRptBctc01
 
+- **API docs:** [api/323.md](../api/323.md) — READ-ONLY BCTC01 (asGLRptBCTC01) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -177,47 +179,56 @@ Báo cáo cần `pMau` (mẫu báo cáo) và `pTk`/`pBac_tk`/`pTk_sc` có giá t
 
 ---
 
-## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 323
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
 
-### Ảnh đối chiếu
+### Nguồn đối chiếu
 
-`simba-docs/images/asia/gl/reports/glrptbctc01-bang-can-do-so-phat-sinh-{loc,ket-qua}.webp`
-+ form gốc `frmGlRptBctc01.cs`.
+- Ảnh `simba-docs/images/asia/gl/reports/glrptbctc01-bang-can-doi-so-phat-sinh-loc.webp`
+- Form gốc `simba-docs/decompiled/asia/GlRptBctc01.dll/AsiaErp.UserInterface/frmGlRptBctc01.cs`
+  (`LoadData()` — 7 tham số đúng thứ tự SP)
 
-### Form gốc (ảnh) — 7 field
+### Giao diện theo ảnh (7 field)
 
-| # | Nhãn ảnh | Default | Ghi chú |
-|---:|---|---|---|
-| 1 | **Mẫu báo cáo** | — | combo `cboMau_bc` |
-| 2 | **Tiêu đề** | "BẢNG CÂN ĐỐI SỐ PHÁT SINH" | `txtTieu_De` |
-| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
-| 4 | **Tài khoản** | **331** | `txtTk` |
-| 5 | **In đến bậc** | **9** | `txtBac` |
-| 6 | **Lên cho tk sổ cái** | ☐ | **checkbox** `chkTK_sc` |
-| 7 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG CÂN ĐỐI SỐ PHÁT SINH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan`, mặc định **`331`** (ảnh) |
+| 5 | **In đến bậc** | ✅ `pBac_tk` number, mặc định **`9`** |
+| 6 | **Lên cho tk sổ cái** | ✅ checkbox `pTk_sc` (BIT) |
+| 7 | Mã ngoại tệ + radio | ✅ `pMa_nt` + `pLoaiNt` |
 
-`LoadData()` = (CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`, `txtBac`,
-**`chkTK_sc.Checked`**, `txtMa_Nt`) → SP 7 tham số `@pMa_cty, @Ngay_ct1,
-@Ngay_ct2, @pTk, @pBac_tk, @pTk_sc, @pMa_nt`.
+### 🔑 Xác nhận tham số SP `asGLRptBCTC01` (7)
 
-### 🔑 4 BUG ĐÃ SỬA (theo ảnh + form)
+`@pMa_cty, @Ngay_ct1, @Ngay_ct2, @pTk (=''), @pBac_tk INT=9, @pTk_sc BIT=0, @pMa_nt (='')`
+— kiểm chứng `INFORMATION_SCHEMA.PARAMETERS`.
 
-| # | Bug | Chi tiết |
-|---:|---|---|
-| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
-| 2 | **Filter dùng tên tham số thô** (Ngay_ct1, pTk, pBac_tk, pTk_sc, pMa_nt) | đổi hết sang **nhãn tiếng Việt theo ảnh** |
-| 3 | **`pTk_sc` là textbox, không phải checkbox** | form gốc là `chkTK_sc.Checked` (boolean) → đổi sang checkbox |
-| 4 | **Thiếu default** `pTk='331'`, `pBac_tk='9'`, `pMa_nt='VND'`, ngày đầu/cuối tháng | đúng ảnh |
+`@pTk_sc = 1` → `@TKSC=0` (chỉ lên tài khoản sổ cái).
 
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
+### Hiệu quả default theo ảnh (cty 001, kỳ 2026-12)
+
+| `pTk` | `pBac_tk` | `pTk_sc` | Số dòng |
+|---|---|---:|---:|
+| **`331`** | **`9`** | **0** (ảnh) | **2** (27 cột) |
+| `''` (bỏ trống) | `9` | 0 | **60** |
+| `331` | `''` | `''` | 1 |
+| `null` (component cũ) | `null` | `null` | 0 |
+
+→ Component cũ để `null` → **0 dòng**; default ảnh ra **2 dòng**.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
 
 ```
-/simba/gl/rpt/glrptbctc01 → 200
-component catalog::gl.rpt.glrptbctc01
+/simba/gl/rpt/glrptbctc01 → HTTP 200
 labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | In đến bậc
-  | Lên cho tk sổ cái | Mã ngoại tệ
-default: pTk=331, pBac_tk=9, pMa_nt=VND, Ngay_ct1/2 = đầu/cuối tháng
-submit → "2 dòng dữ liệu", errorMessage=null
+  | Lên cho tk sổ cái | Mã ngoại tệ | VND | Ngoại tệ
+default: pTk=331, pBac_tk=9, pTk_sc=0
+submit kỳ 2026-12-01..2026-12-31 → "2 dòng dữ liệu"
 ```
 
-**TRƯỚC khi sửa**: 0 dòng (do thiếu `pTk='331'`/`pBac_tk='9'`) → **SAU khi sửa: 2 dòng**.
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, radio VND/NT, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).

@@ -25,7 +25,9 @@ class AsDashSODoanhSoMatHang4Chart
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashSODoanhSoMatHang4Chart', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pTOP' => $paramObj->pTOP ?? null,
         ], $connection);
     }
 }
