@@ -74,6 +74,7 @@ class AsFADelDMBPSD
         return ProcedureCaller::call('asFADelDMBPSD', [
             'pMa_cty'  => $paramObj->pMa_cty ?? null,
             'pMa_bpsd' => $paramObj->pMa_bpsd ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
