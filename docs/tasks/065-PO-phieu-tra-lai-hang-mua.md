@@ -425,3 +425,23 @@ chi tiết  : 2 dòng
   t_so_luong, tao_tu_pdn, sua_tien, sua_tt, post2gl, trang_thai, ...
 - `POCT1`: ma_cty, stt_rec, stt_rec0, ma_vt, ten_vt, tk_vt, ma_kho, so_luong,
   dvt, gia_nt0, tien0, ...
+
+
+---
+
+## Cập nhật (2026-12-28 — task 582): đọc bằng SP gốc (fix 2 wrapper)
+
+Trước: `Po\Vch\Povchpo1` **đọc trực tiếp bảng** `POPH1`/`POCT1` bằng
+`DB::table()` vì `asPOGetPH1` ném `The active result for the query contains no
+fields` (SP có temp table `#POPH1` → 2 result set, `ProcedureCaller` chỉ đọc
+result set đầu).
+Nay: đã sửa `AsPOGetPH1` (vòng `nextRowset`) + `AsPOGetCT1` (`$paramObj` undefined
+→ `RequiredCompany` ném "Thiếu tham số pMa_cty") → component dùng **SP gốc**.
+
+Dữ liệu thật (cty 001): header **1 dòng** `001wPO10000013868210 / so_ct 00001 /
+CCEVERON / 2020-04-22 / dat hang 22/04/2020`; chi tiết **2 dòng**
+`EBM2022EST20035 (Chăn bốn mùa, 2)`, `EDM31809 (Nệm Everon 180x200x9, 5)`.
+⚠️ `asPOGetPH1` dùng `select top 1` → chỉ trả chứng từ mới nhất.
+
+Verify `/simba/po/vch/povchpo1` → 200, 1 header row + 2 detail rows, error null.
+**Còn thiếu**: nút Mới/Sửa/Xoá/In + hộp Tìm kiếm (chưa CRUD PO1).

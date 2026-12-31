@@ -7,11 +7,10 @@ namespace Diepxuan\Catalog\Http\Livewire\In\Dict;
 use Diepxuan\Catalog\Http\Livewire\So\Dict\Sidmhd as BaseSidmhd;
 
 /**
- * Task 502 — SIDMHD: Danh mục hợp đồng (menu 14.90.26).
+ * Task 570 — SIDMHD: Danh mục hợp đồng (IN, menu 14.90.26).
  *
- * Alias của `So\Dict\Sidmhd` — cùng logic + view.
+ * Alias của `So\Dict\Sidmhd` — cùng logic + view (bảng `SiDmHd`).
  */
 class Sidmhd extends BaseSidmhd
 {
-    public const MODULE_SLUG = 'in';
 }

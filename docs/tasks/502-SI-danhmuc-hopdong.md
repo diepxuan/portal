@@ -1,5 +1,7 @@
 # Task 502: SI — Danh mục hợp đồng (SIDMHD) — 3 menu active chưa có route
 
+- **API docs:** [api/098.md](../api/098.md) — CRUD SiDmHd hợp đồng 3 module SO/PO/IN (asSIIns/Upd/DelDMHD) (2026-12-28)
+
 ## Nhóm: SI (Hệ thống) — Danh mục
 
 ## Mục tiêu
