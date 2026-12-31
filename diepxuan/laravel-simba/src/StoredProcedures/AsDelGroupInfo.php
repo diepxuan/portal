@@ -68,6 +68,8 @@ class AsDelGroupInfo
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelGroupInfo', [
+            'pGroupName' => $paramObj->pGroupName ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
