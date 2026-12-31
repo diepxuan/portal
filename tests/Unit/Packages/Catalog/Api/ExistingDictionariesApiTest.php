@@ -55,6 +55,9 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'thuế suất'    => ['So', 'Dict', 'Sodmts', '211', 6, ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
             // Task 555: nhan vien KD CRUD (PR #748).
             'nhân viên KD' => ['So', 'Dict', 'Sodmnvkd', '210', 4, ['ma_nvkd', 'ten_nvkd', 'ksd']],
+            // Task 554: HTTT CRUD (PR #747) — dual module SO/PO, SP AsSI*DMHTTT.
+            'hình thức TT (SO)' => ['So', 'Dict', 'Sodmhttt', '208', 7, ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
+            'hình thức TT (PO)' => ['Po', 'Dict', 'Podmhttt', '068', 7, ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
             // Task 570: danh muc hop dong - 3 menu SO/PO/IN (PR #763).
             'hợp đồng (SO)' => ['So', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
             'hợp đồng (PO)' => ['Po', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
@@ -131,7 +134,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             // Task 211/243: thue suat (SO) + nguon von (FA)
             // Task 106: danh muc lo hang (IN)
             // Task 208/068: hinh thuc thanh toan (SO/PO dung chung bang)
-            'hình thức TT'  => ['So', 'Dict', 'Sodmhttt', '208', ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
         ];
     }
 

@@ -1,5 +1,7 @@
 # Task 554: SODMHTTT/PODMHTTT — Bổ sung CRUD (Mới/Sửa/Xoá) + 15 cột theo ảnh SimbaERP
 
+- **API docs:** [api/208.md](../api/208.md) (SO) / [api/068.md](../api/068.md) (PO) — CRUD HTTT dual-module (task 554) (2026-12-28)
+
 ## Nhóm: SO/PO — hình thức thanh toán (2 menu: 06.90.05 SO / 10.90.02 PO)
 
 ## Mục tiêu
