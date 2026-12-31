@@ -1,5 +1,7 @@
 # Task 555: SODMNVKD — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 7 cột theo ảnh SimbaERP
 
+- **API docs:** [api/210.md](../api/210.md) — CRUD SoDmNvkd (asSOIns/Upd/DelDMNVKD) (2026-12-28)
+
 ## Nhóm: SO — nhân viên kinh doanh (menu 06.90.38)
 
 ## Mục tiêu
