@@ -91,6 +91,10 @@ class AsChkCodeExists
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asChkCodeExists', [
+            'pMa_Cty' => $paramObj->pMa_Cty ?? null,
+            'pTable_name' => $paramObj->pTable_name ?? null,
+            'pCode_name' => $paramObj->pCode_name ?? null,
+            'pCode_value' => $paramObj->pCode_value ?? null,
         ], $connection);
     }
 }

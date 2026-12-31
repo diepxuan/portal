@@ -73,3 +73,24 @@ Task 258 (`gl-danh-muc-ket-chuyen-tu-dong`) dùng bảng `GLDMKC` cùng tên —
 
 - Cột `loai_kc` kiểu số (vd `2`), `ten_loai` có thể rỗng.
 - Filter module mặc định `GL`; xem thêm module CO (cty 002 = 1 dòng).
+
+
+---
+
+## Cập nhật (2026-12-27 — task 551): bổ sung CRUD + 11 cột theo ảnh SimbaERP
+
+Đối chiếu ảnh `gldmkc-khai-bao-but-toan-ket-chuyen.webp` +
+`gldmkc-khai-bao-but-toan-ket-chuyen-moi.webp`:
+- Lưới **11 cột** (STT, Tên bút toán, Loại KC, Tài khoản, TK đ/ư, KC bộ, KC hợp,
+  KC, KC phí, KSD, Số CT) + **Mới/Sửa/Xoá/In**
+- **KHÔNG có Đổi mã** — `frmGLDMKC` ẩn `cmdChgCode`
+- Portal trước (task 470): read-only 8 cột, `GldmkcQuery` ghi chú "chỉ đọc"
+
+SP: `asGLGetDMKC`(3) → **13 dòng cty 001 (module GL) / 0 (module CO)**;
+`asGLInsDMKC`(18), `asGLUpdDMKC`(20, wrapper key `pso_ct`/`pkSd`),
+`asGLDelDMKC`(7, **pMa_ct='GL3'** — `afChkExistsCodeDMKC` kiểm `glct`).
+Bảng khoá chính **6 cột** (`ma_cty, moduleid, tk, tk_du, id, stt`).
+`Co\Dict\Gldmkc` đặt `pModuleid='CO'` (menu 18.90.17).
+
+Verify browser: `/simba/gl/dict/gldmkc` → 200, 11 cột, **13 dòng**,
+modal `Bút toán kết chuyển [Sửa]` 10 label; `co/dict/gldmkc` → 200, 0 dòng.

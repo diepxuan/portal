@@ -121,3 +121,75 @@ class BaocaoTienmatNganhang extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+---
+
+## Rà soát ảnh SimbaERP + port chuẩn `Carpttmnh01` (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `carpttmnh01-so-quy-tien-mat-loc.webp`:
+Mẫu báo cáo `1. Sổ quỹ tiền mặt` | Tiêu đề `SỔ QUỸ TIỀN MẶT`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026)
+| **Tài khoản `111`** | **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+Ảnh thứ 2 `carpttmnh01-so-ke-toan-chi-tiet-quy-tien-mat-loc.webp` (menu 04.20.32).
+
+### 🔑 BUG CẤU TRÚC: component cũ **KHÔNG kế thừa `AbstractReport`**
+
+`Carpttmnh01` trước đây `extends Livewire\Component` — dùng riêng
+`GlCt::getCARptTMNH01` + `layout('catalog::layouts.app')`, **không có
+report-shell / chọn kỳ / timer / bảng dữ liệu chuẩn**, khác hẳn `Carpttmnh02`
+(đã port `AbstractReport` + report-shell).
+
+**Đã port sang chuẩn `AbstractReport`** (giống `Carpttmnh02`):
+
+- `spClass() = AsCARptTMNH01::class`
+- `procedurePayload()` — 5 tham số **đúng thứ tự SP**:
+  `pMa_Cty, pTk, pNgay_Ct1, pNgay_Ct2, pMa_Nt`
+  (lưu ý tên SP: `@pNgay_Ct1` **và** `@pNgay_ct2` — thường/hoa khác nhau)
+- `pTk` mặc định `111` (ảnh), `pMa_Nt` `VND`, `pLoaiNt` radio VND/NT
+  (chuyển `VND` → tự đặt `pMa_Nt='VND'`)
+- `pMau = '01'`, `pTieu_de` = `SỔ QUỸ TIỀN MẶT`, `component.timer` + `syncTimer()`
+- View `ca/rpt/carpttmnh01.blade.php` → report-shell + filter
+  `ca/rpt/filters/carpttmnh01.blade.php`
+
+### 🔑 PHÁT HIỆN: menu 04.20.32 trỏ SP **rỗng ruột**
+
+| Menu | Tên | `ma_mau` | `sysReportInfo.sp` |
+|---|---|---:|---|
+| **04.20.02** | Sổ quỹ tiền mặt | 01 | `asCARptTMNH01` → **463 dòng** |
+| **04.20.32** | Sổ kế toán chi tiết quỹ tiền mặt | 02 | **`asCARptTMNH01a`** |
+
+`OBJECT_DEFINITION(asCARptTMNH01a)`: **0 câu `SELECT`**, chỉ 3 `INSERT` →
+SP **không trả result set** → `ProcedureCaller` báo
+*"The active result for the query contains no fields"*.
+
+→ Alias `Carpttmnh01042032` giữ **`asCARptTMNH01`** (cùng họ; tránh lỗi no-fields),
+`pMau = '02'` (mẫu chi tiết); ghi chú rõ trong component.
+
+### Dữ liệu thật (cty 001)
+
+| Kỳ | `pTk` | `pMa_Nt` | Số dòng |
+|---|---|---|---:|
+| 2026-01 | 111 | VND | **463** (22 cột) |
+| 2026-01 | 111 | `''` | 463 |
+| null | 111 | VND | 3 |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/ca/rpt/carpttmnh01 → 200 (alias carpttmnh01042002)
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Tài khoản
+  | Mã ngoại tệ | VND | Ngoại tệ
+default pTk=111, pMa_Nt=VND
+submit kỳ 2026-01 → "463 dòng dữ liệu", errorMessage=null
+/simba/ca/rpt/carpttmnh01042032 → 200 (tk=111)
+```
+
+### Ghi chú
+
+- SP `asCARptTMNH01` param `@pNgay_Ct1` (C hoa) + `@pNgay_ct2` (c thường) —
+  payload giữ đúng chính tả này (SQL Server case-insensitive nhưng wrapper dùng
+  key khớp tham số).
+- `GlCt::getCARptTMNH01` (model cũ) không còn dùng cho report này.
