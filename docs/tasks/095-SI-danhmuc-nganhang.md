@@ -185,7 +185,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmngh` (route `ca.dict.sidmngh`)
-- **API docs:** [api/479.md](../api/479.md) — READ-ONLY (component lam o task 479, PR #548) (2026-12-12)
+- **API docs:** [api/479.md](../api/479.md) — CRUD SIDmNgh ngân hàng (asSIIns/Upd/DelDMNGH) (2026-12-28)
 - **Route:** `si.dict.nganhang`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
 
@@ -202,3 +202,47 @@ Route::prefix('catalog/si/danhmuc')
   - 47 kết quả, dòng đầu `ABB / Ngân hàng TMCP An Bình`
   - header: "Ngân hàng"
 - SP Ins/Upd/Del: `asSIInsdmngh` / `asSIUpddmngh` / `assiDeldmngh`
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 095
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/si/sidmngh-danh-muc-ngan-hang.webp`.
+
+### Danh sách (ảnh) — 7 cột
+
+| Cột ảnh | Portal trước | Sau |
+|---|---|---|
+| Mã ngân hàng | ✅ | ✅ |
+| Tên ngân hàng | ✅ | ✅ |
+| Ghi chú | ✅ | ✅ |
+| KSD | ✅ | ✅ |
+| **Ngày tạo** | ❌ | ✅ |
+| **Người tạo** | ❌ | ✅ |
+| **Ngày sửa cuối** | ❌ | ✅ |
+| **Người sửa cuối** | ❌ | ✅ |
+
+### 🔑 BUG ĐÃ SỬA: thiếu 4 cột audit
+
+SP `asSIGetDMNGH` **đã trả đủ 9 cột** (`ma_cty, ma_ngh, ten_ngh, ghi_chu, ksd,
+ldate, cdate, luser, cuser`) — **47 dòng** cty 001; component `Sidmngh` chỉ map 4
+field `ma_ngh/ten_ngh/ghi_chu/ksd` → view thiếu 4 cột. Đã map thêm 4 + thêm 4 cột
+(format ngày `d/m/Y`), `colspan` 5→9.
+
+### Form gốc (ảnh) — ghi nhận chưa port
+
+Ảnh có nút **Mới/Sửa/Xoá/Thoát** + ô tìm "Tên [Chứa ▾] [___] [Tìm]" →
+**CRUD chưa port** (task 095 read-only).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/ca/dict/sidmngh → 200
+headers: # | Mã NH | Tên ngân hàng | Ghi chú | KSD | Ngày tạo | Người tạo
+  | Ngày sửa cuối | Người sửa cuối
+firstRow: ABB | Ngân hàng TMCP An Bình | 25/10/2011 | 1 | 24/10/2015 | ASIA
+  ← KHỚP ẢNH (ảnh: ABB / Ngân hàng TMCP An Bình / 25/10/2011 / 1 / 24/10/2015 / ASIA)
+rows: 48 (47 dữ liệu + 1)
+```

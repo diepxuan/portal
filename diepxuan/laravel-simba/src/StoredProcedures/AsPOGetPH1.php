@@ -30,12 +30,37 @@ class AsPOGetPH1
         $paramObj = ParamHelper::fromArray($params);
         $connection = (new SModel())->getConnectionName();
 
-        return ProcedureCaller::call('asPOGetPH1', [
-            'pMa_cty' => $paramObj->pMa_cty ?? null,
-            'pStt_rec' => $paramObj->pStt_rec ?? null,
-            'pMa_ct' => $paramObj->pMa_ct ?? null,
-            'pStruct' => $paramObj->pStruct ?? null
-        ], $connection);
+        // SP `asPOGetPH1` build temp table #POPH1 (SELECT TOP 1 ... INTO #POPH1)
+        // rồi SELECT tiếp. PDO/ODBC của ProcedureCaller (chỉ đọc result set đầu,
+        // không nextRowset) ném "The active result for the query contains no
+        // fields" → đọc result set cuối bằng PDO prepare/execute + nextRowset.
+        $sql = 'SET NOCOUNT ON;' . "\n" . 'EXEC [dbo].[asPOGetPH1]' . "\n"
+            . "    @pMa_cty = " . ProcedureCaller::toUnicodeLiteral($paramObj->pMa_cty ?? null) . ",\n"
+            . "    @pStt_rec = " . ProcedureCaller::toUnicodeLiteral($paramObj->pStt_rec ?? null) . ",\n"
+            . "    @pMa_ct = " . ProcedureCaller::toUnicodeLiteral($paramObj->pMa_ct ?? null) . ",\n"
+            . "    @pStruct = " . ProcedureCaller::toUnicodeLiteral($paramObj->pStruct ?? null);
+
+        $pdo  = \Illuminate\Support\Facades\DB::connection($connection)->getPdo();
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
+
+        $rows = [];
+        do {
+            if ($stmt->columnCount() > 0) {
+                $fetched = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+                if ([] !== $fetched) {
+                    $rows = $fetched;
+                }
+            }
+        } while ($stmt->nextRowset());
+
+        try {
+            $stmt->closeCursor();
+        } catch (\Throwable) {
+            // bỏ qua lỗi closeCursor sau khi đã đọc hết
+        }
+
+        return collect($rows);
     }
 
     /**

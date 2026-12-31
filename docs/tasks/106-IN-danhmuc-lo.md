@@ -282,7 +282,7 @@ Route::prefix('catalog/in/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `In\Dict\Indmlo` (route `in.dict.indmlo`)
-- **API docs:** [api/106.md](../api/106.md) — READ-ONLY 4 dòng (2026-12-12)
+- **API docs:** [api/106.md](../api/106.md) — CRUD đầy đủ (task 580, 2026-12-28)
 - **Route:** `in.dict.lo`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
 
@@ -297,3 +297,20 @@ Route::prefix('catalog/in/danhmuc')
 - Browser `/simba/in/dict/indmlo`: HTTP 200, component `catalog::in.dict.indmlo`
   - 4 kết quả, dòng đầu `CCAY / chiếu cây / 1900-01-01 / ''`
   - header: "Lô hàng"
+
+
+---
+
+## Cập nhật (2026-12-28 — task 580): CRUD + Đổi mã + 10 cột theo ảnh SimbaERP
+
+Ảnh `indmlo-danh-muc-lo.webp`: 9 cột + **Mới · Sửa · Xoá · Đổi mã · In**. DLL
+`frmINDMLO : frmDMView` **KHÔNG ẩn nút nào**; `frmINDMLOEdit` bind `Ma_Lo,
+Ten_Lo, Ksd, han_dung, trang_thai`.
+Component trước (task 106) chỉ **read-only** 5 cột.
+SP: `asINGetDMLO`(3) → **cty 001 = 4 dòng**; `asINInsDMLO`/`asINUpdDMLO`(8),
+`asINDelDMLO`(3); `asDoiMa` (`MA_LO`/`INDMLO`; sidmma ApCt1/ApCt3/ApCt4.ma_lo).
+🐛 **3 wrapper bug**: `AsINInsDMLO` (thiếu `pRet` output trong `call()`),
+`AsINUpdDMLO`/`AsINDelDMLO` truyền `pRet` dạng input.
+
+Verify `/simba/in/dict/indmlo` → 200, 10 cột, **4 rows**, modal `Lô hàng [Mới]`
+5 label + `Đổi mã lô hàng`.

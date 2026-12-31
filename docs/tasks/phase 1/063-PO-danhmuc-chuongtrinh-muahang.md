@@ -294,3 +294,24 @@ Diepxuan\Support\Collection, Illuminate\Support\Collection returned`
 **Verify browser (Playwright + Chromium 147):**
 - `/simba/po/dict/podmcp` → HTTP 200, title "Chi phí mua hàng [SimbaERP]",
   table render **4 rows**, **0 page error**.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 573): bổ sung CRUD + Đổi mã (theo DLL)
+
+DLL `PODMCP.dll/.../frmPODMCP.cs`: `public class frmPODMCP : frmDMView` — **ẩn
+`cmdPrint`** → **Mới · Sửa · Xoá · Đổi mã** (KHÔNG In). `frmPODMCPEdit` bind
+`Ma_cp, Ten_cp, Ksd, tt_pb`.
+Portal trước (task 063): read-only 5 cột, có pagination, **không CRUD**.
+
+SP (`sysDAOInfo` table `PODMCP`):
+- `asPOGetDMCP` (3) → **cty 001 = 3 dòng** (BOCVAC, CHIPHI, CUOCXE); cty 002 = 2
+- `asPOInsDMCP` (7), `asPOUpdDMCP` (7), `asPODelDMCP` (3)
+- đổi mã: `asDoiMa` (`MA_CP` / `PODMCP`); `sidmma` MA_CP có `pocp2/3/4/8.ma_cp`
+
+🐛 **2 wrapper bug đã fix**: `AsPOUpdDMCP` + `AsPODelDMCP` truyền `pRet` dạng
+input → đổi thành `['type'=>'INT','output'=>true]`
+
+Verify `/simba/po/dict/podmcp` → 200, 9 cột, **3 dòng**, nút Mới/Sửa/Xoá/Đổi mã,
+modal `Chi phí mua hàng [Sửa]` 4 label.
