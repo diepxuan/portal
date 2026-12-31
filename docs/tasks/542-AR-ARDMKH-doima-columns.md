@@ -1,5 +1,7 @@
 # Task 542: ARDMKH — Bổ sung cột (Mã số thuế/Fax/Email/Websites) + chức năng **Đổi mã** theo ảnh SimbaERP
 
+- **API docs:** [api/001.md](../api/001.md) (KH) · [api/373.md](../api/373.md) (NCC) — CRUD ArDmKh + đủ cột MST/Fax/Email/Websites (`home_page`) + Đổi mã (task 542) (2026-12-28)
+
 ## Nhóm: AR/PO/CA — danh mục đối tượng (ARDMKH, 3 menu: 06.90.26 / 10.90.35 / 04.90.11)
 
 ## Mục tiêu
