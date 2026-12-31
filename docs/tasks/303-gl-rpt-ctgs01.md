@@ -1,5 +1,7 @@
 # Task 303: GLRptCTGS01
 
+- **API docs:** [api/303.md](../api/303.md) — READ-ONLY CTGS01 (asGLRptCTGS01) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
