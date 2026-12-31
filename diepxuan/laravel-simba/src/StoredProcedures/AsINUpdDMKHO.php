@@ -44,7 +44,7 @@ class AsINUpdDMKHO
             'pEmail' => $paramObj->pEmail ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 

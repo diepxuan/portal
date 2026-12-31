@@ -30,6 +30,9 @@ class AsINInsDMLO
         $paramObj = ParamHelper::fromArray($params);
         $connection = (new SModel())->getConnectionName();
 
+        // pRet là OUTPUT bắt buộc — wrapper cũ truyền input (hoặc thiếu) → SP lỗi.
+        $params['pRet'] = ['type' => 'INT', 'output' => true];
+
         return ProcedureCaller::call('asINInsDMLO', $params, $connection);
     }
 
