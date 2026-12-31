@@ -1,5 +1,7 @@
 # Task 053: SODMGIABAN
 
+- **API docs:** [api/559.md](../api/559.md) — CRUD SoDmGiaBan giá bán, khoá ma_vt::ngay_ad::ma_nt (2026-12-28)
+
 ## Nhom: SO (Sales Order - Don hang ban)
 
 ## Muc tieu
@@ -309,7 +311,7 @@ Route::prefix('catalog/so/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-27) — component `So\Dict\Sodmgiaban` + route `so.dict.sodmgiaban`, verify browser thật (200, 11 cột, **0 dòng** — đúng dữ liệu: `SoDmGiaBan` = 0 dòng). CRUD chưa port (SP `asSOInsDMgiaban`/`asSOUpddmgiaban`/`asSODeldmgiaban` có sẵn).
+- **Status:** BLOCKED (2026-12-21) — bang `SoDmGiaBan` co **0 dong** (ca `conflict_dbo_SoDmGiaBan` cung 0). SP `asSOGetdmgiaban` tra 0 dong => khong co du lieu that de verify. Can Sep nhap gia ban tren SimbaERP hoac xac nhan dong task.
 - **Route:** `so.dict.giaban`
 - **Note:** Shell metadata only; no SP/write until source wrapper and payload are audited.
 
@@ -326,35 +328,23 @@ Route::prefix('catalog/so/danhmuc')
 - Cac bang gia khac deu co du lieu (PODmGiaMua 13.870, InGiaBq 16.699) — chi `SoDmGiaBan` rong.
 - => Khong the verify "hien thi dung N dong" theo §2.7. Cho Sep: nhap du lieu gia ban ben SimbaERP.
 
+
 ---
 
-## Port component (2026-12-27) — task 053 (BLOCKED → DONE)
+## Cập nhật (2026-12-28 — task 559): hết BLOCKED — đã port UI + CRUD
 
-### Vì sao trước BLOCKED
+Task 053 trước để BLOCKED vì bảng `SODMGIABAN` 0 dòng. Nhưng menu metadata
+`06.90.29` đã có route `so.dict.sodmgiaban` mà **chưa có component** → thiếu code.
 
-Bảng `SoDmGiaBan` = **0 dòng** (cả `conflict_dbo_SoDmGiaBan`) → SP `asSOGetdmgiaban`
-trả 0 dòng → không có dữ liệu thật để verify. Nhưng **0 dòng cũng là dữ liệu thật**
-(đã verify SP + bảng đều 0) → đủ điều kiện DONE như các dictionary khác.
+Ảnh `sodmgiaban-gia-ban.webp`: 8 cột (Ngày áp dụng, Mã hàng, Tên hàng, Giá,
+Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) + **Mới/Sửa/Xoá/Đổi mã/In** —
+nhưng DLL `frmSODMGIABAN : frmDMComplexView` có **`cmdChgCode.Enabled = false`**
+→ nút Đổi mã disabled.
 
-### 🔑 PHÁT HIỆN: menu active cuối cùng thiếu class Livewire
+SP: `asSOGetdmgiaban`(1, `@pMa_cty`) → 0 dòng; `asSOInsDMgiaban`/`asSOUpddmgiaban`
+(7), `asSODeldmgiaban`(5); khoá phức hợp `(ma_cty, ma_vt, ngay_ad, ma_nt)`.
+`sidmma` MA_VT: `sodmgiaban.ma_vt`, `PODmGiaMua.ma_vt`.
 
-`06.90.29` (active=1, type=2) đã có metadata route `so.dict.sodmgiaban` nhưng
-**chưa có class Livewire** → route không đăng ký. Đây là **menu active dictionary
-cuối cùng còn thiếu class** (sau task 502 SIDmHd + task 041 CODMNHSPCT).
-
-### Đã làm
-
-- Component `So\Dict\Sodmgiaban` — đọc `asSOGetdmgiaban` (**1 tham số** `@pMa_cty`)
-- View `so/dict/sodmgiaban.blade.php` — **11 cột** theo `OBJECT_DEFINITION`:
-  Mã VT · Tên vật tư · ĐVT · Ngày áp dụng · Mã NT · Giá NT2 · Ngày tạo ·
-  Người tạo · Ngày sửa cuối · Người sửa cuối
-- Route `so.dict.sodmgiaban` (auto-register)
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/so/dict/sodmgiaban → 200
-headers: # | Mã VT | Tên vật tư | ĐVT | Ngày áp dụng | Mã NT | Giá NT2 |
-  Ngày tạo | Người tạo | Ngày sửa cuối | Người sửa cuối
-rows: 0 ("Không có giá bán nào.") — đúng dữ liệu (SoDmGiaBan = 0)
-```
+Nay `So\Dict\Sodmgiaban` + view `so/dict/sodmgiaban.blade.php`.
+Verify `/simba/so/dict/sodmgiaban` → 200, 8 cột, 0 dòng, nút Mới/Đổi mã(disabled)/In,
+modal `Giá bán [Mới]` 4 label.

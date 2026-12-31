@@ -96,6 +96,21 @@ class AsCOInsDMSPCT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOInsDMSPCT', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_spct' => $paramObj->pMa_spct ?? null,
+            'pTen_spct' => $paramObj->pTen_spct ?? null,
+            'pNgay_kc' => $paramObj->pNgay_kc ?? null,
+            'pNgay_kt' => $paramObj->pNgay_kt ?? null,
+            'pDu_toan' => $paramObj->pDu_toan ?? null,
+            'pDu_toan_NT' => $paramObj->pDu_toan_NT ?? null,
+            'pDv_tc' => $paramObj->pDv_tc ?? null,
+            'pGhi_chu' => $paramObj->pGhi_chu ?? null,
+            'pDvt' => $paramObj->pDvt ?? null,
+            'pMa_nhspct' => $paramObj->pMa_nhspct ?? null,
+            'pSan_pham' => $paramObj->pSan_pham ?? null,
+            'pKsd' => $paramObj->pKsd ?? null,
+            'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
