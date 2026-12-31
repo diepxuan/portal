@@ -56,7 +56,7 @@ class AsINInsCT3
             'pMa_phi' => $paramObj->pMa_phi ?? null,
             'pMa_spct' => $paramObj->pMa_spct ?? null,
             'pTen_vt' => $paramObj->pTen_vt ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 
