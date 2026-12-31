@@ -1,5 +1,7 @@
 # Task 291: GLRptBCPT05
 
+- **API docs:** [api/291.md](../api/291.md) — READ-ONLY BCPT05 (asGLRptBCPT05) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
