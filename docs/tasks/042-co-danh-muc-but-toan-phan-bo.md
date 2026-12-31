@@ -29,10 +29,10 @@ Quan ly danh muc but toan phan bo tu dong - cau hinh phan bo chi phi tu dong.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CODMPB_Get` | Lấy danh sách bút toán PB |
-| `CODMPB_Insert` | Thêm bút toán PB |
-| `CODMPB_Update` | Cập nhật bút toán PB |
-| `CODMPB_Delete` | Xóa bút toán PB |
+| `asCOGetDMPB` | Lấy danh sách bút toán PB |
+| `asCOInsDMPB` | Thêm bút toán PB |
+| `asCOUpdDMPB` | Cập nhật bút toán PB |
+| `asCODelDMPB` | Xóa bút toán PB |
 
 ## Business Logic
 
@@ -88,3 +88,13 @@ class ButtoanPhanboTudong extends Component
 - **Status:** SHELL_ONLY — route `co.rpt.codmpb` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `co.rpt.codmpb` via generic report/list shell
 - **Note:** Dictionary metadata PB thiếu/lệch carry fields nên chưa mở CRUD execute.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại** trong DB Simba: `CODMPB_Get`, `CODMPB_Insert`, `CODMPB_Update`, `CODMPB_Delete`.
+DLL `CODMPB.dll` → bảng **`CoDmPb`** (2 dòng), SP `asCOGetDMPB` / `asCOInsDMPB` / `asCOUpdDMPB` / `asCODelDMPB` (từ `sysDAOInfo`).
+
+Tên bảng đúng: **`CoDmPb`** (2 dòng cty 001).

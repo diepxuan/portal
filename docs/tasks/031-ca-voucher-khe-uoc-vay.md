@@ -60,12 +60,12 @@ Nhap chung tu khe uoc vay - giai ngan, tra goc, tra lai.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CA5PH_Get` | Lấy danh sách chứng từ KHU |
-| `CA5PH_Insert` | Thêm header |
-| `CA5PH_Update` | Cập nhật header |
-| `CA5PH_Delete` | Xóa header |
-| `CA5CT_Insert` | Thêm dòng chi tiết |
-| `CA5CT_Delete` | Xóa dòng chi tiết |
+| `asCAGetPH3` | Lấy danh sách chứng từ KHU |
+| `asCAInsPH3` | Thêm header |
+| `asCAUpdPH3` | Cập nhật header |
+| `asCADelPH3` | Xóa header |
+| `asCAInsCT3` | Thêm dòng chi tiết |
+| `asCADelCT3` | Xóa dòng chi tiết |
 
 ## Business Logic
 
@@ -120,3 +120,11 @@ class Kheuocvay extends Component
 - **Status:** SHELL_ONLY — route `task.shell.031` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `task.shell.031`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại**: `CA5PH_Get`, `CA5PH_Insert`, `CA5PH_Update`, `CA5PH_Delete`, `CA5CT_Insert`, `CA5CT_Delete`.
+DLL `CAVchCA5.dll` (menu 04.10.14 **active=0**) → `sysVoucherInfo` CA5: `ph_table_name=CAPH3`, `ct_table_name=CACT3` (dùng **`CaPh3`/`CaCt3`**, không phải CaPh5/CaCt5); SP `asCAGetPH3`/`asCAInsPH3`/`asCAUpdPH3`/`asCADelPH3` + `asCAGetCT3`... (từ `sysDAOInfo` CAPH3/CACT3).

@@ -359,4 +359,9 @@ Route::prefix('catalog/ar/baocao')
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route shell/read-only)\n- **Note:** Chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect trong simba-docs.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route shell/read-only)
+- **Note:** Chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect trong simba-docs.
+
