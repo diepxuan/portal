@@ -1,5 +1,7 @@
 # Task 526: CA — Báo nợ (CAVchCA4) — sửa SAI nghiệp vụ (báo cáo → voucher)
 
+- **API docs:** [api/030.md](../api/030.md) — READ-ONLY CA4 báo nợ voucher (2026-12-28)
+
 ## Nhóm: CA (Tiền mặt / Ngân hàng) — chứng từ
 
 ## Mục tiêu
