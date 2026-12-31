@@ -1,5 +1,7 @@
 # Task 516: FA — Điều chuyển tài sản (FAChuyenTS)
 
+- **API docs:** [api/565.md](../api/565.md) — CRUD FaChuyenTS điều chuyển TS (asFAIns/Upd/DelDTSD) (2026-12-28)
+
 ## Nhóm: FA (Tài sản cố định) — chứng từ
 
 ## Mục tiêu

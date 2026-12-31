@@ -37,6 +37,7 @@ class AsFAUpdDTSD
             'pTk_cp' => $paramObj->pTk_cp ?? null,
             'pLdate' => $paramObj->pLdate ?? null,
             'pLuser' => $paramObj->pLuser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

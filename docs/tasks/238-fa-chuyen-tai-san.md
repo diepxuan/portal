@@ -1,5 +1,7 @@
 # Task 238: FAChuyenTS
 
+- **API docs:** [api/565.md](../api/565.md) — CRUD FaChuyenTS điều chuyển TS (asFAIns/Upd/DelDTSD) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -186,44 +188,37 @@ class ChuyenTaisan extends Component
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fachuyents201017` + route `fa.vch.fachuyents201017` (menu 20.10.17), verify browser thật (200, 10 cột, **0 dòng** — đúng dữ liệu: `asFAGetDTSD` WHERE `is_dmts=0`). CRUD chưa port.
+- **Status:** SHELL_ONLY — route `fa.vch.chuyents` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.chuyents`
 - **Note:** Shell/voucher; write blocked until payload audit.
 
+
 ---
 
-## Port component (2026-12-27) — task 238 → task 516 (SHELL_ONLY → DONE)
+## Cập nhật (2026-12-28 — task 565): SHELL_ONLY → DONE (component mới + CRUD + fix 3 wrapper)
 
-### Đã làm
+Trước: **SHELL_ONLY** — route `fa.vch.chuyents` không tồn tại. Nay tạo mới
+`Fa\Vch\Fachuyents201017` (slug có suffix menuid vì 2 menu cùng DLL FAChuyenTS)
++ view. Route metadata: **`fa.vch.fachuyents201017`** (menu 20.10.17).
 
-- Component `Fa\Vch\Fachuyents201017` — đọc `asFAGetDTSD` (**1 tham số**
-  `@pMa_cty`), filter `pMa_ts`
-- View `fa/vch/fachuyents201017.blade.php` (**10 cột**): Mã TS · Ngày chuyển ·
-  Loại chuyển · Mã BPSD · Mã SPCT · Mã phi · TK TS · TK KH · TK CP
-- Route `fa.vch.fachuyents201017` (menu `20.10.17`) — **có suffix menuid**
-  vì 2 menu (20.10.08 + 20.10.17) cùng DLL `FAChuyenTS`
-- Task doc: Status **SHELL_ONLY → DONE**
+🔑 DLL `FAChuyenTS.dll/.../frmFAChuyenTS.cs`: `frmFAChuyenTS : frmDMComplexView`
+— **ẩn** `cmdChgCode`, `txtValue`, `cboFilter`, `cmdSearch`, `lblTen`
+(NHƯNG **KHÔNG ẩn `cmdPrint`**!) → **Mới · Sửa · Xoá · In** (KHÔNG Đổi mã,
+KHÔNG tìm kiếm). `frmFAChuyenTSEdit : frmDMComplexEdit` bind `ma_ts, ngay,
+loai_dt, ma_bpsd, ma_spct, ma_phi, tk_ts, tk_kh, tk_cp`.
 
-### 🔑 Nguồn binding
+🔑 SP (`sysDAOInfo` table **`FADTSD`**, `sysDictionaryComplexInfo` 20.10.08
+code_name **FAChuyenTS**):
+- `asFAGetDTSD` (1 `@pMa_cty`) → `FROM fadtsd WHERE ma_cty=@pMa_cty AND
+  is_dmts = 0` → **cty 001 = 0 dòng** (cty 002 có 6 dòng nhưng `is_dmts = 1`
+  nên bị lọc → 0)
+- `asFAInsDTSD` (15), `asFAUpdDTSD` (13 — **không có `pCdate/pCuser`**),
+  `asFADelDTSD` (5)
+- khoá phức hợp **`(ma_cty, ma_ts, ngay, loai_dt)`**
+- `loai_dt` = `MA_BPSD` / `MA_SPCT` / `MA_PHI`
 
-`sysDictionaryComplexInfo` code_name `FAChuyenTS` (menuid 20.10.08) →
-`table_name = FADTSD`, `dllname = FAChuyenTS` → get_sp **`asFAGetDTSD`**
-(1 param `@pMa_cty`) — `SELECT ... FROM fadtsd WHERE ma_cty = @pMa_cty AND is_dmts = 0`.
+🐛 **3 wrapper bug đã fix**: `AsFAInsDTSD`, `AsFAUpdDTSD`, `AsFADelDTSD` thiếu
+`pRet` output.
 
-### Dữ liệu thật (cty 001)
-
-| Nguồn | Số dòng |
-|---|---:|
-| `asFAGetDTSD` (`pMa_cty='001'`) | **0** |
-
-**Lý do 0**: `FaDtsd` 6 dòng nhưng **toàn cty 002** và **`is_dmts=1`**.
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/fa/vch/fachuyents201017 → 200
-component catalog::fa.vch.fachuyents201017
-headers: # | Mã TS | Ngày chuyển | Loại chuyển | Mã BPSD | Mã SPCT | Mã phi
-  | TK TS | TK KH | TK CP
-rows: 0 ("Không có chuyển tài sản nào."), errorMessage=null
-```
+Verify `/simba/fa/vch/fachuyents201017` → 200, 13 cột, 0 dòng, nút Mới/In,
+modal `Điều chuyển tài sản [Mới]` 9 label.
