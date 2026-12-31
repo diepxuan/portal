@@ -1,5 +1,7 @@
 # Task 128: FARptBCTS01
 
+- **API docs:** [api/128.md](../api/128.md) — READ-ONLY BCTS01 (asFARptBCTS01) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
