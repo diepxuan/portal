@@ -1,5 +1,7 @@
 # Task 241: FADMCC
 
+- **API docs:** [api/567.md](../api/567.md) — CRUD FaDmcc sổ CCDC (asFAIns/Upd/DelDMCC) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
