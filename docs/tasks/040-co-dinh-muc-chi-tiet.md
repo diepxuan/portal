@@ -46,10 +46,10 @@ Khai bao cac but toan ket chuyen tu dong - dinh muc chi phi theo san pham.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CODMD1_Get` | Lấy danh sách định mức |
-| `CODMD1_Insert` | Thêm định mức |
-| `CODMD1_Update` | Cập nhật định mức |
-| `CODMD1_Delete` | Xóa định mức |
+| `asGetcodd` | Lấy danh sách định mức |
+| `asInscodd` | Thêm định mức |
+| `asUpdcodd` | Cập nhật định mức |
+| `asDelcodd` | Xóa định mức |
 
 ## Business Logic
 
@@ -116,3 +116,13 @@ class Dinhmuclchitiet extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại** trong DB Simba: `CODMD1_Get`, `CODMD1_Insert`, `CODMD1_Update`, `CODMD1_Delete`.
+DLL `CODD1.dll` (menu 18.30.02, `sysDictionaryComplexInfo` code_name `MA_SPCT_DD`, table_name **`CODD`**) → SP `asGetcodd` / `asInscodd` / `asUpdcodd` / `asDelcodd` (từ `sysDAOInfo`). **Không** phải `CODMD1`/`CODMD1_Get`.
+
+Tên bảng đúng: **`CODD`** (0 dòng cty 001).

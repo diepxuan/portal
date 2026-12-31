@@ -1,5 +1,7 @@
 # Task 134: FAGiamTS
 
+- **API docs:** [api/562.md](../api/562.md) — CRUD FaGiamTS (asFAUpd/DelGiamTS) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -171,3 +173,27 @@ Route::prefix('catalog/fa')
 - **Status:** SHELL_ONLY — route `fa.vch.giamts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.giamts`
 - **Note:** Không execute side-effect khi chưa audit payload.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 562): SHELL_ONLY → DONE (component mới + CRUD + fix 3 wrapper)
+
+Trước: **SHELL_ONLY** — route `fa.vch.fagiamts` KHÔNG tồn tại, chưa có component.
+Nay tạo mới `Fa\Vch\Fagiamts` + view (route tự sinh theo convention).
+
+🔑 DLL `FAGiamTS.dll/.../frmFAGiamTS.cs`: `frmFAGiamTS : frmDMView` — **KHÔNG ẩn
+nút nào** → Mới/Sửa/Xoá/Đổi mã/In. Form `frmFAGiamTSEdit : frmDMEdit` bind
+`ma_ts, ten_ts, t_ng_gia, so_ct_giam, ngay_ct_giam, ngay_giam, ma_giam_ts`.
+
+🔑 SP (từ DLL DAO + `OBJECT_DEFINITION`; `sysDAOInfo` không có bảng FAGiamTS):
+- `asFAGetGiamTS` (2: `pMa_cty, pMa_ts`) → `where ... and ma_giam_ts <> ''`
+  → **cty 001 = 0 dòng** (cty 002 có 1 TS nhưng `ma_giam_ts=''`)
+- `asFAUpdGiamTS` (9) — **upd-only** (DLL không có SP Ins; siết `FadmTs` + `FadmTs1`)
+- `asFADelGiamTS` (4), `asFAChkGiamTs` (5)
+
+🐛 **3 wrapper bug đã fix**: `AsFAUpdGiamTS`, `AsFADelGiamTS`, `AsFAChkGiamTs` đều
+thiếu `pRet` output.
+
+Verify `/simba/fa/vch/fagiamts` → 200, 9 cột (+Thao tác), 0 dòng, nút Mới/In,
+modal `Giảm tài sản [Mới]` 7 label.
