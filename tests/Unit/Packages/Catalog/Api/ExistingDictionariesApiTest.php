@@ -60,6 +60,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'hình thức TT (PO)' => ['Po', 'Dict', 'Podmhttt', '068', 7, ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
             // Task 553: GLDMCTGS chuyen tu report sang danh muc CRUD (PR #746).
             'cách đánh CTGS' => ['Gl', 'Rpt', 'Gldmctgs', '472', 7, ['tag', 'ma_cty', 'ma_ct', 'so_hieu', 'ten_ctgs', 'tk', 'ksd']],
+            // Task 551: but toan ket chuyen CRUD (PR #744).
+            'bút toán kết chuyển' => ['Gl', 'Dict', 'Gldmkc', '470', 7, ['id', 'moduleid', 'ten_bt', 'tk', 'tk_du', 'ksd']],
             // Task 570: danh muc hop dong - 3 menu SO/PO/IN (PR #763).
             'hợp đồng (SO)' => ['So', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
             'hợp đồng (PO)' => ['Po', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
@@ -121,7 +123,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
     public static function readOnlyProvider(): array
     {
         return [
-            'bút toán kết chuyển' => ['Gl', 'Dict', 'Gldmkc', '470', ['id', 'moduleid', 'ten_bt', 'tk', 'tk_du', 'kc', 'ksd']],
             'sản phẩm/công trình' => ['Co', 'Dict', 'Codmspct', '469', ['ma_spct', 'ten_spct', 'san_pham', 'ksd']],
             'bộ phận (So)' => ['So', 'Dict', 'Sidmbp', '430', ['ma_bp', 'ten_bp', 'ksd']],
             'khoản mục phí' => ['Gl', 'Dict', 'Sidmphi', '478', ['ma_phi', 'ten_phi', 'ksd']],
