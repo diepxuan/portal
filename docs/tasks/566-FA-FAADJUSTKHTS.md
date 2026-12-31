@@ -1,5 +1,7 @@
 # Task 566: FAADJUSTKHTS — Port mới Điều chỉnh khấu hao tài sản (CHỈ nút Sửa) (SHELL_ONLY → DONE)
 
+- **API docs:** [api/566.md](../api/566.md) — EDIT-ONLY: chỉ PUT (asFAUpdKHTS), không POST/DELETE (2026-12-28)
+
 ## Nhóm: FA — điều chỉnh khấu hao tài sản (menu 20.10.26)
 
 ## Mục tiêu
