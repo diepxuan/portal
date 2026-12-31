@@ -1,5 +1,7 @@
 # Task 540: SIDMNHHD — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 7 cột theo ảnh SimbaERP
 
+- **API docs:** [api/084.md](../api/084.md) — CRUD SIDMNHHD 3 module SO/PO/IN (asSIIns/Upd/DelDMNHHD) (2026-12-28)
+
 ## Nhóm: SI/PO/IN — nhóm hợp đồng (3 menu: 06.90.31 / 10.90.07 / 14.90.25)
 
 ## Mục tiêu
