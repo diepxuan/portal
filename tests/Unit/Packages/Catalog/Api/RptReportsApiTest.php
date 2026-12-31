@@ -106,6 +106,8 @@ final class RptReportsApiTest extends ApiTestCase
             'cân đối KT theo kỳ' => ['Gl', 'Rpt', 'Glrptbcpt03', '289', []],
             'tổng hợp PS'     => ['Gl', 'Rpt', 'Glrptth01', '458', []],
             'sổ nhật ký bán'  => ['Gl', 'Rpt', 'Glrptnkc04', '458', []],
+            // Task 336: so chi tiet tai khoan NKC06 (PR #569).
+            'sổ chi tiết TK NKC06' => ['Gl', 'Rpt', 'Glrptnkc06', '336', []],
             'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],
             'thẻ kho'         => ['In', 'Rpt', 'Inrptctvt02142032', '458', []],
             'cân đối PS'      => ['So', 'Rpt', 'Arrptbccn02', '458', []],
