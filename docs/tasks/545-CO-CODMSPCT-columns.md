@@ -1,5 +1,7 @@
 # Task 545: CODMSPCT — Bổ sung 4 cột (Ngày tạo/Người tạo/Sửa cuối) + nút In theo ảnh SimbaERP
 
+- **API docs:** [api/469.md](../api/469.md) — bổ sung 4 cột audit (cdate/cuser/ldate/luser) + nút In (2026-12-28)
+
 ## Nhóm: CO/IN — danh mục sản phẩm/công trình (menu 18.90.02, 18.90.05, 14.90.23)
 
 ## Mục tiêu
