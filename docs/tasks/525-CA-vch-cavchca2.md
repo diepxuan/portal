@@ -1,5 +1,7 @@
 # Task 525: CA — Phiếu chi (CAVchCA2) — sửa SAI nghiệp vụ (báo cáo → voucher)
 
+- **API docs:** [api/028.md](../api/028.md) — READ-ONLY CA2 phiếu chi voucher (2026-12-28)
+
 ## Nhóm: CA (Tiền mặt / Ngân hàng) — chứng từ
 
 ## Mục tiêu
