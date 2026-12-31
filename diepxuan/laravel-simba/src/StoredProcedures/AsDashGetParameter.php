@@ -71,6 +71,7 @@ class AsDashGetParameter
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashGetParameter', [
+            'pSp_name' => $paramObj->pSp_name ?? null,
         ], $connection);
     }
 }

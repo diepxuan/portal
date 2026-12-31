@@ -1,5 +1,7 @@
 # Task 293: GLRptBCT02
 
+**API docs:** [api/293.md](../api/293.md) — READ-ONLY list asGLRptBCT02 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -130,3 +132,52 @@ Dòng dữ liệu đầu tiên: `ten_kh = "#GLRpt_TPS"` — đây là dòng tiê
 
 > Đây là báo cáo **đầu tiên verify được cả dữ liệu thật** (các báo cáo trước trả 0 dòng
 > vì công ty 001 không có dữ liệu kế toán trong kỳ mặc định).
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 293
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptbct02-bang-ke-hoa-don-ban-ra-{loc,ket-qua}.webp`
++ form gốc `frmGLRptBCT02.cs`.
+
+### Form gốc (ảnh) — 6 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4 | **Thuế suất** | **0.00** | `txtThue_suat` |
+| 5 | **Tài khoản thuế** | **331** | `txtTk` |
+| 6 | **Tài khoản đ/ư** | | `txtTk_Du` |
+
+### 🔑 3 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **`pThue_suat` default = 10** | ảnh ghi **0.00** → đổi default **0** |
+| 3 | Nhãn **"Tài khoản"** | ảnh ghi **"Tài khoản thuế"** + default **331** → đổi nhãn + default |
+
++ thêm default `pNgay1`/`pNgay2` (đầu/cuối tháng), `submit()` cap 300 dòng.
+
+### ⚠️ LẠ THƯỜNG: form gốc gửi 8 giá trị, SP chỉ 6 tham số
+
+`LoadData()` gửi (CompanyID, txtNgay1, txtNgay2, txtThue_suat, txtTk, txtTk_Du,
+**txtMa_Bp**, **cboMau_bc.SelectedIndex**) — 8; SP `asGLRptBCT02` khai báo **6**
+(`@pMa_cty, @pNgay1, @pNgay2, @pThue_suat, @pTk, @pTk_du`).
+→ Form .NET cũng lỗi "too many arguments"; Portal giữ đúng 6 tham số.
+Ảnh có **Mã bộ phận** nhưng SP không có → Portal không có field này.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbct02 → 200
+component catalog::gl.rpt.glrptbct02
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Thuế suất | Tài khoản thuế
+  | Tài khoản đ/ư
+default: pThue_suat=0, pTk=331
+submit → "1 dòng dữ liệu", errorMessage=null
+```

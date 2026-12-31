@@ -1,5 +1,7 @@
 # Task 332: GlRptNkc02
 
+- **API docs:** [api/332.md](../api/332.md) — READ-ONLY NKC02 (asGLRptNKC02) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -153,3 +155,69 @@ Route::get('/catalog/gl/socai/nkc02', [Nkc02::class, 'render'])
 
 - **Status:** DONE (component) — `Gl\Rpt\Glrptnkc02` + route `gl.rpt.glrptnkc02`, verify browser 2026-11-26: **123 dòng / 24 cột**
 - **Route:** `gl.rpt.glrptnkc02`
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-27)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptnkc02-so-nhat-ky-chung-loc.webp`:
+Mẫu báo cáo `1. Sổ nhật ký chung` | Tiêu đề `SỔ NHẬT KÝ CHUNG`
+| Kỳ báo cáo (**Cả năm** + 01/01–31/12/2026)
+| **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+### ⚠️ BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **`pNgay1`/`pNgay2 = null`** | SP trả **1 dòng rỗng** (không phải lỗi) — kỳ cả năm → **31625 dòng** |
+| 2 | **thiếu Mẫu báo cáo / Tiêu đề / timer** | ảnh có đủ 4 khối |
+| 3 | **thiếu radio VND/Ngoại tệ** | ảnh có radio, form gốc `optVND`/`optNt` |
+| 4 | **31.625 dòng không cap** | → cap **300 dòng** cho UI |
+
+**Đã sửa:** `pNgay1/2` `?string = null` → `string = ''`; thêm `pMau`,
+`pTieu_de` = `SỔ NHẬT KÝ CHUNG`, `pLoaiNt` radio + `updatedPLoaiNt`, `component.timer`
++ `syncTimer()`, cap 300.
+
+### Tham số SP — 4/4
+
+`@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pMa_Nt` = `LoadData()` (CompanyID,
+`txtNgay1`, `txtNgay2`, `txtMa_Nt`).
+
+### Dữ liệu thật (cty 001)
+
+| Kỳ | `pMa_Nt` | Số dòng / cột |
+|---|---|---:|
+| 2026-01..12 | VND | **31625 / 24** → cap 300 |
+| 2026-01..12 | `''` | 31625 |
+| 2026-12 | VND | 1087 |
+| null | VND | 1 |
+
+### Giao diện theo ảnh (4 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ NHẬT KÝ CHUNG` |
+| 3 | Kỳ báo cáo (Cả năm) | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Mã ngoại tệ** + radio | ✅ `pMa_Nt` + `pLoaiNt` VND/Ngoại tệ |
+
+→ Trước đây 3 label thô (`Từ ngày`, `Đến ngày`, `Mã ngoại tệ`).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptnkc02 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Mã ngoại tệ
+  | VND | Ngoại tệ
+default: pMa_Nt=VND, kỳ 2026-12-01..2026-12-31
+submit kỳ 2026-01..12 → "300 dòng dữ liệu" (cap từ 31625), errorMessage=null
+```
+
+### Ghi chú
+
+- `pNgay = null` → SP trả **1 dòng rỗng** (khác các report CA/GL khác trả 0 hoặc
+  SQL ERROR) — vẫn là bug vì người dùng thấy dòng trống thay vì lỗi.
+- Kỳ "Cả năm" trên ảnh = tháng 1..12 → component.timer chọn kỳ; chưa port combo
+  "Kỳ báo cáo" (Cả năm/quý/tháng) như ảnh — cần ghi nhận cho task sau.

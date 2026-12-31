@@ -25,7 +25,12 @@ class AsCoUpdNgungKH_CPTT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCoUpdNgungKH_CPTT', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_cptt' => $paramObj->pMa_cptt ?? null,
+            'pNgay_tkh' => $paramObj->pNgay_tkh ?? null,
+            'pKh_so_du' => $paramObj->pKh_so_du ?? null,
+            'pIsUpd' => $paramObj->pIsUpd ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
