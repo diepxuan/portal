@@ -1,17 +1,18 @@
-{{-- INDMNHVT — Nhóm hàng hóa, vật tư (task 225 + 550). Menu 14.90.05.
-     Ảnh SimbaERP: 16 cột + Mới/Sửa/Xoá/Đổi mã/In; modal Mới 11 control.
+{{-- INDMNHVT — Nhóm hàng hóa, vật tư (task 225 + 578). Menu 14.90.05.
+     Ảnh SimbaERP: 13 cột + Mới/Sửa/Xoá/Đổi mã/In. DLL frmINDMNHVT : frmDMView
+     KHÔNG ẩn nút nào; frmINDMNHVTEdit: Ma_NhVt.Enabled=false khi Sửa.
      SP asINGetDMNHVT / asINInsDMNHVT / asINUpdDMNHVT / asINDelDMNHVT + asDoiMa. --}}
 <div class="in-dmnhvt-container w-full">
-    <x-head-title>{{ 'Nhóm Hàng Hoá Vật Tư' }}</x-head-title>
+    <x-head-title>{{ 'Nhóm hàng hóa, vật tư' }}</x-head-title>
     <x-slot name="header">
         <div>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800">Nhóm Hàng Hoá Vật Tư</h2>
-            <p class="text-sm text-gray-600">INDMNHVT — menu 14.90.05</p>
+            <h2 class="text-xl font-semibold leading-tight text-gray-800">Nhóm hàng hóa, vật tư</h2>
+            <p class="text-sm text-gray-600">InDmNhvt — menu 14.90.05</p>
         </div>
     </x-slot>
 
     <div class="mt-4 flex flex-wrap items-center gap-3">
-        <input type="text" wire:model.live.debounce.300ms="pMa_nhvt" placeholder="Mã / tên nhóm vật tư..."
+        <input type="text" wire:model.live.debounce.300ms="search" placeholder="Tìm theo mã, tên nhóm..."
             class="w-full max-w-md rounded-md border-gray-300 py-2 pl-3 pr-10 text-sm shadow-sm" />
         <span class="text-xs text-gray-500">{{ $total }} kết quả</span>
         <div class="ml-auto flex flex-wrap items-center gap-2">
@@ -44,7 +45,7 @@
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">TK DT</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">TK DTNB</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">TK GV</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">TK HBTL</th>
+                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">TK TL</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">TK CK</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-center font-medium text-gray-500">KSD</th>
                     <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Ngày tạo</th>
@@ -55,32 +56,32 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($inDmNhvts ?? [] as $inDmNhvt)
-                    <tr class="hover:bg-sky-50" wire:key="indmnhvt-{{ $inDmNhvt->ma_nhvt }}">
+                @forelse ($items as $item)
+                    <tr class="hover:bg-sky-50" wire:key="indmnhvt-{{ $item->ma_nhvt }}">
                         <td class="border-b border-gray-100 px-3 py-2 text-gray-500">{{ $loop->iteration }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->ma_nhvt }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 {{ ($inDmNhvt->bold ?? false) ? 'font-semibold text-gray-900' : 'text-gray-800' }}">{{ $inDmNhvt->ten_nhvt_view ?: $inDmNhvt->ten_nhvt }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $inDmNhvt->cap }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->nhom_me }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $inDmNhvt->cong_sl ? 'x' : '' }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->tk_vt }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->tk_dt }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->tk_dtnb }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->tk_gv }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->tk_tl }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $inDmNhvt->tk_ck }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $inDmNhvt->ksd ? 'x' : '' }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $inDmNhvt->cdate ? \Illuminate\Support\Carbon::parse($inDmNhvt->cdate)->format('d/m/Y') : '' }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $inDmNhvt->cuser }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $inDmNhvt->ldate ? \Illuminate\Support\Carbon::parse($inDmNhvt->ldate)->format('d/m/Y') : '' }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $inDmNhvt->luser }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->ma_nhvt }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-900">{{ $item->ten_nhvt }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $item->cap }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->nhom_me }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $item->cong_sl ? 'x' : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->tk_vt }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->tk_dt }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->tk_dtnb }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->tk_gv }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->tk_tl }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->tk_ck }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $item->ksd ? 'x' : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->cdate ? \Illuminate\Support\Carbon::parse($item->cdate)->format('d/m/Y') : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->cuser }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->ldate ? \Illuminate\Support\Carbon::parse($item->ldate)->format('d/m/Y') : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->luser }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-right">
                             <div class="inline-flex gap-1">
-                                <button type="button" wire:click="openEdit('{{ $inDmNhvt->ma_nhvt }}')"
+                                <button type="button" wire:click="openEdit('{{ $item->ma_nhvt }}')"
                                     class="rounded border border-gray-300 px-2 py-1 text-xs text-gray-700 hover:bg-gray-50">Sửa</button>
-                                <button type="button" wire:click="confirmDelete('{{ $inDmNhvt->ma_nhvt }}')"
+                                <button type="button" wire:click="confirmDelete('{{ $item->ma_nhvt }}')"
                                     class="rounded border border-red-300 px-2 py-1 text-xs text-red-700 hover:bg-red-50">Xoá</button>
-                                <button type="button" wire:click="openRename('{{ $inDmNhvt->ma_nhvt }}')"
+                                <button type="button" wire:click="openRename('{{ $item->ma_nhvt }}')"
                                     class="rounded border border-gray-300 px-2 py-1 text-xs text-gray-700 hover:bg-gray-50">Đổi mã</button>
                             </div>
                         </td>
@@ -114,56 +115,41 @@
                         class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
                 </label>
                 <label class="block text-sm">
+                    <span class="text-gray-600">TK vật tư</span>
+                    <input type="text" wire:model="form.tk_vt" class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                </label>
+                <label class="block text-sm">
+                    <span class="text-gray-600">TK doanh thu</span>
+                    <input type="text" wire:model="form.tk_dt" class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                </label>
+                <label class="block text-sm">
+                    <span class="text-gray-600">TK doanh thu nội bộ</span>
+                    <input type="text" wire:model="form.tk_dtnb" class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                </label>
+                <label class="block text-sm">
+                    <span class="text-gray-600">TK giá vốn</span>
+                    <input type="text" wire:model="form.tk_gv" class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                </label>
+                <label class="block text-sm">
+                    <span class="text-gray-600">TK trả lại</span>
+                    <input type="text" wire:model="form.tk_tl" class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                </label>
+                <label class="block text-sm">
+                    <span class="text-gray-600">TK chiết khấu</span>
+                    <input type="text" wire:model="form.tk_ck" class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                </label>
+                <label class="block text-sm">
                     <span class="text-gray-600">Cấp</span>
-                    <input type="number" wire:model="form.cap" min="1"
-                        class="mt-1 w-24 rounded-md border-gray-300 text-sm shadow-sm" />
-                    @error('form.cap') <span class="mt-1 block text-xs text-red-600">{{ $message }}</span> @enderror
+                    <input type="number" wire:model="form.cap" class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
                 </label>
-                <label class="block text-sm">
-                    <span class="text-gray-600">Tài khoản vật tư</span>
-                    <input type="text" wire:model="form.tk_vt"
-                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                <label class="inline-flex items-center text-sm text-gray-700">
+                    <input type="checkbox" wire:model="form.cong_sl" class="rounded border-gray-300" />
+                    <span class="pl-2">Cộng số lượng</span>
                 </label>
-                <label class="block text-sm">
-                    <span class="text-gray-600">Tài khoản doanh thu</span>
-                    <input type="text" wire:model="form.tk_dt"
-                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                <label class="inline-flex items-center text-sm text-gray-700">
+                    <input type="checkbox" wire:model="form.ksd" class="rounded border-gray-300" />
+                    <span class="pl-2">Không sử dụng</span>
                 </label>
-                <label class="block text-sm">
-                    <span class="text-gray-600">Tài khoản DT nội bộ</span>
-                    <input type="text" wire:model="form.tk_dtnb"
-                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
-                </label>
-                <label class="block text-sm">
-                    <span class="text-gray-600">Tài khoản giá vốn</span>
-                    <input type="text" wire:model="form.tk_gv"
-                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
-                </label>
-                <label class="block text-sm">
-                    <span class="text-gray-600">Tài khoản trả lại</span>
-                    <input type="text" wire:model="form.tk_tl"
-                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
-                </label>
-                <label class="block text-sm">
-                    <span class="text-gray-600">Tài khoản chiết khấu</span>
-                    <input type="text" wire:model="form.tk_ck"
-                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
-                </label>
-                <label class="block text-sm">
-                    <span class="text-gray-600">STT nhóm</span>
-                    <input type="text" wire:model="form.stt_nhom"
-                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
-                </label>
-                <div class="flex items-center gap-4 text-sm text-gray-700">
-                    <label class="inline-flex items-center">
-                        <input type="checkbox" wire:model="form.cong_sl" class="rounded border-gray-300" />
-                        <span class="pl-2">Cộng số lượng</span>
-                    </label>
-                    <label class="inline-flex items-center">
-                        <input type="checkbox" wire:model="form.ksd" class="rounded border-gray-300" />
-                        <span class="pl-2">Không sử dụng</span>
-                    </label>
-                </div>
             </div>
             <div class="mt-4 flex gap-2 border-t border-gray-100 pt-3">
                 <button type="button" wire:click="save"

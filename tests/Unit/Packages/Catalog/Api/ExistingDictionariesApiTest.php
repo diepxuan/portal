@@ -39,6 +39,30 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'chi phí MH'   => ['Po', 'Dict', 'Podmcp',   '063', 8, ['ma_cp', 'ten_cp', 'tt_pb']],
             'nhóm vật tư'  => ['In', 'Dict', 'Indmnhvt', '225', 8, ['ma_nhvt', 'ten_nhvt', 'cap', 'nhom_me']],
             'giá mua'      => ['Po', 'Dict', 'Podmgiamua', '431', 8, ['ma_vt', 'ngay_ad', 'ma_nt', 'key']],
+            // Task 580: lo hang CRUD (PR #773).
+            'lô hàng'      => ['In', 'Dict', 'Indmlo', '106', 5, ['ma_lo', 'ten_lo', 'han_dung', 'trang_thai', 'ksd']],
+            // Task 579: kho CRUD (PR #772).
+            'kho'          => ['In', 'Dict', 'Indmkho', '100', 5, ['ma_kho', 'ten_kho', 'ksd', 'tel']],
+            // Task 581: but toan phan bo CRUD (PR #774).
+            'bút toán PB'  => ['Co', 'Dict', 'Codmpb', '462', 5, ['id', 'ten_bt', 'tk_pb', 'ksd']],
+            // Task 577: ly do tang giam TS CRUD (PR #770).
+            'lý do tăng giảm' => ['Fa', 'Dict', 'Fadmldts', '242', 5, ['ma_ldtg', 'ten_ldtg', 'tg', 'ksd']],
+            // Task 576: nhom tai san CRUD (PR #769).
+            'nhóm tài sản' => ['Fa', 'Dict', 'Fadmnhts', '132', 5, ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
+            // Task 571: bo phan SD CRUD (PR #764).
+            'bộ phận SD'   => ['Fa', 'Dict', 'Fadmbpsd', '129', 5, ['ma_bpsd', 'ten_bpsd', 'ksd']],
+            // Task 556: thue suat CRUD (PR #749).
+            'thuế suất'    => ['So', 'Dict', 'Sodmts', '211', 6, ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
+            // Task 555: nhan vien KD CRUD (PR #748).
+            'nhân viên KD' => ['So', 'Dict', 'Sodmnvkd', '210', 4, ['ma_nvkd', 'ten_nvkd', 'ksd']],
+            // Task 570: danh muc hop dong - 3 menu SO/PO/IN (PR #763).
+            'hợp đồng (SO)' => ['So', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
+            'hợp đồng (PO)' => ['Po', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
+            'hợp đồng (IN)' => ['In', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
+            // Task 560: nhom cong trinh CRUD (PR #753).
+            'nhóm công trình' => ['Co', 'Dict', 'Codmnhspct', '560', 5, ['ma_nhspct', 'ten_nhspct', 'cap', 'ksd']],
+            // Task 559: gia ban CRUD (PR #752).
+            'giá bán'      => ['So', 'Dict', 'Sodmgiaban', '559', 4, ['ma_vt', 'ngay_ad', 'ma_nt', 'key']],
         ];
     }
 
@@ -99,26 +123,62 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'ngoại tệ'      => ['Ca', 'Dict', 'Sidmnt', '479', ['ma_nt', 'ten_nt', 'ksd']],
             'tỷ giá'        => ['Ca', 'Dict', 'Sidmtgnt', '479', ['ma_nt', 'ngay_tg', 'ty_gia', 'key']],
             'ngân hàng'     => ['Ca', 'Dict', 'Sidmngh', '479', ['ma_ngh', 'ten_ngh', 'ghi_chu', 'ksd']],
-            'sổ TSCĐ'       => ['Fa', 'Vch', 'Fadmts', '473', ['ma_ts', 'ten_ts', 'ngay_dvsd', 'tai_khoan']],
             // Task 129/132: FA dict (chi cty 002)
-            'bộ phận SD'    => ['Fa', 'Dict', 'Fadmbpsd', '129', ['ma_bpsd', 'ten_bpsd', 'ksd']],
-            'nhóm tài sản'  => ['Fa', 'Dict', 'Fadmnhts', '132', ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
             'phân bổ CP'    => ['Co', 'Vch', 'Copb', '468', ['id', 'tk_nhan_pb', 'ten_tk', 'he_so', 'tien_nhan']],
-            'lý do tăng giảm' => ['Fa', 'Dict', 'Fadmldts', '242', ['ma_ldtg', 'ten_ldtg', 'tg', 'ksd']],
-            'bút toán PB'   => ['Co', 'Dict', 'Codmpb', '462', ['id', 'ten_bt', 'tk_pb', 'tien_pb', 'ksd']],
             'số dư ĐK TK'   => ['Gl', 'Proc', 'Glcdtk', '471', ['tk', 'ten_tk', 'du_no', 'du_co']],
-            'khai báo CT'   => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
             'nhóm hợp đồng' => ['So', 'Dict', 'Sidmnhhd', '084', ['ma_nhhd', 'ten_nhhd', 'ksd']],
             // Task 210: nhan vien kinh doanh (read-only)
-            'nhân viên KD'  => ['So', 'Dict', 'Sodmnvkd', '210', ['ma_nvkd', 'ten_nvkd', 'ksd']],
             // Task 211/243: thue suat (SO) + nguon von (FA)
-            'thuế suất'     => ['So', 'Dict', 'Sodmts', '211', ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
-            'nguồn vốn'     => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
             // Task 106: danh muc lo hang (IN)
-            'lô hàng'       => ['In', 'Dict', 'Indmlo', '106', ['ma_lo', 'ten_lo', 'han_dung', 'trang_thai', 'ksd']],
             // Task 208/068: hinh thuc thanh toan (SO/PO dung chung bang)
             'hình thức TT'  => ['So', 'Dict', 'Sodmhttt', '208', ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
         ];
+    }
+
+    /**
+     * Danh mục **edit-only**: chỉ có index + show + update (web chỉ nút Sửa,
+     * không Mới/Xoá) — vd FADMNV (task 575/243).
+     *
+     * @return array<string, array{0:string,1:string,2:string,3:string,4:array<int,string>}>
+     */
+    public static function editOnlyProvider(): array
+    {
+        return [
+            'nguồn vốn' => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
+            // Task 557: Sidmct chi Sua (edit-only, khong Moi/Xoa/Doi ma).
+            'khai báo CT' => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
+        ];
+    }
+
+    /**
+     * Kiểm tra danh mục edit-only: có index/show/update, KHÔNG store/destroy.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('editOnlyProvider')]
+    public function testEditOnlyDictionaryApi(string $module, string $kind, string $slug, string $taskId, array $fields): void
+    {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertResourceExists($module, $kind, $slug);
+        $this->assertResourceFields($module, $kind, $slug, $fields);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $source = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/'
+            . "{$module}/{$kind}/{$slug}Controller.php"
+        );
+
+        foreach (['function index', 'function show', 'function update'] as $method) {
+            self::assertStringContainsString($method, $source, "phải có {$method}()");
+        }
+
+        foreach (['function store', 'function destroy'] as $method) {
+            self::assertStringNotContainsString(
+                $method,
+                $source,
+                "Danh mục EDIT-ONLY không được có {$method}() — đối xứng web"
+            );
+        }
     }
 
     /**

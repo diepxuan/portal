@@ -1,5 +1,7 @@
 # Task 550: INDMNHVT — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 16 cột theo ảnh SimbaERP
 
+- **API docs:** [api/225.md](../api/225.md) — CRUD InDmNhomVT (task 550; API đã có trên main từ PR #560) (2026-12-28)
+
 ## Nhóm: IN — nhóm hàng hóa, vật tư (menu 14.90.05)
 
 ## Mục tiêu

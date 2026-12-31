@@ -5,31 +5,36 @@ declare(strict_types=1);
 namespace Diepxuan\Catalog\Http\Livewire\In\Dict;
 
 use Diepxuan\Simba\StoredProcedures\AsDoiMa;
+use Diepxuan\Simba\StoredProcedures\AsINDelDMNHVT;
 use Diepxuan\Simba\StoredProcedures\AsINGetDMNHVT;
-use Diepxuan\Simba\StoredProcedures\ProcedureCaller;
-use Diepxuan\Simba\SModel\SModel;
+use Diepxuan\Simba\StoredProcedures\AsINInsDMNHVT;
+use Diepxuan\Simba\StoredProcedures\AsINUpdDMNHVT;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 225 + 550 — IN: Nhóm hàng hóa, vật tư (INDMNHVT), menu 14.90.05.
+ * Task 225 + 578 — IN: Nhóm hàng hóa, vật tư `InDmNhvt` (menu 14.90.05).
  *
- * Ảnh SimbaERP (`indmnhvt-nhom-vat-tu.webp` + `...-moi.webp`): lưới **16 cột**
- * (Mã nhóm VT, Tên nhóm VT, Cấp, Nhóm mẹ, Cộng SL, TK VT, TK DT, TK DTNB, TK GV,
- * TK HBTL, TK CK, KSD, Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) +
- * **Mới/Sửa/Xoá/Đổi mã/In**; modal Mới **11 control** (Mã nhóm, Tên nhóm,
- * Nhóm mẹ, TK vật tư, TK doanh thu, TK DT nội bộ, TK giá vốn, TK trả lại,
- * TK chiết khấu, "Cộng số lượng", Cấp).
+ * 🔑 Ảnh SimbaERP `indmnhvt-nhom-vat-tu.webp` + `...-moi.webp`:
+ * lưới **13 cột** (Mã nhóm VT, Tên nhóm VT, Cấp, Nhóm mẹ, Cộng SL, TK VT,
+ * TK DT, TK DTNB, TK GV, TK HBLTL, TK CK, KSD, Ngày tạo, Người tạo, Ngày sửa
+ * cuối, Người sửa cuối) + **Mới · Sửa · Xoá · Đổi mã · In**.
+ * Popup Mới: Mã nhóm, Tên nhóm, Nhóm mẹ, TK vật tư, TK doanh thu, TK DT nội bộ,
+ * TK giá vốn, TK trả lại, TK chiết khấu, checkbox "Cộng số lượng" + "Cấp", checkbox
+ * "Không sử dụng" → **Mới · Nhận · Huỷ bỏ**.
+ * `INDMNHVT.dll/.../frmINDMNHVT.cs` `frmINDMNHVT : frmDMView` **KHÔNG ẩn nút nào**;
+ * `frmINDMNHVTEdit.DisableFields()`: `Ma_NhVt.Enabled = false` khi Sửa.
+ * Portal trước (task 225): read-only 15 cột, KHÔNG CRUD.
  *
- * SP (sysDAOInfo table `INDMNHVT`):
- *  - đọc **`asINGetDMNHVT`** (3 `@pMa_cty, @pMa_nhvt, @pStruct`) — trả thêm
- *    `ten_nhvt_view` (thụt lề theo cấp), `ten_tk_*`, `bold` → **106 dòng cty 001**
- *  - `asINInsDMNHVT` (16), `asINUpdDMNHVT` (16), `asINDelDMNHVT` (3)
- *  - đổi mã: `asDoiMa` (`code_name='MA_NHVT'`, `table_name='INDMNHVT'`)
+ * 🔑 SP (`sysDAOInfo` table `inDMNHVT`):
+ *  - đọc **`asINGetDMNHVT`** (3 `@pMa_cty, @pMa_nhvt, @pStruct`) →
+ *    **cty 001 = 106 dòng**
+ *  - `asINInsDMNHVT` (**16**), `asINUpdDMNHVT` (16), `asINDelDMNHVT` (3)
+ *  - `sidmma` MA_NHVT có `indmnhvt.ma_nhvt`, `indmnhvt.nhom_me`, `indmvt.ma_nhvt`
  */
 class Indmnhvt extends Component
 {
-    public string $pMa_nhvt = '';
+    public string $search = '';
 
     public ?string $errorMessage = null;
 
@@ -37,9 +42,10 @@ class Indmnhvt extends Component
 
     /** @var array<string,mixed> */
     public array $form = [
-        'ma_nhvt' => '', 'ten_nhvt' => '', 'cap' => 1, 'stt_nhom' => '',
-        'nhom_me' => '', 'cong_sl' => true, 'tk_vt' => '', 'tk_dt' => '',
-        'tk_dtnb' => '', 'tk_gv' => '', 'tk_tl' => '', 'tk_ck' => '', 'ksd' => false,
+        'ma_nhvt' => '', 'ten_nhvt' => '', 'nhom_me' => '',
+        'cong_sl' => false, 'cap' => 1,
+        'tk_vt' => '', 'tk_dt' => '', 'tk_dtnb' => '', 'tk_gv' => '',
+        'tk_tl' => '', 'tk_ck' => '', 'ksd' => false,
     ];
 
     public bool $showForm = false;
@@ -60,9 +66,10 @@ class Indmnhvt extends Component
         $this->errorMessage = null;
         $this->statusMessage = null;
         $this->form = [
-            'ma_nhvt' => '', 'ten_nhvt' => '', 'cap' => 1, 'stt_nhom' => '',
-            'nhom_me' => '', 'cong_sl' => true, 'tk_vt' => '', 'tk_dt' => '',
-            'tk_dtnb' => '', 'tk_gv' => '', 'tk_tl' => '', 'tk_ck' => '', 'ksd' => false,
+            'ma_nhvt' => '', 'ten_nhvt' => '', 'nhom_me' => '',
+            'cong_sl' => false, 'cap' => 1,
+            'tk_vt' => '', 'tk_dt' => '', 'tk_dtnb' => '', 'tk_gv' => '',
+            'tk_tl' => '', 'tk_ck' => '', 'ksd' => false,
         ];
         $this->isEditing = false;
         $this->showForm = true;
@@ -82,10 +89,9 @@ class Indmnhvt extends Component
         $this->form = [
             'ma_nhvt' => (string) ($row['ma_nhvt'] ?? ''),
             'ten_nhvt' => (string) ($row['ten_nhvt'] ?? ''),
-            'cap' => (int) ($row['cap'] ?? 1),
-            'stt_nhom' => (string) ($row['stt_nhom'] ?? ''),
             'nhom_me' => (string) ($row['nhom_me'] ?? ''),
             'cong_sl' => (bool) ($row['cong_sl'] ?? false),
+            'cap' => (int) ($row['cap'] ?? 1),
             'tk_vt' => (string) ($row['tk_vt'] ?? ''),
             'tk_dt' => (string) ($row['tk_dt'] ?? ''),
             'tk_dtnb' => (string) ($row['tk_dtnb'] ?? ''),
@@ -110,13 +116,11 @@ class Indmnhvt extends Component
         $this->statusMessage = null;
 
         $this->validate([
-            'form.ma_nhvt' => ['required', 'string', 'max:20'],
-            'form.ten_nhvt' => ['required', 'string', 'max:255'],
-            'form.cap' => ['required', 'integer', 'min:1'],
+            'form.ma_nhvt' => ['required', 'string', 'max:50'],
+            'form.ten_nhvt' => ['required', 'string', 'max:200'],
         ], [
             'form.ma_nhvt.required' => 'Mã nhóm vật tư không được rỗng.',
             'form.ten_nhvt.required' => 'Tên nhóm vật tư không được rỗng.',
-            'form.cap.required' => 'Cấp không được rỗng.',
         ]);
 
         $maNhvt = trim((string) $this->form['ma_nhvt']);
@@ -125,7 +129,7 @@ class Indmnhvt extends Component
             'pMa_nhvt' => $maNhvt,
             'pTen_nhvt' => trim((string) $this->form['ten_nhvt']),
             'pCap' => (int) $this->form['cap'],
-            'pStt_nhom' => trim((string) $this->form['stt_nhom']),
+            'pStt_nhom' => '', // SP tự sinh trong DLL gốc
             'pNhom_me' => trim((string) $this->form['nhom_me']),
             'pCong_sl' => (bool) $this->form['cong_sl'],
             'pTk_vt' => trim((string) $this->form['tk_vt']),
@@ -139,8 +143,13 @@ class Indmnhvt extends Component
         ];
 
         try {
-            $procedure = $this->isEditing ? 'asINUpdDMNHVT' : 'asINInsDMNHVT';
-            $this->callWriteProcedure($procedure, $payload);
+            $class = $this->isEditing ? AsINUpdDMNHVT::class : AsINInsDMNHVT::class;
+            $res = $class::call($payload);
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Lỗi SP pRet={$ret}.");
+            }
+
             $this->statusMessage = $this->isEditing
                 ? "Đã cập nhật nhóm vật tư {$maNhvt}."
                 : "Đã thêm nhóm vật tư {$maNhvt}.";
@@ -171,10 +180,15 @@ class Indmnhvt extends Component
         }
 
         try {
-            $this->callWriteProcedure('asINDelDMNHVT', [
+            $res = AsINDelDMNHVT::call([
                 'pMa_cty' => $this->companyId(),
                 'pMa_nhvt' => $this->deleteMaNhvt,
             ]);
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Không thể xóa: nhóm vật tư đã sử dụng (pRet={$ret}).");
+            }
+
             $this->statusMessage = "Đã xóa nhóm vật tư {$this->deleteMaNhvt}.";
             $this->deleteMaNhvt = null;
             $this->showDeleteConfirm = false;
@@ -205,7 +219,7 @@ class Indmnhvt extends Component
 
         $this->validate([
             'renameForm.old_ma_nhvt' => ['required', 'string'],
-            'renameForm.new_ma_nhvt' => ['required', 'string', 'max:20'],
+            'renameForm.new_ma_nhvt' => ['required', 'string', 'max:50'],
         ]);
 
         $old = trim((string) $this->renameForm['old_ma_nhvt']);
@@ -236,22 +250,20 @@ class Indmnhvt extends Component
         try {
             $rows = AsINGetDMNHVT::call([
                 'pMa_cty' => $this->companyId(),
-                'pMa_nhvt' => $this->pMa_nhvt,
+                'pMa_nhvt' => '',
                 'pStruct' => '0',
             ]);
             $this->errorMessage = null;
         } catch (\Throwable $e) {
             report($e);
             $rows = collect();
-            $this->errorMessage = 'Không tải được danh mục nhóm vật tư: '.$e->getMessage();
+            $this->errorMessage = 'Không tải được nhóm vật tư: '.$e->getMessage();
         }
 
         $items = collect($rows)->map(static fn ($item) => (object) [
             'ma_nhvt' => $item->ma_nhvt ?? $item->MA_NHVT ?? '',
             'ten_nhvt' => $item->ten_nhvt ?? $item->TEN_NHVT ?? '',
-            'ten_nhvt_view' => $item->ten_nhvt_view ?? '',
             'cap' => $item->cap ?? $item->CAP ?? '',
-            'stt_nhom' => $item->stt_nhom ?? $item->STT_NHOM ?? '',
             'nhom_me' => $item->nhom_me ?? $item->NHOM_ME ?? '',
             'cong_sl' => (bool) ($item->cong_sl ?? $item->CONG_SL ?? false),
             'tk_vt' => $item->tk_vt ?? $item->TK_VT ?? '',
@@ -265,11 +277,16 @@ class Indmnhvt extends Component
             'cuser' => $item->cuser ?? $item->CUSER ?? '',
             'ldate' => $item->ldate ?? $item->LDATE ?? null,
             'luser' => $item->luser ?? $item->LUSER ?? '',
-            'bold' => (bool) ($item->bold ?? false),
         ]);
 
+        if ('' !== trim($this->search)) {
+            $s = mb_strtolower($this->search);
+            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_nhvt), $s)
+                || str_contains(mb_strtolower((string) $it->ten_nhvt), $s))->values();
+        }
+
         return view('catalog::in.dict.indmnhvt', [
-            'inDmNhvts' => $items,
+            'items' => $items,
             'total' => $items->count(),
         ])->layout('catalog::layouts.app');
     }
@@ -291,16 +308,6 @@ class Indmnhvt extends Component
         }
 
         return null;
-    }
-
-    /** @param array<string,mixed> $params */
-    private function callWriteProcedure(string $procedure, array $params): void
-    {
-        $result = ProcedureCaller::call($procedure, $params, (new SModel())->getConnectionName());
-        $ret = $result->first()->pRet ?? null;
-        if (null !== $ret && 0 !== (int) $ret) {
-            throw new \RuntimeException("{$procedure} trả pRet={$ret}.");
-        }
     }
 
     private function companyId(): string
