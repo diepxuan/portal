@@ -261,3 +261,26 @@ class Edit extends Component
 - SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
 - Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
 - **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
+
+
+---
+
+## Cập nhật (2026-12-28 — task 558): hết BLOCKED — đã port UI + CRUD
+
+Trước đây kết luận BLOCKED vì bảng `GlBudget` 0 dòng. Nhưng **menu metadata có
+route `gl.vch.glbudget`** mà **chưa có component** → thực chất là thiếu code, không
+phải chỉ thiếu dữ liệu.
+
+Ảnh `glbudget-khai-bao-ke-hoach-ngan-sach.webp` + `...-moi.webp`: lưới ngang
+**TK | Tên TK | TK đ/ư | Mã BP | Mã phi | Mã SPCT | Tháng 01 ... Tháng 12** +
+**Mới/Sửa/Xoá/In** (**KHÔNG Đổi mã** — `frmGLBudget` ẩn `cmdChgCode`).
+
+SP (`sysDAOInfo` table `GLBUDGET`):
+- `asGLGetBudget` (9) — `LEFT JOIN gldmtk` (tk, tk_du), `sidmbp`, `sidmphi`,
+  `sidmspct` → cty 001 = **0 dòng**
+- `asGLInsBudget` / `asGLUpdBudget` (23: `pStt_rec, pMa_cty, pNam, pTk, pTk_du,
+  pTtps_no_co, pMa_bp, pMa_phi, pMa_spct, pUser, pT1..pT12, pRet`), `asGLDelBudget`(2)
+
+Nay `Gl\Vch\Glbudget` (Livewire CRUD) + view `gl/vch/glbudget.blade.php`.
+Verify `/simba/gl/vch/glbudget` → 200, **18 cột**, 0 dòng, nút Mới/In,
+modal `Kế hoạch ngân sách [Mới]` 19 label.

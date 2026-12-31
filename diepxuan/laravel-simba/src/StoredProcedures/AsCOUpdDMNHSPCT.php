@@ -93,6 +93,17 @@ class AsCOUpdDMNHSPCT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOUpdDMNHSPCT', [
+            'pMa_cty'    => $paramObj->pMa_cty ?? null,
+            'pma_nhspct' => $paramObj->pma_nhspct ?? null,
+            'pten_nhspct' => $paramObj->pten_nhspct ?? null,
+            'pCap'       => $paramObj->pCap ?? null,
+            'pStt_nhom'  => $paramObj->pStt_nhom ?? null,
+            'pNhom_me'   => $paramObj->pNhom_me ?? null,
+            'pGhi_chu'   => $paramObj->pGhi_chu ?? null,
+            'pCong_sl'   => $paramObj->pCong_sl ?? null,
+            'pKsd'       => $paramObj->pKsd ?? null,
+            'pLUser'     => $paramObj->pLUser ?? null,
+            'pRet'       => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
