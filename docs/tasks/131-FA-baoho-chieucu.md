@@ -108,3 +108,30 @@ class Baohochieurcu extends Component
 - **Status:** SHELL_ONLY — route `fa.vch.dgts-old` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.dgts-old`
 - **Note:** Calculation/transfer/voucher shell chưa execute side-effect khi chưa audit payload.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 568): SHELL_ONLY → DONE (component mới + CRUD + fix 2 wrapper)
+
+Trước: **SHELL_ONLY** — route `fa.vch.dgts-old` không tồn tại (ghi sai route cũ).
+Nay tạo mới `Fa\Vch\Fabhcc` + view (route tự sinh **`fa.vch.fabhcc`** theo
+metadata menuid 20.15.05).
+
+🔑 DLL `FABHCC.dll/.../frmFABHCC.cs`: `frmFABHCC : frmDMView` — **ẩn**
+`cmdChgCode` + `cmdPrint` → **Mới · Sửa · Xoá** (KHÔNG Đổi mã, KHÔNG In).
+`frmFABHCCEdit` bind `ma_cc, so_ct, ngay_ct, ten_cc, dvt, so_luong, don_gia,
+ngay_giam, tk_cp, tk_cc, ma_bpsd, gt_da_kh, stt_rec`.
+
+🔑 SP (DLL DAO + `OBJECT_DEFINITION`; bảng **`FADMCC`** lọc `tg=0`):
+- `asFaGetBHCC` (1 `@pMa_cty`) → `select ... from Fadmcc where Ma_cty =
+  @pMa_cty and tg=0` → **cty 001 = 0 dòng**
+- `asFaGetBHCCInfo` (5) — số lượng còn lại
+- `asFaInsBHCC` (18), `asFaUpdBHCC` (10), `asFaDelBHCC` (4: `pMa_cty, pMa_cc,
+  pID, pRet`)
+- khoá **`(ma_cty, ma_cc, id)`**
+
+🐛 **2 wrapper bug đã fix**: `AsFaInsBHCC`, `AsFaDelBHCC` thiếu `pRet` output.
+
+Verify `/simba/fa/vch/fabhcc` → 200, 16 cột, 0 dòng, nút Mới, modal `Báo hỏng CCDC
+[Mới]` 12 label.

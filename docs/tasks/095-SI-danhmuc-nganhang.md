@@ -185,7 +185,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmngh` (route `ca.dict.sidmngh`)
-- **API docs:** [api/479.md](../api/479.md) — READ-ONLY (component lam o task 479, PR #548) (2026-12-12)
+- **API docs:** [api/479.md](../api/479.md) — CRUD SIDmNgh ngân hàng (asSIIns/Upd/DelDMNGH) (2026-12-28)
 - **Route:** `si.dict.nganhang`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
 
