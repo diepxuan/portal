@@ -1,5 +1,7 @@
 # Task 558: GLBUDGET — Port mới UI + CRUD (12 tháng) theo ảnh SimbaERP (hết BLOCKED)
 
+- **API docs:** [api/558.md](../api/558.md) — CRUD GlBudget 12 tháng (asGLIns/Upd/DelBudget) (2026-12-28)
+
 ## Nhóm: GL — khai báo kế hoạch ngân sách (menu 02.10.24)
 
 ## Mục tiêu
