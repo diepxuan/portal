@@ -46,3 +46,21 @@ SimbaERP .NET sang Portal.
 - Bảng `CoDmPb` cũng chỉ có dữ liệu cty 002 (2 dòng).
 - Cột: ma_cty, id, stt, ten_bt, tk_pb, so_ct, ksd, theospct, TheoBP, TheoTKDU,
   tien_pb, tien_pb_nt, cuser, luser
+
+
+---
+
+## Cập nhật (2026-12-28 — task 581): CRUD + fix 3 wrapper
+
+Ảnh `codmpb-but-toan-phan-bo-tu-dong.webp`: lưới chính 8 cột + lưới con
+`TK nhận phân bổ/Tên TK nhận phân bổ` + **Mới · Sửa · Xoá**.
+DLL `frmCODMPB : frmDMComplexView` **ẩn** `cmdChgCode`, `cmdPrint` → KHÔNG Đổi mã,
+KHÔNG In.
+SP: `asCOGetDMPB`(2) → **cty 002 = 2 dòng** / cty 001 = 0;
+`asCOInsDMPB`(12), `asCOUpdDMPB`(13, có `pID`), `asCODelDMPB`(5, `pMa_ct` = module).
+🐛 **3 wrapper bug**: `AsCOInsDMPB` + `AsCOUpdDMPB` **payload RỖNG**;
+`AsCODelDMPB` thiếu `pRet` output.
+`CODMPB1` (lưới con) **chưa port**.
+
+Verify `/simba/co/dict/codmpb` → 200, 9 cột, 0 rows (cty 001), modal
+`Bút toán phân bổ [Mới]` 8 label.
