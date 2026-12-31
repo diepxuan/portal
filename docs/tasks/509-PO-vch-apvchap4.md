@@ -1,5 +1,7 @@
 # Task 509: PO — Phiếu bù trừ công nợ phải trả (APVchAP4)
 
+- **API docs:** [api/509.md](../api/509.md) — READ-ONLY AP4 bù trừ công nợ phải trả (asAPFilt4/asApGetPH4) (2026-12-28)
+
 ## Nhóm: PO (Mua hàng) — chứng từ (AP)
 
 ## Mục tiêu
