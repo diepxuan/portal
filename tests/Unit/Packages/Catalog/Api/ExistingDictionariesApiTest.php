@@ -122,7 +122,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             // Task 129/132: FA dict (chi cty 002)
             'phân bổ CP'    => ['Co', 'Vch', 'Copb', '468', ['id', 'tk_nhan_pb', 'ten_tk', 'he_so', 'tien_nhan']],
             'số dư ĐK TK'   => ['Gl', 'Proc', 'Glcdtk', '471', ['tk', 'ten_tk', 'du_no', 'du_co']],
-            'khai báo CT'   => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
             'nhóm hợp đồng' => ['So', 'Dict', 'Sidmnhhd', '084', ['ma_nhhd', 'ten_nhhd', 'ksd']],
             // Task 210: nhan vien kinh doanh (read-only)
             'nhân viên KD'  => ['So', 'Dict', 'Sodmnvkd', '210', ['ma_nvkd', 'ten_nvkd', 'ksd']],
@@ -144,6 +143,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
     {
         return [
             'nguồn vốn' => ['Fa', 'Dict', 'Fadmnv', '243', ['ma_nv', 'ten_nv', 'ksd']],
+            // Task 557: Sidmct chi Sua (edit-only, khong Moi/Xoa/Doi ma).
+            'khai báo CT' => ['Si', 'Vch', 'Sidmct', '477', ['ma_ct', 'ten_ct', 'phan_he', 'tai_khoan']],
         ];
     }
 

@@ -1,5 +1,7 @@
 # Task 557: SIDMCT — Bổ sung form **Sửa** (không Mới/Xoá/Đổi mã theo DLL) + 20 cột
 
+- **API docs:** [api/477.md](../api/477.md) — EDIT-ONLY: chỉ PUT Sidmct (asSIUpdDMCT), không POST/DELETE (2026-12-28)
+
 ## Nhóm: SI — khai báo các màn hình nhập chứng từ (menu 90.10.02)
 
 ## Mục tiêu
