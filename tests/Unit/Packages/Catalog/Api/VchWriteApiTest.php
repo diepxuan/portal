@@ -63,6 +63,56 @@ final class VchWriteApiTest extends ApiTestCase
         ];
     }
 
+    /**
+     * Chứng từ EDIT-ONLY: web chỉ có nút Sửa (không Mới/Xoá).
+     * Provider: [module, kind, PascalSlug, taskId, ghi chu]
+     *
+     * @return array<string, array{0:string,1:string,2:string,3:string,4:string}>
+     */
+    public static function editOnlyVoucherProvider(): array
+    {
+        return [
+            // Task 566: FAADJUSTKHTS — Điều chỉnh khấu hao, chỉ Sửa (asFAUpdKhTs)
+            'điều chỉnh khấu hao FAADJUSTKHTS' => ['Fa', 'Vch', 'Faadjustkhts', '566', 'chi Sua (khong Moi/Xoa)'],
+        ];
+    }
+
+    /**
+     * Kiểm tra API chứng từ edit-only: có index/show/update, KHÔNG store/destroy.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('editOnlyVoucherProvider')]
+    public function testEditOnlyVoucherApi(
+        string $module,
+        string $kind,
+        string $slug,
+        string $taskId,
+        string $note,
+    ): void {
+        $this->assertQueryExists($module, $kind, $slug);
+        $this->assertControllerConvention($module, $kind, $slug);
+        $this->assertResourceExists($module, $kind, $slug);
+        $this->assertApiDocExists($taskId);
+        $this->assertTaskReferencesApiDoc($taskId);
+
+        $apiRoot = __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Http/Api/V1/';
+        $controller = (string) file_get_contents($apiRoot . "{$module}/{$kind}/{$slug}Controller.php");
+
+        foreach (['function index', 'function show', 'function update'] as $m) {
+            self::assertStringContainsString($m, $controller, "phải có {$m}()");
+        }
+        foreach (['function store', 'function destroy'] as $m) {
+            self::assertStringNotContainsString($m, $controller, "EDIT-ONLY không được có {$m}()");
+        }
+
+        $query = (string) file_get_contents(
+            __DIR__ . '/../../../../../diepxuan/laravel-catalog/src/Queries/'
+            . "{$module}/{$kind}/{$slug}Query.php"
+        );
+        foreach (['function list', 'function columns', 'function save'] as $m) {
+            self::assertStringContainsString($m, $query, "Query phải có {$m}()");
+        }
+    }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('writeVoucherProvider')]
     public function testWriteVoucherApiIsComplete(
         string $module,
