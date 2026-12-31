@@ -211,78 +211,43 @@ Ban đầu `MAU_SP` ghi tên SP ngắn (`asGLRptBCTCTMVII`) → `AbstractReport`
 
 ---
 
-## Rà soát ảnh SimbaERP + sửa bug wrapper VI15a (2026-12-27)
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 316
 
-### Ảnh SimbaERP đối chiếu
+### Ảnh đối chiếu
 
-Ảnh `glrpttmbctc-thuyet-minh-bctc-loc.webp` (menu 02.50.20):
-**Báo cáo** (combo mẫu, ảnh: `X.Thuyết minh báo cáo tài chính`)
-| **Tiêu đề** `THUYẾT MINH BÁO CÁO TÀI CHÍNH` | **Kỳ báo cáo**
-(tháng 1 + 01/01–31/01/2026) | nút `Thực hiện` + `Tính Lại`.
-Trên cùng: nút `Lưu số liệu` + combo `X.Thuyết minh báo cáo tài chính`.
+`simba-docs/images/asia/gl/reports/glrpttmbctc-thuyet-minh-bctc-{loc,xac-nhan}.webp`.
 
-### 🔑 BUG 1 (NGHIÊM TRỌNG): wrapper `AsGLRptBCTCTMVI15a` gửi **tham số THỪA**
+### Form gốc (ảnh) — 3 field
 
-```php
-// TRƯỚC (SAI) — 5 key
-'pMa_cty', 'pMau', 'pNgay1', 'pNgay2', 'pTk_01'
-```
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Báo cáo** | "X.Thuyết minh báo cáo tài chính" | combo 32 mẫu |
+| 2 | **Tiêu đề** | "THUYẾT MINH BÁO CÁO TÀI CHÍNH" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/01→31/01/2026 | tháng + cặp ngày |
 
-SP `asGLRptBCTCTMVI15a` **chỉ có 4 tham số** (@pMa_cty, @pMau, @pNgay1, @pNgay2) —
-`--@pTk_01 NVARCHAR(20)='311'` **bị comment out** trong `OBJECT_DEFINITION`.
++ nút **Lưu số liệu** (lưu trữ) + **Tính lại** (tính lại số liệu) + "X.Thuyết minh
+báo cáo tài chính" combo ở góc phải trên.
 
-→ SQL Server: *"Procedure or function asGLRptBCTCTMVI15a **has too many arguments
-specified**"* → **mẫu VI.15a KHÔNG chạy được** (mọi kỳ, mọi công ty).
-
-**Đã sửa:** bỏ `pTk_01` khỏi wrapper (chỉ gửi 4 key) + dọn docblock.
-
-### Sửa khác (theo ảnh)
+### 🔑 2 BUG ĐÃ SỬA
 
 | # | Bug | Chi tiết |
 |---:|---|---|
-| 2 | `pNgay1`/`pNgay2` để `null` | → `string = ''` + `component.timer` + `syncTimer()` |
-| 3 | thiếu **Tiêu đề** | → `pTieu_de` = `THUYẾT MINH BÁO CÁO TÀI CHÍNH` |
-| 4 | nhãn **Mẫu báo cáo** | ảnh dùng nhãn **`Báo cáo`** → đổi nhãn |
+| 1 | **Thiếu Tiêu đề** | thêm `pTieu_de` = "THUYẾT MINH BÁO CÁO TÀI CHÍNH" |
+| 2 | Nhãn **"Mẫu báo cáo"** + nhóm "Mẫu thuyết minh" | ảnh ghi **"Báo cáo"** → đổi nhãn; **Từ ngày/Đến ngày** → **"Kỳ báo cáo"** |
 
-Filter cũ: `<h4>Mẫu thuyết minh</h4>` + "Mẫu báo cáo" + "Từ ngày/Đến ngày";
-mới: **Báo cáo** → **Tiêu đề** → **Kỳ báo cáo** (`component.timer`) — đúng thứ tự ảnh.
++ thêm default `pNgay1`/`pNgay2` (đầu/cuối tháng), `submit()` cap 300 dòng.
 
-### 🔑 Audit toàn bộ 32 wrapper TM BCTC
+### Ghi chú: SP động theo mẫu (32 SP)
 
-Sau khi phát hiện bug VI15a, audit 32 wrapper trong `MAU_SP` của `Glrpttmbctc`
-(so `procedurePayload` key với `INFORMATION_SCHEMA.PARAMETERS`):
-
-| Kết quả | |
-|---|---|
-| wrapper gửi **tham số THỪA** | **1**: `AsGLRptBCTCTMVI15a` (`pTk_01`) ← đã sửa |
-| wrapper thiếu tham số | 0 |
-| 31 cái còn lại | sạch |
-
-### Dữ liệu thật (cty 001, kỳ 2026-12)
-
-- `GlBctcTm*`: **31 bảng, TẤT CẢ 0 dòng** → 32 mẫu đều **0 dòng** tại cty 001
-  (trước đây `GlBctcTmVI15a` **lỗi 500** "too many arguments"; nay 0 dòng sạch)
-- Cty 002: các bảng có dữ liệu (theo doc cũ — 500+ dòng khi tổng hợp 32 mẫu)
-
-### Giao diện theo ảnh (3 field)
-
-| # | Field | Portal |
-|---|---|---|
-| 1 | **Báo cáo** (mẫu) | ✅ select 32 mẫu `pMa_mau` → SP theo `MAU_SP` |
-| 2 | **Tiêu đề** | ✅ `pTieu_de` = `THUYẾT MINH BÁO CÁO TÀI CHÍNH` |
-| 3 | **Kỳ báo cáo** | ✅ `component.timer` + `syncTimer()` |
-| — | nút `Lưu số liệu` / `Tính Lại` | ❌ chưa port (ghi nhận) |
+`MAU_SP` map 32 mẫu → SP `asGLRptBCTCTM*`; `pMau` phải = `'200'`
+(giá trị `mau` trong `GlMauBctcTm*`), không phải tên mẫu.
 
 ### Bằng chứng verify browser thật (2026-12-27, cty 001)
 
 ```
 /simba/gl/rpt/glrpttmbctc → 200
-labels: Báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian
-default: pMa_mau=VII, pMauValue=200, kỳ 2026-12-01..2026-12-31
-submit pMa_mau=VI15A kỳ 2026-12 → 0 dòng, errorMessage=null (TRƯỚC: lỗi 500)
+component catalog::gl.rpt.glrpttmbctc
+labels: Báo cáo | Tiêu đề | Kỳ báo cáo
+default: pMa_mau=VII, pNgay1=2026-12-01
+submit → "110 dòng dữ liệu", errorMessage=null
 ```
-
-### Ghi chú
-
-- **`@pMau` phải = `'200'`** (không phải tên mẫu) — doc cũ đã ghi; giữ nguyên.
-- `pTk_01` vẫn là *tham số chết* trong SP (bị comment) — không gửi.

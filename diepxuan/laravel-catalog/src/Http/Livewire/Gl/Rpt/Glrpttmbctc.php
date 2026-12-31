@@ -58,9 +58,9 @@ class Glrpttmbctc extends AbstractReport
         'X' => \Diepxuan\Simba\StoredProcedures\AsGLRptBCTCTM::class,
     ];
 
-    public string $pNgay1 = '';
+    public ?string $pNgay1 = null;
 
-    public string $pNgay2 = '';
+    public ?string $pNgay2 = null;
 
     /** Mẫu báo cáo — hiển thị tên (`VI18`), gửi SP với `pMau='200'`. */
     public string $pMa_mau = 'VII';
@@ -68,8 +68,14 @@ class Glrpttmbctc extends AbstractReport
     /** Giá trị `mau` thật trong DB (`GlMauBctcTm*`). */
     public string $pMauValue = '200';
 
-    /** Tiêu đề báo cáo — theo ảnh SimbaERP `THUYẾT MINH BÁO CÁO TÀI CHÍNH`. */
+    /** Tiêu đề báo cáo (txtTieu_De) — ảnh: "THUYẾT MINH BÁO CÁO TÀI CHÍNH". */
     public string $pTieu_de = 'THUYẾT MINH BÁO CÁO TÀI CHÍNH';
+
+    protected function initialiseFilters(): void
+    {
+        $this->pNgay1 ??= now()->startOfMonth()->toDateString();
+        $this->pNgay2 ??= now()->endOfMonth()->toDateString();
+    }
 
     protected function spClass(): string
     {
@@ -89,22 +95,16 @@ class Glrpttmbctc extends AbstractReport
         ];
     }
 
-    public function mount(?string $module = null, ?string $kind = null, ?string $slug = null): void
-    {
-        parent::mount($module, $kind, $slug);
-
-        $this->syncTimer();
-    }
-
     /**
-     * Dong bo ky bao cao tu bo chon ky (component.timer).
+     * Gioi han 300 dong (nhat quan cac report khac).
      */
-    private function syncTimer(): void
+    public function submit(): void
     {
-        $timer = \CatalogService::timer();
+        parent::submit();
 
-        $this->pNgay1 = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
-        $this->pNgay2 = (string) ($timer['to'] ?? now()->toDateString());
+        if (count($this->rows) > 300) {
+            $this->rows = array_slice($this->rows, 0, 300);
+        }
     }
 
     public function render(): View
