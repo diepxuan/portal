@@ -1,3 +1,5 @@
+**API docs:** [api/311.md](../api/311.md) — READ-ONLY asGLRptF5CTGS01 (2026-12-28)
+
 # Task 311: GLRptF5CTGS01
 
 ## Nhom: GL (So cai tong hop)
@@ -149,3 +151,73 @@ Route::get('/catalog/gl/baocao/f5ctgs01', [F5ctgs01::class, 'render'])
 
 - **Status:** SHELL_ONLY — route `gl.task.311` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `gl.task.311`
+
+---
+
+## Port màn hình F5 — GLRptF5CTGS01 (menu 02.80.35) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Gl\Rpt\Glrptf5ctgs01` + route `gl.rpt.glrptf5ctgs01`,
+  verify browser thật 2026-12-27 (**1,374 dòng / 35 cột**)
+- **Menu:** `02.80.35` — "F5 - Sổ đăng ký chứng từ ghi sổ"
+- **DLL:** `GLRptF5CTGS01.dll` — `frmGLRptF5CTGS01 : frmDrilldownReport`
+- **SP:** `asGLRptF5CTGS01` — **7 tham số**
+
+### 🔑 Phát hiện: menu F5 có `sysMenu.type = ''`
+
+Giống task 486/487: 13 menu `02.80.*` có `type = ''` → `SimbaMenuRouteMetadata.sourceTypeFor()`
+trả `null` → **không tự sinh route**. Phải thêm `MENU_ROUTE_OVERRIDES` thủ công:
+
+```php
+'02.80.35' => [
+    'route_name'  => 'gl.rpt.glrptf5ctgs01',
+    'url'         => '/simba/gl/rpt/glrptf5ctgs01',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### Tham số SP — 7/7
+
+`@pMa_cty, @pNgay_lo, @pSo_lo, @pTk, @pTk_du, @pNgay1, @pNgay2`
+(nguồn: `INFORMATION_SCHEMA.PARAMETERS` + comment mẫu trong SP:
+`'999', '2012/01/31', 'BN.000000001', '', '', '2012/01/01', '2012/01/31'`).
+
+⚠️ Chú ý **`pMa_cty`** (chữ thường `cty`) — đúng chính tả SP.
+
+### Dữ liệu thật (cty 001)
+
+| `pNgay1..pNgay2` | `pNgay_lo`/`pSo_lo` | `pTk` | Số dòng |
+|---|---|---|---:|
+| **2026-12-01..2026-12-31** | `''`/`''` | `''` | **1374 / 35 cột** |
+| `''` | `2026-12-01`/`2026-12-31` | `''` | **0** |
+| `''` | `''` | `131` | **0** |
+
+→ **Bắt buộc có khoảng ngày** (`pNgay1..pNgay2`); `pNgay_lo`/`pSo_lo`/`pTk`/`pTk_du`
+là bộ lọc bổ sung (khi `pNgay1/pNgay2` rỗng thì SP trả 0 dòng).
+
+### Giao diện (6 field)
+
+Tiêu đề `SỔ ĐĂNG KÝ CHỨNG TỪ GHI SỔ` · Kỳ báo cáo (`component.timer` + `syncTimer`)
+· Ngày lô (`x-input-date`) · Số lô · Tài khoản (`input-taikhoan`) · Tài khoản đ/ư
+(`input-taikhoan`)
+
+Form gốc là **drilldown** (`frmDrilldownReport`) nên không có form lọc riêng —
+Portal dựng filter từ 7 tham số SP.
+
+### Ghi chú
+
+- `submit()` cap **300 dòng** cho UI (đồng nhất `Glrptf5th01`).
+- `view` = `catalog::gl.rpt.glrptf5ctgs01` (report-shell + filter
+  `gl/rpt/filters/glrptf5ctgs01`).
+- **Còn 10 menu `02.80.*` chưa có component** (`02.80.05/11/14/17/20/23/26/29/32/38/41` =
+  11 menu) + F5 của IN/PO/SO.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptf5ctgs01 → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Ngày lô | Số lô | Tài khoản | Tài khoản đ/ư
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "300 dòng dữ liệu" (cap từ 1,374), errorMessage=null, KHÔNG 500
+```
