@@ -80,6 +80,7 @@ class AsDelTain
         return ProcedureCaller::call('asDelTain', [
             'pMa_cty'  => $paramObj->pMa_cty ?? null,
             'pStt_rec' => $paramObj->pStt_rec ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
