@@ -1,5 +1,7 @@
 # Task 515: FA — Sổ công cụ dụng cụ (FADMCC)
 
+- **API docs:** [api/567.md](../api/567.md) — CRUD FaDmcc sổ CCDC (asFAIns/Upd/DelDMCC) (2026-12-28)
+
 ## Nhóm: FA (Tài sản cố định) — công cụ dụng cụ
 
 ## Mục tiêu

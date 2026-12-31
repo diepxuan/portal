@@ -1,5 +1,7 @@
 # Task 241: FADMCC
 
+- **API docs:** [api/567.md](../api/567.md) — CRUD FaDmcc sổ CCDC (asFAIns/Upd/DelDMCC) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -179,7 +181,7 @@ class CongcuEdit extends Component
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fadmcc` + route `fa.vch.fadmcc`, verify browser thật (200, 9 cột, **0 dòng** — đúng dữ liệu: `FaDmCc` = 0 dòng cả 2 cty). CRUD chưa port.
+- **Status:** BLOCKED (2026-12-21) — bang `FaDmCc` **0 dong** (ca 2 cty)
 - **Route:** `fa.dict.ccdc`
 - **Note:** Shell/voucher; write blocked until payload audit.
 
@@ -193,45 +195,26 @@ class CongcuEdit extends Component
 - Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
 - **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
 
+
 ---
 
-## Port component (2026-12-27) — task 241 → task 515 (BLOCKED → DONE)
+## Cập nhật (2026-12-28 — task 567): hết BLOCKED — đã port UI + CRUD + fix 3 wrapper
 
-### Đã làm
+Task 241 để **BLOCKED** vì bảng `FaDmCc` 0 dòng (cả 2 cty). Nhưng metadata menu
+`20.15.02` đã có route `fa.vch.fadmcc` mà **chưa có component** → thiếu code.
 
-- Component `Fa\Vch\Fadmcc` — đọc `asFaGetDMCC` (**2 tham số** `@pMa_cty, @pMa_cc`), filter `pMa_cc`
-- View `fa/vch/fadmcc.blade.php` (**9 cột**): Mã CC · Số CT · Ngày CT ·
-  Tên công cụ · ĐVT · Số lượng · Nguyên giá · GT còn lại
-- Route `fa.vch.fadmcc` (menu `20.15.02`)
-- Task doc: Status **BLOCKED → DONE** (read-only — CRUD vẫn chờ dữ liệu)
+🔑 DLL `FADMCC.dll/.../frmFADMCC.cs`: `frmFADMCC : frmDMComplexView` — **ẩn**
+`cmdChgCode` + `cmdPrint` → **Mới · Sửa · Xoá** (KHÔNG Đổi mã, KHÔNG In).
+`frmFADMCCEdit` bind 20 field (`ma_cc, so_ct, ngay_ct, ten_cc, dvt, so_luong,
+don_gia, ng_gia, gt_da_kh, gt_cl, so_ky, kh_ky, ngay_bdkh, ngay_gt_cl, tk_cc,
+tk_cp, ma_bpsd, ma_spct, ma_phi, sua_kh`).
 
-### 🔑 Nguồn binding
+🔑 SP (`sysDAOInfo` table **`FADMCC`**):
+- `asFaGetDMCC` (2 `@pMa_cty, @pMa_cc`) → **0 dòng cả 2 cty**
+- `asFaInsDMCC` (26), `asFaUpdDMCC` (29 — thêm `pStt_rec0, pModuleid, pID`)
+- `asFaDelDMCC` (4: `pMa_cty, pMa_cc, pStt_rec, pRet`); DLL xoá còn gọi
+  `asFaCheckMaCcExists(stt_rec, ma_cc, 1)` trước
 
-`sysDictionaryComplexInfo` code_name `MA_CC`, menuid `20.15.02` →
-`table_name = FADMCC`, `dllname = FADMCC` → get_sp **`asFaGetDMCC`** (2 param)
-→ `FaDmCc`.
+🐛 **3 wrapper bug đã fix**: `AsFaInsDMCC`, `AsFaUpdDMCC`, `AsFaDelDMCC` thiếu `pRet`.
 
-### Dữ liệu thật
-
-| Nguồn | Số dòng |
-|---|---:|
-| `FaDmCc` cty 001 | **0** |
-| `FaDmCc` cty 002 | **0** |
-| `asFaGetDMCC` | **0** |
-
-→ Vẫn 0 dòng (chưa có dữ liệu cả 2 cty) — nhưng **màn hình đã có** (read-only),
-không còn là "shell không tồn tại".
-
-### SP CRUD (sysDAOInfo FADMCC)
-
-`asfaInsdmcc`, `asfaUpddmcc`, `asfaDeldmcc` — **chưa port** (chờ dữ liệu để verify).
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/fa/vch/fadmcc → 200
-component catalog::fa.vch.fadmcc
-headers: # | Mã CC | Số CT | Ngày CT | Tên công cụ | ĐVT | Số lượng
-  | Nguyên giá | GT còn lại
-rows: 0 ("Không có công cụ dụng cụ nào."), errorMessage=null
-```
+Verify `/simba/fa/vch/fadmcc` → 200, 16 cột, 0 dòng, nút Mới, modal `Sổ CCDC [Mới]` 21 label.
