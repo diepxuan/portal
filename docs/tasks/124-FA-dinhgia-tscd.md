@@ -1,5 +1,7 @@
 # Task 124: FADGTS
 
+- **API docs:** [api/563.md](../api/563.md) — CRUD FaDgts thay đổi nguyên giá (asFAIns/Upd/DelDMTS1) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -107,57 +109,32 @@ Chuyen doi chuc nang dinh gia lai tai san co dinh tu .NET sang PHP Laravel.
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fadgts` + route `fa.vch.fadgts`, verify browser thật (200, 10 cột, **0 dòng** — đúng dữ liệu: `asFAGetDTSD` WHERE `is_dmts=0`; FaDtsd 6 dòng toàn cty 002/is_dmts=1). CRUD chưa port.
+- **Status:** SHELL_ONLY — route `fa.vch.dgts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.dgts`
 - **Note:** Calculation/transfer/voucher shell chưa execute side-effect khi chưa audit payload.
 
+
 ---
 
-## Port component (2026-12-27) — task 124 → task 512 (SHELL_ONLY → DONE)
+## Cập nhật (2026-12-28 — task 563): SHELL_ONLY → DONE (component mới + CRUD + fix 2 wrapper)
 
-### Đã làm
+Trước: **SHELL_ONLY** — route `fa.vch.dgts` không tồn tại, chưa có component.
+Nay tạo mới `Fa\Vch\Fadgts` + view (route tự sinh `fa.vch.fadgts` theo slug).
 
-- Component `Fa\Vch\Fadgts` — đọc `asFAGetDTSD` (**1 tham số** `@pMa_cty`)
-- View `fa/vch/fadgts.blade.php` (**10 cột**): Mã TS · Ngày · Loại ĐT ·
-  Mã BPSD · Mã SPCT · Mã phi · TK TS · TK KH · TK CP
-- Route `fa.vch.fadgts` (menu `20.10.05`)
-- Task doc: Status **SHELL_ONLY → DONE**
+🔑 DLL `FADGTS.dll/.../frmFADGTS.cs`: `frmFADGTS : frmDMComplexView` — **ẩn**
+`cmdChgCode`, `cmdPrint`, `cmdSearch`, `cboFilter`, `txtValue`, `lblTen`
+→ chỉ còn **Mới · Sửa · Xoá** (KHÔNG Đổi mã / KHÔNG In / KHÔNG tìm kiếm).
+`frmFADGTSEdit : frmDMComplexEdit` bind 25+ field (ma_ts, ten_ts, ma_ts_tgng,
+dien_giai, tang_giam, so_ct, ngay_ct, ngay_tg, ma_ldtg, so_luong, ngay_bdkh,
+ngay_gt_cl, st_kh, tl_kh, sua_kh, ng_gia_n1..4, t_ng_gia, kh_th_n1..4, t_kh_th).
 
-### 🔑 SP gốc khác spec cũ
+🔑 SP (`sysDAOInfo` table **`fadmts1`**, `sysDictionaryComplexInfo` menuid 20.10.05
+code_name **MA_TS1**):
+- `asFaGetDMTS1` (1 `@pMa_cty`) → `FaDmTs1 f INNER JOIN fadmts f2` → **cty 001 = 0 dòng**
+- `asFaInsDmTs1` (63 param), `asFaUpdDmTs1` (63), `asFaDelDMTS1` (4)
+- khoá phức hợp **`(ma_cty, ma_ts, ma_ts_tgng)`**
 
-Spec task 124 ghi `SP_FA_DGTS_GET` (không tồn tại). SP thật (từ DLL):
-- **`asFaGetDMTS1`** (**1 param** `@pMa_cty`) — `fadmts1` JOIN `fadmts` (`sysDictionaryComplexInfo` code_name `MA_TS1`, table `fadmts1`)
-- `asFaGetDmTs` (3), `asFAGetDmLDTG` (3), `asFaCheckDgtsSauGiamTS` (4)
+🐛 **2 wrapper bug đã fix**: `AsFaInsDmTs1` + `AsFaDelDMTS1` thiếu `pRet` output.
 
-### Dữ liệu thật (cty 001)
-
-| Nguồn | Số dòng |
-|---|---:|
-| `asFaGetDMTS1` (`pMa_cty='001'`) | **0** |
-
-**Lý do 0**: `FaDmTs1` = **0 dòng** (cty 001). `FaDtsd` 6 dòng là dữ liệu **chuyển tài sản** (FAChuyenTS), không phải FADGTS.
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/fa/vch/fadgts → 200
-component catalog::fa.vch.fadgts
-headers: # | Mã TS | Ngày | Loại ĐT | Mã BPSD | Mã SPCT | Mã phi | TK TS | TK KH
-  | TK CP
-rows: 0 ("Không có thay đổi nguyên giá nào."), errorMessage=null
-```
-
-### 🔑 BUG 2 (2026-12-27): dùng SAI SP — sửa lại
-
-| | SP cũ (sai) | SP đúng |
-|---|---|---|
-| Nguồn | suy từ DLL (`asFAGetDTSD`) | **`sysDictionaryComplexInfo`** (`MA_TS1`, menuid `20.10.05`, table **`fadmts1`**) |
-| get_sp | `asFAGetDTSD` | **`asFaGetDMTS1`** (1 param) |
-| Cột | ma_ts/ngay/loai_dt/is_dmts/ma_bpsd/tk_* | ma_ts, ten_ts, ma_ts_tgng, dien_giai, tang_giam, ma_ldtg, so_ct, ngay_ct, ngay_tg, ngay_gt_cl, ngay_bdkh, st_kh, tl_kh, so_luong, ng_*_n1..4, t_ng_gia, gt_kh_*, t_gt_kh, gt_cl_*, t_gt_cl, kh_th_*, t_kh_th, sua_kh, is_giam, is_tkh, cdate, cuser, ldate, luser, ksd |
-| Số dòng | 0 (sai nguồn) | **0** (`FaDmTs1` = 0 dòng) |
-
-**Cột hiển thị mới (10)**: Mã TS · Tên tài sản · Mã đánh giá · Số CT ·
-Ngày CT · Ngày tăng/giảm · Tăng/giảm · Nguyên giá · GT còn lại.
-
-**`FaDtsd` là của FAChuyenTS** (`is_dmts=0`) — không phải FADGTS
-(`sysDictionaryComplexInfo` code_name `FAChuyenTS` menuid 20.10.08, table `FADTSD`).
+Verify `/simba/fa/vch/fadgts` → 200, 15 cột, 0 dòng, **chỉ nút Mới**, modal
+`Thay đổi nguyên giá [Mới]` 28 label.
