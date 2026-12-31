@@ -1,5 +1,7 @@
 # Task 304: GLRptCTGS02
 
+- **API docs:** [api/304.md](../api/304.md) — READ-ONLY CTGS02 (asGLRptCTGS02, đủ pCtu1/pCtu2) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -222,92 +224,62 @@ Cùng lý do với task 303, 327: công ty 001 dùng **Nhật ký chung**, khôn
 
 ---
 
-## Rà soát ảnh SimbaERP + sửa 3 bug (2026-12-27)
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
 
 ### Ảnh SimbaERP đối chiếu
 
 Ảnh `glrptctgs02-chung-tu-ghi-so-loc.webp`:
 Mẫu báo cáo `1. Chứng từ ghi sổ` | Tiêu đề `CHỨNG TỪ GHI SỔ`
 | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
-| **Chứng từ từ số → đến số** | **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+| **Chứng từ từ số → đến số** | Mã ngoại tệ + radio VND/Ngoại tệ.
 
-### 🔑 3 BUG ĐÃ SỬA
+### 🔑 3 BUG ĐÃ SỬA (đều là `pCtu2`)
 
 | # | Bug | Chi tiết |
 |---:|---|---|
-| 1 | **wrapper `AsGLRptCTGS02` thiếu `pCtu2`** | SP có **5 tham số** `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2`; wrapper chỉ gửi 4. ⚠️ **ĐÍNH CHÍNH**: `@pCtu2 NVARCHAR(12) = ''` **có default** → gọi thiếu **KHÔNG lỗi SQL**, SP **âm thầm dùng default `''`** → bộ lọc "đến số" của người dùng bị **bỏ qua** (luôn tra `''`). Đã thêm `pCtu2` |
-| 2 | **component thiếu property `$pCtu2`** | filter bind `wire:model="pCtu2"` (ô "đến số") nhưng component **không có property** → Livewire không nhận giá trị, không bao giờ tới SP; đã thêm property + payload |
-| 3 | **`pNgay_ct1/pNgay_ct2/pCtu1` để `null`** | → `string = ''` + `component.timer` + `syncTimer()` |
+| 1 | Component **không khai báo property `pCtu2`** | docblock nói có "6 tham số" nhưng class chỉ khai báo `pCtu1` |
+| 2 | `procedurePayload()` **không truyền `pCtu2`** | gửi 4/5 |
+| 3 | Wrapper `AsGLRptCTGS02` gửi **4/5** tham số | **thiếu `pCtu2`** — SP có `@pCtu2 NVARCHAR(12)=''` |
 
-**Đã sửa thêm:** `pMau` = `'01'`, `pTieu_de` = `CHỨNG TỪ GHI SỔ`; filter 4 ô →
-**6 field** theo ảnh (thêm Mẫu báo cáo / Tiêu đề / timer / radio).
+Filter lại bind `wire:model="pCtu2"` → ô "đến số" **vô dụng (bug im lặng)**.
 
-### ⚠️ `@pMa_Nt` — UI-only (SP không có tham số)
+**Đã sửa:** thêm property `pCtu2`; payload gửi `pCtu2`; wrapper thêm `'pCtu2' => $paramObj->pCtu2 ?? ''`.
 
-Form gốc `frmGLRptCTGS02.LoadData()` gửi 6 giá trị (có `txtMa_Nt`), **nhưng SP
-`asGLRptCTGS02` không có `@pMa_Nt`** — bị comment: `--@pMa_Nt nvarchar(3)`.
-→ Ảnh có ô `Mã ngoại tệ` + radio VND/Ngoại tệ, nhưng Portal **không gửi payload**
-(hiển thị disable để không bịa tham số).
+### Giao diện theo ảnh
 
-### Tham số SP — 5/5
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `CHỨNG TỪ GHI SỔ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Chứng từ từ số | ✅ `pCtu1` |
+| 5 | **Chứng từ đến số** | ✅ `pCtu2` (mới) |
+| 6 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_Nt` + `pLoaiNt` (**UI-only** — SP không có `@pMa_Nt`) |
 
-`@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2` = `LoadData()` (bỏ `txtMa_Nt`).
+### ⚠️ 0 dòng — chứng minh nguyên nhân
 
-### Dữ liệu thật
+SP `asGLRptCTGS02` lọc `glct.so_lo BETWEEN @pCtu1 AND @pCtu2` rồi cập nhật
+`dien_giai` từ bảng **`glctgs`**:
 
 | Bảng | Số dòng |
 |---|---:|
-| **`glctgs`** | **0** (bảng TRỐNG) |
-| `glct(001)` | 811.740 (2016-09-30 .. 2026-12-23) |
+| `GlCtGs` | **0** |
+| `GlDmCtgs` | 52 |
 
-SP `asGLRptCTGS02` đọc `glct` LEFT/INNER JOIN `glctgs` theo `so_lo`/`ngay_lo` →
-**0 dòng** với mọi kỳ 2026 — **đúng dữ liệu, KHÔNG phải lỗi**.
+→ Công ty 001 dùng Nhật ký chung, không dùng Chứng từ ghi sổ → báo cáo luôn
+0 dòng (đã test `pCtu2` = `''`, `'zzzzzz'`, `'zzzzzzzzzzzz'`) — **không phải bug code**.
 
-### Giao diện theo ảnh (6 field)
-
-Mẫu báo cáo · Tiêu đề `CHỨNG TỪ GHI SỔ` · Kỳ báo cáo (`component.timer`) ·
-**Chứng từ từ số → đến số** · **Mã ngoại tệ** + radio VND/Ngoại tệ (UI-only)
-
-→ Trước đây 4 ô (`Từ ngày`, `Đến ngày`, `Số chứng từ`, `Mã ngoại tệ`); thiếu
-Mẫu báo cáo / Tiêu đề / timer.
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
 
 ```
-/simba/gl/rpt/glrptctgs02 → 200
-labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Chứng từ từ số
-  | Mã ngoại tệ | VND | Ngoại tệ
-default: pCtu2='', kỳ 2026-12-01..2026-12-31
-submit → 0 dòng dữ liệu, errorMessage=null, KHÔNG 500
+/simba/gl/rpt/glrptctgs02 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chứng từ từ số | Mã ngoại tệ | VND | Ngoại tệ
+hasCtu2=true, pCtu2="" → set 'zzzzzzzzzzzz' OK
+kỳ 2026-12-01..2026-12-31 → 0 dòng, errorMessage=null
 ```
 
 ### Ghi chú
 
-- **3 mẫu cùng DLL**: menu 02.20.14 (CTGS02) + CTGS01/CTGS03/CTGS05 (DLL khác).
-- Wrapper `AsGLRptCTGS02` trước đây bị **procedures.md ghi thiếu pCtu2** — đã
-  ghi rõ trong docstring component.
-
-
----
-
-### ĐÍNH CHÍNH kỹ thuật (2026-12-27, cùng ngày)
-
-Sau khi kiểm chứng lại bằng `ProcedureCaller::call('asGLRptCTGS02', ...)`:
-
-| Lời gọi | Kết quả thật |
-|---|---|
-| **4 key** (wrapper cũ, thiếu `pCtu2`) | **0 dòng — KHÔNG LỖI** (vì `@pCtu2 NVARCHAR(12) = ''` **có default**) |
-| **5 key** (wrapper mới) | 0 dòng |
-
-→ **KHÔNG** phải *"expects parameter '@pCtu2'"* như ghi ban đầu. Bug thật là
-**bộ lọc "đến số" bị bỏ qua âm thầm** (SP dùng default `''`).
-
-**Bài học audit:** `INFORMATION_SCHEMA.PARAMETERS.has_default_value` của SQL Server
-**luôn = 0** với default viết trong T-SQL (`@p NVARCHAR(12) = ''`) — chỉ đúng với
-default khai báo bằng `sp_bindefault`. → Muốn biết tham số có default phải **parse
-`OBJECT_DEFINITION`**, không dùng `has_default_value`.
-
-→ Vì vậy "audit 18 wrapper thiếu tham số" ở đợt 82 là **danh sách ứng viên**, KHÔNG
-phải 18 bug lỗi SQL: chỉ những SP **không có default** (vd `asGLRptBCPT02` — cả 5
-tham số đều không default → lỗi thật; `asGLRptCTGS02` — `pCtu1/pCtu2` có default)
-mới gây lỗi.
+- Doc cũ ghi *"procedures.md chỉ ghi 5 (thiếu pCtu2)"* — sai: **SP thật có 5 tham
+  số gồm `@pCtu2`**; `procedures.md` ghi 5 (thiếu pCtu2) là **docs sai**, wrapper
+  cũng chỉ gửi 4 → cả hai đều thiếu.

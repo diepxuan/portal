@@ -50,10 +50,10 @@ Quan ly lai khe uoc theo thang - xem, sua lai thong tin lai.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CALAIKU_Get` | Lấy danh sách lãi khế ước |
-| `CALAIKU_Insert` | Thêm lãi khế ước |
-| `CALAIKU_Update` | Cập nhật lãi khế ước |
-| `CALAIKU_Delete` | Xóa lãi khế ước |
+| `asCAGetLaiKu` | Lấy danh sách lãi khế ước |
+| `asCAInsLaiKu` | Thêm lãi khế ước |
+| `asCAUpdLaiKu` | Cập nhật lãi khế ước |
+| `asCADelLaiKu` | Xóa lãi khế ước |
 
 ## Business Logic
 
@@ -106,3 +106,11 @@ class Laikheuoc extends Component
 - **Status:** SHELL_ONLY — route `task.shell.026` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `task.shell.026`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại**: `CALAIKU_Get`, `CALAIKU_Insert`, `CALAIKU_Update`, `CALAIKU_Delete`.
+DLL `CALAIKU.dll` → bảng **`CaLaiKu`** (0 dòng cty 001); SP `asCAGetLaiKu`/`asCAInsLaiKu`/`asCAUpdLaiKu`/`asCADelLaiKu` (từ `sysDAOInfo` CALAIKU).

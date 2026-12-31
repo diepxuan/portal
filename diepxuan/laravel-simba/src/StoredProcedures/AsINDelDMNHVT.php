@@ -33,7 +33,7 @@ class AsINDelDMNHVT
         return ProcedureCaller::call('asINDelDMNHVT', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_nhvt' => $paramObj->pMa_nhvt ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 

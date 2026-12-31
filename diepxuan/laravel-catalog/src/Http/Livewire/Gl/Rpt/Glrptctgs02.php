@@ -9,29 +9,25 @@ use Diepxuan\Simba\StoredProcedures\AsGLRptCTGS02;
 use Illuminate\Contracts\View\View;
 
 /**
- * Chứng từ ghi sổ (GLRptCTGS02, menu 02.20.14).
+ * Chứng từ ghi sổ (GLRptCTGS02, menu 02.30.02).
  *
- * Giao diện SimbaERP (ảnh `glrptctgs02-chung-tu-ghi-so-loc.webp` + form gốc
- * `frmGLRptCTGS02.cs`):
+ * Giao diện SimbaERP (ảnh `glrptctgs02-chung-tu-ghi-so-loc.webp`):
  *   Mẫu báo cáo `1. Chứng từ ghi sổ` | Tiêu đề `CHỨNG TỪ GHI SỔ`
  *   | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
- *   | **Chứng từ từ số → đến số** | **Mã ngoại tệ** + radio VND/Ngoại tệ.
+ *   | **Chứng từ từ số → đến số** | Mã ngoại tệ + radio VND/Ngoại tệ
  *
- * SP `asGLRptCTGS02` — **5 tham số**: `@pMa_cty, @pNgay_ct1, @pNgay_ct2,
- * @pCtu1, @pCtu2` (form gốc `LoadData()` gửi 6 vì có `txtMa_Nt`, nhưng SP
- * **không có** `@pMa_Nt` — bị comment `--@pMa_Nt nvarchar(3)`).
+ * ⚠️ BUG ĐÃ SỬA (2026-12-26): component khai báo `pCtu2` nhưng **KHÔNG có
+ * property `pCtu2` và KHÔNG truyền vào payload**, còn wrapper `AsGLRptCTGS02`
+ * cũng chỉ gửi 4/5 tham số (thiếu `pCtu2`). Filter lại bind `wire:model="pCtu2"`
+ * → ô "đến số" vô dụng (bug im lặng).
  *
- * ⚠️ 3 BUG ĐÃ SỬA (2026-12-27):
- *   - Wrapper `AsGLRptCTGS02` **thiếu `pCtu2`** → SQL Server lỗi
- *     *"expects parameter '@pCtu2'"*; đã thêm.
- *   - Component **thiếu property `$pCtu2`** (filter vẫn bind `wire:model="pCtu2"`
- *     — vì asset "đến số" không đến SP) → thêm property + payload.
- *   - `pNgay_ct1/pNgay_ct2/pCtu1` `?string = null` → `string = ''` + timer.
- *   - Thiếu Mẫu báo cáo / Tiêu đề / timer / Mã ngoại tệ.
+ * SP `asGLRptCTGS02`: `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pCtu1, @pCtu2`
+ * (`@pCtu1` trống → `SPACE(12)`, `@pCtu2` trống → `'zzzzzzzzzzzz'`).
+ * `@pMa_Nt` bị comment trong SP → ô Mã ngoại tệ là **UI-only**, không truyền.
  *
- * Dữ liệu thật: SP đọc `glct` + `glctgs` (bảng `glctgs` **0 dòng**) → **0 dòng**
- * với mọi kỳ 2026 (đúng dữ liệu, KHÔNG phải lỗi).
- * `pMa_Nt` là UI-only (SP không có tham số) — ảnh có nhưng không truyền.
+ * ⚠️ 0 dòng: SP lọc `glct.so_lo BETWEEN @pCtu1 AND @pCtu2` và cập nhật
+ * `dien_giai` từ `glctgs` — bảng **`GlCtGs` = 0 dòng** (cty 001 dùng Nhật ký
+ * chung) → báo cáo luôn 0 dòng, không phải bug code.
  */
 class Glrptctgs02 extends AbstractReport
 {
@@ -39,18 +35,23 @@ class Glrptctgs02 extends AbstractReport
 
     public string $pNgay_ct2 = '';
 
+    /** Chứng từ từ số. */
     public string $pCtu1 = '';
 
-    /** Chứng từ đến số — form gốc `txtDen_so`; BUG cũ: thiếu property. */
+    /** Chứng từ đến số — **bổ sung 2026-12-26** (trước đây thiếu). */
     public string $pCtu2 = '';
 
-
+    /** Mã ngoại tệ — UI-only (SP không có tham số @pMa_Nt). */
+    public string $pMa_Nt = '';
 
     /** Mẫu báo cáo (sysReportInfo.ma_mau). */
-    public ?string $pMau = '01';
+    public string $pMau = '01';
 
     /** Tiêu đề báo cáo — theo ảnh SimbaERP. */
     public string $pTieu_de = 'CHỨNG TỪ GHI SỔ';
+
+    /** Radio chọn loại tiền: 'VND' hoặc 'NT' — điều khiển ô Mã ngoại tệ. */
+    public string $pLoaiNt = 'VND';
 
     protected function spClass(): string
     {
@@ -87,6 +88,13 @@ class Glrptctgs02 extends AbstractReport
 
         $this->pNgay_ct1 = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
         $this->pNgay_ct2 = (string) ($timer['to'] ?? now()->toDateString());
+    }
+
+    public function updatedPLoaiNt(string $value): void
+    {
+        if ('VND' === $value) {
+            $this->pMa_Nt = '';
+        }
     }
 
     public function render(): View
