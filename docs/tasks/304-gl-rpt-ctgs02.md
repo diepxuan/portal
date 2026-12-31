@@ -1,5 +1,7 @@
 # Task 304: GLRptCTGS02
 
+- **API docs:** [api/304.md](../api/304.md) — READ-ONLY CTGS02 (asGLRptCTGS02, đủ pCtu1/pCtu2) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
