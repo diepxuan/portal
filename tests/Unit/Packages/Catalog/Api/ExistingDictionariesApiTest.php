@@ -62,6 +62,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'cách đánh CTGS' => ['Gl', 'Rpt', 'Gldmctgs', '472', 7, ['tag', 'ma_cty', 'ma_ct', 'so_hieu', 'ten_ctgs', 'tk', 'ksd']],
             // Task 551: but toan ket chuyen CRUD (PR #744).
             'bút toán kết chuyển' => ['Gl', 'Dict', 'Gldmkc', '470', 7, ['id', 'moduleid', 'ten_bt', 'tk', 'tk_du', 'ksd']],
+            // Task 541: khoan muc phi CRUD (PR #734).
+            'khoản mục phí' => ['Gl', 'Dict', 'Sidmphi', '478', 4, ['ma_phi', 'ten_phi', 'ksd']],
             // Task 570: danh muc hop dong - 3 menu SO/PO/IN (PR #763).
             'hợp đồng (SO)' => ['So', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
             'hợp đồng (PO)' => ['Po', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
@@ -125,7 +127,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
         return [
             'sản phẩm/công trình' => ['Co', 'Dict', 'Codmspct', '469', ['ma_spct', 'ten_spct', 'san_pham', 'ksd']],
             'bộ phận (So)' => ['So', 'Dict', 'Sidmbp', '430', ['ma_bp', 'ten_bp', 'ksd']],
-            'khoản mục phí' => ['Gl', 'Dict', 'Sidmphi', '478', ['ma_phi', 'ten_phi', 'ksd']],
             'ngoại tệ'      => ['Ca', 'Dict', 'Sidmnt', '479', ['ma_nt', 'ten_nt', 'ksd']],
             'tỷ giá'        => ['Ca', 'Dict', 'Sidmtgnt', '479', ['ma_nt', 'ngay_tg', 'ty_gia', 'key']],
             'ngân hàng'     => ['Ca', 'Dict', 'Sidmngh', '479', ['ma_ngh', 'ten_ngh', 'ghi_chu', 'ksd']],
