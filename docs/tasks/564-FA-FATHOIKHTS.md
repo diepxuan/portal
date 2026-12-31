@@ -1,5 +1,7 @@
 # Task 564: FATHOIKHTS — Port mới Tạm ngừng khấu hao tài sản + CRUD + fix 2 wrapper (SHELL_ONLY → DONE)
 
+- **API docs:** [api/564.md](../api/564.md) — CRUD FaThoiKHTS (asFaIns/Upd/DelDungKH), khoá :: (2026-12-28)
+
 ## Nhóm: FA — tạm ngừng khấu hao tài sản (menu 20.10.14)
 
 ## Mục tiêu
