@@ -30,6 +30,9 @@ class AsPOInsPH5
         $paramObj = ParamHelper::fromArray($params);
         $connection = (new SModel())->getConnectionName();
 
+        // pRet là OUTPUT bắt buộc (34 tham số).
+        $params['pRet'] = ['type' => 'INT', 'output' => true];
+
         return ProcedureCaller::call('asPOInsPH5', $params, $connection);
     }
 

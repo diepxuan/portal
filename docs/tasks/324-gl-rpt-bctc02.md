@@ -1,5 +1,7 @@
 # Task 324: GlRptBctc02
 
+- **API docs:** [api/324.md](../api/324.md) — READ-ONLY BCTC02 (asGLRptBCTC02) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -173,65 +175,78 @@ Route::get('/catalog/gl/baocao/bctc02', [Bctc02::class, 'render'])
 
 ---
 
-## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 324
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
 
-### Ảnh đối chiếu
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptbctc02-*.webp`
++ `simba-docs/asia/gl/reports/GLRptBctc02.md` với UI Portal.
 
-`simba-docs/images/asia/gl/reports/glrptbctc02-bang-can-doi-ke-toan-{loc,ket-qua}.webp`
-+ form gốc `frmGlRptBctc02.cs`.
+### Ảnh SimbaERP đối chiếu
 
-### Form gốc (ảnh) — 4 field
+| Ảnh | Nội dung |
+|---|---|
+| `glrptbctc02-bang-can-doi-ke-toan-loc.webp` | Mẫu báo cáo `1. Bảng cân đối kế toán`, **Tiêu đề `BẢNG CÂN ĐỐI KẾ TOÁN`**, **Kỳ báo cáo = 31/12/2026** (1 ô ngày, KHÔNG dải ngày), checkbox **`Chỉ lên cho các chỉ tiêu có số liệu`**, nút `Thực hiện`, `KB Công thức` |
+| `glrptbctc02-bang-can-doi-ke-toan-ket-qua.webp` | tab Kết quả — Stt, Chỉ tiêu, Mã số, Tài khoản, Số cuối kỳ, Số đầu kỳ |
 
-| # | Nhãn ảnh | Default | Ghi chú |
-|---:|---|---|---|
-| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
-| 2 | **Tiêu đề** | "BẢNG CÂN ĐỐI KẾ TOÁN" | `txtTieu_De` |
-| 3 | **Kỳ báo cáo** | 31/12/2026 | **1 ô ngày** `txtNgay2` |
-| 4 | **Chỉ lên cho các chỉ tiêu có số liệu** | ☐ | checkbox `chkChiTieuCoSoLieu` |
+`GLRptBctc02.md` §2.1.2 ghi rõ: `cboKyBc`, `txtNgay1`, `txtMa_Nt`, `optVND`,
+`optNt` đều **Visible=false** — chỉ dùng **1 ngày** (`txtNgay2`) + checkbox
+`chkChiTieuCoSoLieu`. Báo cáo **không hỗ trợ đa tiền tệ**.
 
-+ nút **KB Công thức** (cmdBS — chưa port, xem KB Công thức plan).
+### 🔑 BUG ĐÃ SỬA: `pQd_cdkt` để `null` → SP dùng default `'200'` (SAI chế độ kế toán)
 
-`LoadData()` = (CompanyID, **`CompanyInformations.Qd_cdkt`**, `txtNgay2`,
-**`chkChiTieuCoSoLieu.Checked`**, **`MyReportInfo.ma_mau`**) — **5 tham số**.
-`pDest` **KHÔNG** có trên form.
+`simba-docs` §3.2 bước 1: tham số [1] = **`CompanyInformations.Qd_cdkt`**
+= `syscompany.qd_cdkt` (cty 001 = **`48`**, cty 002 = `48`).
 
-### 🔑 `pDest` — ĐÍCH GHI (INSERT `GLFinReportData`)
+Component cũ để `pQd_cdkt = null` → SP rơi về default `'200'` → **146 dòng**
+(chế độ TT 200) thay vì **94 dòng** (chế độ QĐ 48).
 
-Từ `OBJECT_DEFINITION`:
+| `pQd_cdkt` | pChiTieuCoSoLieu=0 | =1 |
+|---|---:|---:|
+| **`'48'`** (đúng syscompany) | **94** | **42** |
+| `'200'` (default SP) | 146 | 39 |
+| `null` (trước khi sửa) | 146 | 39 |
+| `''` | 0 | 0 |
 
-```sql
-if @pDest = '' or @pDest is null
-    SELECT ... FROM #result     -- CHẾ ĐỘ ĐỌC → 94 dòng / 16 cột
-else
-    insert GLFinReportData (Id, ma_cty, Rep_id, stt, ma_so, tien0, tien, ...)
-    select @pDest as id, @pma_cty, 'CDKT', ...   -- CHẾ ĐỘ GHI → 1 dòng / 1 cột
-```
+**Đã sửa:** component đọc `\CatalogService::company()->qd_cdkt` khi ô trống.
 
-→ **`pDest='X'` ⇒ 1 dòng / 1 cột** (không phải kết quả báo cáo).
+### Giao diện theo ảnh
 
-### 🔑 BUG ĐÃ SỬA
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` mặc định `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG CÂN ĐỐI KẾ TOÁN` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` — **chỉ lấy `timer['to']`** (1 ngày cuối kỳ) |
+| 4 | Chỉ lên cho các chỉ tiêu có số liệu | ✅ checkbox `pChiTieuCoSoLieu` (0/1) |
 
-| # | Bug | Chi tiết |
-|---:|---|---|
-| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
-| 2 | **Filter dùng tên tham số thô** (pMau, pQd_cdkt, pNgay, pChiTieuCoSoLieu, pDest) | đổi sang **nhãn tiếng Việt theo ảnh** |
-| 3 | **`pChiTieuCoSoLieu` textbox** | form gốc `chkChiTieuCoSoLieu.Checked` → đổi sang **checkbox** |
-| 4 | **`pDest` hiện trên filter** | không có trên form + nguy hiểm (INSERT) → **ẨN**, mặc định `''` |
-| 5 | **Thiếu default** `pQd_cdkt`, `pNgay`, `pMau='01'`, `pChiTieuCoSoLieu='0'` | `initialiseFilters()` lấy `company()->qd_cdkt` |
-
-### Dữ liệu thật (cty 001, `pQd_cdkt='48'`, `pNgay='2026-12-31'`, `pDest=''`, `pMau='01'`)
-
-| `pChiTieuCoSoLieu` | Số dòng / cột |
-|---|---:|
-| **0** | **94 / 16** |
-| 1 | 42 / 16 |
-| `pDest='X'` | 1 / 1 (chế độ ghi) |
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
 
 ```
-/simba/gl/rpt/glrptbctc02 → 200
-component catalog::gl.rpt.glrptbctc02
+/simba/gl/rpt/glrptbctc02 → HTTP 200
 labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chỉ lên cho các chỉ tiêu có số liệu
-submit → "94 dòng dữ liệu", errorMessage=null
+pNgay=2026-12-31, pChiTieuCoSoLieu=0 → "94 dòng dữ liệu"
+pNgay=2026-12-31, pChiTieuCoSoLieu=1 → "42 dòng dữ liệu"
+cột: # | Stt | Chỉ tiêu | Mã số | Tài khoản | Số cuối kỳ | Số đầu kỳ | TM
 ```
+
+### Đối chiếu §2.8.2
+
+| # | Hạng mục | Trang chuẩn | Trang này |
+|---:|---|---|---|
+| 1 | Component render thật | ✅ | ✅ |
+| 2 | Route 200 | ✅ | ✅ |
+| 3 | Submit đúng kỳ | ✅ | ✅ 94 / 42 dòng |
+| 4 | Bộ chọn kỳ | ✅ | ✅ (1 ngày cuối kỳ) |
+| 5 | Label cột tiếng Việt | ✅ | ✅ |
+| 6 | Sticky header | ✅ | ✅ |
+| 7 | Cột `#` | ✅ | ✅ |
+| 8 | Màu dòng `bold` | ✅ | ✅ |
+| 9 | Click dòng → chi tiết | ✅ | ❌ SP 1 resultset |
+| 10 | Định dạng số `vi-VN` | ✅ | ✅ |
+| 11 | Số tiền theo loại tiền tệ | ✅ | ❌ báo cáo **chỉ VND** (docs: optNt ẩn) |
+| 12 | Xuất Excel | ✅ | ✅ |
+| 13 | Empty state | ✅ | ✅ |
+| 14 | `errorMessage` | ✅ | ✅ |
+
+### Ghi chú
+
+- `KB Công thức` (cmdBS → `frmGLMauBS01`) **chưa port** — cần task riêng.
+- **2 mẫu** `sysReportInfo` (`01` + `02`) + `09` = `asGLRptBCTC02_CheckSL` (chưa port).
