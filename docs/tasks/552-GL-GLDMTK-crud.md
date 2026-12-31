@@ -1,5 +1,7 @@
 # Task 552: GLDMTK — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 15 cột theo ảnh SimbaERP
 
+- **API docs:** [api/146.md](../api/146.md) — CRUD GLDMTK (Mới/Sửa/Xoá + 15 cột, task 552) (2026-12-28)
+
 ## Nhóm: GL — danh mục tài khoản kế toán (menu 02.90.02)
 
 ## Mục tiêu
