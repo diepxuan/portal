@@ -1,5 +1,7 @@
 # Task 134: FAGiamTS
 
+- **API docs:** [api/562.md](../api/562.md) — CRUD FaGiamTS (asFAUpd/DelGiamTS) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
