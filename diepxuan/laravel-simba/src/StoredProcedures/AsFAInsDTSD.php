@@ -39,6 +39,7 @@ class AsFAInsDTSD
             'pCuser' => $paramObj->pCuser ?? null,
             'pLdate' => $paramObj->pLdate ?? null,
             'pLuser' => $paramObj->pLuser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
