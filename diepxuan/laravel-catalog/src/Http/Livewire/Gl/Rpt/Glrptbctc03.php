@@ -9,55 +9,47 @@ use Diepxuan\Simba\StoredProcedures\AsGLRptBCTC03;
 use Illuminate\Contracts\View\View;
 
 /**
- * Task 325 — GL: Báo cáo kết quả hoạt động kinh doanh (GLRptBCTC03).
+ * Báo cáo kết quả hoạt động kinh doanh (GLRptBCTC03, menu 02.50.08).
  *
- * 🔑 RÀ SOÁT ẢNH `glrptbctc03-bao-cao-kqhd-kinh-doanh-loc.webp` + form gốc
- * `frmGlRptBctc03.cs` `LoadData()`: 9 tham số — (CompanyID, Qd_cdkt, txtNgay1,
- * txtNgay2, txtNgay01, txtNgay02, MyReportInfo.ma_mau, txtMa_Bp, txtMa_Nt);
- * **`pDest` KHÔNG gửi từ form**.
+ * Giao diện SimbaERP (ảnh `glrptbctc03-bao-cao-kqhd-kinh-doanh-loc.webp`):
+ *   Mẫu báo cáo | Tiêu đề | Kỳ báo cáo (tháng + dải ngày)
+ *   | Kỳ trước (tháng + dải ngày) | Mã bộ phận | Mã ngoại tệ + radio VND/Ngoại tệ
  *
- * Ảnh: Mẫu báo cáo | Tiêu đề ("BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH") |
- * Kỳ báo cáo (tháng + 01/01→31/01) | **Kỳ trước** (tháng + 01/01→31/01 năm
- * trước) | Mã bộ phận | Mã ngoại tệ + radio VND/Ngoại tệ.
+ * ⚠️ BUG ĐÃ SỬA (2026-12-26): `pQd_cdkt = null` → SP `asGLRptBCTC03` trả
+ * **0 dòng** (doc cũ kết luận "0 dòng — không phải bug code"). Thực tế phải
+ * truyền `syscompany.qd_cdkt` (cty 001 = '48'):
+ *   qd='48' → 20 dòng · qd='200' → 23 dòng · qd=null/'' → **0 dòng**
  *
- * SP `asGLRptBCTC03` — **10 tham số**: `@pMa_Cty, @pQd_cdkt, @pNgay_Ct1,
- * @pNgay_Ct2, @pNgay_Ct01, @pNgay_Ct02, @pMau, @pMa_bp, @pMa_Nt, @pDest`.
- * `pDest` = đích ghi vào bảng `GlFinReportData` (bỏ rỗng để CHỈ ĐỌC).
+ * SP `asGLRptBCTC03` (10 tham số): pMa_Cty, pQd_cdkt, pNgay_Ct1, pNgay_Ct2,
+ * pNgay_Ct01, pNgay_Ct02, pMau, pMa_bp, pMa_Nt, pDest.
  */
 class Glrptbctc03 extends AbstractReport
 {
-    public ?string $pQd_cdkt = null;
+    public string $pQd_cdkt = '';
 
-    public ?string $pNgay_Ct1 = null;
+    public string $pNgay_Ct1 = '';
 
-    public ?string $pNgay_Ct2 = null;
+    public string $pNgay_Ct2 = '';
 
-    public ?string $pNgay_Ct01 = null;
+    /** Đầu kỳ trước (01/01 năm trước) — ảnh: 01/01/2025. */
+    public string $pNgay_Ct01 = '';
 
-    public ?string $pNgay_Ct02 = null;
+    /** Cuối kỳ trước (31/01 năm trước — theo tháng kỳ này). */
+    public string $pNgay_Ct02 = '';
 
-    public ?string $pMau = null;
+    public string $pMau = '01';
 
-    public ?string $pMa_bp = null;
+    public string $pMa_bp = '';
 
-    public ?string $pMa_Nt = null;
+    public string $pMa_Nt = 'VND';
 
-    public ?string $pDest = null;
+    public string $pDest = '';
 
-    /** Tiêu đề báo cáo. */
+    /** Tiêu đề báo cáo — theo ảnh SimbaERP. */
     public string $pTieu_de = 'BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH';
 
-    protected function initialiseFilters(): void
-    {
-        $this->pNgay_Ct1 ??= now()->startOfMonth()->toDateString();
-        $this->pNgay_Ct2 ??= now()->endOfMonth()->toDateString();
-        $this->pNgay_Ct01 ??= now()->subYear()->startOfMonth()->toDateString();
-        $this->pNgay_Ct02 ??= now()->subYear()->endOfMonth()->toDateString();
-        $this->pMau ??= '01';
-        $this->pMa_Nt ??= 'VND';
-        $this->pQd_cdkt ?: $this->pQd_cdkt = (string) (\CatalogService::company()?->qd_cdkt ?? '');
-        $this->pDest ??= '';
-    }
+    /** Radio chọn loại tiền: 'VND' hoặc 'NT' — điều khiển ô Mã ngoại tệ. */
+    public string $pLoaiNt = 'VND';
 
     protected function spClass(): string
     {
@@ -71,7 +63,7 @@ class Glrptbctc03 extends AbstractReport
     {
         return [
             'pMa_Cty' => (string) \CatalogService::company()->id,
-            'pQd_cdkt' => $this->pQd_cdkt,
+            'pQd_cdkt' => $this->resolveQdCdkt(),
             'pNgay_Ct1' => $this->pNgay_Ct1,
             'pNgay_Ct2' => $this->pNgay_Ct2,
             'pNgay_Ct01' => $this->pNgay_Ct01,
@@ -79,21 +71,59 @@ class Glrptbctc03 extends AbstractReport
             'pMau' => $this->pMau,
             'pMa_bp' => $this->pMa_bp,
             'pMa_Nt' => $this->pMa_Nt,
-            // pDest: KHONG co tren form — de '' de CHI DOC (khac rong -> INSERT)
-            'pDest' => (string) ($this->pDest ?? ''),
+            'pDest' => $this->pDest,
         ];
     }
 
-    /**
-     * Gioi han 300 dong (nhat quan cac report khac).
-     */
-    public function submit(): void
+    public function mount(?string $module = null, ?string $kind = null, ?string $slug = null): void
     {
-        parent::submit();
+        parent::mount($module, $kind, $slug);
 
-        if (count($this->rows) > 300) {
-            $this->rows = array_slice($this->rows, 0, 300);
+        $this->syncTimer();
+    }
+
+    /**
+     * Dong bo ky bao cao + ky truoc tu bo chon ky (component.timer).
+     */
+    private function syncTimer(): void
+    {
+        $timer = \CatalogService::timer();
+
+        $from = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
+        $to = (string) ($timer['to'] ?? now()->toDateString());
+
+        $this->pNgay_Ct1 = $from;
+        $this->pNgay_Ct2 = $to;
+
+        // Ky truoc: lui 1 nam, giu ngay/thang tuong ung.
+        try {
+            $this->pNgay_Ct01 = (new \DateTimeImmutable($from))->modify('-1 year')->format('Y-m-d');
+            $this->pNgay_Ct02 = (new \DateTimeImmutable($to))->modify('-1 year')->format('Y-m-d');
+        } catch (\Throwable) {
+            $this->pNgay_Ct01 = '';
+            $this->pNgay_Ct02 = '';
         }
+    }
+
+    public function updatedPLoaiNt(string $value): void
+    {
+        if ('VND' === $value) {
+            $this->pMa_Nt = 'VND';
+        } elseif ('VND' === $this->pMa_Nt) {
+            $this->pMa_Nt = '';
+        }
+    }
+
+    /**
+     * Quyet dinh che do ke toan: o nhap tay -> syscompany.qd_cdkt (cty 001 = '48').
+     */
+    private function resolveQdCdkt(): string
+    {
+        if ('' !== trim($this->pQd_cdkt)) {
+            return trim($this->pQd_cdkt);
+        }
+
+        return (string) (\CatalogService::company()->qd_cdkt ?? '');
     }
 
     public function render(): View

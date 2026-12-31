@@ -74,6 +74,10 @@ class AsDelDashFrequentlyFunction
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelDashFrequentlyFunction', [
+            'pMenuID' => $paramObj->pMenuID ?? null,
+            'pUserName' => $paramObj->pUserName ?? null,
+            'pDashID' => $paramObj->pDashID ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
