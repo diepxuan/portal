@@ -25,7 +25,9 @@ class AsGetSysVar
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetSysVar', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pPhan_he' => $paramObj->pPhan_he ?? null,
+            'pLanguage' => $paramObj->pLanguage ?? null,
         ], $connection);
     }
 }
