@@ -1,5 +1,7 @@
 # Task 284: GLNB
 
+- **API docs:** [api/561.md](../api/561.md) — CRUD GlNb chứng từ ngoại bảng NB1 (asGLIns/Upd/DelNB) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
