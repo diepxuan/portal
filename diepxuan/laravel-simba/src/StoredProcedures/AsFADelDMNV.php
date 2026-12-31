@@ -27,6 +27,7 @@ class AsFADelDMNV
         return ProcedureCaller::call('asFADelDMNV', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_nv' => $paramObj->pMa_nv ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
