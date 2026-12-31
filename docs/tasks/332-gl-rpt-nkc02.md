@@ -1,5 +1,7 @@
 # Task 332: GlRptNkc02
 
+- **API docs:** [api/332.md](../api/332.md) — READ-ONLY NKC02 (asGLRptNKC02) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
