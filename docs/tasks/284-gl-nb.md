@@ -135,3 +135,25 @@ class GLNB extends Model
 - SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
 - Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
 - **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
+
+
+---
+
+## Cập nhật (2026-12-28 — task 561): hết BLOCKED — đã port UI + CRUD
+
+Task 284 để **BLOCKED** vì bảng `GlNb` 0 dòng. Nhưng metadata menu `02.10.17` đã
+có route `gl.vch.glnb` mà **chưa có component** → thiếu code.
+
+Ảnh SimbaERP (`glnb-chung-tu-ngoai-bang.webp` + `...-moi.webp`): **14 cột**
+(Số CT, Ngày CT, Tài khoản, Tỷ giá, Mã ntệ, PS nợ NT, PS có NT, PS nợ, PS có,
+Diễn giải, cdate, cuser, ldate, luser) + **Mới/Sửa/Xoá/In** (**KHÔNG Đổi mã** —
+DLL `frmGLNB` ẩn `cmdChgCode`). Modal Mới: Số chứng từ, Ngày chứng từ, Tài khoản,
+Ngoại tệ, Phát sinh nợ NT, Phát sinh nợ, Phát sinh có NT, Phát sinh có, Diễn giải.
+
+SP (`sysDAOInfo` table `GLNB`, `sysVoucherInfo` voucher_code **NB1**):
+- `asGLGetNB` (3) → cty 001 = **0 dòng**
+- `asGLInsNB` (15), `asGLUpdNB` (15), `asGLDelNB` (3)
+
+Nay `Gl\Vch\Glnb` + view `gl/vch/glnb.blade.php`.
+Verify `/simba/gl/vch/glnb` → 200, 14 cột, 0 dòng, nút Mới/In, modal `Chứng từ
+ngoại bảng [Mới]` 10 label.

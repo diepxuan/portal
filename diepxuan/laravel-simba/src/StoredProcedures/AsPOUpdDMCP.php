@@ -31,7 +31,7 @@ class AsPOUpdDMCP
             'pTt_pb' => $paramObj->pTt_pb ?? '',
             'pKsd' => $paramObj->pKsd ?? '',
             'pLUser' => $paramObj->pLUser ?? '',
-            'pRet' => $paramObj->pRet ?? ''
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
