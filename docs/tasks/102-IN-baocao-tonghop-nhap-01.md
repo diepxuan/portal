@@ -217,6 +217,7 @@ Route::prefix('catalog/in/reports')
 ## Portal implementation status
 
 - **Status:** DONE — component `In\Rpt\Inrptthn01` + route `in.rpt.inrptthn01`, verify browser 2026-11-25 (**1163 dòng dữ liệu thật**)
+- **API docs:** [api/456.md](../api/456.md) — READ-ONLY asINRptTHN01 (2026-12-28)
 - **Route:** `in.rpt.inrptthn01`
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
@@ -270,3 +271,81 @@ Wrapper gửi **6 tham số không tồn tại**:
 | Page error | **0** |
 
 > Component 27 tham số nhưng chỉ **~120 dòng** nhờ `AbstractReport`.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `inrptthn01-tong-hop-hang-nhap-loc.webp`: Mẫu báo cáo `1. Tổng hợp hàng nhập kho`
+| Tiêu đề `TỔNG HỢP HÀNG NHẬP KHO` | Kỳ báo cáo (tháng 11 + 01/11–30/11/2026)
+| **Loại phiếu nhập** (`Tất cả`) | **Chứng từ số → Đến số** | **Mã NCC**
+| Mã vật tư | **Mã nhóm vật tư** | **TK vật tư** | **Mã Kho** | **Mã vị trí**
+| **Mã bộ phận** | **Mã hợp đồng** | **Mã dạng NX** | **Tài khoản ĐƯ**
+| **Theo ĐVT** (`Chứng từ`) | ☑ **Tính các PS điều chuyển kho**.
+
+### ⚠️ BUG: `pNgay1`/`pNgay2` để `null` → SP trả **0 dòng**
+
+| Payload | Số dòng (cty 001, kỳ 2026-11) |
+|---|---:|
+| `pNgay1/pNgay2 = null` (2 property **duy nhất** còn `null`) | **0** |
+| `''`/date | **104 dòng / 14 cột** |
+
+**Đã sửa:** 2 property `?string = null` → `string = ''`; thêm `pMau`,
+`pTieu_de`, `component.timer` + `syncTimer()`; filter 11 ô → **18 field**.
+
+### 🔑 `@pLoai_pn` — giá trị thật từ SP `asGetVoucherInfoByNXT @pNxt='1'`
+
+| Key | Nhãn |
+|---|---|
+| `""` | Tất cả |
+| `IN1` | Phiếu nhập kho |
+| `IN4` | Phiếu nhập chuyển kho |
+| `PO3` | Hoá đơn mua hàng trong nước |
+| `PO7` | Hoá đơn mua hàng nhập khẩu |
+| `SO4` | Phiếu nhập hàng bán bị trả lại |
+
+→ Form gốc `cboLoai_pn` dùng `Environment.GetDanhSachChungTuNhap()` (SP trên).
+
+### 🔑 `@pDVT` 4 lựa chọn (form gốc `cboDVT`)
+
+`0` Chứng từ · `1` Kho · `2` Mua · `3` Bán.
+
+### Tham số SP — 27/27
+
+`@pMa_cty, @pNgay1, @pNgay2, @pCtu1, @pCtu2, @pMa_kh, @pMa_NhKH, @pMa_PLKH1/2/3,
+@pLoai_pn, @pLoai_gd, @pMa_Hd, @pMa_vt, @pMa_kho, @pMa_vitri, @pMa_bp, @pMa_spct,
+@pTK_VT, @pTk_Du, @pNhom_VT, @pPSDC, @pMa_nx, @pMa_lo, @pMa_phi, @pMa_NT,
+@pDVT` = `LoadData()`.
+
+Form gốc `LoadData()` gửi **`""`** cho `pMa_NhKH`, `pMa_PLKH1/2/3`, `pLoai_gd`,
+`pMa_spct`, `pMa_lo`, `pMa_phi` (không có ô nhập trên form) → Portal giữ `''`.
+
+### Giao diện theo ảnh (18 field)
+
+Mẫu báo cáo · Tiêu đề `TỔNG HỢP HÀNG NHẬP KHO` · Kỳ báo cáo (`component.timer`) ·
+**Loại phiếu nhập** (6) · **Chứng từ số → Đến số** · **Mã NCC** · Mã vật tư ·
+**Mã nhóm vật tư** · **TK vật tư** · **Mã Kho** · **Mã vị trí** · **Mã bộ phận** ·
+**Mã hợp đồng** · **Mã dạng NX** · **Tài khoản ĐƯ** · **Theo ĐVT** (4) ·
+☐ **Tính các PS điều chuyển kho**.
+
+→ Trước đây filter chỉ 11 ô; 11 label thô.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/in/rpt/inrptthn01 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Loại phiếu nhập
+  | Chứng từ số | Mã NCC | Mã vật tư | Mã nhóm vật tư | TK vật tư | Mã Kho
+  | Mã vị trí | Mã bộ phận | Mã hợp đồng | Mã dạng NX | Tài khoản ĐƯ
+  | Theo ĐVT | PS điều chuyển | Tính các PS điều chuyển kho
+default: pLoai_pn='', pDVT=0, pMa_NT=VND, pPSDC=''
+submit kỳ 11/2026 → "104 dòng dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- `pPSDC` form gốc **mặc định không tick** (ảnh người dùng đã tick) → Portal để
+  trống mặc định.
+- Menu 16.20.11 dùng cả `INRptTHN01` (mẫu 01) và `INRptTHN02` (mẫu 02).

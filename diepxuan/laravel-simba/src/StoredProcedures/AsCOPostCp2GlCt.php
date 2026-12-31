@@ -25,7 +25,16 @@ class AsCOPostCp2GlCt
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOPostCp2GlCt', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_cptt' => $paramObj->pMa_cptt ?? null,
+            'pTen_cptt' => $paramObj->pTen_cptt ?? null,
+            'pMa_ct' => $paramObj->pMa_ct ?? null,
+            'pNgay_ct' => $paramObj->pNgay_ct ?? null,
+            'pTk_cp' => $paramObj->pTk_cp ?? null,
+            'pTk_cptt' => $paramObj->pTk_cptt ?? null,
+            'pKhau_Hao' => $paramObj->pKhau_Hao ?? null,
+            'pMa_phi' => $paramObj->pMa_phi ?? null,
+            'pMa_spct' => $paramObj->pMa_spct ?? null,
         ], $connection);
     }
 }

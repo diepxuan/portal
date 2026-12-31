@@ -83,6 +83,11 @@ class AsCheckRightPrint
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCheckRightPrint', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pSo_ct' => $paramObj->pSo_ct ?? null,
+            'pSo_seri' => $paramObj->pSo_seri ?? null,
+            'pLimitedPrint' => $paramObj->pLimitedPrint ?? null,
+            'pIs_oke' => ['type' => 'BIT', 'output' => true],
         ], $connection);
     }
 }
