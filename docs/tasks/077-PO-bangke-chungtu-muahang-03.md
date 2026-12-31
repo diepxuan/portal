@@ -1,5 +1,7 @@
 # Task 077: PORptBK03
 
+- **API docs:** [api/077.md](../api/077.md) — READ-ONLY bảng kê chi phí mua hàng BK03 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
