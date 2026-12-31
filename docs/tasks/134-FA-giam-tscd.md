@@ -1,5 +1,7 @@
 # Task 134: FAGiamTS
 
+- **API docs:** [api/562.md](../api/562.md) — CRUD FaGiamTS (asFAUpd/DelGiamTS) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -168,41 +170,30 @@ Route::prefix('catalog/fa')
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fagiamts` + route `fa.vch.fagiamts`, verify browser thật (200, 10 cột, **0 dòng** — đúng dữ liệu: `asFAGetGiamTS` WHERE `ma_giam_ts <> `). CRUD chưa port.
+- **Status:** SHELL_ONLY — route `fa.vch.giamts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.giamts`
 - **Note:** Không execute side-effect khi chưa audit payload.
 
+
 ---
 
-## Port component (2026-12-27) — task 134 (SHELL_ONLY → DONE)
+## Cập nhật (2026-12-28 — task 562): SHELL_ONLY → DONE (component mới + CRUD + fix 3 wrapper)
 
-### Đã làm
+Trước: **SHELL_ONLY** — route `fa.vch.fagiamts` KHÔNG tồn tại, chưa có component.
+Nay tạo mới `Fa\Vch\Fagiamts` + view (route tự sinh theo convention).
 
-- Component `Fa\Vch\Fagiamts` — đọc `asFAGetGiamTS` (**2 tham số** `@pMa_cty, @pMa_ts`), filter `pMa_ts`
-- View `fa/vch/fagiamts.blade.php` (**10 cột** theo `asFAGetGiamTS` SELECT):
-  Mã TS · Tên tài sản · ĐVT · Số CT giảm · Ngày CT giảm · Mã giảm TS · Ngày giảm ·
-  Nguyên giá · Số lượng
-- Route `fa.vch.fagiamts`
-- Task doc 134: Status **SHELL_ONLY → DONE**
+🔑 DLL `FAGiamTS.dll/.../frmFAGiamTS.cs`: `frmFAGiamTS : frmDMView` — **KHÔNG ẩn
+nút nào** → Mới/Sửa/Xoá/Đổi mã/In. Form `frmFAGiamTSEdit : frmDMEdit` bind
+`ma_ts, ten_ts, t_ng_gia, so_ct_giam, ngay_ct_giam, ngay_giam, ma_giam_ts`.
 
-### Dữ liệu thật (cty 001)
+🔑 SP (từ DLL DAO + `OBJECT_DEFINITION`; `sysDAOInfo` không có bảng FAGiamTS):
+- `asFAGetGiamTS` (2: `pMa_cty, pMa_ts`) → `where ... and ma_giam_ts <> ''`
+  → **cty 001 = 0 dòng** (cty 002 có 1 TS nhưng `ma_giam_ts=''`)
+- `asFAUpdGiamTS` (9) — **upd-only** (DLL không có SP Ins; siết `FadmTs` + `FadmTs1`)
+- `asFADelGiamTS` (4), `asFAChkGiamTs` (5)
 
-| Nguồn | Số dòng |
-|---|---:|
-| `asFAGetGiamTS` (`pMa_cty='001', pMa_ts=''`) | **0** |
+🐛 **3 wrapper bug đã fix**: `AsFAUpdGiamTS`, `AsFADelGiamTS`, `AsFAChkGiamTs` đều
+thiếu `pRet` output.
 
-**Lý do 0**: SP WHERE `ma_giam_ts <> ''` → `FaDmTs` = 1 dòng nhưng chưa có giảm TS.
-
-### Ghi nhận: SP gốc (từ DLL)
-
-`asFAUpdGiamTS`, `asFADelGiamTS`, `asFAChkGiamTs`, `asFaCheckDgtsSauGiamTS`.
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/fa/vch/fagiamts → 200
-component catalog::fa.vch.fagiamts
-headers: # | Mã TS | Tên tài sản | ĐVT | Số CT giảm | Ngày CT giảm | Mã giảm TS
-  | Ngày giảm | Nguyên giá | Số lượng
-rows: 0 ("Không có tài sản giảm nào."), errorMessage=null
-```
+Verify `/simba/fa/vch/fagiamts` → 200, 9 cột (+Thao tác), 0 dòng, nút Mới/In,
+modal `Giảm tài sản [Mới]` 7 label.
