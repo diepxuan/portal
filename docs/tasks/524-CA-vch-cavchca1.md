@@ -1,5 +1,7 @@
 # Task 524: CA — Phiếu thu (CAVchCA1) — sửa SAI nghiệp vụ (báo cáo → voucher)
 
+- **API docs:** [api/027.md](../api/027.md) — READ-ONLY CA1 phiếu thu voucher (2026-12-28)
+
 ## Nhóm: CA (Tiền mặt / Ngân hàng) — chứng từ
 
 ## Mục tiêu
