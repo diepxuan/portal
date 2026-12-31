@@ -1,5 +1,7 @@
 # Task 567: FADMCC — Port mới Sổ công cụ dụng cụ + CRUD + fix 3 wrapper (hết BLOCKED)
 
+- **API docs:** [api/567.md](../api/567.md) — CRUD FaDmcc sổ CCDC (asFaIns/Upd/DelDMCC) (2026-12-28)
+
 ## Nhóm: FA — sổ công cụ dụng cụ (menu 20.15.02)
 
 ## Mục tiêu
