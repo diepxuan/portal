@@ -1,5 +1,7 @@
 # Task 133: FAThoiKHTS
 
+- **API docs:** [api/564.md](../api/564.md) — CRUD FaThoiKHTS tạm ngừng KH (asFAIns/Upd/DelDungKH) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -165,56 +167,39 @@ Route::prefix('catalog/fa')
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-27) — component `Fa\Vch\Fathoikhts` + route `fa.vch.fathoikhts`, verify browser thật (200, 8 cột, **0 dòng** — đúng dữ liệu: `asFAGetThoiKHTS` WHERE `is_tkh=1`). CRUD chưa port.
+- **Status:** SHELL_ONLY — route `fa.config.thoikh` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.config.thoikh`
 - **Note:** Không execute side-effect khi chưa audit payload.
 
+
 ---
 
-## Port component (2026-12-27) — task 133 → task 513 (SHELL_ONLY → DONE)
+## Cập nhật (2026-12-28 — task 564): SHELL_ONLY → DONE (component mới + CRUD + fix 2 wrapper)
 
-### Đã làm
+Trước: **SHELL_ONLY** — route `fa.config.thoikh` không tồn tại, chưa có component.
+Nay tạo mới `Fa\Vch\Fathoikhts` + view (route tự sinh `fa.vch.fathoikhts` theo
+metadata menuid 20.10.14).
 
-- Component `Fa\Vch\Fathoikhts` — đọc `asFaGetDungKH` (**1 tham số** `@pMa_cty`) — `fadungkh`
-- View `fa/vch/fathoikhts.blade.php` (**8 cột**): Mã TS · Tên tài sản · ĐVT ·
-  Ngày bắt đầu KH · Ngày tạm ngừng · Nguyên giá · Số lượng
-- Route `fa.vch.fathoikhts` (menu `20.10.14`)
-- Task doc: Status **SHELL_ONLY → DONE**
+🔑 DLL `FAThoiKHTS.dll/.../frmFAThoiKHTS.cs`: `frmFAThoiKHTS : frmDMComplexView`
+— **ẩn** `cmdChgCode`, `cmdPrint`, `cmdSearch`, `cboFilter`, `txtValue`, `lblTen`
+→ chỉ **Mới · Sửa · Xoá** (KHÔNG Đổi mã / KHÔNG In / KHÔNG tìm kiếm).
+`frmFAThoiKHTSEdit` bind `ma_ts, ten_ts, ngay_dung_kh, Ngay_kh_lai, Dien_giai`.
 
-### Dữ liệu thật (cty 001)
+🔑 SP (`sysDAOInfo` table **`FADUNGKH`**, `sysDictionaryComplexInfo` menuid
+20.10.14 code_name **MA_THOIKHTS**):
+- `asFaGetDungKH` (1 `@pMa_cty`) → `fadungkh d LEFT JOIN fadmts fa`
+  → **cty 001 = 0 dòng**
+- `asFaInsDungKH` (7: `pMa_cty, pMa_ts, pNgay_dung_kh, pNgay_kh_lai, pDien_giai,
+  pCUser, pRet`) — SP `asFaInsDungKH`; thêm SP `asFAUpdThoiKHTS` (5)
+- `asFaUpdDungKH` (7, key **`pLUser`**), `asFaDelDungKH` (4: `pMa_cty, pMa_Ts,
+  pNgay_dung_kh, pRet`)
+- khoá phức hợp **`(ma_cty, ma_ts, ngay_dung_kh)`**
 
-| Nguồn | Số dòng |
-|---|---:|
-| `asFaGetDungKH` (`pMa_cty='001'`) | **0** |
+🐛 **2 wrapper bug đã fix**:
+- `AsFaGetDungKH` truyền **`pStruct`** nhưng SP chỉ có 1 param `@pMa_cty`
+  → SQL lỗi "expects parameter @pMa_cty..." (bug #706).
+- `AsFaDelDungKH` truyền `pRet` dạng input `$paramObj->pRet` → phải dùng
+  `['type' => 'INT', 'output' => true]`.
 
-**Lý do 0**: `FaDungKh` = **0 dòng** (cty 001).
-
-### SP khác (từ DLL)
-
-`asFAChkThoiKHTS`, `asFAUpdThoiKHTS`, `asFADelThoiKHTS`, `asFaDelDungKH`.
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/fa/vch/fathoikhts → 200
-component catalog::fa.vch.fathoikhts
-headers: # | Mã TS | Tên tài sản | ĐVT | Ngày bắt đầu KH | Ngày tạm ngừng
-  | Nguyên giá | Số lượng
-rows: 0 ("Không có tài sản tạm ngừng khấu hao nào."), errorMessage=null
-```
-
-### 🔑 BUG 2 (2026-12-27): dùng SAI SP — sửa lại
-
-| | SP cũ (sai) | SP đúng |
-|---|---|---|
-| Nguồn | suy từ DLL (`asFAGetThoiKHTS`) | **`sysDictionaryComplexInfo`** (`MA_THOIKHTS`, menuid `20.10.14`, table **`FADUNGKH`**) |
-| get_sp | `asFAGetThoiKHTS` | **`asFaGetDungKH`** (1 param `@pMa_cty`) |
-| Cột | ma_ts, ten_ts, dvt, ngay_tkh... | **ma_cty, ma_ts, ngay_dung_kh, ngay_kh_lai, dien_giai, cdate, cuser, ldate, luser** (`fadungkh`) |
-| Số dòng | 0 | **0** (`FaDungKh` = 0 dòng) |
-
-### 🐞 BUG WRAPPER: `AsFaGetDungKH::call()` gửi THỪA `pStruct`
-
-SP `asFaGetDungKH` chỉ có **1 tham số** `@pMa_cty`; wrapper lại gửi thêm
-`pStruct` → SQL lỗi **"has too many arguments specified"**. **Fix**: bỏ `pStruct`.
-
-**Cột hiển thị mới (5)**: Mã TS · Ngày dừng KH · Ngày KH lại · Diễn giải.
+Verify `/simba/fa/vch/fathoikhts` → 200, 9 cột, 0 dòng, **chỉ Mới**,
+modal `Tạm ngừng KH [Mới]` 4 label.
