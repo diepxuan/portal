@@ -78,6 +78,7 @@ class AsFADelDMNHTS
             'pMa_cty'  => $paramObj->pMa_cty ?? null,
             'pMa_nhts' => $paramObj->pMa_nhts ?? null,
             'pLoai_nh' => $paramObj->pLoai_nh ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
