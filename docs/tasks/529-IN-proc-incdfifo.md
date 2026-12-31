@@ -1,5 +1,7 @@
 # Task 529: IN — Nhập tồn kho đầu kỳ NTXT (INCDFIFO)
 
+- **API docs:** [api/529.md](../api/529.md) — READ-ONLY NTXT INCDFIFO (asINGetCDFIFO) (2026-12-28)
+
 ## Nhóm: IN (Tồn kho) — nhập liệu (type=6)
 
 ## Mục tiêu
