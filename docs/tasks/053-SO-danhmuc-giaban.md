@@ -325,3 +325,24 @@ Route::prefix('catalog/so/danhmuc')
   (`pMa_cty, pMa_vt, pNgay_ad, pMa_nt, pGia_nt2, pLUser, pRet`)
 - Cac bang gia khac deu co du lieu (PODmGiaMua 13.870, InGiaBq 16.699) — chi `SoDmGiaBan` rong.
 - => Khong the verify "hien thi dung N dong" theo §2.7. Cho Sep: nhap du lieu gia ban ben SimbaERP.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 559): hết BLOCKED — đã port UI + CRUD
+
+Task 053 trước để BLOCKED vì bảng `SODMGIABAN` 0 dòng. Nhưng menu metadata
+`06.90.29` đã có route `so.dict.sodmgiaban` mà **chưa có component** → thiếu code.
+
+Ảnh `sodmgiaban-gia-ban.webp`: 8 cột (Ngày áp dụng, Mã hàng, Tên hàng, Giá,
+Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) + **Mới/Sửa/Xoá/Đổi mã/In** —
+nhưng DLL `frmSODMGIABAN : frmDMComplexView` có **`cmdChgCode.Enabled = false`**
+→ nút Đổi mã disabled.
+
+SP: `asSOGetdmgiaban`(1, `@pMa_cty`) → 0 dòng; `asSOInsDMgiaban`/`asSOUpddmgiaban`
+(7), `asSODeldmgiaban`(5); khoá phức hợp `(ma_cty, ma_vt, ngay_ad, ma_nt)`.
+`sidmma` MA_VT: `sodmgiaban.ma_vt`, `PODmGiaMua.ma_vt`.
+
+Nay `So\Dict\Sodmgiaban` + view `so/dict/sodmgiaban.blade.php`.
+Verify `/simba/so/dict/sodmgiaban` → 200, 8 cột, 0 dòng, nút Mới/Đổi mã(disabled)/In,
+modal `Giá bán [Mới]` 4 label.

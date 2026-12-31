@@ -208,3 +208,46 @@ Ban đầu `MAU_SP` ghi tên SP ngắn (`asGLRptBCTCTMVII`) → `AbstractReport`
 - 32 mẫu + 1 AI báo cáo khác — component chọn SP động theo `pMa_mau`.
 - `pMa_mau` (tên mẫu) vs `pMauValue` (`'200'`) — 2 field riêng.
 - View filter có dropdown 32 mẫu + 2 ngày.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 316
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrpttmbctc-thuyet-minh-bctc-{loc,xac-nhan}.webp`.
+
+### Form gốc (ảnh) — 3 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Báo cáo** | "X.Thuyết minh báo cáo tài chính" | combo 32 mẫu |
+| 2 | **Tiêu đề** | "THUYẾT MINH BÁO CÁO TÀI CHÍNH" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/01→31/01/2026 | tháng + cặp ngày |
+
++ nút **Lưu số liệu** (lưu trữ) + **Tính lại** (tính lại số liệu) + "X.Thuyết minh
+báo cáo tài chính" combo ở góc phải trên.
+
+### 🔑 2 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Tiêu đề** | thêm `pTieu_de` = "THUYẾT MINH BÁO CÁO TÀI CHÍNH" |
+| 2 | Nhãn **"Mẫu báo cáo"** + nhóm "Mẫu thuyết minh" | ảnh ghi **"Báo cáo"** → đổi nhãn; **Từ ngày/Đến ngày** → **"Kỳ báo cáo"** |
+
++ thêm default `pNgay1`/`pNgay2` (đầu/cuối tháng), `submit()` cap 300 dòng.
+
+### Ghi chú: SP động theo mẫu (32 SP)
+
+`MAU_SP` map 32 mẫu → SP `asGLRptBCTCTM*`; `pMau` phải = `'200'`
+(giá trị `mau` trong `GlMauBctcTm*`), không phải tên mẫu.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrpttmbctc → 200
+component catalog::gl.rpt.glrpttmbctc
+labels: Báo cáo | Tiêu đề | Kỳ báo cáo
+default: pMa_mau=VII, pNgay1=2026-12-01
+submit → "110 dòng dữ liệu", errorMessage=null
+```
