@@ -72,6 +72,9 @@ class AsCheckMaLoNVL
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCheckMaLoNVL', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_lo' => $paramObj->pMa_lo ?? null,
+            'pStt_rec' => $paramObj->pStt_rec ?? null,
         ], $connection);
     }
 }

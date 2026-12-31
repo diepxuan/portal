@@ -25,7 +25,8 @@ class AsGetMenuDrillDownInfo
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetMenuDrillDownInfo', [
-
+            'pMenuid' => $paramObj->pMenuid ?? null,
+            'pLanguage' => $paramObj->pLanguage ?? null,
         ], $connection);
     }
 }

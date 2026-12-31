@@ -25,7 +25,11 @@ class AsGLRptNKCTNK5
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLRptNKCTNK5', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNgay1' => $paramObj->pNgay1 ?? null,
+            'pNgay2' => $paramObj->pNgay2 ?? null,
+            'pTk' => $paramObj->pTk ?? null,
+            'pSum2TkTH' => $paramObj->pSum2TkTH ?? null,
         ], $connection);
     }
 }
