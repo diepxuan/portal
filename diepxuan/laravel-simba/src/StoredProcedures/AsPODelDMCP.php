@@ -33,7 +33,7 @@ class AsPODelDMCP
         return ProcedureCaller::call('asPODelDMCP', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_cp' => $paramObj->pMa_cp ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 
