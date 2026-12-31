@@ -1,5 +1,7 @@
 # Task 029: CA - Voucher bao no ngan hang
 
+- **API docs:** [api/029.md](../api/029.md) — READ-ONLY CA3 báo có (asCAFilt1/asCAGetCT1) (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
