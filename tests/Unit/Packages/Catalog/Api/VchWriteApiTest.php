@@ -66,6 +66,8 @@ final class VchWriteApiTest extends ApiTestCase
             'tạm ngừng khấu hao FATHOIKHTS' => ['Fa', 'Vch', 'Fathoikhts', '564', 'Moi+Sua+Xoa (khoa ::, khong master-detail)', true],
             // Task 563: FADGTS — Thay đổi nguyên giá (khoá ma_ts::ma_ts_tgng)
             'thay đổi nguyên giá FADGTS' => ['Fa', 'Vch', 'Fadgts', '563', 'Moi+Sua+Xoa (khoa ::, khong master-detail)', true],
+            // Task 562: FAGIAMTS — Giảm TSCD (không có SP Ins; save dùng asFAUpdGiamTS)
+            'giảm tài sản FAGIAMTS' => ['Fa', 'Vch', 'Fagiamts', '562', 'Moi+Sua+Xoa (khoa ma_ts, khong master-detail)', true],
         ];
     }
 

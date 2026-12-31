@@ -1,5 +1,7 @@
 # Task 562: FAGIAMTS — Port mới Khai báo giảm tài sản cố định + CRUD + fix 3 wrapper (SHELL_ONLY → DONE)
 
+- **API docs:** [api/562.md](../api/562.md) — CRUD FaGiamTS (không có Ins; dùng asFAUpdGiamTS) (2026-12-28)
+
 ## Nhóm: FA — giảm tài sản cố định (menu 20.10.11)
 
 ## Mục tiêu
