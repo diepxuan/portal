@@ -1,5 +1,7 @@
 # Task 537: SIDMNT — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 8 cột theo ảnh SimbaERP
 
+- **API docs:** [api/479.md](../api/479.md) — CRUD SIDMNT ngoại tệ (asSIIns/Upd/DelDMNT) (2026-12-28)
+
 ## Nhóm: SI/CA — danh mục ngoại tệ (menu 90.10.26)
 
 ## Mục tiêu
