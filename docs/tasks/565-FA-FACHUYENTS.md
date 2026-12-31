@@ -1,5 +1,7 @@
 # Task 565: FACHUYENTS — Port mới Điều chuyển tài sản + CRUD + fix 3 wrapper (SHELL_ONLY → DONE)
 
+- **API docs:** [api/565.md](../api/565.md) — CRUD FaChuyenTS (asFAIns/Upd/DelDTSD), khoá :: (2026-12-28)
+
 ## Nhóm: FA — điều chuyển tài sản (menu 20.10.17; DLL dùng chung với 20.10.08)
 
 ## Mục tiêu
