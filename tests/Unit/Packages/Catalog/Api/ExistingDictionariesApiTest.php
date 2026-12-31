@@ -51,6 +51,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'nhóm tài sản' => ['Fa', 'Dict', 'Fadmnhts', '132', 5, ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
             // Task 571: bo phan SD CRUD (PR #764).
             'bộ phận SD'   => ['Fa', 'Dict', 'Fadmbpsd', '129', 5, ['ma_bpsd', 'ten_bpsd', 'ksd']],
+            // Task 556: thue suat CRUD (PR #749).
+            'thuế suất'    => ['So', 'Dict', 'Sodmts', '211', 6, ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
             // Task 570: danh muc hop dong - 3 menu SO/PO/IN (PR #763).
             'hợp đồng (SO)' => ['So', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
             'hợp đồng (PO)' => ['Po', 'Dict', 'Sidmhd', '098', 5, ['ma_hd', 'ten_hd', 'so_hd']],
@@ -126,7 +128,6 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             // Task 210: nhan vien kinh doanh (read-only)
             'nhân viên KD'  => ['So', 'Dict', 'Sodmnvkd', '210', ['ma_nvkd', 'ten_nvkd', 'ksd']],
             // Task 211/243: thue suat (SO) + nguon von (FA)
-            'thuế suất'     => ['So', 'Dict', 'Sodmts', '211', ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
             // Task 106: danh muc lo hang (IN)
             // Task 208/068: hinh thuc thanh toan (SO/PO dung chung bang)
             'hình thức TT'  => ['So', 'Dict', 'Sodmhttt', '208', ['ma_httt', 'ten_httt', 'tk', 'tk_thue_gtgt_ban', 'tk_thue_gtgt_mua', 'ksd']],
