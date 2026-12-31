@@ -74,6 +74,8 @@ class AsDashGLKetQuaKinhDoanh
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashGLKetQuaKinhDoanh', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
         ], $connection);
     }
 }
