@@ -200,3 +200,82 @@ SP definition: `WHERE ... a.ma_vt = @pMa_vt AND a.ma_kho = @pMa_kho ...`
 
 - `errorMessage = null`, footer "360 dòng dữ liệu"
 - Mẫu báo cáo `pMau_bc`: `01` = Sổ chi tiết vật tư, `02` = Thẻ kho
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `inrptctvt01-so-chi-tiet-vat-tu-loc.webp`: Mẫu báo cáo `1. Sổ chi tiết vật tư`
+| Tiêu đề `SỔ CHI TIẾT VẬT TƯ` | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Mã kho** | **Mã vật tư** (`RNW9F1620`) | **TK VT** | **Đơn vị tính** (`Đơn vị kho`).
+
+### ⚠️ BUG: `pNgay1`/`pNgay2` để `null` + 6 property `?string = null`
+
+| Payload | Số dòng (cty 001, kỳ 2026-12) |
+|---|---:|
+| `pNgay1/2 = null` (hoặc `ma_vt`/`ma_kho` trống) | **0** |
+| **vt=ANWDR1420, kho=KXE01593** (2026-12) | **4 dòng / 33 cột** |
+| cùng vt/kho, kỳ 2026-01..2026-12 | **8 dòng** |
+| `pDVT=1` / `2` | 4 |
+| `pMau_bc=01` | 4 |
+
+→ SP `WHERE ma_vt = @pMa_vt AND ma_kho = @pMa_kho` — **bắt buộc nhập cả 2**
+(doc cũ đã ghi, nay xác nhận lại bằng dữ liệu thật).
+
+**Đã sửa:** 8 property `?string = null` → `string = ''`; `pDVT` mặc định `'0'`
+(Đơn vị kho); thêm `pMau`, `pTieu_de`, `component.timer` + `syncTimer()`.
+
+### 🔑 `@pDVT` — **3 lựa chọn** (form gốc `cboDVT`)
+
+| Giá trị | Nhãn form gốc |
+|---|---|
+| **`0`** | Đơn vị **kho** |
+| `1` | Đơn vị **mua** |
+| `2` | Đơn vị **bán** |
+
+Form gốc `DictionaryEntry("0"/"1"/"2", ...)`.
+
+### 🔑 `@pMau_bc` — 2 mẫu (SP comment)
+
+`01` = **Sổ chi tiết vật tư** · `02` = **Thẻ kho**.
+`sysReportInfo` menu **14.20.02** `ma_mau=01` · menu **14.20.29** `ma_mau=02`.
+
+### Tham số SP — 10/10
+
+`@pMa_cty, @pNgay1, @pNgay2, @pMa_vt, @pMa_kho, @pMa_vitri, @pMau_bc, @pDVT,
+@pTK_vt, @pMa_nt` = `LoadData()` (CompanyID, `txtNgay1`, `txtNgay2`, `txtMa_vt`,
+`txtMa_kho`, `txtMa_vitri`, `MyReportInfo.ma_mau`, `cboDVT.SelectedValue`,
+`txtTK_VT`, `txtMa_Nt`).
+
+### Giao diện theo ảnh (6 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ CHI TIẾT VẬT TƯ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Mã kho** | ✅ `input-indmkho wire:model="pMa_kho"` |
+| 5 | **Mã vật tư** | ✅ `input-indmvt wire:model="pMa_vt"` |
+| 6 | **TK VT** | ✅ `input-taikhoan wire:model="pTK_vt"` |
+| 7 | **Đơn vị tính** | ✅ select 3 lựa chọn `pDVT` |
+
+→ Trước đây 7 label thô (`pMau_bc`, `pMa_vitri`, `pTK_vt`, `pMa_nt`,
+`Mã vật tư (bắt buộc)`, `Mã kho (bắt buộc)`, `Đơn vị tính`).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/in/rpt/inrptctvt01142029 → 200 (alias menu 14.20.29 — Sổ chi tiết vật tư)
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Mã kho
+  | Mã vật tư | TK VT | Đơn vị tính
+default: pMa_kho='', pMa_vt='', pDVT=0, pMau_bc=02
+submit pMa_kho=KXE01593, pMa_vt=ANWDR1420 → "4 dòng dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- Alias `Inrptctvt01142002` (Thẻ kho) và `Inrptctvt01142029` (Sổ chi tiết) kế
+  thừa cùng component.
+- `pMa_vitri` (Mã vị trí) ảnh chưa hiện → giữ hidden để payload đủ 10 tham số.
