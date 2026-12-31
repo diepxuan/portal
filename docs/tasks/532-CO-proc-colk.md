@@ -1,5 +1,7 @@
 # Task 532: CO — Nhập phát sinh lũy kế từ khi khởi công (COLK)
 
+- **API docs:** [api/532.md](../api/532.md) — READ-ONLY COLK phát sinh lũy kế (asGetcolk) (2026-12-28)
+
 ## Nhóm: CO (Giá thành) — nhập liệu (type=6)
 
 ## Mục tiêu
