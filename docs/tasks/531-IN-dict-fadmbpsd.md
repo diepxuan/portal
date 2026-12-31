@@ -1,5 +1,7 @@
 # Task 531: IN — Bộ phận sử dụng công cụ (FADMBPSD), menu 14.90.29
 
+- **API docs:** [api/129.md](../api/129.md) — alias IN kế thừa CRUD FaDmBpsd (2026-12-28)
+
 ## Nhóm: IN (Tồn kho) — danh mục (type=2)
 
 ## Mục tiêu
