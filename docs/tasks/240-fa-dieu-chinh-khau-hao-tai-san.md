@@ -176,3 +176,30 @@ class DieuChinhKhauHao extends Component
 - **Status:** SHELL_ONLY — route `fa.vch.dieuchinhkh` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.dieuchinhkh`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 566): SHELL_ONLY → DONE (component mới, CHỈ nút Sửa)
+
+Trước: **SHELL_ONLY** — route `fa.vch.dieuchinhkh` không tồn tại. Nay tạo mới
+`Fa\Vch\Faadjustkhts` + view (route tự sinh `fa.vch.faadjustkhts` theo metadata
+menuid 20.10.26).
+
+🔑 DLL `FAAdjustKHTS.dll/.../frmFAAdjustKHTS.cs`: `frmFAAdjustKHTS :
+frmDMComplexView` — **ẩn** `cmdChgCode`, `cmdAdd`, `cmdDel`, `cmdPrint`,
+`cmdSearch`, `cboFilter`, `txtValue`, `lblTen` → **CHỈ nút Sửa** (đổi nhãn
+"**Điều &chỉnh**" — `cmdEdit.Text = "Điều &chỉnh"`). KHÔNG Mới/Xoá/Đổi mã/In.
+`frmFAAdjustKHTSEdit` bind `Ma_Ts, ma_ts_tgng, Ten_Ts, T_Ng_gia, T_Gt_Da_Kh,
+T_gt_cl, sua_kh, Kh_N1..4, T_Kh_Th`.
+
+🔑 SP (`sysDAOInfo` table **`FAKHTS`**, `sysDictionaryComplexInfo` menuid 20.10.26
+code_name **MA_FADCKH**):
+- `asFAGetKhTs` (4 `@pMa_cty, @pNam, @pThang, @pMa_ts`) → `SELECT ... INTO #TmpDaKh
+  FROM Fakhts ...` → **cty 001 = 0 dòng** (cty 002 = 1 dòng)
+- `asFAUpdKhTs` (16: `pMa_cty, pNam, pThang, pMa_ts, pMa_ts_tgng, pKh_n1..4,
+  pMa_spct, pMa_phi, pma_bpsd, ptk_kh, ptk_cp, pSua_kh, pRet`)
+- `asFAInsKhTs`/`asFADelKhTs` không port (DLL không mở Mới/Xoá)
+- khoá `(ma_cty, nam, thang, ma_ts)`
+
+Verify `/simba/fa/vch/faadjustkhts` → 200, 12 cột, 0 dòng, nút trống (đúng DLL).
