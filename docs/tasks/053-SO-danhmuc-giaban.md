@@ -1,5 +1,7 @@
 # Task 053: SODMGIABAN
 
+- **API docs:** [api/559.md](../api/559.md) — CRUD SoDmGiaBan giá bán, khoá ma_vt::ngay_ad::ma_nt (2026-12-28)
+
 ## Nhom: SO (Sales Order - Don hang ban)
 
 ## Muc tieu
