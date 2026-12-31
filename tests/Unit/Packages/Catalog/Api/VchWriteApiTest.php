@@ -68,6 +68,8 @@ final class VchWriteApiTest extends ApiTestCase
             'thay đổi nguyên giá FADGTS' => ['Fa', 'Vch', 'Fadgts', '563', 'Moi+Sua+Xoa (khoa ::, khong master-detail)', true],
             // Task 562: FAGIAMTS — Giảm TSCD (không có SP Ins; save dùng asFAUpdGiamTS)
             'giảm tài sản FAGIAMTS' => ['Fa', 'Vch', 'Fagiamts', '562', 'Moi+Sua+Xoa (khoa ma_ts, khong master-detail)', true],
+            // Task 561: GLNB — Chứng từ ngoại bảng NB1 (khoá stt_rec)
+            'chứng từ ngoại bảng GLNB' => ['Gl', 'Vch', 'Glnb', '561', 'Moi+Sua+Xoa (khoa stt_rec, khong master-detail)', true],
         ];
     }
 

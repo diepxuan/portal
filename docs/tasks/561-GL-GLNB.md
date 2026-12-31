@@ -1,5 +1,7 @@
 # Task 561: GLNB — Port mới Chứng từ ngoại bảng (voucher NB1) + CRUD (hết BLOCKED)
 
+- **API docs:** [api/561.md](../api/561.md) — CRUD GlNb chứng từ ngoại bảng NB1 (asGLIns/Upd/DelNB) (2026-12-28)
+
 ## Nhóm: GL — chứng từ ngoại bảng (menu 02.10.17)
 
 ## Mục tiêu
