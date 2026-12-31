@@ -1,5 +1,7 @@
 # Task 568: FABHCC — Port mới Báo hỏng công cụ dụng cụ + CRUD + fix 2 wrapper (SHELL_ONLY → DONE)
 
+- **API docs:** [api/568.md](../api/568.md) — CRUD FaBhcc báo hỏng CCDC (asFaIns/Upd/DelBHCC) (2026-12-28)
+
 ## Nhóm: FA — báo hỏng công cụ dụng cụ (menu 20.15.05)
 
 ## Mục tiêu
