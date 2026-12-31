@@ -196,3 +196,19 @@ header    : "Ly do tang giam tai san"
 
 Task nay truoc day danh BLOCKED vi cho rang `FaDmLdtg` khong ton tai — thuc te
 bang co 7 dong o **cty 002** (cty 001 = 0). Da verify va DONE.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 577): CRUD + Đổi mã + 9 cột theo DLL
+
+DLL `FADMLDTS.dll/.../frmFADMLDTS.cs`: `frmFADMLDTS : frmDMView` — **KHÔNG ẩn
+nút nào** → **Mới · Sửa · Xoá · Đổi mã · In**. `frmFADMLDTGEdit` bind `ma_ldtg`,
+`ten_ldtg`, `tg` (Selected), `ksd`; `DisableFields()`: `ma_ldtg` ReadOnly khi Sửa.
+SP: `asFAGetDMLDTG`(3) → cty 001 = 0 dòng / cty 002 = 7; Ins/Upd(7), Del(3);
+`asDoiMa` (`MA_LDTG`/`FADMLDTG`; sidmma fadmldtg + fadmts ma_giam_ts/ma_tg_ts +
+fadmts1).
+🐛 **3 wrapper bug**: `AsFaInsDMLDTG`/`AsFaUpdDMLDTG`/`AsFaDelDMLDTG` thiếu `pRet`.
+
+Verify `/simba/fa/dict/fadmldts` → 200, 9 cột, 0 rows (cty 001), modal
+`Lý do tăng giảm [Mới]` 4 label + select T/G.

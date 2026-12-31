@@ -31,6 +31,7 @@ class AsFaUpdDMLDTG
             'pTen_ldtg' => $paramObj->pTen_ldtg ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

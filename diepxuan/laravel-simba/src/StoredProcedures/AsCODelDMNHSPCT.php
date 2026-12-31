@@ -86,6 +86,7 @@ class AsCODelDMNHSPCT
         return ProcedureCaller::call('asCODelDMNHSPCT', [
             'pMa_cty'    => $paramObj->pMa_cty ?? null,
             'pMa_nhspct' => $paramObj->pMa_nhspct ?? null,
+            'pRet'       => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
