@@ -51,6 +51,8 @@ final class ExistingDictionariesApiTest extends ApiTestCase
             'nhóm tài sản' => ['Fa', 'Dict', 'Fadmnhts', '132', 5, ['ma_nhts', 'loai_nh', 'ten_nhts', 'ksd']],
             // Task 571: bo phan SD CRUD (PR #764).
             'bộ phận SD'   => ['Fa', 'Dict', 'Fadmbpsd', '129', 5, ['ma_bpsd', 'ten_bpsd', 'ksd']],
+            // Task 531: alias IN menu 14.90.29 (ke thua CRUD FA).
+            'bộ phận SD (IN)' => ['In', 'Dict', 'Fadmbpsd', '129', 5, ['ma_bpsd', 'ten_bpsd', 'ksd']],
             // Task 556: thue suat CRUD (PR #749).
             'thuế suất'    => ['So', 'Dict', 'Sodmts', '211', 6, ['ma_thue', 'ten_thue', 'ts_gtgt', 'tk_thue_co', 'kct', 'ksd']],
             // Task 555: nhan vien KD CRUD (PR #748).
