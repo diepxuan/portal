@@ -1,5 +1,7 @@
 # Task 124: FADGTS
 
+- **API docs:** [api/563.md](../api/563.md) — CRUD FaDgts thay đổi nguyên giá (asFAIns/Upd/DelDMTS1) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -110,3 +112,29 @@ Chuyen doi chuc nang dinh gia lai tai san co dinh tu .NET sang PHP Laravel.
 - **Status:** SHELL_ONLY — route `fa.vch.dgts` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.dgts`
 - **Note:** Calculation/transfer/voucher shell chưa execute side-effect khi chưa audit payload.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 563): SHELL_ONLY → DONE (component mới + CRUD + fix 2 wrapper)
+
+Trước: **SHELL_ONLY** — route `fa.vch.dgts` không tồn tại, chưa có component.
+Nay tạo mới `Fa\Vch\Fadgts` + view (route tự sinh `fa.vch.fadgts` theo slug).
+
+🔑 DLL `FADGTS.dll/.../frmFADGTS.cs`: `frmFADGTS : frmDMComplexView` — **ẩn**
+`cmdChgCode`, `cmdPrint`, `cmdSearch`, `cboFilter`, `txtValue`, `lblTen`
+→ chỉ còn **Mới · Sửa · Xoá** (KHÔNG Đổi mã / KHÔNG In / KHÔNG tìm kiếm).
+`frmFADGTSEdit : frmDMComplexEdit` bind 25+ field (ma_ts, ten_ts, ma_ts_tgng,
+dien_giai, tang_giam, so_ct, ngay_ct, ngay_tg, ma_ldtg, so_luong, ngay_bdkh,
+ngay_gt_cl, st_kh, tl_kh, sua_kh, ng_gia_n1..4, t_ng_gia, kh_th_n1..4, t_kh_th).
+
+🔑 SP (`sysDAOInfo` table **`fadmts1`**, `sysDictionaryComplexInfo` menuid 20.10.05
+code_name **MA_TS1**):
+- `asFaGetDMTS1` (1 `@pMa_cty`) → `FaDmTs1 f INNER JOIN fadmts f2` → **cty 001 = 0 dòng**
+- `asFaInsDmTs1` (63 param), `asFaUpdDmTs1` (63), `asFaDelDMTS1` (4)
+- khoá phức hợp **`(ma_cty, ma_ts, ma_ts_tgng)`**
+
+🐛 **2 wrapper bug đã fix**: `AsFaInsDmTs1` + `AsFaDelDMTS1` thiếu `pRet` output.
+
+Verify `/simba/fa/vch/fadgts` → 200, 15 cột, 0 dòng, **chỉ nút Mới**, modal
+`Thay đổi nguyên giá [Mới]` 28 label.

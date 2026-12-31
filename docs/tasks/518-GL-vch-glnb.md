@@ -1,5 +1,7 @@
 # Task 518: GL — Chứng từ ngoại bảng (GLNB)
 
+- **API docs:** [api/561.md](../api/561.md) — CRUD GlNb chứng từ ngoại bảng NB1 (asGLIns/Upd/DelNB) (2026-12-28)
+
 ## Nhóm: GL (Sổ cái tổng hợp) — chứng từ
 
 ## Mục tiêu
