@@ -345,6 +345,19 @@ Route::prefix('catalog/in/danhmuc')
 
 ---
 
+## Cập nhật (2026-12-27 — task 550): bổ sung CRUD + 16 cột theo ảnh SimbaERP
+
+Đối chiếu ảnh `indmnhvt-nhom-vat-tu.webp` + `indmnhvt-nhom-vat-tu-moi.webp`:
+- Lưới **16 cột** + nút **Mới/Sửa/Xoá/Đổi mã/In**; modal Mới **11 control**
+- Portal trước: read-only bảng thô (không CRUD, không Đổi mã, thiếu `Cấp`/`STT nhóm`)
+
+SP: `asINGetDMNHVT`(3) → **106 dòng cty 001**; `asINInsDMNHVT`/`asINUpdDMNHVT`(16),
+`asINDelDMNHVT`(3); `asDoiMa`(5, `MA_NHVT`/`INDMNHVT`, sidmma có
+`indmnhvt.ma_nhvt` + `indmnhvt.nhom_me` + `indmvt.ma_nhvt`).
+
+Verify browser: `/simba/in/dict/indmnhvt` → 200, 17 cột (+#), **106 dòng**,
+modal `Nhóm hàng hóa, vật tư [Mới]` 12 label.
+
 ## Cập nhật (2026-12-28 — task 578): CRUD + Đổi mã + 17 cột theo ảnh SimbaERP
 
 Ảnh `indmnhvt-nhom-vat-tu.webp` + `...-moi.webp`: **Mới · Sửa · Xoá · Đổi mã · In**
