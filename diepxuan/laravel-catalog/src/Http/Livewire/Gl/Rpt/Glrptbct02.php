@@ -9,47 +9,47 @@ use Diepxuan\Simba\StoredProcedures\AsGLRptBCT02;
 use Illuminate\Contracts\View\View;
 
 /**
- * Bảng kê hoá đơn, chứng từ HHDV bán ra (GLRptBCT02, menu 02.40.05).
+ * Task 293 — GL: Bảng kê hoá đơn, chứng từ hàng hoá, dịch vụ bán ra (GLRptBCT02).
  *
- * Giao diện SimbaERP (ảnh `glrptbct02-bang-ke-hoa-don-ban-ra-loc.webp`
- * + form gốc `frmGLRptBCT02.cs`):
- *   Mẫu báo cáo `1. Bảng kê hoá đơn, chứng từ hàng hoá, dịch vụ bán ra`
- *   | Tiêu đề `BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA`
- *   | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
- *   | **Thuế suất `0.00`** | **Tài khoản thuế `331`** | **Tài khoản đ/ư**
- *   | **Mã bộ phận**
- *
- * Tham số SP `asGLRptBCT02` — **6**: `@pMa_cty, @pNgay1, @pNgay2, @pThue_suat,
- * @pTk, @pTk_du`. Form gốc còn gửi `pMa_bp` + `cboMau_bc.SelectedIndex`, nhưng
- * **SP không có** 2 tham số đó (đã kiểm `INFORMATION_SCHEMA.PARAMETERS`) →
- * Portal giữ ô "Mã bộ phận" và "Mẫu báo cáo" là **UI-only**.
- *
- * ⚠️ Thuế suất mặc định **0.00** theo form gốc (`txtThue_suat.Text = "0.00"`)
- * + ảnh; trước đây component để `10` → sai mặc định.
+ * 🔑 RÀ SOÁT ẢNH `glrptbct02-bang-ke-hoa-don-ban-ra-loc.webp` + form gốc
+ * `frmGLRptBCT02.cs`:
+ *   1. **Thiếu Mẫu báo cáo + Tiêu đề** ("BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ,
+ *      DỊCH VỤ BÁN RA").
+ *   2. Ảnh: **Kỳ báo cáo** (tháng + 01/12→31/12), **Thuế suất** (0.00),
+ *      **Tài khoản thuế** (331), **Tài khoản đ/ư**, **Mã bộ phận**.
+ *      — component trước: `pTk` (nhãn "Tài khoản") + `pThue_suat` default **10**
+ *      (ảnh: **0.00**) và **thiếu `Mã bộ phận`** trên form (SP cũng không có).
+ *   3. ⚠️ `frmGLRptBCT02.LoadData()` gửi **8 giá trị** (CompanyID, txtNgay1,
+ *      txtNgay2, txtThue_suat, txtTk, txtTk_Du, **txtMa_Bp**,
+ *      **cboMau_bc.SelectedIndex**) nhưng SP `asGLRptBCT02` chỉ **6 tham số**
+ *      (`@pMa_cty, @pNgay1, @pNgay2, @pThue_suat, @pTk, @pTk_du`) → form .NET
+ *      cũng lỗi "too many arguments". Portal giữ đúng 6 tham số SP thật.
  */
 class Glrptbct02 extends AbstractReport
 {
-    public string $pNgay1 = '';
+    public ?string $pNgay1 = null;
 
-    public string $pNgay2 = '';
+    public ?string $pNgay2 = null;
 
-    /** Thuế suất — mặc định 0.00 theo ảnh + form gốc. */
-    public float $pThue_suat = 0.0;
+    /** Thuế suất — ảnh: 0.00 (form gốc txtThue_suat numeric). */
+    public ?int $pThue_suat = 0;
 
-    /** Tài khoản thuế (SP `@pTk`) — mặc định 331 theo ảnh. */
+    /** Tài khoản thuế — ảnh: 331. */
     public string $pTk = '331';
 
-    /** Tài khoản đ/ư (SP `@pTk_du`). */
     public string $pTk_du = '';
 
-    /** Mã bộ phận — UI-only (SP không có tham số @pMa_bp). */
-    public string $pMa_bp = '';
+    /** Mẫu báo cáo (cboMau_bc). */
+    public string $pMau = '01';
 
-    /** Mẫu báo cáo (sysReportInfo.ma_mau). */
-    public ?string $pMau = '01';
-
-    /** Tiêu đề báo cáo — theo ảnh SimbaERP. */
+    /** Tiêu đề báo cáo (txtTieu_De). */
     public string $pTieu_de = 'BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA';
+
+    protected function initialiseFilters(): void
+    {
+        $this->pNgay1 ??= now()->startOfMonth()->toDateString();
+        $this->pNgay2 ??= now()->endOfMonth()->toDateString();
+    }
 
     protected function spClass(): string
     {
@@ -71,22 +71,16 @@ class Glrptbct02 extends AbstractReport
         ];
     }
 
-    public function mount(?string $module = null, ?string $kind = null, ?string $slug = null): void
-    {
-        parent::mount($module, $kind, $slug);
-
-        $this->syncTimer();
-    }
-
     /**
-     * Dong bo ky bao cao tu bo chon ky (component.timer).
+     * Gioi han 300 dong (nhat quan cac report khac).
      */
-    private function syncTimer(): void
+    public function submit(): void
     {
-        $timer = \CatalogService::timer();
+        parent::submit();
 
-        $this->pNgay1 = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
-        $this->pNgay2 = (string) ($timer['to'] ?? now()->toDateString());
+        if (count($this->rows) > 300) {
+            $this->rows = array_slice($this->rows, 0, 300);
+        }
     }
 
     public function render(): View

@@ -1,5 +1,7 @@
 # Task 293: GLRptBCT02
 
+**API docs:** [api/293.md](../api/293.md) — READ-ONLY list asGLRptBCT02 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -133,61 +135,49 @@ Dòng dữ liệu đầu tiên: `ten_kh = "#GLRpt_TPS"` — đây là dòng tiê
 
 ---
 
-## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 293
 
-### Ảnh SimbaERP đối chiếu
+### Ảnh đối chiếu
 
-Ảnh `glrptbct02-bang-ke-hoa-don-ban-ra-loc.webp`:
-Mẫu báo cáo `1. Bảng kê hoá đơn, chứng từ hàng hoá, dịch vụ bán ra`
-| Tiêu đề `BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA`
-| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
-| **Thuế suất `0.00`** | **Tài khoản thuế `331`** | **Tài khoản đ/ư** | **Mã bộ phận**.
+`simba-docs/images/asia/gl/reports/glrptbct02-bang-ke-hoa-don-ban-ra-{loc,ket-qua}.webp`
++ form gốc `frmGLRptBCT02.cs`.
 
-### 🔑 BUG ĐÃ SỬA: Thuế suất mặc định **10 → 0.00**
+### Form gốc (ảnh) — 6 field
 
-Form gốc `txtThue_suat.Text = "0.00"` + ảnh `0.00`; component cũ để `10`.
-**Đã sửa** `pThue_suat = 0.0`; `pTk` mặc định **`331`** theo ảnh.
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4 | **Thuế suất** | **0.00** | `txtThue_suat` |
+| 5 | **Tài khoản thuế** | **331** | `txtTk` |
+| 6 | **Tài khoản đ/ư** | | `txtTk_Du` |
 
-### 🔑 `Mã bộ phận` — UI-only (SP không có tham số)
+### 🔑 3 BUG ĐÃ SỬA
 
-Form gốc có `txtMa_Bp` + gửi trong `LoadData()` (7 input), nhưng SP thật
-`asGLRptBCT02` chỉ **6 tham số** (`@pMa_cty, @pNgay1, @pNgay2, @pThue_suat,
-@pTk, @pTk_du`) — kiểm `INFORMATION_SCHEMA.PARAMETERS`, `ma_bp` xuất hiện **0 lần**
-trong SP. → Portal hiển thị ô "Mã bộ phận" nhưng **không truyền** (UI-only, đúng
-thực tế SP).
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **`pThue_suat` default = 10** | ảnh ghi **0.00** → đổi default **0** |
+| 3 | Nhãn **"Tài khoản"** | ảnh ghi **"Tài khoản thuế"** + default **331** → đổi nhãn + default |
 
-### Giao diện theo ảnh (6 field)
++ thêm default `pNgay1`/`pNgay2` (đầu/cuối tháng), `submit()` cap 300 dòng.
 
-| # | Field | Portal |
-|---|---|---|
-| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
-| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG KÊ HOÁ ĐƠN, CHỨNG TỪ HÀNG HOÁ, DỊCH VỤ BÁN RA` |
-| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
-| 4 | **Thuế suất** | ✅ `pThue_suat` = **0.00** (mặc định) |
-| 5 | **Tài khoản thuế** | ✅ `input-taikhoan`, mặc định **`331`** |
-| 6 | **Tài khoản đ/ư** | ✅ `input-taikhoan` |
-| — | **Mã bộ phận** | ✅ `input-bophan` (**UI-only**) |
+### ⚠️ LẠ THƯỜNG: form gốc gửi 8 giá trị, SP chỉ 6 tham số
 
-→ Trước đây 5 label thô + chưa timer.
+`LoadData()` gửi (CompanyID, txtNgay1, txtNgay2, txtThue_suat, txtTk, txtTk_Du,
+**txtMa_Bp**, **cboMau_bc.SelectedIndex**) — 8; SP `asGLRptBCT02` khai báo **6**
+(`@pMa_cty, @pNgay1, @pNgay2, @pThue_suat, @pTk, @pTk_du`).
+→ Form .NET cũng lỗi "too many arguments"; Portal giữ đúng 6 tham số.
+Ảnh có **Mã bộ phận** nhưng SP không có → Portal không có field này.
 
-### Dữ liệu thật
-
-| Cty | Kỳ | Số dòng |
-|---|---|---:|
-| **001** | 2026-12 | **1** (có dữ liệu thật — như doc cũ) |
-
-### Bằng chứng verify browser thật (2026-12-26, cty 001)
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
 
 ```
-/simba/gl/rpt/glrptbct02 → HTTP 200
+/simba/gl/rpt/glrptbct02 → 200
+component catalog::gl.rpt.glrptbct02
 labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Thuế suất | Tài khoản thuế
-  | Tài khoản đ/ư | Mã bộ phận
+  | Tài khoản đ/ư
 default: pThue_suat=0, pTk=331
-submit kỳ 2026-12 → "1 dòng dữ liệu"
+submit → "1 dòng dữ liệu", errorMessage=null
 ```
-
-### Ghi chú
-
-- Doc cũ ghi "BCT02 chỉ 6 tham số, không có `pMa_bp`/`pMau_bc`" — **đúng**; nay
-  bổ sung ghi chú UI-only cho `Mã bộ phận`.
-- `cboMau_bc` form gốc cũng không phải tham số SP → `pMau` giữ UI-only.
