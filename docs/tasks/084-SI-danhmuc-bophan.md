@@ -215,3 +215,21 @@ Route::prefix('catalog/si/danhmuc')
 | `/simba/in/dict/sidmnhhd` | 200 | `catalog::in.dict.sidmnhhd` | **4** | Nhóm hợp đồng - Kho |
 
 Dòng đầu: `B001 / Bán hàng trong nước`.
+
+
+---
+
+## Cập nhật (2026-12-27 — task 540): bổ sung CRUD SIDMNHHD
+
+Đối chiếu ảnh SimbaERP `sidmnhhd-nhom-hop-dong.webp`: lưới **7 cột** (Mã nhóm HĐ,
+Tên nhóm HĐ, KSD, Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) +
+**Mới / Sửa / Xoá / Đổi mã / Thoát** + lọc "Tên chứa".
+
+Trước đây (task 084) Portal chỉ read-only 5 cột. Nay `So\Dict\Sidmnhhd` có CRUD
+đầy đủ; `Po\Dict\Sidmnhhd` + `In\Dict\Sidmnhhd` kế thừa (bỏ render trùng lặp).
+
+SP (sysDAOInfo `SIDMNHHD`): `asSIGetDMNHHD`(3), `asSIInsDMNHHD`(6),
+`asSIUpdDMNHHD`(6), `asSIDelDMNHHD`(3), `asDoiMa`(5, MA_NHHD/SIDMNHHD).
+
+Dữ liệu: cty 001 **0 dòng**, cty 002 **4 dòng** (B001, B002, M001, M002).
+Verify browser 3 route: 200, 8 cột (+#), modal `Nhóm hợp đồng [Mới]`.
