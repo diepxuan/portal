@@ -25,7 +25,14 @@ class AsCoCalCost_GD
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCoCalCost_GD', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pQuy' => $paramObj->pQuy ?? null,
+            'pTk_154' => $paramObj->pTk_154 ?? null,
+            'pTk_621' => $paramObj->pTk_621 ?? null,
+            'pTk_622' => $paramObj->pTk_622 ?? null,
+            'pTk_627' => $paramObj->pTk_627 ?? null,
+            'pAction' => $paramObj->pAction ?? null,
         ], $connection);
     }
 }

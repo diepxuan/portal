@@ -87,6 +87,7 @@ class AsFaInsDmTs1
             'pKh_th_n40' => $paramObj->pKh_th_n40 ?? null,
             'pT_kh_th0' => $paramObj->pT_kh_th0 ?? null,
             'pCUser' => $paramObj->pCUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -1,5 +1,7 @@
 # Task 125: FABHCC
 
+- **API docs:** [api/568.md](../api/568.md) — CRUD FaBhcc báo hỏng CCDC (asFAIns/Upd/DelBHCC) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
