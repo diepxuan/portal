@@ -415,6 +415,22 @@ Route::prefix('catalog/in/chungtu')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `in.vch.in3` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (component) — route da ton tai (auto-registration) + component Livewire (xem cập nhật 2026-12-27 cuối file).
 - **Route:** `in.vch.in3`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+---
+
+## 2026-12-27 — cập nhật trạng thái (SHELL_ONLY → DONE)
+
+Task doc này vẫn ghi **SHELL_ONLY** từ audit cũ, nhưng **component đã tồn tại**
+từ trước (audit lại ngày 2026-12-27):
+
+- **Menu:** `14.10.08` — active
+- **Route:** `in.vch.invchin3` — đã đăng ký (auto-registration)
+- **Component:** `Invchin3`
+- **Verify browser thật (cty 001):** `/simba/in/vch/invchin3` → **200**, Livewire component
+  `catalog::in.vch.invchin3` — tức là `Invchin3` đã render.
+
+→ **Status: DONE (component)** — không còn là shell rỗng.
+(Sửa ở task 527 — audit `SHELL_ONLY` vs component thực tế.)

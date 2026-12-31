@@ -78,6 +78,9 @@ class AsDelDashForm
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelDashForm', [
+            'pDashid' => $paramObj->pDashid ?? null,
+            'pUserName' => $paramObj->pUserName ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -117,7 +117,12 @@ class Phieuchi extends Component
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route/component exists)\n- **Source:** SimbaRouteRegistry voucher mapping CA1/CA2/CA4 and existing Cash Livewire screens.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route/component exists)
+- **Source:** SimbaRouteRegistry voucher mapping CA1/CA2/CA4 and existing Cash Livewire screens.
+
 
 
 ---
@@ -132,3 +137,19 @@ class Phieuchi extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 609): lưới chi tiết 9 cột + header theo ảnh
+
+Ảnh `cavchca2-phieu-chi.webp` + DLL `frmCaVchCA2` (dòng 1312-1328) có 14 cột chi
+tiết (2 cột `Visible=false`): `TK, Tên tài khoản, Ps nợ, Ps nợ VNĐ, Mã KH, Tên
+khách, Dư, Diễn giải, Hạn HƯ, B.phận, Phí, H.đồng, Khế ước, SPCT`.
+Portal trước chỉ 4 cột (`TK Nợ / Diễn giải / Số dư / Số tiền`).
+`Cavchca2Edit::render()` truyền thêm `$pKh` + `$pTkCo`; view đổi "TK có" →
+"Tài khoản có" + thêm dòng "Tên khách hàng"; lưới chi tiết 4 → 9 cột
+(`TK, Diễn giải, Số dư, Số tiền, Mã KH, B. phận, Phí, H. đồng, SPCT`).
+Verify browser: th 9 cột; row0 `1331 | 0 | 0 | CCVINA`.
+Còn thiếu: cột `Tên tài khoản`/`Ps nợ`/`Ps nợ VNĐ`/`Tên khách`/`Dư`, tab Thuế,
+nút VAT NK/Copy, tổng Thuế GTGT/Thanh toán.
