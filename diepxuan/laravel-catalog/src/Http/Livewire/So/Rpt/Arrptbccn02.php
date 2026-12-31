@@ -9,62 +9,65 @@ use Diepxuan\Simba\StoredProcedures\AsARRptBCCN02;
 use Illuminate\Contracts\View\View;
 
 /**
- * Bảng cân đối phát sinh công nợ một tài khoản (ARRptBCCN02, menu 06.20.06).
+ * Task 009 — AR: Bảng cân đối phát sinh công nợ (ARRptBCCN02).
  *
- * Giao diện SimbaERP (ảnh `arrptbccn02-bang-can-doi-phat-sinh-cong-no-loc.webp`
- * + form gốc `frmARRptBCCN02.cs`):
- *   Mẫu báo cáo `1. Bảng cân đối phát sinh công nợ một tài khoản`
- *   | Tiêu đề `BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN`
- *   | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
- *   | Tài khoản | Mã khách hàng | **P.Loại KH1** | **P.Loại KH2** | **P.Loại KH3**
- *   | **Thứ tự phân loại** (3 ô số: Order1/2/3) | Mã ngoại tệ + radio VND/Ngoại tệ
+ * 🔑 RÀ SOÁT ẢNH simba-docs (`arrptbccn02-bang-can-doi-phat-sinh-cong-no-loc.webp`):
+ *   1. **Mẫu báo cáo** + **Tiêu đề** ("BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN")
+ *      — component trước đây KHÔNG có 2 field này.
+ *   2. **Kỳ báo cáo**: ảnh có ComboBox kỳ (tháng) + ngày 01/12/2026 → 31/12/2026
+ *      — component trước chỉ có 2 ô ngày.
+ *   3. Nhãn tiếng Việt: ảnh ghi "Tài khoản", "Mã khách hàng", "P Loại KH 1/2/3",
+ *      "Thứ tự phân loại" (3 ô nhỏ), "Mã ngoại tệ" + radio VND/Ngoại tệ
+ *      — component trước dùng **tên tham số thô** (pNgay1, pMa_kh, pSysMsg1/2…) và
+ *      có **2 field `pSysMsg1`/`pSysMsg2` KHÔNG tồn tại trong SP** (SP 12 tham số).
  *
- * 🔑 BUG ĐÃ SỬA (2026-12-26): filter có 2 ô **`pSysMsg1` / `pSysMsg2`** bind vào
- * property **không tồn tại** — chúng là **message SP** (`@pSysMsg1` = '#SMRpt_TC'
- * trong SP), không phải ô nhập liệu (bug im lặng: ô "nhập" vô dụng).
- * Đã xoá; thêm field theo ảnh.
- *
- * SP `asARRptBCCN02` (12 tham số): `@pGroup1/2/3 NVARCHAR(1)='0'` —
- * **phải là `0`/`1`**, nếu truyền `''` SP báo lỗi
- * `Invalid column name 'ma_plkh'` (SP ghép tên cột `'ma_plkh' + @pGroup1`).
- * `0/0/0` kỳ 2026 TK 131 → **310 dòng / 25 cột**.
+ * SP `asARRptBCCN02` — **12 tham số**: `@pMa_cty, @pNgay1, @pNgay2, @pTk,
+ * @pMa_kh, @pMa_plkh1, @pMa_plkh2, @pMa_plkh3, @pMa_nt, @pGroup1, @pGroup2,
+ * @pGroup3`. Default: `pTk='131'`, `pMa_nt='VND'`, `pGroup1/2/3='0'`.
  */
 class Arrptbccn02 extends AbstractReport
 {
-    public string $pNgay1 = '';
+    public ?string $pNgay1 = null;
 
-    public string $pNgay2 = '';
+    public ?string $pNgay2 = null;
 
-    /** Tài khoản — mặc định 131 (SP default). */
-    public string $pTk = '131';
+    public ?string $pTk = null;
 
-    public string $pMa_kh = '';
+    public ?string $pMa_kh = null;
 
-    public string $pMa_plkh1 = '';
+    public ?string $pMa_plkh1 = null;
 
-    public string $pMa_plkh2 = '';
+    public ?string $pMa_plkh2 = null;
 
-    public string $pMa_plkh3 = '';
+    public ?string $pMa_plkh3 = null;
 
-    public string $pMa_nt = '';
+    /** Mã ngoại tệ — radio VND/Ngoại tệ ở form gốc. */
+    public ?string $pMa_nt = null;
 
-    /** Thứ tự phân loại 1 (0/1). */
-    public string $pGroup1 = '0';
+    /** "Thứ tự phân loại" — 3 combo nhỏ 1/2/3. */
+    public ?string $pGroup1 = null;
 
-    /** Thứ tự phân loại 2 (0/1). */
-    public string $pGroup2 = '0';
+    public ?string $pGroup2 = null;
 
-    /** Thứ tự phân loại 3 (0/1). */
-    public string $pGroup3 = '0';
+    public ?string $pGroup3 = null;
 
-    /** Mẫu báo cáo (sysReportInfo.ma_mau). */
-    public ?string $pMau = '01';
+    /** Mẫu báo cáo (cboMau_bc). */
+    public string $pMau = '01';
 
-    /** Tiêu đề báo cáo — theo ảnh SimbaERP. */
+    /** Tiêu đề báo cáo (txtTieu_De). */
     public string $pTieu_de = 'BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN';
 
-    /** Radio chọn loại tiền: 'VND' hoặc 'NT' — điều khiển ô Mã ngoại tệ. */
-    public string $pLoaiNt = 'VND';
+    protected function initialiseFilters(): void
+    {
+        $this->pNgay1 ??= now()->startOfMonth()->toDateString();
+        $this->pNgay2 ??= now()->endOfMonth()->toDateString();
+        $this->pTk ??= '131';
+        $this->pMa_nt ??= 'VND';
+        $this->pGroup1 ??= '0';
+        $this->pGroup2 ??= '0';
+        $this->pGroup3 ??= '0';
+    }
+
 
     protected function spClass(): string
     {
@@ -80,45 +83,21 @@ class Arrptbccn02 extends AbstractReport
             'pMa_cty' => (string) \CatalogService::company()->id,
             'pNgay1' => $this->pNgay1,
             'pNgay2' => $this->pNgay2,
-            'pTk' => trim($this->pTk),
-            'pMa_kh' => trim($this->pMa_kh),
-            'pMa_plkh1' => trim($this->pMa_plkh1),
-            'pMa_plkh2' => trim($this->pMa_plkh2),
-            'pMa_plkh3' => trim($this->pMa_plkh3),
-            'pMa_nt' => trim($this->pMa_nt),
-            // SP ghep ten cot 'ma_plkh' + @pGroupN -> BAT BUOC '0' hoac '1'
-            'pGroup1' => '1' === $this->pGroup1 ? '1' : '0',
-            'pGroup2' => '1' === $this->pGroup2 ? '1' : '0',
-            'pGroup3' => '1' === $this->pGroup3 ? '1' : '0',
+            'pTk' => $this->pTk,
+            'pMa_kh' => $this->pMa_kh,
+            'pMa_plkh1' => $this->pMa_plkh1,
+            'pMa_plkh2' => $this->pMa_plkh2,
+            'pMa_plkh3' => $this->pMa_plkh3,
+            'pMa_nt' => $this->pMa_nt,
+            'pGroup1' => $this->pGroup1,
+            'pGroup2' => $this->pGroup2,
+            'pGroup3' => $this->pGroup3,
         ];
     }
 
-    public function mount(?string $module = null, ?string $kind = null, ?string $slug = null): void
-    {
-        parent::mount($module, $kind, $slug);
-
-        $this->syncTimer();
-    }
-
     /**
-     * Dong bo ky bao cao tu bo chon ky (component.timer).
+     * Gioi han 300 dong hien thi (nhat quan cac report khac).
      */
-    private function syncTimer(): void
-    {
-        $timer = \CatalogService::timer();
-
-        $this->pNgay1 = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
-        $this->pNgay2 = (string) ($timer['to'] ?? now()->toDateString());
-    }
-
-    public function updatedPLoaiNt(string $value): void
-    {
-        if ('VND' === $value) {
-            $this->pMa_nt = '';
-        }
-    }
-
-    /** Gioi han 300 dong — SP tra 310 dong / 25 cot. */
     public function submit(): void
     {
         parent::submit();

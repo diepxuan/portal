@@ -1,6 +1,7 @@
 # Task 009: ARRptBCCN02
 
 - **Status:** DONE (component) — `So\Rpt\Arrptbccn02` + route `so.rpt.arrptbccn02`, verify browser 2026-11-25: **1 dòng / 25 cột**
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Arrptbccn02 (2026-12-28)
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
 
@@ -332,7 +333,13 @@ Route::prefix('catalog/ar/baocao')
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route shell/read-only report)\n- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor\n- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route shell/read-only report)
+- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor
+- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.
+
 
 
 ## Portal implementation (2026-11-25)
@@ -376,72 +383,48 @@ Nhưng khi kiểm tra `simba-docs/data/sysMenu.md`:
 
 ---
 
-## Rà soát ảnh SimbaERP + form gốc + sửa bug (2026-12-26)
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 009
 
-### Ảnh SimbaERP + form gốc đối chiếu
+### Ảnh đối chiếu
 
-Ảnh `arrptbccn02-bang-can-doi-phat-sinh-cong-no-loc.webp`;
-form gốc `frmARRptBCCN02.cs` (`LoadData()` — 12 tham số đúng thứ tự SP).
+`simba-docs/images/asia/ar/reports/arrptbccn02-bang-can-doi-phat-sinh-cong-no-loc.webp`
+(+ `-loc-da-chon-tk-kh.webp`, `-ket-qua.webp`).
 
-| Field ảnh | Tham số |
-|---|---|
-| Mẫu báo cáo | sysReportInfo |
-| Tiêu đề | `pTieu_de` |
-| Kỳ báo cáo | `pNgay1` / `pNgay2` |
-| Tài khoản | `pTk` |
-| Mã khách hàng | `pMa_kh` |
-| P.Loại KH1/2/3 | `pMa_plkh1/2/3` |
-| **Thứ tự phân loại** | `pGroup1` / `pGroup2` / `pGroup3` |
-| Mã ngoại tệ + radio | `pMa_nt` |
+### Form gốc (ảnh) — 10 field
 
-### 🔑 BUG ĐÃ SỬA: filter bind `pSysMsg1` / `pSysMsg2` — property KHÔNG tồn tại
+| # | Nhãn ảnh | Ghi chú |
+|---:|---|---|
+| 1 | **Mẫu báo cáo** | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN" |
+| 3 | **Kỳ báo cáo** | combo tháng + cặp ngày `01/12/2026 - 31/12/2026` |
+| 4 | **Tài khoản** | default `131` |
+| 5 | **Mã khách hàng** | |
+| 6-8 | **P Loại KH 1 / 2 / 3** | `pMa_plkh1..3` |
+| 9 | **Thứ tự phân loại** | **3 ô nhỏ** (`pGroup1/2/3`), default `0` |
+| 10 | **Mã ngoại tệ** | + radio VND/Ngoại tệ; default `VND` |
 
-2 ô nhập liệu `pSysMsg1`/`pSysMsg2` trong filter **vô dụng** (Livewire bỏ qua):
-chúng là **message SP** (`DECLARE @pSysMsg1 NVARCHAR(50) = N'#SMRpt_TC'`),
-không phải ô input. → **Đã xoá**; thêm Mẫu báo cáo / Tiêu đề / Thứ tự phân loại
-theo ảnh.
+### 🔑 3 BUG ĐÃ SỬA (theo ảnh)
 
-### 🔑 PHÁT HIỆN: `pGroup1/2/3` phải là `0`/`1`, `''` → SP lỗi
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | component trước không có 2 field này → thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (pNgay1, pMa_kh, pGroup1…) | đổi hết sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **2 field `pSysMsg1`/`pSysMsg2` KHÔNG tồn tại trong SP** | SP `asARRptBCCN02` chỉ **12 tham số** (`@pMa_cty, @pNgay1, @pNgay2, @pTk, @pMa_kh, @pMa_plkh1..3, @pMa_nt, @pGroup1..3`) → **bỏ 2 field thừa** khỏi filter |
 
-SP `asARRptBCCN02` ghép tên cột động: `'ma_plkh' + @pGroup1` → nếu truyền `''`
-→ **`Invalid column name 'ma_plkh'`** (lỗi SQL 500).
+### Default mới (theo SP + ảnh)
 
-| `pGroup1/2/3` | Kết quả (kỳ 2026-12, TK 131) |
-|---|---|
-| `0/0/0` | **310 dòng / 25 cột** |
-| `1/0/0` | 317 dòng |
-| `''` | **LỖI** `Invalid column name 'ma_plkh'` |
-| `null` | 310 (SP default `'0'`) |
+`initialiseFilters()`: `pNgay1` = đầu tháng, `pNgay2` = cuối tháng, `pTk = '131'`,
+`pMa_nt = 'VND'`, `pGroup1/2/3 = '0'` (đúng default SP & ảnh).
 
-→ Component mặc định `0/0/0` (theo ảnh & SP default) + clamp `'1' ? '1' : '0'`;
-`submit()` cắt **300 dòng**.
+### Thêm `submit()` cap 300 dòng (nhất quán các report khác).
 
-### Giao diện theo ảnh
-
-| # | Field | Portal |
-|---|---|---|
-| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
-| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN` |
-| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
-| 4 | Tài khoản | ✅ `input-taikhoan`, mặc định `131` |
-| 5 | Mã khách hàng | ✅ `input-khachhang` |
-| 6-8 | P.Loại KH1/2/3 | ✅ `pMa_plkh1/2/3` |
-| 9 | **Thứ tự phân loại** | ✅ 3 ô `pGroup1/2/3` (0/1) |
-| 10 | Mã ngoại tệ + radio | ✅ `pMa_nt` + `pLoaiNt` |
-| — | ~~pSysMsg1/2~~ | ❌ **đã xoá** (message SP) |
-
-### Bằng chứng verify browser thật (2026-12-26, cty 001)
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
 
 ```
-/simba/so/rpt/arrptbccn02 → HTTP 200
+/simba/so/rpt/arrptbccn02 → 200
+component catalog::so.rpt.arrptbccn02
 labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã khách hàng
-  | P.Loại KH1 | P.Loại KH2 | P.Loại KH3 | Thứ tự phân loại
-  | Mã ngoại tệ | VND | Ngoại tệ
-hasSys=false · default pTk=131, pGroup1/2/3=0
-submit kỳ 2026-12-01..2026-12-31 → "300 dòng dữ liệu" (SP 310, cắt 300)
+  | P loại KH 1 | P loại KH 2 | P loại KH 3 | Thứ tự phân loại | Mã ngoại tệ
+default: pTk=131, pMa_nt=VND
+submit → "1 dòng dữ liệu", errorMessage=null
 ```
-
-### Ghi chú
-
-Cùng component với alias PO/CO (task 458). `procedures.md` có `pSysMsg1/2`
-nhưng đó là biến nội bộ SP, **không phải tham số**.

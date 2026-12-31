@@ -137,3 +137,19 @@ Route::prefix('catalog/fa/danhmuc')
 4. Mở màn hình → dữ liệu cty 002 hiện
 
 > **Lưu ý:** user `ductn@diepxuan.com` có quyền **cả 2 công ty** (001, 002).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 576): CRUD + 9 cột theo DLL
+
+DLL `FADMNHTS.dll/.../frmFADMNHTS.cs`: `frmFADMNHTS : frmDMComplexView` — **ẩn**
+`cmdChgCode`, `cmdSearch`, `cmdPrint` → **Mới · Sửa · Xoá** (KHÔNG Đổi mã, KHÔNG
+In). `frmFADMNHTSEdit` bind `ma_nhts`, `ten_nhts`, `loai_nh`, `ksd`; khi Sửa
+`ma_nhts` ReadOnly + `loai_nh` Disabled.
+SP: `asFAGetDMNHTS`(4) → cty 001 = 0 dòng / cty 002 = 7; Ins/Upd(7), Del(4);
+khoá `(ma_cty, ma_nhts, loai_nh)`.
+🐛 **3 wrapper bug**: `AsFAInsDMNHTS`, `AsFAUpdDMNHTS`, `AsFADelDMNHTS` thiếu `pRet`.
+
+Verify `/simba/fa/dict/fadmnhts` → 200, 9 cột, 0 rows (cty 001), modal
+`Nhóm tài sản [Mới]` 4 label.
