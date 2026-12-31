@@ -1,5 +1,7 @@
 # Task 254: GLBudget
 
+- **API docs:** [api/558.md](../api/558.md) — CRUD GlBudget ngân sách 12 tháng (asGLIns/Upd/DelBudget) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
