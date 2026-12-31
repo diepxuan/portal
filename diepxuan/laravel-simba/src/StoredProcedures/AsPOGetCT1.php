@@ -67,11 +67,19 @@ class AsPOGetCT1 extends StoredProcedure
      */
     public static function call(array $params): Collection
     {
+        // 🐛 Bug cũ: `$paramObj` KHÔNG được khởi tạo trong method → RequiredCompany
+        // luôn nhận null → ném "Thiếu tham số pMa_cty" dù caller đã truyền.
+        // Dùng `$params` trực tiếp (named, lowercase hoặc camel).
+        $lower = [];
+        foreach ($params as $k => $v) {
+            $lower[strtolower((string) $k)] = $v;
+        }
+
         return parent::call(array_merge([
-            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetCT1'),
-            'pStt_rec'  => $paramObj->pStt_rec ?? null,
-            'pStt_rec0' => $paramObj->pStt_rec0 ?? null,
-            'pStruct'   => $paramObj->pStruct ?? null,
+            'pMa_cty'   => \Diepxuan\Simba\Support\RequiredCompany::from($lower['pma_cty'] ?? null, 'AsPOGetCT1'),
+            'pStt_rec'  => $lower['pstt_rec'] ?? null,
+            'pStt_rec0' => $lower['pstt_rec0'] ?? null,
+            'pStruct'   => $lower['pstruct'] ?? null,
         ], $params));
     }
 

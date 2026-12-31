@@ -82,7 +82,7 @@ class AsSOInsCT4
             'pMa_phi' => $paramObj->pMa_phi ?? null,
             'pMa_spct' => $paramObj->pMa_spct ?? null,
             'pMa_nvkd' => $paramObj->pMa_nvkd ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 
