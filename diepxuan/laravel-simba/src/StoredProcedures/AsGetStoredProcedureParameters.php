@@ -25,7 +25,7 @@ class AsGetStoredProcedureParameters
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetStoredProcedureParameters', [
-
+            'spName' => $paramObj->spName ?? null,
         ], $connection);
     }
 }

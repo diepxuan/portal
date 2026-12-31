@@ -1,6 +1,8 @@
-{{-- Tờ khai thuế TNDN tạm tính — menu 02.40.14 (GLRptBCT04).
-     Thứ tự + nhãn theo ảnh SimbaERP `glrptbct04-to-khai-thue-tndn-tam-tinh-loc.webp`:
-     Mẫu báo cáo | Tiêu đề | Kỳ báo cáo. --}}
+{{-- Tờ khai thuế TNDN tạm tính — GLRptBCT04 (task 319).
+     Nhãn + thứ tự theo ảnh SimbaERP
+     `glrptbct04-to-khai-thue-tndn-tam-tinh-loc.webp`:
+     Mẫu báo cáo | Tiêu đề ("TỜ KHAI THUẾ THU NHẬP DOANH NGHIỆP TẠM TÍNH") |
+     Kỳ báo cáo (tháng + 01/12→31/12). --}}
 
 <div class="grid grid-cols-3 items-center gap-4">
     <label class="text-right text-sm text-gray-700">Mẫu báo cáo</label>
@@ -18,9 +20,9 @@
 
 <div class="grid grid-cols-3 items-center gap-4">
     <label class="text-right text-sm text-gray-700">Kỳ báo cáo</label>
-    <div class="col-span-2">
-        @livewire('catalog::component.timer', key('glrptbct04-timer'))
-        <x-input-error for="pNgay1" class="mt-1" />
-        <x-input-error for="pNgay2" class="mt-1" />
+    <div class="col-span-2 flex items-center gap-2">
+        <x-input-date class="w-full max-w-[200px] px-2 py-1 text-sm" wire:model="pNgay1" />
+        <span class="text-gray-500">-</span>
+        <x-input-date class="w-full max-w-[200px] px-2 py-1 text-sm" wire:model="pNgay2" />
     </div>
 </div>

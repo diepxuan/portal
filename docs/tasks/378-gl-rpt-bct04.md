@@ -1,5 +1,7 @@
 # Task 378: Tờ khai thuế TNDN tạm tính (GLRptBCT04)
 
+- **API docs:** [api/319.md](../api/319.md) — READ-ONLY GL Rpt BCT04 Tờ khai thuế TNDN tạm tính (2026-12-28)
+
 ## Nhom: GL (General Ledger)
 
 - **Status:** DONE — component `Gl\Rpt\Glrptbct04` + route `gl.rpt.glrptbct04`, verify browser 2026-11-25 (**28 dòng dữ liệu thật, 12 cột**)
