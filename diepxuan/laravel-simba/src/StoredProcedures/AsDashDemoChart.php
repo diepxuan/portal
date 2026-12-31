@@ -67,6 +67,9 @@ class AsDashDemoChart
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashDemoChart', [
+            'pUserName' => $paramObj->pUserName ?? null,
+            'pMa_kh' => $paramObj->pMa_kh ?? null,
+            'pMa_bp' => $paramObj->pMa_bp ?? null,
         ], $connection);
     }
 }

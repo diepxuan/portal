@@ -60,6 +60,8 @@ class AsChangePassword
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asChangePassword', [
+            'pUserName' => $paramObj->pUserName ?? null,
+            'pPassword' => $paramObj->pPassword ?? null,
         ], $connection);
     }
 }

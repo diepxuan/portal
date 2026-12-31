@@ -1,5 +1,7 @@
 # Task 133: FAThoiKHTS
 
+- **API docs:** [api/564.md](../api/564.md) — CRUD FaThoiKHTS tạm ngừng KH (asFAIns/Upd/DelDungKH) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -168,3 +170,36 @@ Route::prefix('catalog/fa')
 - **Status:** SHELL_ONLY — route `fa.config.thoikh` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.config.thoikh`
 - **Note:** Không execute side-effect khi chưa audit payload.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 564): SHELL_ONLY → DONE (component mới + CRUD + fix 2 wrapper)
+
+Trước: **SHELL_ONLY** — route `fa.config.thoikh` không tồn tại, chưa có component.
+Nay tạo mới `Fa\Vch\Fathoikhts` + view (route tự sinh `fa.vch.fathoikhts` theo
+metadata menuid 20.10.14).
+
+🔑 DLL `FAThoiKHTS.dll/.../frmFAThoiKHTS.cs`: `frmFAThoiKHTS : frmDMComplexView`
+— **ẩn** `cmdChgCode`, `cmdPrint`, `cmdSearch`, `cboFilter`, `txtValue`, `lblTen`
+→ chỉ **Mới · Sửa · Xoá** (KHÔNG Đổi mã / KHÔNG In / KHÔNG tìm kiếm).
+`frmFAThoiKHTSEdit` bind `ma_ts, ten_ts, ngay_dung_kh, Ngay_kh_lai, Dien_giai`.
+
+🔑 SP (`sysDAOInfo` table **`FADUNGKH`**, `sysDictionaryComplexInfo` menuid
+20.10.14 code_name **MA_THOIKHTS**):
+- `asFaGetDungKH` (1 `@pMa_cty`) → `fadungkh d LEFT JOIN fadmts fa`
+  → **cty 001 = 0 dòng**
+- `asFaInsDungKH` (7: `pMa_cty, pMa_ts, pNgay_dung_kh, pNgay_kh_lai, pDien_giai,
+  pCUser, pRet`) — SP `asFaInsDungKH`; thêm SP `asFAUpdThoiKHTS` (5)
+- `asFaUpdDungKH` (7, key **`pLUser`**), `asFaDelDungKH` (4: `pMa_cty, pMa_Ts,
+  pNgay_dung_kh, pRet`)
+- khoá phức hợp **`(ma_cty, ma_ts, ngay_dung_kh)`**
+
+🐛 **2 wrapper bug đã fix**:
+- `AsFaGetDungKH` truyền **`pStruct`** nhưng SP chỉ có 1 param `@pMa_cty`
+  → SQL lỗi "expects parameter @pMa_cty..." (bug #706).
+- `AsFaDelDungKH` truyền `pRet` dạng input `$paramObj->pRet` → phải dùng
+  `['type' => 'INT', 'output' => true]`.
+
+Verify `/simba/fa/vch/fathoikhts` → 200, 9 cột, 0 dòng, **chỉ Mới**,
+modal `Tạm ngừng KH [Mới]` 4 label.
