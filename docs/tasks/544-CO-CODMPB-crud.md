@@ -1,5 +1,7 @@
 # Task 544: CODMPB — Bổ sung CRUD master-detail (Mới/Sửa/Xoá) + 8 cột theo ảnh SimbaERP
 
+- **API docs:** [api/462.md](../api/462.md) — CRUD CO DmPB master-detail (task 544; API đã có từ task 581) (2026-12-28)
+
 ## Nhóm: CO — bút toán phân bổ tự động (menu 18.90.20)
 
 ## Mục tiêu
