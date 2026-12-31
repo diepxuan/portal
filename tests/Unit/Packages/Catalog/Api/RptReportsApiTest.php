@@ -118,6 +118,8 @@ final class RptReportsApiTest extends ApiTestCase
             'đăng ký CTGS01'   => ['Gl', 'Rpt', 'Glrptctgs01', '303', []],
             // Task 304: chung tu ghi so CTGS02 (PR #576).
             'chứng từ GS CTGS02' => ['Gl', 'Rpt', 'Glrptctgs02', '304', []],
+            // Task 332: so nhat ky chung NKC02 (PR #630).
+            'nhật ký chung NKC02' => ['Gl', 'Rpt', 'Glrptnkc02', '332', []],
             'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],
             'thẻ kho'         => ['In', 'Rpt', 'Inrptctvt02142032', '458', []],
             'cân đối PS'      => ['So', 'Rpt', 'Arrptbccn02', '458', []],
