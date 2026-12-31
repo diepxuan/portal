@@ -4,83 +4,188 @@ declare(strict_types=1);
 
 namespace Diepxuan\Catalog\Http\Livewire\Fa\Vch;
 
-use Diepxuan\Simba\StoredProcedures\AsFAGetKHTS;
+use Diepxuan\Simba\StoredProcedures\AsFAGetKhTs;
+use Diepxuan\Simba\StoredProcedures\AsFAUpdKhTs;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 514 — FA: Điều chỉnh khấu hao tài sản (FAAdjustKHTS), menu 20.10.26
- * (type=1, active=1).
+ * Task 240 + 566 — FA: Điều chỉnh khấu hao tài sản (FAAdjustKHTS), menu 20.10.26.
  *
- * Route: `fa.vch.faadjustkhts`.
+ * Route: `fa.vch.faadjustkhts` (metadata voucher, dll FAAdjustKHTS,
+ * `sysDictionaryComplexInfo` menuid 20.10.26 code_name **MA_FADCKH** table
+ * **FAKHTS**).
  *
- * 🔑 Nguồn binding: `sysDictionaryComplexInfo` (code_name `MA_FADCKH`,
- * menuid `20.10.26`) → `table_name = FAKHTS`, `dllname = FAAdjustKHTS`.
+ * 🔑 DLL `FAAdjustKHTS.dll/.../frmFAAdjustKHTS.cs`: `frmFAAdjustKHTS :
+ * frmDMComplexView` — **ẩn** `cmdChgCode`, `cmdAdd`, `cmdDel`, `cmdPrint`,
+ * `cmdSearch`, `cboFilter`, `txtValue`, `lblTen` → **CHỈ nút Sửa** (đổi nhãn
+ * "**Điều &chỉnh**" — `cmdEdit.Text = "Điều &chỉnh"`). KHÔNG Mới/Xoá/Đổi mã/In.
+ * `frmFAAdjustKHTSEdit` bind `Ma_Ts, ma_ts_tgng, Ten_Ts, T_Ng_gia, T_Gt_Da_Kh,
+ * T_gt_cl, sua_kh, Kh_N1..4, T_Kh_Th`.
  *
- * SP đọc: **`asFAGetKhTs`** (**4 tham số** `@pMa_cty, @pNam, @pThang, @pMa_ts`)
- * → `SELECT ... FROM FaKhts kh LEFT JOIN fadmts ... UNION ALL ... fadmts1`
- * → cty 001: **0 dòng**; cty 002: **1 dòng** (30 cột).
- *
- * Form gốc: `frmFAAdjustKHTS` (frmDMComplexView).
+ * 🔑 SP (`sysDAOInfo` table **`FAKHTS`**, get `asFAGetKhTs` (4 `pMa_cty, pNam,
+ * pThang, pMa_ts`), upd `asFAUpdKhTs` (16: `pMa_cty, pNam, pThang, pMa_ts,
+ * pMa_ts_tgng, pKh_n1..4, pMa_spct, pMa_phi, pma_bpsd, ptk_kh, ptk_cp, pSua_kh,
+ * pRet`), del `asFADelKhTs`) → cty 001 = **0 dòng** / cty 002 = 1 dòng
+ * (khoá `(ma_cty, nam, thang, ma_ts)`).
  */
 class Faadjustkhts extends Component
 {
-    public string $pMa_ts = '';
+    public string $pNam = '';
 
-    public ?int $pNam = null;
-
-    public ?int $pThang = null;
+    public string $pThang = '';
 
     public ?string $errorMessage = null;
 
-    public function mount(): void
+    public ?string $statusMessage = null;
+
+    /** @var array<string,mixed> */
+    public array $form = [];
+
+    public bool $showForm = false;
+
+    public function openEdit(string $maTs): void
     {
-        $this->pNam ??= (int) now()->year;
-        $this->pThang ??= (int) now()->month;
+        $this->errorMessage = null;
+        $this->statusMessage = null;
+        $row = $this->findRow($maTs);
+        if (null === $row) {
+            $this->errorMessage = 'Không tìm thấy khấu hao tài sản '.$maTs.'.';
+
+            return;
+        }
+
+        $this->form = [
+            'ma_ts' => (string) ($row['ma_ts'] ?? ''),
+            'ma_ts_tgng' => (string) ($row['ma_ts_tgng'] ?? ''),
+            'nam' => (int) ($row['nam'] ?? 0),
+            'thang' => (int) ($row['thang'] ?? 0),
+            'kh_n1' => (float) ($row['kh_n1'] ?? 0),
+            'kh_n2' => (float) ($row['kh_n2'] ?? 0),
+            'kh_n3' => (float) ($row['kh_n3'] ?? 0),
+            'kh_n4' => (float) ($row['kh_n4'] ?? 0),
+            'ma_spct' => (string) ($row['ma_spct'] ?? ''),
+            'ma_phi' => (string) ($row['ma_phi'] ?? ''),
+            'ma_bpsd' => (string) ($row['ma_bpsd'] ?? ''),
+            'tk_kh' => (string) ($row['tk_kh'] ?? ''),
+            'tk_cp' => (string) ($row['tk_cp'] ?? ''),
+            'sua_kh' => (bool) ($row['sua_kh'] ?? false),
+        ];
+        $this->showForm = true;
+    }
+
+    public function cancelForm(): void
+    {
+        $this->showForm = false;
+        $this->errorMessage = null;
+    }
+
+    public function save(): void
+    {
+        $this->errorMessage = null;
+        $this->statusMessage = null;
+
+        $this->validate([
+            'form.ma_ts' => ['required', 'string', 'max:20'],
+            'form.nam' => ['required', 'integer'],
+            'form.thang' => ['required', 'integer', 'min:1', 'max:12'],
+        ], [
+            'form.ma_ts.required' => 'Mã tài sản không được rỗng.',
+        ]);
+
+        try {
+            $res = AsFAUpdKhTs::call([
+                'pMa_cty' => $this->companyId(),
+                'pNam' => (int) $this->form['nam'],
+                'pThang' => (int) $this->form['thang'],
+                'pMa_ts' => trim((string) $this->form['ma_ts']),
+                'pMa_ts_tgng' => trim((string) $this->form['ma_ts_tgng']),
+                'pKh_n1' => (float) $this->form['kh_n1'],
+                'pKh_n2' => (float) $this->form['kh_n2'],
+                'pKh_n3' => (float) $this->form['kh_n3'],
+                'pKh_n4' => (float) $this->form['kh_n4'],
+                'pMa_spct' => trim((string) $this->form['ma_spct']),
+                'pMa_phi' => trim((string) $this->form['ma_phi']),
+                'pma_bpsd' => trim((string) $this->form['ma_bpsd']),
+                'ptk_kh' => trim((string) $this->form['tk_kh']),
+                'ptk_cp' => trim((string) $this->form['tk_cp']),
+                'pSua_kh' => (bool) $this->form['sua_kh'],
+            ]);
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Lỗi SP pRet={$ret}.");
+            }
+
+            $this->statusMessage = "Đã điều chỉnh khấu hao {$this->form['ma_ts']}.";
+            $this->showForm = false;
+        } catch (\Throwable $e) {
+            $this->errorMessage = $e->getMessage();
+        }
     }
 
     public function render(): View
     {
-        $maCty = (string) \CatalogService::company()->id;
-
         try {
-            $rows = AsFAGetKHTS::call([
-                'pMa_cty' => $maCty,
-                'pNam' => (int) $this->pNam,
-                'pThang' => (int) $this->pThang,
-                'pMa_ts' => $this->pMa_ts,
+            $rows = AsFAGetKhTs::call([
+                'pMa_cty' => $this->companyId(),
+                'pNam' => '' !== trim($this->pNam) ? (int) $this->pNam : null,
+                'pThang' => '' !== trim($this->pThang) ? (int) $this->pThang : null,
+                'pMa_ts' => '',
             ]);
             $this->errorMessage = null;
         } catch (\Throwable $e) {
             report($e);
             $rows = collect();
-            $this->errorMessage = 'Không tải được điều chỉnh khấu hao: '.$e->getMessage();
+            $this->errorMessage = 'Không tải được khấu hao tài sản: '.$e->getMessage();
         }
 
         $items = collect($rows)->map(static fn ($item) => (object) [
-            'nam' => $item->Nam ?? $item->nam ?? 0,
-            'thang' => $item->Thang ?? $item->thang ?? 0,
-            'ma_ts' => $item->Ma_Ts ?? $item->ma_ts ?? '',
-            'ten_ts' => $item->Ten_Ts ?? $item->ten_ts ?? '',
-            'ngay_bdkh' => $item->ngay_bdkh ?? null,
-            'st_kh' => $item->st_kh ?? 0,
-            'ma_ts_tgng' => $item->Ma_ts_tgng ?? $item->ma_ts_tgng ?? '',
-            't_ng_gia' => $item->T_Ng_Gia ?? $item->t_ng_gia ?? 0,
-            't_kh_th' => $item->T_Kh_Th ?? $item->t_kh_th ?? 0,
-            't_gt_cl' => $item->T_Gt_Cl ?? $item->t_gt_cl ?? 0,
-            't_gt_da_kh' => $item->T_Gt_Da_Kh ?? $item->t_gt_da_kh ?? 0,
-            'sua_kh' => (bool) ($item->Sua_Kh ?? $item->sua_kh ?? false),
+            'ma_cty' => $item->ma_cty ?? '',
+            'nam' => $item->nam ?? '',
+            'thang' => $item->thang ?? '',
+            'ma_ts' => $item->ma_ts ?? '',
+            'ma_ts_tgng' => $item->ma_ts_tgng ?? '',
+            'ma_bpsd' => $item->ma_bpsd ?? '',
+            'ma_phi' => $item->ma_phi ?? '',
+            'ma_spct' => $item->ma_spct ?? '',
+            'tk_kh' => $item->tk_kh ?? '',
+            'tk_cp' => $item->tk_cp ?? '',
+            'kh_n1' => (float) ($item->kh_n1 ?? 0),
+            'kh_n2' => (float) ($item->kh_n2 ?? 0),
+            'kh_n3' => (float) ($item->kh_n3 ?? 0),
+            'kh_n4' => (float) ($item->kh_n4 ?? 0),
+            'tang_giam' => $item->tang_giam ?? '',
+            'sua_kh' => (bool) ($item->sua_kh ?? false),
+            'ngay' => $item->ngay ?? null,
         ]);
-
-        if ('' !== $this->pMa_ts) {
-            $s = mb_strtolower($this->pMa_ts);
-            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_ts), $s)
-                || str_contains(mb_strtolower((string) $it->ten_ts), $s))->values();
-        }
 
         return view('catalog::fa.vch.faadjustkhts', [
             'items' => $items,
             'total' => $items->count(),
         ])->layout('catalog::layouts.app');
+    }
+
+    /** @return array<string,mixed>|null */
+    private function findRow(string $maTs): ?array
+    {
+        $rows = AsFAGetKhTs::call([
+            'pMa_cty' => $this->companyId(),
+            'pNam' => null,
+            'pThang' => null,
+            'pMa_ts' => $maTs,
+        ]);
+        foreach ($rows as $row) {
+            $arr = (array) $row;
+            if ((string) ($arr['ma_ts'] ?? '') === $maTs) {
+                return $arr;
+            }
+        }
+
+        return null;
+    }
+
+    private function companyId(): string
+    {
+        return (string) \CatalogService::company()->id;
     }
 }

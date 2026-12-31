@@ -1,5 +1,7 @@
 # Task 514: FA — Điều chỉnh khấu hao tài sản (FAAdjustKHTS)
 
+- **API docs:** [api/566.md](../api/566.md) — EDIT-ONLY FaAdjustKHTS điều chỉnh KH (asFAUpdKHTS) (2026-12-28)
+
 ## Nhóm: FA (Tài sản cố định) — chứng từ
 
 ## Mục tiêu
