@@ -1,5 +1,7 @@
 # Task 546: CODMBOM — Bổ sung CRUD master-detail (Mới/Sửa/Xoá) theo ảnh SimbaERP
 
+- **API docs:** [api/166.md](../api/166.md) — CRUD CO DmBOM (task 546) (2026-12-28)
+
 ## Nhóm: CO — định mức sản phẩm (BOM), menu 18.90.11
 
 ## Mục tiêu
