@@ -77,6 +77,12 @@ class AsDelCOdd
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelCOdd', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pThang' => $paramObj->pThang ?? null,
+            'pMa_spct' => $paramObj->pMa_spct ?? null,
+            'pTK' => $paramObj->pTK ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
