@@ -1,5 +1,7 @@
 # Task 538: SIDMTGNT — Bổ sung CRUD (Mới/Sửa/Xoá) + 8 cột theo ảnh SimbaERP
 
+- **API docs:** [api/479.md](../api/479.md) — CRUD SIDMTGNT tỷ giá (asSIIns/Upd/DelDMTGNT), khoá :: (2026-12-28)
+
 ## Nhóm: SI/CA — tỷ giá ngoại tệ (menu 90.10.29)
 
 ## Mục tiêu
