@@ -122,8 +122,8 @@ final class RptReportsApiTest extends ApiTestCase
             'nhật ký chung NKC02' => ['Gl', 'Rpt', 'Glrptnkc02', '332', []],
             // Task 288: bao cao BCPT02 (PR #631).
             'BCPT02'            => ['Gl', 'Rpt', 'Glrptbcpt02', '288', []],
-            // Task 321: phu luc KQHD SXKD BCT06 (PR #622).
-            'phụ lục BCT06'   => ['Gl', 'Rpt', 'Glrptbct06', '321', []],
+            // Task 292: bang ke hoa don mua vao BCT01 (PR #623).
+            'bảng kê HĐ mua vào' => ['Gl', 'Rpt', 'Glrptbct01', '292', []],
             // Task 291: so sanh thuc hien ngan sach BCPT05 (PR #635).
             'BCPT05'            => ['Gl', 'Rpt', 'Glrptbcpt05', '291', []],
             // Task 290: KQHD kinh doanh theo ky BCPT04 (PR #634).
