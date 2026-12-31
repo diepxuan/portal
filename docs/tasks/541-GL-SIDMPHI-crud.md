@@ -1,5 +1,7 @@
 # Task 541: SIDMPHI — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 7 cột theo ảnh SimbaERP
 
+- **API docs:** [api/478.md](../api/478.md) — CRUD SIDMPHI khoản mục phí (asSIIns/Upd/DelDMPHI) (2026-12-28)
+
 ## Nhóm: SI/GL — khoản mục phí (2 menu: 17.90.04 / 90.10.20)
 
 ## Mục tiêu
