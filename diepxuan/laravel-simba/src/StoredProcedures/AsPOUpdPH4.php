@@ -65,7 +65,7 @@ class AsPOUpdPH4
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
             'pKht_tain' => $paramObj->pKht_tain ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 

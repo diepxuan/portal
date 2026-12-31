@@ -28,7 +28,7 @@ class AsFaDelDungKH
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_Ts' => $paramObj->pMa_Ts ?? null,
             'pNgay_dung_kh' => $paramObj->pNgay_dung_kh ?? null,
-            'pRet' => $paramObj->pRet ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
