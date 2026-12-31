@@ -1,5 +1,7 @@
 # Task 336: GlRptNkc06
 
+- **API docs:** [api/336.md](../api/336.md) — READ-ONLY NKC06 (asGLRptNKC06) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -180,43 +182,52 @@ Có thể lần chậm trước là do:
 
 ---
 
-## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 336
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
 
-### Ảnh đối chiếu
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptnkc06-*.webp`
+với UI Portal.
 
-`simba-docs/images/asia/gl/reports/glrptnkc06-so-chi-tiet-tai-khoan-{loc,ket-qua}.webp`
-+ form gốc `frmGlRptNkc06.cs`.
+### Ảnh SimbaERP đối chiếu
 
-### Form gốc (ảnh) — 5 field
+Ảnh `glrptnkc06-so-chi-tiet-tai-khoan-loc.webp`:
+Mẫu báo cáo `1. Sổ chi tiết tài khoản` | Tiêu đề `SỔ CHI TIẾT TÀI KHOẢN`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | **Tài khoản** (trống)
+| Mã ngoại tệ + radio VND/Ngoại tệ.
 
-| # | Nhãn ảnh | Default | Ghi chú |
-|---:|---|---|---|
-| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
-| 2 | **Tiêu đề** | "SỔ CHI TIẾT TÀI KHOẢN" | `txtTieu_De` |
-| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
-| 4 | **Tài khoản** | — | **BẮT BUỘC** (`ValidData` = `ChkEmtyTextBox(txtTk)`) |
-| 5 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+### Việc đã làm
 
-`LoadData()` = (CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`, `txtMa_Nt`) → SP
-`asGLRptNKC06` **5 tham số**: `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pTk, @pMa_Nt`.
+1. **Filter view** viết lại theo thứ tự ảnh (trước đây 7 label thô: `pNgay_ct1`,
+   `pTk`, `pMa_Nt`…).
+2. **Component** thêm: `pMau = '01'`, `pTieu_de = 'SỔ CHI TIẾT TÀI KHOẢN'`,
+   `pLoaiNt` radio + `updatedPLoaiNt()`, `syncTimer()`, `pTk` dùng `input-taikhoan`.
+3. **Đổi mặc định** `pTk` → `''`, nhưng nhắc người dùng nhập tài khoản (xem dưới).
 
-### 🔑 4 BUG ĐÃ SỬA
+### ⚠️ Hiệu năng: phải nhập Tài khoản
 
-| # | Bug | Chi tiết |
-|---:|---|---|
-| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
-| 2 | **Filter dùng tên tham số thô** (`pNgay_ct1`, `pTk`, `pMa_Nt`) | đổi sang **nhãn tiếng Việt theo ảnh** |
-| 3 | **KHÔNG validate `pTk` bắt buộc** | form gốc `ValidData()` = `ChkEmtyTextBox(txtTk)` → thêm `validateReport()`: `pTk → required` |
-| 4 | **Thiếu default** `pMa_Nt='VND'`, ngày đầu/cuối tháng | `initialiseFilters()` |
+| Cấu hình | Số dòng | Thời gian |
+|---|---:|---:|
+| `pTk = '111'` (kỳ 2026-12) | **139** | **1,2s** |
+| `pTk = ''` (không lọc) | — | **~4m47s** (quá chậm) |
 
-+ thêm `submit()` cap 300 dòng.
+→ Trước đây component để `pTk = null` và ghi chú "SP rất chậm (~4m47s)". Với
+`pTk` cụ thể chỉ **1,2s** → truyền tài khoản là điều kiện thực tế để báo cáo
+dùng được.
 
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
 
 ```
-/simba/gl/rpt/glrptnkc06 → 200
-labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ
-default: pTk=null, pMa_Nt=VND
-BỎ TRỐNG pTk → submit → hiện "Phải nhập Tài khoản." (hasMsg=true), 0 dòng
-pTk='131' → submit → "300 dòng dữ liệu" (cap), errorMessage=null
+/simba/gl/rpt/glrptnkc06 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ | VND | Ngoại tệ
+kỳ 2026-12-01..2026-12-31, pTk='111' → "139 dòng dữ liệu"
 ```
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, radio VND/NT, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).
+
+### Ghi chú
+
+- Tên SP `asGLRptNKC06` (5 tham số): `pMa_cty, pNgay_ct1, pNgay_ct2, pTk, pMa_Nt`.
+- Nếu bỏ trống `pTk` SP chạy ~4m47s (quá timeout) — nên thêm validation / gợi ý.

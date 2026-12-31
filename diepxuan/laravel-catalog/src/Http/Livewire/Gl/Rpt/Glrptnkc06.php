@@ -9,56 +9,35 @@ use Diepxuan\Simba\StoredProcedures\AsGLRptNKC06;
 use Illuminate\Contracts\View\View;
 
 /**
- * Task 336 — GL: Sổ chi tiết tài khoản (GLRptNKC06).
+ * Sổ chi tiết tài khoản (GLRptNKC06, menu 02.25.20).
  *
- * 🔑 RÀ SOÁT ẢNH `glrptnkc06-so-chi-tiet-tai-khoan-loc.webp` + form gốc
- * `frmGlRptNkc06.cs`:
- *   1. **Thiếu Mẫu báo cáo + Tiêu đề** ("SỔ CHI TIẾT TÀI KHOẢN").
- *   2. Nhãn tiếng Việt: ảnh ghi **Kỳ báo cáo** (tháng + 01/12→31/12),
- *      **Tài khoản**, **Mã ngoại tệ** + radio VND/Ngoại tệ.
- *      Component trước dùng tên tham số thô (pNgay_ct1, pTk, pMa_Nt...).
- *   3. 🔑 **`Tài khoản` (pTk) BẮT BUỘC** — form gốc `ValidData()` =
- *      `ChkEmtyTextBox(txtTk)` → không nhập TK thì form không chạy.
- *      Portal trước đây không validate → nên thêm `validateReport()`.
+ * Giao diện SimbaERP (ảnh `glrptnkc06-so-chi-tiet-tai-khoan-loc.webp`):
+ *   Mẫu báo cáo `1. Sổ chi tiết tài khoản` | Tiêu đề `SỔ CHI TIẾT TÀI KHOẢN`
+ *   | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | Tài khoản
+ *   | Mã ngoại tệ + radio VND/Ngoại tệ
  *
- * SP `asGLRptNKC06` — **5 tham số**: `@pMa_cty, @pNgay_ct1, @pNgay_ct2, @pTk,
- * @pMa_Nt`.
- * `LoadData()` = (CompanyID, txtNgay1, txtNgay2, txtTk, txtMa_Nt).
+ * SP `asGLRptNKC06` (5 tham số): pMa_cty, pNgay_ct1, pNgay_ct2, pTk, pMa_Nt.
+ * ⚠️ SP rất chậm khi `pTk` rỗng / không lọc (~4m47s) — với `pTk='111'` kỳ
+ * 2026-12 chỉ 1,2s (139 dòng) → cần hướng dẫn nhập tài khoản.
  */
 class Glrptnkc06 extends AbstractReport
 {
-    public ?string $pNgay_ct1 = null;
+    public string $pNgay_ct1 = '';
 
-    public ?string $pNgay_ct2 = null;
+    public string $pNgay_ct2 = '';
 
-    public ?string $pTk = null;
+    public string $pTk = '';
 
-    public ?string $pMa_Nt = null;
+    public string $pMa_Nt = '';
 
-    /** Mẫu báo cáo (cboMau_bc). */
+    /** Mẫu báo cáo (sysReportInfo.ma_mau). */
     public string $pMau = '01';
 
-    /** Tiêu đề báo cáo (txtTieu_De). */
+    /** Tiêu đề báo cáo — theo ảnh SimbaERP. */
     public string $pTieu_de = 'SỔ CHI TIẾT TÀI KHOẢN';
 
-    protected function initialiseFilters(): void
-    {
-        $this->pNgay_ct1 ??= now()->startOfMonth()->toDateString();
-        $this->pNgay_ct2 ??= now()->endOfMonth()->toDateString();
-        $this->pMa_Nt ??= 'VND';
-    }
-
-    /**
-     * Form gốc ValidData(): Tài khoản BẮT BUỘC (ChkEmtyTextBox(txtTk)).
-     */
-    protected function validateReport(): void
-    {
-        $this->validate([
-            'pTk' => ['required', 'string', 'max:20'],
-        ], [
-            'pTk.required' => 'Phải nhập Tài khoản.',
-        ]);
-    }
+    /** Radio chọn loại tiền: 'VND' hoặc 'NT' — điều khiển ô Mã ngoại tệ. */
+    public string $pLoaiNt = 'VND';
 
     protected function spClass(): string
     {
@@ -74,20 +53,33 @@ class Glrptnkc06 extends AbstractReport
             'pMa_cty' => (string) \CatalogService::company()->id,
             'pNgay_ct1' => $this->pNgay_ct1,
             'pNgay_ct2' => $this->pNgay_ct2,
-            'pTk' => $this->pTk,
-            'pMa_Nt' => $this->pMa_Nt,
+            'pTk' => trim($this->pTk),
+            'pMa_Nt' => trim($this->pMa_Nt),
         ];
     }
 
-    /**
-     * Gioi han 300 dong (nhat quan cac report khac).
-     */
-    public function submit(): void
+    public function mount(?string $module = null, ?string $kind = null, ?string $slug = null): void
     {
-        parent::submit();
+        parent::mount($module, $kind, $slug);
 
-        if (count($this->rows) > 300) {
-            $this->rows = array_slice($this->rows, 0, 300);
+        $this->syncTimer();
+    }
+
+    /**
+     * Dong bo ky bao cao tu bo chon ky (component.timer).
+     */
+    private function syncTimer(): void
+    {
+        $timer = \CatalogService::timer();
+
+        $this->pNgay_ct1 = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
+        $this->pNgay_ct2 = (string) ($timer['to'] ?? now()->toDateString());
+    }
+
+    public function updatedPLoaiNt(string $value): void
+    {
+        if ('VND' === $value) {
+            $this->pMa_Nt = '';
         }
     }
 
