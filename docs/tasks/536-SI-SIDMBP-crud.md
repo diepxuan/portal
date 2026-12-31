@@ -1,5 +1,7 @@
 # Task 536: SIDMBP — Bổ sung CRUD đầy đủ (Mới/Sửa/Xoá/Đổi mã) + 7 cột nhập liệu
 
+- **API docs:** [api/430.md](../api/430.md) — CRUD SIDMBP bộ phận 3 module SO/PO/GL (asSIIns/Upd/DelDMBP) (2026-12-28)
+
 ## Nhóm: SI / PO / GL (dùng chung DLL, 3 menu)
 
 ## Mục tiêu
