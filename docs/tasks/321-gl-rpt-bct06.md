@@ -1,5 +1,7 @@
 # Task 321: GlRptBCT06
 
+- **API docs:** [api/321.md](../api/321.md) — READ-ONLY BCT06 (asGLRptBCT06) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
