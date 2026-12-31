@@ -1,5 +1,7 @@
 # Task 144: GLRptTH01
 
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY GlRptTH01 (task 458) (2026-12-28)
+
 ## Nhom: GL (General Ledger - So cai tong hop)
 
 ## Muc tieu
