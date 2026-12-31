@@ -1,5 +1,7 @@
 # Task 130: FARptBCTS08
 
+- **API docs:** [api/130.md](../api/130.md) — READ-ONLY tình hình TSCĐ 08 (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
