@@ -189,3 +189,34 @@ class ChuyenTaisan extends Component
 - **Status:** SHELL_ONLY — route `fa.vch.chuyents` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `fa.vch.chuyents`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 565): SHELL_ONLY → DONE (component mới + CRUD + fix 3 wrapper)
+
+Trước: **SHELL_ONLY** — route `fa.vch.chuyents` không tồn tại. Nay tạo mới
+`Fa\Vch\Fachuyents201017` (slug có suffix menuid vì 2 menu cùng DLL FAChuyenTS)
++ view. Route metadata: **`fa.vch.fachuyents201017`** (menu 20.10.17).
+
+🔑 DLL `FAChuyenTS.dll/.../frmFAChuyenTS.cs`: `frmFAChuyenTS : frmDMComplexView`
+— **ẩn** `cmdChgCode`, `txtValue`, `cboFilter`, `cmdSearch`, `lblTen`
+(NHƯNG **KHÔNG ẩn `cmdPrint`**!) → **Mới · Sửa · Xoá · In** (KHÔNG Đổi mã,
+KHÔNG tìm kiếm). `frmFAChuyenTSEdit : frmDMComplexEdit` bind `ma_ts, ngay,
+loai_dt, ma_bpsd, ma_spct, ma_phi, tk_ts, tk_kh, tk_cp`.
+
+🔑 SP (`sysDAOInfo` table **`FADTSD`**, `sysDictionaryComplexInfo` 20.10.08
+code_name **FAChuyenTS**):
+- `asFAGetDTSD` (1 `@pMa_cty`) → `FROM fadtsd WHERE ma_cty=@pMa_cty AND
+  is_dmts = 0` → **cty 001 = 0 dòng** (cty 002 có 6 dòng nhưng `is_dmts = 1`
+  nên bị lọc → 0)
+- `asFAInsDTSD` (15), `asFAUpdDTSD` (13 — **không có `pCdate/pCuser`**),
+  `asFADelDTSD` (5)
+- khoá phức hợp **`(ma_cty, ma_ts, ngay, loai_dt)`**
+- `loai_dt` = `MA_BPSD` / `MA_SPCT` / `MA_PHI`
+
+🐛 **3 wrapper bug đã fix**: `AsFAInsDTSD`, `AsFAUpdDTSD`, `AsFADelDTSD` thiếu
+`pRet` output.
+
+Verify `/simba/fa/vch/fachuyents201017` → 200, 13 cột, 0 dòng, nút Mới/In,
+modal `Điều chuyển tài sản [Mới]` 9 label.
