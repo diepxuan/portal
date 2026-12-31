@@ -1,5 +1,7 @@
 # Task 240: FAAdjustKHTS
 
+- **API docs:** [api/566.md](../api/566.md) — EDIT-ONLY FaAdjustKHTS điều chỉnh KH (asFAUpdKHTS) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
