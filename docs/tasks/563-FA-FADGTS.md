@@ -1,5 +1,7 @@
 # Task 563: FADGTS — Port mới Thay đổi nguyên giá TSCĐ + CRUD + fix 2 wrapper (SHELL_ONLY → DONE)
 
+- **API docs:** [api/563.md](../api/563.md) — CRUD FaDgts (asFaIns/Upd/DelDMTS1), khoá :: (2026-12-28)
+
 ## Nhóm: FA — thay đổi nguyên giá TSCĐ (menu 20.10.05)
 
 ## Mục tiêu

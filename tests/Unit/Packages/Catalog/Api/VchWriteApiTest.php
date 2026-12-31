@@ -64,6 +64,8 @@ final class VchWriteApiTest extends ApiTestCase
             'điều chuyển tài sản FACHUYENTS' => ['Fa', 'Vch', 'Fachuyents201017', '565', 'Moi+Sua+Xoa (khoa ::, khong master-detail)', true],
             // Task 564: FATHOIKHTS — Tạm ngừng KH (khoá ma_ts::ngay_dung_kh)
             'tạm ngừng khấu hao FATHOIKHTS' => ['Fa', 'Vch', 'Fathoikhts', '564', 'Moi+Sua+Xoa (khoa ::, khong master-detail)', true],
+            // Task 563: FADGTS — Thay đổi nguyên giá (khoá ma_ts::ma_ts_tgng)
+            'thay đổi nguyên giá FADGTS' => ['Fa', 'Vch', 'Fadgts', '563', 'Moi+Sua+Xoa (khoa ::, khong master-detail)', true],
         ];
     }
 
