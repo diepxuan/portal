@@ -1,5 +1,7 @@
-{{-- FADMBPSD — Bộ phận sử dụng công cụ (task 129 + 549). Menu 20.90.08 / 14.90.29.
-     Ảnh SimbaERP: 7 cột + Mới/Sửa/Xoá/Đổi mã/In + lọc "Tên chứa".
+{{-- FADMBPSD — Bộ phận sử dụng (task 129 + 571). Menu 20.90.08 FA / 14.90.29 IN.
+     Ảnh SimbaERP: 7 cột (Mã BPSD, Tên BPSD, KSD, Ngày tạo, Người tạo, Ngày sửa
+     cuối, Người sửa cuối) + Mới/Sửa/Xoá/Đổi mã/In.
+     DLL frmFADMBPSD : frmDMView KHÔNG ẩn nút nào.
      SP asFAGetDMBPSD / asFAInsDMBPSD / asFAUpdDMBPSD / asFADelDMBPSD + asDoiMa. --}}
 <div class="fa-dmbpsd-container w-full">
     <x-head-title>{{ 'Bộ phận sử dụng - Tài sản' }}</x-head-title>
@@ -11,7 +13,7 @@
     </x-slot>
 
     <div class="mt-4 flex flex-wrap items-center gap-3">
-        <input type="text" wire:model.live.debounce.300ms="pMa_bpsd" placeholder="Mã / tên bộ phận sử dụng..."
+        <input type="text" wire:model.live.debounce.300ms="pMa_bpsd" placeholder="Mã / tên bộ phận..."
             class="w-full max-w-md rounded-md border-gray-300 py-2 pl-3 pr-10 text-sm shadow-sm" />
         <span class="text-xs text-gray-500">{{ $total }} kết quả</span>
         <div class="ml-auto flex flex-wrap items-center gap-2">
@@ -30,7 +32,7 @@
         <div class="mt-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ $errorMessage }}</div>
     @endif
 
-    <div class="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="mt-4 overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
         <table class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>

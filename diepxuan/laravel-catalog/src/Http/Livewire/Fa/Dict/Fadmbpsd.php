@@ -5,27 +5,29 @@ declare(strict_types=1);
 namespace Diepxuan\Catalog\Http\Livewire\Fa\Dict;
 
 use Diepxuan\Simba\StoredProcedures\AsDoiMa;
+use Diepxuan\Simba\StoredProcedures\AsFADelDMBPSD;
 use Diepxuan\Simba\StoredProcedures\AsFAGetDMBPSD;
-use Diepxuan\Simba\StoredProcedures\ProcedureCaller;
-use Diepxuan\Simba\SModel\SModel;
+use Diepxuan\Simba\StoredProcedures\AsFAInsDMBPSD;
+use Diepxuan\Simba\StoredProcedures\AsFAUpdDMBPSD;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 129 + 549 — FA: Danh mục bộ phận sử dụng `FaDmBpsd` (menu 20.90.08,
- * dùng chung với IN menu 14.90.29).
+ * Task 129 + 571 — FA/IN: Danh mục bộ phận sử dụng `FaDmBpsd`
+ * (menu 20.90.08 FA, 14.90.29 IN).
  *
- * Ảnh SimbaERP (`fadmpsd-bo-phan-su-dung.webp`, `...-moi.webp`): lưới **7 cột**
- * (Mã BPSD, Tên BPSD, KSD, Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) +
- * **Mới/Sửa/Xoá/Đổi mã/In** + lọc "Tên chứa".
+ * Ảnh SimbaERP (`fadmpsd-bo-phan-su-dung.webp` + `...-moi.webp`): lưới **7 cột**
+ * (Mã BPSD, Tên BPSD, KSD, Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối)
+ * + **Mới · Sửa · Xoá · Đổi mã · In** — DLL `frmFADMBPSD : frmDMView` **KHÔNG
+ * ẩn nút nào**.
  *
- * SP (sysDAOInfo table `FADMBPSD`):
+ * 🔑 SP (`sysDAOInfo` table `FADMBPSD`):
  *  - đọc **`asFAGetDMBPSD`** (3 `@pMa_cty, @pMa_bpsd, @pStruct`) →
- *    `Select a.ma_cty, a.ma_bpsd, a.ten_bpsd, a.ksd, a.cdate, a.cuser, a.ldate,
- *    a.luser from FADMBPSD ...` → **0 dòng cty 001 / 3 dòng cty 002**
- *    (BPBH, BPQLDN, BPSX)
- *  - `asFAInsDMBPSD` (6), `asFAUpdDMBPSD` (6), `asFADelDMBPSD` (3)
- *  - đổi mã: `asDoiMa` (`code_name='MA_BPSD'`, `table_name='FADMBPSD'`)
+ *    **cty 001 = 0 dòng; cty 002 = 3 dòng**
+ *  - `asFAInsDMBPSD` (6: `pMa_cty, pMa_bpsd, pTen_bpsd, pKsd, pLUser, pRet`)
+ *  - `asFAUpdDMBPSD` (6), `asFADelDMBPSD` (3: `pMa_cty, pMa_bpsd, pRet`)
+ *  - đổi mã: `asDoiMa` (`code_name='MA_BPSD'`, `table_name='FADMBPSD'`);
+ *    `sidmma` MA_BPSD có `fadmbpsd.ma_bpsd`, `codmcptt.ma_bpsd`, `cokhcptt.ma_bpsd`
  */
 class Fadmbpsd extends Component
 {
@@ -97,8 +99,8 @@ class Fadmbpsd extends Component
             'form.ma_bpsd' => ['required', 'string', 'max:20'],
             'form.ten_bpsd' => ['required', 'string', 'max:255'],
         ], [
-            'form.ma_bpsd.required' => 'Mã bộ phận sử dụng không được rỗng.',
-            'form.ten_bpsd.required' => 'Tên bộ phận sử dụng không được rỗng.',
+            'form.ma_bpsd.required' => 'Mã bộ phận không được rỗng.',
+            'form.ten_bpsd.required' => 'Tên bộ phận không được rỗng.',
         ]);
 
         $maBpsd = trim((string) $this->form['ma_bpsd']);
@@ -111,8 +113,13 @@ class Fadmbpsd extends Component
         ];
 
         try {
-            $procedure = $this->isEditing ? 'asFAUpdDMBPSD' : 'asFAInsDMBPSD';
-            $this->callWriteProcedure($procedure, $payload);
+            $class = $this->isEditing ? AsFAUpdDMBPSD::class : AsFAInsDMBPSD::class;
+            $res = $class::call($payload);
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Lỗi SP pRet={$ret}.");
+            }
+
             $this->statusMessage = $this->isEditing
                 ? "Đã cập nhật bộ phận sử dụng {$maBpsd}."
                 : "Đã thêm bộ phận sử dụng {$maBpsd}.";
@@ -143,10 +150,15 @@ class Fadmbpsd extends Component
         }
 
         try {
-            $this->callWriteProcedure('asFADelDMBPSD', [
+            $res = AsFADelDMBPSD::call([
                 'pMa_cty' => $this->companyId(),
                 'pMa_bpsd' => $this->deleteMaBpsd,
             ]);
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Không thể xóa: bộ phận đã sử dụng (pRet={$ret}).");
+            }
+
             $this->statusMessage = "Đã xóa bộ phận sử dụng {$this->deleteMaBpsd}.";
             $this->deleteMaBpsd = null;
             $this->showDeleteConfirm = false;
@@ -196,7 +208,7 @@ class Fadmbpsd extends Component
                 'pNewValue' => $new,
                 'pTable_name' => 'FADMBPSD',
             ]);
-            $this->statusMessage = "Đã đổi mã bộ phận sử dụng {$old} thành {$new}.";
+            $this->statusMessage = "Đã đổi mã bộ phận {$old} thành {$new}.";
             $this->showRenameForm = false;
         } catch (\Throwable $e) {
             $this->errorMessage = $e->getMessage();
@@ -228,10 +240,11 @@ class Fadmbpsd extends Component
             'luser' => $item->luser ?? $item->LUSER ?? '',
         ]);
 
-        $needle = '' !== $this->pMa_bpsd ? $this->pMa_bpsd : $this->search;
-        if ('' !== $needle) {
+        $needle = '' !== trim($this->pMa_bpsd) ? $this->pMa_bpsd : $this->search;
+        if ('' !== trim($needle)) {
             $s = mb_strtolower($needle);
-            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_bpsd), $s) || str_contains(mb_strtolower((string) $it->ten_bpsd), $s))->values();
+            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_bpsd), $s)
+                || str_contains(mb_strtolower((string) $it->ten_bpsd), $s))->values();
         }
 
         return view('catalog::fa.dict.fadmbpsd', [
@@ -257,16 +270,6 @@ class Fadmbpsd extends Component
         }
 
         return null;
-    }
-
-    /** @param array<string,mixed> $params */
-    private function callWriteProcedure(string $procedure, array $params): void
-    {
-        $result = ProcedureCaller::call($procedure, $params, (new SModel())->getConnectionName());
-        $ret = $result->first()->pRet ?? null;
-        if (null !== $ret && 0 !== (int) $ret) {
-            throw new \RuntimeException("{$procedure} trả pRet={$ret}.");
-        }
     }
 
     private function companyId(): string

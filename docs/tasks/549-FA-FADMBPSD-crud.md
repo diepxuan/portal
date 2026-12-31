@@ -1,5 +1,7 @@
 # Task 549: FADMBPSD — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 7 cột theo ảnh SimbaERP
 
+- **API docs:** [api/129.md](../api/129.md) — CRUD FA/IN DmBPSD (task 549; API đã có từ task 571) (2026-12-28)
+
 ## Nhóm: FA/IN — bộ phận sử dụng công cụ (2 menu: 20.90.08, 14.90.29)
 
 ## Mục tiêu

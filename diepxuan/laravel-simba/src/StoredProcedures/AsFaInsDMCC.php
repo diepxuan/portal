@@ -50,6 +50,7 @@ class AsFaInsDMCC
             'pTinh_kh' => $paramObj->pTinh_kh ?? null,
             'pSua_kh' => $paramObj->pSua_kh ?? null,
             'pCUser' => $paramObj->pCUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
