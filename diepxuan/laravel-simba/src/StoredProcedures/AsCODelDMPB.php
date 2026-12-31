@@ -29,6 +29,7 @@ class AsCODelDMPB
             'pId'     => $paramObj->pId ?? null,
             'pTk_pb'  => $paramObj->pTk_pb ?? null,
             'pMa_ct'  => $paramObj->pMa_ct ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
