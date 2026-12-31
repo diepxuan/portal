@@ -1,5 +1,7 @@
 # Task 523: CA — Báo có (CAVchCA3) — sửa SAI nghiệp vụ (báo cáo → voucher)
 
+- **API docs:** [api/029.md](../api/029.md) — READ-ONLY CA3 báo có (asCAFilt1/asCAGetCT1) (2026-12-28)
+
 ## Nhóm: CA (Tiền mặt / Ngân hàng) — chứng từ
 
 ## Mục tiêu

@@ -1,94 +1,95 @@
-{{-- Báo có — CAVchCA3 (task 523, menu 04.10.08).
-     Voucher list (CAPH1/CACT1, ma_ct=CA3) — rà soát ảnh `cavchca3-bao-co.webp`. --}}
-<div class="ca-cavchca3-container w-full">
-    <x-head-title>{{ 'Báo có' }}</x-head-title>
+<div class="phieuthu-container w-full">
+    <x-head-title>{{ 'Báo có - Tiền tệ' }}</x-head-title>
     <x-slot name="header">
-        <div>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800">Báo có</h2>
-            <p class="text-sm text-gray-600">CAVchCA3 — menu 04.10.08</p>
-        </div>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ 'Ngân hàng' }}
+        </h2>
+        <p>{{ 'Báo có' }}</p>
     </x-slot>
 
-    <div class="mt-4 flex flex-wrap items-end gap-3">
-        <div class="w-full max-w-xs">
-            <label class="block text-xs font-medium text-gray-600">Mã khách hàng</label>
-            <input type="text" wire:model.live.debounce.300ms="pMa_kh" placeholder="Mã KH"
-                class="mt-1 w-full rounded-md border-gray-300 py-2 pl-3 text-sm shadow-sm" />
+    <div class="grid grid-cols-3 gap-4 items-center pt-1">
+        <label class="text-right">Kỳ báo cáo</label>
+        <div class="col-span-2">
+            @livewire('catalog::component.timer')
         </div>
-        <div class="w-full max-w-md">
-            <label class="block text-xs font-medium text-gray-600">Tìm kiếm</label>
-            <input type="text" wire:model.live.debounce.300ms="pSearch" placeholder="Số CT, mã KH, diễn giải..."
-                class="mt-1 w-full rounded-md border-gray-300 py-2 pl-3 pr-10 text-sm shadow-sm" />
-        </div>
-        <span class="ml-auto text-xs text-gray-500">{{ $total }} kết quả</span>
     </div>
 
-    @if ($errorMessage)
-        <div class="mt-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ $errorMessage }}</div>
-    @endif
-
-    <div class="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">#</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Số CT</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Ngày CT</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Mã KH</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Tên khách hàng</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">Diễn giải</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-left font-medium text-gray-500">TK nợ</th>
-                    <th class="border-b border-gray-200 px-3 py-2 text-right font-medium text-gray-500">Tiền</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($items as $item)
-                    <tr class="cursor-pointer hover:bg-sky-50 {{ $selectedSttRec === $item->stt_rec ? 'bg-sky-50' : '' }}"
-                        wire:key="cavchca3-{{ $item->stt_rec }}" wire:click="selectVoucher('{{ $item->stt_rec }}')">
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-500">{{ $loop->iteration }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->so_ct }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->ngay_ct }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->ma_kh }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->ten_kh }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->dien_giai }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->tk_no }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-right tabular-nums">{{ number_format((float) $item->t_tien, 0) }}</td>
-                    </tr>
-                @empty
-                    <tr><td colspan="8" class="px-3 py-8 text-center text-gray-500">Không có báo có nào.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
+    <div class="grid grid-cols-3 gap-4 items-center pt-1">
+        <label class="text-right">Danh sách tài khoản nợ</label>
+        <input class="col-span-2 border-gray-300 rounded-md shadow-sm py-1" wire:model="pTk_List" />
     </div>
 
-    <div class="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="px-3 py-2 text-left font-medium text-gray-500">#</th>
-                    <th class="px-3 py-2 text-left font-medium text-gray-500">TK</th>
-                    <th class="px-3 py-2 text-left font-medium text-gray-500">Tên tài khoản</th>
-                    <th class="px-3 py-2 text-left font-medium text-gray-500">Mã KH</th>
-                    <th class="px-3 py-2 text-left font-medium text-gray-500">Tên khách hàng</th>
-                    <th class="px-3 py-2 text-left font-medium text-gray-500">Diễn giải</th>
-                    <th class="px-3 py-2 text-right font-medium text-gray-500">Ps có VND</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($chiTiet as $ct)
-                    <tr class="hover:bg-sky-50">
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-500">{{ $loop->iteration }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $ct->tk }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $ct->ten_tk }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $ct->ma_kh }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $ct->ten_kh }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $ct->dien_giai }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-right tabular-nums">{{ number_format((float) $ct->ps_co, 0) }}</td>
-                    </tr>
-                @empty
-                    <tr><td colspan="7" class="px-3 py-6 text-center text-gray-500">Chọn một chứng từ để xem chi tiết.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
+    <div class="grid grid-cols-3 gap-4 items-center pt-1">
+        <label class="text-right">Danh sách tài khoản có</label>
+        <input class="col-span-2 border-gray-300 rounded-md shadow-sm py-1" wire:model="pTkdu_List" />
     </div>
+
+    <div class="grid grid-cols-3 gap-4 items-center pt-1">
+        <label class="text-right">Mã bộ phận</label>
+        <input class="col-span-2 border-gray-300 rounded-md shadow-sm py-1" wire:model="pMa_Bp" />
+    </div>
+
+    <div class="grid grid-cols-3 gap-4 items-center pt-1">
+        <label class="text-right">Mã ngoại tệ</label>
+        <input class="col-span-2 border-gray-300 rounded-md shadow-sm py-1" wire:model="pMa_Nt" />
+    </div>
+
+    <div class="flex justify-end pt-1">
+        <button class="px-2 py-1 bg-blue-600 text-white rounded-md hover:bg-blue-700" wire:click="submit">
+            Thực hiện
+        </button>
+    </div>
+
+    @isset($glCts)
+    <table class="w-full mt-3 text-xs border border-gray-200">
+        <thead>
+            <tr>
+                <th class="border border-gray-200 text-left px-1">Ngày chứng từ</th>
+                <th class="border border-gray-200 text-left px-1">Số chứng từ</th>
+                {{-- <th class="border border-gray-200 text-left px-1">Ngày lập</th> --}}
+                <th class="border border-gray-200 text-left px-1">Diễn giải</th>
+                <th class="border border-gray-200 text-left px-1">Khách hàng</th>
+                <th class="border border-gray-200 text-left px-1">TK</th>
+                <th class="border border-gray-200 text-right px-1">Số phát sinh</th>
+                <th class="border border-gray-200 text-left px-1">Mã CT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="text-blue-700 hover:bg-sky-100 border border-gray-200">
+                <td></td>
+                <td></td>
+                <td>Tổng phát sinh</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="border border-gray-200 px-1 text-right">@currency($glCts->sum('ps_no'))</td>
+                <td></td>
+            </tr>
+            @foreach ($glCts??[] as $glCt)
+            {{-- @dd($glCt->arDmKh) --}}
+            <tr class="hover:bg-sky-100">
+                <td class="border border-gray-200 px-1">{{ $glCt->ngay_ct }}</td>
+                <td class="border border-gray-200 px-1">{{ $glCt->so_ct }}</td>
+                {{-- <td class="border border-gray-200 px-1">{{ $glCt->ngay_lct }}</td> --}}
+                <td class="border border-gray-200 px-1"><pre>{{ $glCt->dien_giai }}</pre></td>
+                <td class="border border-gray-200 px-1">{{ $glCt->arDmKh?->ten_kh }}</td>
+                <td class="border border-gray-200 px-1">{{ $glCt->tk }}</td>
+                <td class="border border-gray-200 px-1 text-right">@currency($glCt->ps_no)</td>
+                <td class="border border-gray-200 px-1">{{ $glCt->ma_ct }}</td>
+            </tr>
+            @endforeach
+            <tr class="text-blue-700 hover:bg-sky-100 border border-gray-200">
+                <td></td>
+                <td></td>
+                <td>Tổng phát sinh</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="border border-gray-200 px-1 text-right">@currency($glCts->sum('ps_no'))</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+    @endisset
+
 </div>
