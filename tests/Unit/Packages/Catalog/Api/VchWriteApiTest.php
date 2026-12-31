@@ -60,6 +60,8 @@ final class VchWriteApiTest extends ApiTestCase
             'báo hỏng CCDC FABHCC' => ['Fa', 'Vch', 'Fabhcc', '568', 'Moi+Sua+Xoa (don, khong master-detail)', true],
             // Task 567: FADMCC — Mới + Sửa + Xoá (sổ CCDC, khoá ma_cc+stt_rec)
             'sổ công cụ dụng cụ FADMCC' => ['Fa', 'Vch', 'Fadmcc', '567', 'Moi+Sua+Xoa (don, khong master-detail)', true],
+            // Task 565: FACHUYENTS — Điều chuyển TS (khoá composite ma_ts::ngay::loai_dt)
+            'điều chuyển tài sản FACHUYENTS' => ['Fa', 'Vch', 'Fachuyents201017', '565', 'Moi+Sua+Xoa (khoa ::, khong master-detail)', true],
         ];
     }
 
