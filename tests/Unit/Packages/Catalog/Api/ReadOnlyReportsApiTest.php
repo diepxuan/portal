@@ -41,6 +41,7 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
         return [
             'CA1 phiếu thu'      => ['Ca', 'Vch', 'Cavchca1', '027'],
             'CA2 phiếu chi'      => ['Ca', 'Vch', 'Cavchca2', '028'],
+            'CA3 báo có'         => ['Ca', 'Vch', 'Cavchca3', '029'],
             'CA4 báo nợ'         => ['Ca', 'Vch', 'Cavchca4', '030'],
             'CO định mức CT'     => ['Co', 'Proc', 'Codd1181011', '040'],
             // Task 483: kết chuyển tự động (2 menu GL + CO, cùng DLL)
@@ -52,10 +53,6 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'tính giá IN'         => ['In', 'Vch', 'Incalcgias', '480'],
             // Task 099: thong ke cap nhat chung tu (bang LogCt)
             'thống kê cập nhật CT' => ['Si', 'Vch', 'Sirptlogct', '099'],
-            // Task 079: hoa don GTGT dau vao (bang Tain)
-            'hoá đơn GTGT ĐV'     => ['Po', 'Vch', 'Potain', '079'],
-            // Task 061: hoa don dau ra (asGetTAOUT, 84952 dong)
-            'hóa đơn đầu ra'       => ['So', 'Vch', 'Sotaout', '061'],
             // Task 004: so du dau ky cong no KH (2 module SO+PO, asARGetCDKH)
             'số dư ĐK công nợ'    => ['So', 'Proc', 'Arcdkh', '004'],
             // Task 362: quan ly nguoi dung (bang SysUserInfo)

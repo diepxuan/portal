@@ -80,6 +80,7 @@ class AsPODelCP4 extends StoredProcedure
 
     public static function call(array $params = []): Collection
     {
+        $paramObj = ParamHelper::fromArray($params);
         return parent::call(array_merge([
             'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPODelCP4'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,
