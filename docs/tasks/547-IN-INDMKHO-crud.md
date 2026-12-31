@@ -1,5 +1,7 @@
 # Task 547: INDMKHO — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 15 cột theo ảnh SimbaERP
 
+- **API docs:** [api/100.md](../api/100.md) — CRUD IN DmKho (task 547; API đã có từ task 579) (2026-12-28)
+
 ## Nhóm: IN — danh mục kho hàng (menu 14.90.14)
 
 ## Mục tiêu

@@ -4,34 +4,38 @@ declare(strict_types=1);
 
 namespace Diepxuan\Catalog\Http\Livewire\In\Dict;
 
+use Diepxuan\Catalog\Queries\In\Dict\IndmkhoQuery;
 use Diepxuan\Simba\StoredProcedures\AsDoiMa;
-use Diepxuan\Simba\StoredProcedures\ProcedureCaller;
-use Diepxuan\Simba\SModel\SModel;
+use Diepxuan\Simba\StoredProcedures\AsINDelDMKHO;
+use Diepxuan\Simba\StoredProcedures\AsINGetDMKHO;
+use Diepxuan\Simba\StoredProcedures\AsINInsDMKHO;
+use Diepxuan\Simba\StoredProcedures\AsINUpdDMKHO;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 134 + 547 — IN: Kho hàng (INDMKHO), menu 14.90.14.
+ * Task 100 + 579 — IN: Danh mục kho hàng `InDmKho` (menu 14.90.14).
  *
- * Ảnh SimbaERP (`indmkho-danh-muc-kho.webp`, `...-kho-hang-moi.webp`,
- * `...-doi-ma.webp`): lưới **15 cột** (Mã kho, Tên kho, Kho Đại lý, TK đại lý,
- * Địa chỉ, Người liên hệ, ĐT, Fax, Email, STT NTXT, KSD, Ngày tạo, Người tạo,
- * Ngày sửa cuối, Người sửa cuối) + **Mới/Sửa/Xoá/Đổi mã/In/Thoát** + lọc
- * "Tên chứa".
+ * 🔑 Ảnh SimbaERP `indmkho-danh-muc-kho.webp`:
+ * lưới **14 cột** (Mã kho, Tên kho, Kho đại lý, TK đại lý, Địa chỉ, Người liên
+ * hệ, ĐT, Fax, Email, STT NTXT, KSD, Ngày tạo, Người tạo, Ngày sửa cuối, Người
+ * sửa cuối) + **Mới · Sửa · Xoá · Đổi mã · In**.
+ * DLL `INDMKHO.dll/.../frmINDMKHO.cs`: `frmINDMKHO : frmDMView` **KHÔNG ẩn nút
+ * nào**. `frmINDMKHOEdit` bind `Ma_Kho, Ten_Kho, Kho_dl` (Checked), `Tk_Dl`,
+ * `Stt_Ntxt` (Value), `Dia_Chi, Nguoi_Lh, Tel, Fax, Email, Ksd`.
+ * Portal trước (task 100): **read-only** qua `mount()` + `IndmkhoQuery`.
  *
- * SP (sysDAOInfo table `INDMKHO`):
- *  - đọc **`asINGetDMKHO`** (3 `pMa_cty, pMa_kho, pStruct`) →
- *    `SELECT a.ma_cty, a.ma_kho, a.ten_kho, a.kho_dl, a.tk_dl, a.stt_ntxt,
- *     a.dia_chi, a.nguoi_lh, a.tel, a.fax, a.email, a.ksd, a.cdate, a.cuser,
- *     a.ldate, a.luser FROM INDMKHO ...` → **19 dòng cty 001 / 2 dòng cty 002**
+ * 🔑 SP (`sysDAOInfo` table `INDMKHO`):
+ *  - đọc **`asINGetDMKHO`** (3 `@pMa_cty, @pMa_kho, @pStruct`) →
+ *    **cty 001 = 19 dòng**
  *  - `asINInsDMKHO` (14), `asINUpdDMKHO` (14), `asINDelDMKHO` (3)
- *  - đổi mã: `asDoiMa` (`code_name='MA_KHO'`, `table_name='INDMKHO'`)
- *
- * Vẫn dùng chung `IndmkhoQuery` cho API (giữ nguyên contract read-only).
+ *  - đổi mã: `asDoiMa` (`code_name='MA_KHO'`, `table_name='INDMKHO'`); `sidmma`
+ *    MA_KHO có `incdfifo/incdvt/InCdVt13/inct/indmkho.ma_kho`
+ *  - bảng `INDMKHO` 16 cột (có `cdate/cuser/ldate/luser`)
  */
 class Indmkho extends Component
 {
-    public string $pMa_kho = '';
+    public string $search = '';
 
     public ?string $errorMessage = null;
 
@@ -39,17 +43,9 @@ class Indmkho extends Component
 
     /** @var array<string,mixed> */
     public array $form = [
-        'ma_kho' => '',
-        'ten_kho' => '',
-        'kho_dl' => false,
-        'tk_dl' => '',
-        'stt_ntxt' => 0,
-        'dia_chi' => '',
-        'nguoi_lh' => '',
-        'tel' => '',
-        'fax' => '',
-        'email' => '',
-        'ksd' => false,
+        'ma_kho' => '', 'ten_kho' => '', 'kho_dl' => false, 'tk_dl' => '',
+        'stt_ntxt' => 0, 'dia_chi' => '', 'nguoi_lh' => '', 'tel' => '',
+        'fax' => '', 'email' => '', 'ksd' => false,
     ];
 
     public bool $showForm = false;
@@ -84,7 +80,7 @@ class Indmkho extends Component
         $this->statusMessage = null;
         $row = $this->findRow($maKho);
         if (null === $row) {
-            $this->errorMessage = 'Không tìm thấy kho hàng '.$maKho.'.';
+            $this->errorMessage = 'Không tìm thấy kho '.$maKho.'.';
 
             return;
         }
@@ -143,11 +139,16 @@ class Indmkho extends Component
         ];
 
         try {
-            $procedure = $this->isEditing ? 'asINUpdDMKHO' : 'asINInsDMKHO';
-            $this->callWriteProcedure($procedure, $payload);
+            $class = $this->isEditing ? AsINUpdDMKHO::class : AsINInsDMKHO::class;
+            $res = $class::call($payload);
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Lỗi SP pRet={$ret}.");
+            }
+
             $this->statusMessage = $this->isEditing
-                ? "Đã cập nhật kho hàng {$maKho}."
-                : "Đã thêm kho hàng {$maKho}.";
+                ? "Đã cập nhật kho {$maKho}."
+                : "Đã thêm kho {$maKho}.";
             $this->showForm = false;
         } catch (\Throwable $e) {
             $this->errorMessage = $e->getMessage();
@@ -175,11 +176,16 @@ class Indmkho extends Component
         }
 
         try {
-            $this->callWriteProcedure('asINDelDMKHO', [
+            $res = AsINDelDMKHO::call([
                 'pMa_cty' => $this->companyId(),
                 'pMa_kho' => $this->deleteMaKho,
             ]);
-            $this->statusMessage = "Đã xóa kho hàng {$this->deleteMaKho}.";
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Không thể xóa: kho đã sử dụng (pRet={$ret}).");
+            }
+
+            $this->statusMessage = "Đã xóa kho {$this->deleteMaKho}.";
             $this->deleteMaKho = null;
             $this->showDeleteConfirm = false;
             $this->showForm = false;
@@ -237,23 +243,10 @@ class Indmkho extends Component
 
     public function render(): View
     {
-        $rows = $this->queryRows();
-
-        return view('catalog::in.dict.indmkho', [
-            'inDmKhos' => $rows,
-            'total' => $rows->count(),
-        ])->layout('catalog::layouts.app');
-    }
-
-    /** @return \Illuminate\Support\Collection<int,object> */
-    private function queryRows()
-    {
         try {
-            $rows = \Diepxuan\Simba\StoredProcedures\AsINGetDMKHO::call([
-                'pMa_cty' => $this->companyId(),
-                'pMa_kho' => $this->pMa_kho,
-                'pStruct' => '0',
-            ]);
+            /** @var IndmkhoQuery $query */
+            $query = app(IndmkhoQuery::class);
+            $rows = $query->list(null, '' !== trim($this->search) ? $this->search : null);
             $this->errorMessage = null;
         } catch (\Throwable $e) {
             report($e);
@@ -261,29 +254,40 @@ class Indmkho extends Component
             $this->errorMessage = 'Không tải được danh mục kho: '.$e->getMessage();
         }
 
-        return collect($rows)->map(static fn ($item) => (object) [
-            'ma_kho' => $item->ma_kho ?? '',
-            'ten_kho' => $item->ten_kho ?? '',
-            'kho_dl' => (bool) ($item->kho_dl ?? false),
-            'tk_dl' => $item->tk_dl ?? '',
-            'stt_ntxt' => $item->stt_ntxt ?? 0,
-            'dia_chi' => $item->dia_chi ?? '',
-            'nguoi_lh' => $item->nguoi_lh ?? '',
-            'tel' => $item->tel ?? '',
-            'fax' => $item->fax ?? '',
-            'email' => $item->email ?? '',
-            'ksd' => (bool) ($item->ksd ?? false),
-            'cdate' => $item->cdate ?? null,
-            'cuser' => $item->cuser ?? '',
-            'ldate' => $item->ldate ?? null,
-            'luser' => $item->luser ?? '',
-        ])->values();
+        $items = collect($rows)->map(static fn ($item) => (object) [
+            'ma_kho' => $item->ma_kho ?? $item->MA_KHO ?? '',
+            'ten_kho' => $item->ten_kho ?? $item->TEN_KHO ?? '',
+            'kho_dl' => (bool) ($item->kho_dl ?? $item->KHO_DL ?? false),
+            'tk_dl' => $item->tk_dl ?? $item->TK_DL ?? '',
+            'stt_ntxt' => $item->stt_ntxt ?? $item->STT_NTXT ?? '',
+            'dia_chi' => $item->dia_chi ?? $item->DIA_CHI ?? '',
+            'nguoi_lh' => $item->nguoi_lh ?? $item->NGUOI_LH ?? '',
+            'tel' => $item->tel ?? $item->TEL ?? '',
+            'fax' => $item->fax ?? $item->FAX ?? '',
+            'email' => $item->email ?? $item->EMAIL ?? '',
+            'ksd' => (bool) ($item->ksd ?? $item->KSD ?? false),
+            'cdate' => $item->cdate ?? $item->CDATE ?? null,
+            'cuser' => $item->cuser ?? $item->CUSER ?? '',
+            'ldate' => $item->ldate ?? $item->LDATE ?? null,
+            'luser' => $item->luser ?? $item->LUSER ?? '',
+        ]);
+
+        if ('' !== trim($this->search)) {
+            $s = mb_strtolower($this->search);
+            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_kho), $s)
+                || str_contains(mb_strtolower((string) $it->ten_kho), $s))->values();
+        }
+
+        return view('catalog::in.dict.indmkho', [
+            'items' => $items,
+            'total' => $items->count(),
+        ])->layout('catalog::layouts.app');
     }
 
     /** @return array<string,mixed>|null */
     private function findRow(string $maKho): ?array
     {
-        $rows = \Diepxuan\Simba\StoredProcedures\AsINGetDMKHO::call([
+        $rows = AsINGetDMKHO::call([
             'pMa_cty' => $this->companyId(),
             'pMa_kho' => $maKho,
             'pStruct' => '0',
@@ -291,22 +295,12 @@ class Indmkho extends Component
 
         foreach ($rows as $row) {
             $arr = (array) $row;
-            if ((string) ($arr['ma_kho'] ?? '') === $maKho) {
+            if ((string) ($arr['ma_kho'] ?? $arr['MA_KHO'] ?? '') === $maKho) {
                 return $arr;
             }
         }
 
         return null;
-    }
-
-    /** @param array<string,mixed> $params */
-    private function callWriteProcedure(string $procedure, array $params): void
-    {
-        $result = ProcedureCaller::call($procedure, $params, (new SModel())->getConnectionName());
-        $ret = $result->first()->pRet ?? null;
-        if (null !== $ret && 0 !== (int) $ret) {
-            throw new \RuntimeException("{$procedure} trả pRet={$ret}.");
-        }
     }
 
     private function companyId(): string
