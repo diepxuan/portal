@@ -28,6 +28,7 @@ class AsFaDelDMTS1
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_ts' => $paramObj->pMa_ts ?? null,
             'pMa_ts_tgng' => $paramObj->pMa_ts_tgng ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -139,3 +139,28 @@ Route::prefix('catalog/fa/danhmuc')
 4. Mở màn hình → dữ liệu cty 002 hiện
 
 > **Lưu ý:** user `ductn@diepxuan.com` có quyền **cả 2 công ty** (001, 002).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 571): bổ sung CRUD + Đổi mã + 7 cột + alias IN
+
+Ảnh `fadmpsd-bo-phan-su-dung.webp` + `...-moi.webp`: **7 cột** (Mã BPSD, Tên BPSD,
+KSD, Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) + **Mới · Sửa · Xoá ·
+Đổi mã · In** — DLL `frmFADMBPSD : frmDMView` **KHÔNG ẩn nút nào**.
+Portal trước: read-only 4 cột, không dùng SP ghi, không Đổi mã.
+
+SP (`sysDAOInfo` table `FADMBPSD`):
+- `asFAGetDMBPSD` (3) → **cty 001 = 0 dòng** (cty 002 = 3 dòng)
+- `asFAInsDMBPSD` (6), `asFAUpdDMBPSD` (6), `asFADelDMBPSD` (3)
+- đổi mã: `asDoiMa` (`code_name='MA_BPSD'`, `table_name='FADMBPSD'`); `sidmma`
+  MA_BPSD có `fadmbpsd.ma_bpsd`, `codmcptt.ma_bpsd`, `cokhcptt.ma_bpsd`
+
+🐛 **3 wrapper bug đã fix**: `AsFAInsDMBPSD`, `AsFAUpdDMBPSD`, `AsFADelDMBPSD`
+thiếu `pRet` output.
+
+Nay `Fa\Dict\Fadmbpsd` CRUD + alias `In\Dict\Fadmbpsd` (menu 14.90.29 chưa có
+component) + view 8 cột.
+
+Verify `/simba/fa/dict/fadmbpsd` + `/simba/in/dict/fadmbpsd` → 200, 8 cột, 0 dòng,
+nút Mới/In, modal `Bộ phận sử dụng [Mới]` 3 label.

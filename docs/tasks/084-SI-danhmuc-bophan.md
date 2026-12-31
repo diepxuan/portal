@@ -191,7 +191,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `So\Dict\Sidmnhhd` + alias `Po\Dict\Sidmnhhd`, `In\Dict\Sidmnhhd`
-- **API docs:** [api/084.md](../api/084.md) — READ-ONLY 3 module (2026-12-12)
+- **API docs:** [api/084.md](../api/084.md) — CRUD SIDmNhHd 3 module SO/PO/IN (asSIIns/Upd/DelDMNHHD) (2026-12-28)
 - **Route:** `so.dict.sidmnhhd` / `po.dict.sidmnhhd` / `in.dict.sidmnhhd`
 - **Note:** Shell metadata only; execute/write blocked until source wrapper/payload is audited.
 
@@ -216,43 +216,20 @@ Route::prefix('catalog/si/danhmuc')
 
 Dòng đầu: `B001 / Bán hàng trong nước`.
 
+
 ---
 
-## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 084 (SIDmNhHd)
+## Cập nhật (2026-12-27 — task 540): bổ sung CRUD SIDMNHHD
 
-### Ảnh đối chiếu
+Đối chiếu ảnh SimbaERP `sidmnhhd-nhom-hop-dong.webp`: lưới **7 cột** (Mã nhóm HĐ,
+Tên nhóm HĐ, KSD, Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) +
+**Mới / Sửa / Xoá / Đổi mã / Thoát** + lọc "Tên chứa".
 
-`simba-docs/images/asia/si/sidmnhhd-nhom-hop-dong.webp`.
+Trước đây (task 084) Portal chỉ read-only 5 cột. Nay `So\Dict\Sidmnhhd` có CRUD
+đầy đủ; `Po\Dict\Sidmnhhd` + `In\Dict\Sidmnhhd` kế thừa (bỏ render trùng lặp).
 
-### Danh sách (ảnh) — 7 cột (ảnh trống, 0 dòng)
+SP (sysDAOInfo `SIDMNHHD`): `asSIGetDMNHHD`(3), `asSIInsDMNHHD`(6),
+`asSIUpdDMNHHD`(6), `asSIDelDMNHHD`(3), `asDoiMa`(5, MA_NHHD/SIDMNHHD).
 
-| Cột ảnh | Portal trước | Sau |
-|---|---|---|
-| Mã nhóm HĐ | ✅ | ✅ |
-| Tên nhóm HĐ | ✅ | ✅ |
-| KSD | ✅ | ✅ |
-| **Ngày tạo** | ❌ | ✅ |
-| **Người tạo** | ❌ | ✅ |
-| **Ngày sửa cuối** | ❌ | ✅ |
-| **Người sửa cuối** | ❌ | ✅ |
-
-### 🔑 BUG ĐÃ SỬA: thiếu 4 cột audit
-
-Component `Sidmnhhd` chỉ map 3 field `ma_nhhd/ten_nhhd/ksd` → view thiếu 4 cột.
-Đã map thêm `cdate/cuser/ldate/luser` (hỗ trợ cả tên UPPER/LOWER từ SP) + thêm 4
-cột (format ngày `d/m/Y`), `colspan` 4→8.
-
-`asSIGetDMNHHD` (cty 001) → **0 dòng** — ảnh cũng trống → khớp.
-
-### Form gốc (ảnh) — ghi nhận chưa port
-
-Ảnh có nút **Mới/Sửa/Xoá/Đổi mã/Thoát** + ô tìm → **CRUD chưa port**.
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/so/dict/sidmnhhd → 200
-headers: # | Mã nhóm | Tên nhóm hợp đồng | KSD | Ngày tạo | Người tạo
-  | Ngày sửa cuối | Người sửa cuối
-rows: 0 ("Không tìm thấy nhóm hợp đồng nào.") — KHỚP ẢNH TRỐNG
-```
+Dữ liệu: cty 001 **0 dòng**, cty 002 **4 dòng** (B001, B002, M001, M002).
+Verify browser 3 route: 200, 8 cột (+#), modal `Nhóm hợp đồng [Mới]`.
