@@ -42,6 +42,7 @@ class AsPORptBCPT03
             'pMa_hd' => $paramObj->pMa_hd ?? null,
             'pMa_nhhd' => $paramObj->pMa_nhhd ?? null,
             'pMa_HTTT' => $paramObj->pMa_HTTT ?? null,
+            'pMa_tt' => $paramObj->pMa_tt ?? null,
             'pMa_kho' => $paramObj->pMa_kho ?? null,
             'pMa_vitri' => $paramObj->pMa_vitri ?? null,
             'pMa_lo' => $paramObj->pMa_lo ?? null,

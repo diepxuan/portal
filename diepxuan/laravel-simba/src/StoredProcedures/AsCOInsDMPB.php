@@ -98,6 +98,18 @@ class AsCOInsDMPB
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOInsDMPB', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pStt' => $paramObj->pStt ?? null,
+            'pTen_bt' => $paramObj->pTen_bt ?? null,
+            'pTk_pb' => $paramObj->pTk_pb ?? null,
+            'pSo_ct' => $paramObj->pSo_ct ?? null,
+            'pKsd' => $paramObj->pKsd ?? null,
+            'pUser' => $paramObj->pUser ?? null,
+            'pTheoSPCT' => $paramObj->pTheoSPCT ?? null,
+            'pTheoBP' => $paramObj->pTheoBP ?? null,
+            'pTheoTKDU' => $paramObj->pTheoTKDU ?? null,
+            'pModuleId' => $paramObj->pModuleId ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
