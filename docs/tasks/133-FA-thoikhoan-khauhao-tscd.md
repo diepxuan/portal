@@ -1,5 +1,7 @@
 # Task 133: FAThoiKHTS
 
+- **API docs:** [api/564.md](../api/564.md) — CRUD FaThoiKHTS tạm ngừng KH (asFAIns/Upd/DelDungKH) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
