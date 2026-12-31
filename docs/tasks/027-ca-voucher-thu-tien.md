@@ -50,27 +50,27 @@ Nhap chung tu thu tien mat/chuyen khoan (Phieu thu).
 
 | Bang | Mo ta |
 |------|-------|
-| **CaPh1** | Phieu thu header |
-| **CaCt1** | Phieu thu chi tiet |
+| CA1PH | Phieu thu header |
+| CA1CT | Phieu thu chi tiet |
 
 ## Cấu trúc dữ liệu
 
 | Bảng | Mô tả | Loại |
 |------|--------|------|
-| **CaPh1** | Phiếu thu header | Header |
-| **CaCt1** | Phiếu thu chi tiết | Detail |
+| CA1PH | Phiếu thu header | Header |
+| CA1CT | Phiếu thu chi tiết | Detail |
 
 ## Stored Procedures
 
 | SP Name | Mô tả |
 |---------|-------|
-| `asCAFilt1` (list) | Lấy danh sách phiếu thu |
-| `asCAInsPH1` / `asCAUpdPH1` / `asCADelPH1` | Thêm phiếu thu header |
-| `asCAUpdPH1` | Cập nhật phiếu thu header |
-| `asCADelPH1` | Xóa phiếu thu header |
-| `asCAInsCT1` | Thêm dòng chi tiết |
-| `asCAUpdCT1` | Cập nhật dòng chi tiết |
-| `asCADelCT1` | Xóa dòng chi tiết |
+| `CA1PH_Get` | Lấy danh sách phiếu thu |
+| `CA1PH_Insert` | Thêm phiếu thu header |
+| `CA1PH_Update` | Cập nhật phiếu thu header |
+| `CA1PH_Delete` | Xóa phiếu thu header |
+| `CA1CT_Insert` | Thêm dòng chi tiết |
+| `CA1CT_Update` | Cập nhật dòng chi tiết |
+| `CA1CT_Delete` | Xóa dòng chi tiết |
 
 ## Business Logic
 
@@ -132,31 +132,19 @@ class Phieuthu extends Component
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
 
+
 ---
 
-## 🔑 SỬA TÊN BẢNG/SP SAI (2026-12-27 — task 534)
+## Cập nhật (2026-12-28 — task 608): lưới chi tiết 10 cột + header theo ảnh
 
-Spec cũ ghi **bảng `CA1PH`/`CA1CT`** và **SP `CA1PH_Get`, `CA1PH_Insert`,
-`CA1PH_Update`, `CA1PH_Delete`, `CA1CT_Insert`, `CA1CT_Delete`** — **KHÔNG TỒN
-TẠI** trong DB Simba.
-
-### Tên thật (từ `sysVoucherInfo` + `sysDAOInfo`)
-
-| | Spec cũ (sai) | Tên đúng |
-|---|---|---|
-| Bảng header | `CA1PH` | **`CaPh1`** |
-| Bảng chi tiết | `CA1CT` | **`CaCt1`** |
-| SP danh sách | `CA1PH_Get` | **`asCAFilt1`** (2 tham số `@pKeyPh, @pKeyCt`) |
-| SP header get/ins/upd/del | `CA1PH_Insert`... | **asCAGetPH1/asCAInsPH1/asCAUpdPH1/asCADelPH1** |
-| SP detail get/ins/upd/del | `CA1CT_Insert`... | **asCAGetCT1/asCAInsCT1/asCAUpdCT1/asCADelCT1** |
-
-### Dữ liệu thật (cty 001)
-
-| Bảng | Số dòng |
-|---|---:|
-| `CaPh1` | 78.819 (CA1) + 325 (CA3) |
-
-### Component Portal
-
-`Ca\Vch\Cavchca1` + `Ca\Vch\Cavchca1Edit` — verify browser 2026-12-27
-(task 524).
+Ảnh `cavchca1-phieu-thu.webp` + DLL `frmCaVchCA1` (dòng 1029-1043) có 9 cột chi
+tiết hiển thị: `Tk có, Tên tài khoản có, Ps có, Ps có VNĐ, Mã KH, Tên khách, Dư,
+Diễn giải, B.phận, Phí, H.đồng, SPCT` (`Tỷ giá gs`, `Khế ước` Visible=false).
+Portal trước chỉ 4 cột (`TK Nợ / Diễn giải / Số dư / Số tiền`).
+`Cavchca1Edit::render()` truyền thêm `$pKh` + `$pTkCo`; view đổi header
+"TK nợ" → "Tài khoản có" và thêm dòng "Tên khách hàng"; lưới chi tiết 4 → 10 cột.
+Verify browser: th `Tk có | Diễn giải | Số dư | Ps có | Ps có VNĐ | Mã KH |
+B. phận | Phí | H. đồng | SPCT`; row0 `131 | 12.704.995 | 1.300.000 | 1.300.000 |
+4HAITHOI | XE03166`; tên khách `Hải Thới (4HAITHOI)`.
+Còn thiếu: cột `Tên tài khoản có`/`Tên khách`/`Dư` (SP `asCAGetCT1` có `ten_tk`,
+`ten_kh`, `du13`), nút Copy, tổng Thuế GTGT/Thanh toán.

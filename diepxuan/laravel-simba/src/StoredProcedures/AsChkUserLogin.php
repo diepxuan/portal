@@ -109,6 +109,12 @@ class AsChkUserLogin
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asChkUserLogin', [
+            'pUserName' => $paramObj->pUserName ?? null,
+            'pPassword' => $paramObj->pPassword ?? null,
+            'pIsGrand' => ['type' => 'INT', 'output' => true],
+            'pIsAdmin' => ['type' => 'INT', 'output' => true],
+            'pOk' => ['type' => 'INT', 'output' => true],
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
         ], $connection);
     }
 }
