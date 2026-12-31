@@ -111,5 +111,21 @@ class GLPost2GLKC extends Model
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `gl.task.286` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (component) — route da ton tai (auto-registration) + component Livewire (xem cập nhật 2026-12-27 cuối file).
 - **Route:** `gl.vch.glpost2glkc`
+
+---
+
+## 2026-12-27 — cập nhật trạng thái (SHELL_ONLY → DONE)
+
+Task doc này vẫn ghi **SHELL_ONLY** từ audit cũ, nhưng **component đã tồn tại**
+từ trước (audit lại ngày 2026-12-27):
+
+- **Menu:** `02.10.05` — active
+- **Route:** `gl.vch.glpost2glkc` — đã đăng ký (auto-registration)
+- **Component:** `Glpost2glkc`
+- **Verify browser thật (cty 001):** `/simba/gl/vch/glpost2glkc` → **200**, Livewire component
+  `catalog::gl.vch.glpost2glkc` — tức là `Glpost2glkc` đã render.
+
+→ **Status: DONE (component)** — không còn là shell rỗng.
+(Sửa ở task 527 — audit `SHELL_ONLY` vs component thực tế.)
