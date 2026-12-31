@@ -1,5 +1,7 @@
 # Task 323: GlRptBctc01
 
+- **API docs:** [api/323.md](../api/323.md) — READ-ONLY BCTC01 (asGLRptBCTC01) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -174,3 +176,59 @@ Báo cáo cần `pMau` (mẫu báo cáo) và `pTk`/`pBac_tk`/`pTk_sc` có giá t
 đúng cấu hình. Để trống → SP trả rỗng.
 
 **Cần:** người dùng quen SimbaERP xác nhận giá trị đúng.
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Nguồn đối chiếu
+
+- Ảnh `simba-docs/images/asia/gl/reports/glrptbctc01-bang-can-doi-so-phat-sinh-loc.webp`
+- Form gốc `simba-docs/decompiled/asia/GlRptBctc01.dll/AsiaErp.UserInterface/frmGlRptBctc01.cs`
+  (`LoadData()` — 7 tham số đúng thứ tự SP)
+
+### Giao diện theo ảnh (7 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG CÂN ĐỐI SỐ PHÁT SINH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan`, mặc định **`331`** (ảnh) |
+| 5 | **In đến bậc** | ✅ `pBac_tk` number, mặc định **`9`** |
+| 6 | **Lên cho tk sổ cái** | ✅ checkbox `pTk_sc` (BIT) |
+| 7 | Mã ngoại tệ + radio | ✅ `pMa_nt` + `pLoaiNt` |
+
+### 🔑 Xác nhận tham số SP `asGLRptBCTC01` (7)
+
+`@pMa_cty, @Ngay_ct1, @Ngay_ct2, @pTk (=''), @pBac_tk INT=9, @pTk_sc BIT=0, @pMa_nt (='')`
+— kiểm chứng `INFORMATION_SCHEMA.PARAMETERS`.
+
+`@pTk_sc = 1` → `@TKSC=0` (chỉ lên tài khoản sổ cái).
+
+### Hiệu quả default theo ảnh (cty 001, kỳ 2026-12)
+
+| `pTk` | `pBac_tk` | `pTk_sc` | Số dòng |
+|---|---|---:|---:|
+| **`331`** | **`9`** | **0** (ảnh) | **2** (27 cột) |
+| `''` (bỏ trống) | `9` | 0 | **60** |
+| `331` | `''` | `''` | 1 |
+| `null` (component cũ) | `null` | `null` | 0 |
+
+→ Component cũ để `null` → **0 dòng**; default ảnh ra **2 dòng**.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctc01 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | In đến bậc
+  | Lên cho tk sổ cái | Mã ngoại tệ | VND | Ngoại tệ
+default: pTk=331, pBac_tk=9, pTk_sc=0
+submit kỳ 2026-12-01..2026-12-31 → "2 dòng dữ liệu"
+```
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, radio VND/NT, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).

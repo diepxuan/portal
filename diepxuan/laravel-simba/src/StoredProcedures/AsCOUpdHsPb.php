@@ -94,6 +94,17 @@ class AsCOUpdHsPb
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOUpdHsPb', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pId' => $paramObj->pId ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pTHang' => $paramObj->pTHang ?? null,
+            'pTk' => $paramObj->pTk ?? null,
+            'pMa_spct' => $paramObj->pMa_spct ?? null,
+            'pMa_bp' => $paramObj->pMa_bp ?? null,
+            'pTk_DU' => $paramObj->pTk_DU ?? null,
+            'pHs' => $paramObj->pHs ?? null,
+            'pTien_nhan' => $paramObj->pTien_nhan ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

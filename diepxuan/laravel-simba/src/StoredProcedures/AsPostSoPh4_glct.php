@@ -45,7 +45,8 @@ class AsPostSoPh4_glct
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asPostSoPh4_glct', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pStt_rec' => $paramObj->pStt_rec ?? null,
         ], $connection);
     }
 }

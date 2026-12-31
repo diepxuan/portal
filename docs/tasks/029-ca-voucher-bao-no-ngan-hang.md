@@ -1,5 +1,7 @@
 # Task 029: CA - Voucher bao no ngan hang
 
+- **API docs:** [api/029.md](../api/029.md) — READ-ONLY CA3 báo có (asCAFilt1/asCAGetCT1) (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
@@ -99,7 +101,12 @@ class BaonoNganhang extends Component
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route/component exists)\n- **Source:** SimbaRouteRegistry voucher mapping CA1/CA2/CA4 and existing Cash Livewire screens.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route/component exists)
+- **Source:** SimbaRouteRegistry voucher mapping CA1/CA2/CA4 and existing Cash Livewire screens.
+
 
 ---
 
@@ -416,3 +423,19 @@ AsPostCaPh2_glct::call([
 ### Portal implementation status
 
 - **Status:** NOT A TASK (meta/doc file, skipped)
+
+
+---
+
+## Cập nhật (2026-12-28 — task 610): lưới chi tiết 9 cột + header theo ảnh
+
+Ảnh `cavchca4-bao-no.webp` + DLL `frmCaVchCA4` (dòng 1271-1286) có 13 cột chi
+tiết (1 cột `ma_ku` Visible=false): `TK, Tên tài khoản, Ps nợ, Ps nợ VNĐ, Mã KH,
+Tên khách, Dư, Diễn giải, B.phận, Phí, H.đồng, Khế ước, SPCT`.
+Portal trước chỉ 4 cột (`TK Nợ / Diễn giải / Số dư / Số tiền`).
+`Cavchca4Edit::render()` truyền thêm `$pKh` + `$pTkCo`; view đổi "TK có" →
+"Tài khoản có" (mặc định 11211) + thêm "Tên khách hàng"; lưới chi tiết 4 → 9 cột.
+Verify browser: th 9 cột; row0 `1331 | 29.177.000 | | CCKS`.
+⚠️ CA4 lưu ở **`CaPh2`/`CaCt2`** với `ma_ct='CA4'` (KHÔNG có bảng `CAPH4`).
+Còn thiếu: cột `Tên tài khoản`/`Ps nợ`/`Ps nợ VNĐ`/`Tên khách`/`Dư`, tab Thuế,
+nút VAT NK, tổng Thuế GTGT/Thanh toán, tab "Số chi tiết công nợ mặt hàng".
