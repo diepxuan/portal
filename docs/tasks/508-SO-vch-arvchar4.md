@@ -1,5 +1,7 @@
 # Task 508: SO — Phiếu bù trừ công nợ (ARVchAR4)
 
+- **API docs:** [api/508.md](../api/508.md) — READ-ONLY AR4 bù trừ công nợ (asARFilt4/asARGetPH4) (2026-12-28)
+
 ## Nhóm: SO (Bán hàng) — chứng từ (AR)
 
 ## Mục tiêu
