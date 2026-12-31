@@ -171,6 +171,8 @@ final class RptReportsApiTest extends ApiTestCase
             'biến động TSCĐ 04' => ['Fa', 'Rpt', 'Farptbcts04', '250', []],
             // Task 251: tình hình TSCĐ 05 (PR).
             'tình hình TSCĐ 05' => ['Fa', 'Rpt', 'Farptbcts05', '251', []],
+            // Task 120: tình hình TSCĐ 07 (PR).
+            'tình hình TSCĐ 07' => ['Fa', 'Rpt', 'Farptbcts07', '120', []],
         ];
     }
 
