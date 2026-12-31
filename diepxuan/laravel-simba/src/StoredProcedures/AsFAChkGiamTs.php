@@ -79,6 +79,7 @@ class AsFAChkGiamTs
             'pMa_ts'     => $paramObj->pMa_ts ?? null,
             'pMoi_Sua'   => $paramObj->pMoi_Sua ?? null,
             'pNgay_giam' => $paramObj->pNgay_giam ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
