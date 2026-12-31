@@ -1,5 +1,7 @@
 # Task 324: GlRptBctc02
 
+- **API docs:** [api/324.md](../api/324.md) — READ-ONLY BCTC02 (asGLRptBCTC02) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
