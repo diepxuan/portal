@@ -33,7 +33,7 @@ class AsINDelDMKHO
         return ProcedureCaller::call('asINDelDMKHO', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_kho' => $paramObj->pMa_kho ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 
