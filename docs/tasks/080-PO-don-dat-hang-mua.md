@@ -291,21 +291,33 @@ Route::prefix('catalog/po/voucher')
 
 ## Portal implementation status
 
-- **Status:** DONE (component) — route da ton tai (auto-registration) + component Livewire (xem cập nhật 2026-12-27 cuối file).
+- **Status:** SHELL_ONLY — route `muahang.po7` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `muahang.po7`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
 
+
 ---
 
-## 2026-12-27 — cập nhật trạng thái (SHELL_ONLY → DONE)
+## Cập nhật (2026-12-28 — task 600): lưới chi tiết đầy đủ 17 cột theo ảnh
 
-Task doc vẫn ghi **SHELL_ONLY** từ audit cũ, nhưng **component đã tồn tại**:
+Ảnh `po1-don-hang-mua.webp` có 16 cột chi tiết; Portal trước chỉ 7 cột (thiếu
+Kho, Vị trí, Tồn, Đơn giá VND, Thành tiền VND, %VAT, VAT VND, Bộ phận, Phí, SPCT,
+Lô, Hợp đồng).
+`asPOGetCT1` trả đủ các cột này (join `Indmvt` cho `ton_kho`).
+Đã map thêm `ma_kho, ma_vitri, ton_kho` (LEFT JOIN Indmvt), `gia0, ts_gtgt,
+thue_gtgt, ma_bp, ma_phi, ma_spct, ma_lo, ma_hd`.
+Verify browser: detailHeaders 17 cột; detailRow `EBM2022EST20035 / Chăn bốn mùa
+EST20035 200x220 / Cái / KCC / tồn 1 / 2.0000`.
+⚠️ `AsPOGetCt1::call()` vẫn lỗi `$paramObj` (fix ở PR #777 chưa merge) → DB facade.
 
-- **Menu:** `10.10.17` — active
-- **Route:** `po.vch.povchpo7` — đã đăng ký (auto-registration)
-- **Component:** `Povchpo7`
-- **Verify browser thật (cty 001):** `/simba/po/vch/povchpo7` → **200**, Livewire component
-  `catalog::po.vch.povchpo7` đã render.
+## Cập nhật (2026-12-28 — task 593): hộp **Tìm kiếm** nâng cao (13 tiêu chí)
 
-→ **Status: DONE (component)** — không còn là shell rỗng.
-(Sửa ở task 528.)
+Ảnh `po1-tim-kiem.webp` có dialog `frmPOVchPO1Find : frmVoucherFind`
+("Thông tin chung" + "Thông tin chi tiết").
+Thêm vào `Po\Vch\Povchpo1`: 16 property + `toggleFilter/applyFilter/clearFilter/hasFilter`.
+Điều kiện: `ngay_ct` (từ/đến), `so_ct` (between/>=/<=), `t_tt_nt` (từ/đến),
+`ma_kh`/`nguoi_gd`/`dien_giai` (like — `dien_giai`/`nguoi_gd` dùng `%..%` theo DLL),
+7 tiêu chí chi tiết (`ma_kho, ma_vt, ma_hd, ma_bp, ma_phi, ma_spct, so_pdn`) qua
+`whereExists` trên `POCT1`.
+Verify browser: nút Tìm kiếm → panel 13 label + 4 button; `Mã hàng=EBM` → Nhận →
+total 3 → 1.

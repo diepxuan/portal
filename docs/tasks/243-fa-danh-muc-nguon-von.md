@@ -206,3 +206,20 @@ class NguonvonEdit extends Component
 - bảng FaDmNv — **4 dòng** (cty 001)
 - Browser thật `/simba/fa/dict/fadmnv`: HTTP 200
   component `catalog::fa.dict.fadmnv`, 4 kết quả
+
+
+---
+
+## Cập nhật (2026-12-28 — task 575): Sửa + 8 cột (edit-only theo DLL)
+
+DLL `FADMNV.dll/.../frmFADMNV.cs`: `frmFADMNV : frmDMView` — **ẩn**
+`cmdChgCode`, `cmdDel`, `cmdAdd` → **CHỈ Sửa + In** (KHÔNG Mới, KHÔNG Xoá, KHÔNG
+Đổi mã). `frmFADMNVEdit` bind `ma_nv, ten_nv, ksd`.
+Portal trước (task 243): read-only 4 cột, không dùng SP ghi.
+
+SP: `asFAGetDMNV`(3) → cty 001 = 4 dòng; `asFAUpdDMNV`(6) = sửa;
+`asFAInsDMNV`/`asFADelDMNV` **không port** (DLL khoá).
+🐛 **3 wrapper bug**: `AsFAUpdDMNV`, `AsFAInsDMNV`, `AsFADelDMNV` thiếu `pRet`.
+
+Verify `/simba/fa/dict/fadmnv` → 200, 8 cột, 4 dòng, btns In/Sửa, modal
+`Nguồn vốn [Sửa]` 3 label.
