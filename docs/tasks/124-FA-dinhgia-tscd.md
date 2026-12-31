@@ -1,5 +1,7 @@
 # Task 124: FADGTS
 
+- **API docs:** [api/563.md](../api/563.md) — CRUD FaDgts thay đổi nguyên giá (asFAIns/Upd/DelDMTS1) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
