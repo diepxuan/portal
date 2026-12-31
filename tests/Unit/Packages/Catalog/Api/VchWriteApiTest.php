@@ -56,6 +56,8 @@ final class VchWriteApiTest extends ApiTestCase
             'phiếu chi phí mua hàng PO4' => ['Po', 'Vch', 'Povchpo4', '463', 'Moi+Sua+Xoa (header + chi tiet)', true],
             // Task 583: PO1 — Mới + Sửa + Xoá (header + chi tiết)
             'đơn đặt hàng mua PO1' => ['Po', 'Vch', 'Povchpo1', '065', 'Moi+Sua+Xoa (header + chi tiet)', true],
+            // Task 568: FABHCC — Mới + Sửa + Xoá (CCDC, khoá ma_cc+id)
+            'báo hỏng CCDC FABHCC' => ['Fa', 'Vch', 'Fabhcc', '568', 'Moi+Sua+Xoa (don, khong master-detail)', true],
         ];
     }
 
