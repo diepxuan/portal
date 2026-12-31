@@ -1,5 +1,7 @@
 # Task 530: CA — Báo có (CAVchCA3) — thêm create/edit (`Cavchca3Edit`)
 
+- **API docs:** [api/029.md](../api/029.md) — CRUD CA3 báo có header+chi tiết (asCAIns/Upd/DelPH1/CT1) (2026-12-28)
+
 ## Nhóm: CA (Tiền mặt / Ngân hàng) — chứng từ
 
 ## Mục tiêu
