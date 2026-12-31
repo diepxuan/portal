@@ -1,5 +1,7 @@
 # Task 556: SODMTS — Bổ sung CRUD (Mới/Sửa/Xoá) + 10 cột theo ảnh SimbaERP
 
+- **API docs:** [api/211.md](../api/211.md) — CRUD SoDmTs thuế suất (asSOIns/Upd/DelDMTS) (2026-12-28)
+
 ## Nhóm: SO — thuế suất (menu 06.90.50)
 
 ## Mục tiêu
