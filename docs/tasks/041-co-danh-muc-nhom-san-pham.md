@@ -1,5 +1,7 @@
 # Task 041: CO - Danh muc nhom san pham
 
+- **API docs:** [api/560.md](../api/560.md) — CRUD CoDmNhspct nhóm công trình (asCOIns/Upd/DelDMNHSPCT) (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
