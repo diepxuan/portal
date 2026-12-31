@@ -1,5 +1,7 @@
 # Task 539: SIDMNGH — Bổ sung CRUD (Mới/Sửa/Xoá/Đổi mã) + 7 cột theo ảnh SimbaERP
 
+- **API docs:** [api/479.md](../api/479.md) — CRUD SIDMNGH ngân hàng (asSIIns/Upd/DelDMNGH) (2026-12-28)
+
 ## Nhóm: SI/CA — danh mục ngân hàng (menu 04.90.08)
 
 ## Mục tiêu
