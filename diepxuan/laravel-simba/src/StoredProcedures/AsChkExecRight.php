@@ -105,6 +105,10 @@ class AsChkExecRight
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asChkExecRight', [
+            'pMa_Cty' => $paramObj->pMa_Cty ?? null,
+            'pUserName' => $paramObj->pUserName ?? null,
+            'pMenuID' => $paramObj->pMenuID ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

@@ -329,3 +329,49 @@ ths: # | Ngày ct | Số ct | Diễn giải | Mã vt | Tên vt | ĐVT | Số lư
 ```
 rows = 1.519 | footer "1.519 dòng dữ liệu"
 ```
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 019
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/po/reports/aprptbk01-hoa-don-phai-tra.webp`
+(+ `aprptbk01-f5-ket-qua.webp`, `aprptbk01-ket-qua.webp`).
+
+### Form gốc (ảnh) — 15 field
+
+| # | Nhãn ảnh | Ghi chú |
+|---:|---|---|
+| 1 | **Mẫu báo cáo** | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG KÊ HÓA ĐƠN PHẢI TRẢ" |
+| 3 | **Kỳ báo cáo** | tháng + cặp ngày |
+| 4-5 | **Chứng từ số** + **đến số** | |
+| 6 | **Số phiếu nhập** | |
+| 7 | **Mã khách hàng** | (Portal: "Mã NCC" — form dùng txtMa_Kh, hợp lý) |
+| 8-10 | **P Loại KH1/2/3** | |
+| 11-15 | Mã vật tư · Nhóm vật tư · Mã kho · Mã lô · Mã phi · Mã SPCT · Mã bộ phận · Mã hợp đồng | |
+| 16 | **Mã ngoại tệ** | + radio VND/Ngoại tệ |
+
+### 🔑 2 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | Nhãn **"Số hóa đơn"** | ảnh ghi **"Chứng từ số"** → đổi lại cho đúng ảnh |
+
++ thêm default `pNgay1`/`pNgay2` (đầu/cuối tháng), `submit()` cap 300 dòng
+  (component trước chưa override `submit`).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/po/rpt/aprptbk01 → 200
+component catalog::po.rpt.aprptbk01
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Chứng từ số |
+  Đến số | Số phiếu nhập | Mã NCC | P loại NCC1 | P loại NCC2 | P loại NCC3 |
+  Mã hợp đồng | Mã vật tư | Mã nhóm vật tư | Mã SPCT | Mã kho | Mã lô |
+  Mã bộ phận | Mã ngoại tệ | Mã phi
+default: pNgay1=2026-12-01, pNgay2=2026-12-31, pMau=01
+submit → "58 dòng dữ liệu", errorMessage=null
+```
