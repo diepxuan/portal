@@ -1,5 +1,7 @@
 # Task 517: SO — Đơn đặt hàng (SOVchSO1)
 
+- **API docs:** [api/517.md](../api/517.md) — READ-ONLY SO1 (asSoFilt1/asSOGetCT1) (2026-12-28)
+
 ## Nhóm: SO (Bán hàng) — chứng từ
 
 ## Mục tiêu
