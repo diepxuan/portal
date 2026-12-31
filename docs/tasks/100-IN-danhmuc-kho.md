@@ -1,5 +1,7 @@
 # Task 100: IN - Danh muc kho
 
+- **API docs:** [api/100.md](../api/100.md) — CRUD đầy đủ (task 579, 2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
@@ -30,10 +32,10 @@ Chuyen doi chuc nang danh muc kho tu .NET sang PHP Laravel.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `asINGetDMKHO` | Lay danh sach kho |
-| `asINInsDMKHO` | Them kho |
-| `asINUpdDMKHO` | Cap nhat kho |
-| `asINDelDMKHO` | Xoa kho |
+| `DMKHO_Get` | Lay danh sach kho |
+| `DMKHO_Insert` | Them kho |
+| `DMKHO_Update` | Cap nhat kho |
+| `DMKHO_Delete` | Xoa kho |
 
 ## Business Logic
 
@@ -102,9 +104,17 @@ class Danhmuckho extends Component
 
 ---
 
-## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+## Cập nhật (2026-12-28 — task 579): CRUD + Đổi mã + 16 cột theo ảnh SimbaERP
 
-Spec cũ ghi các SP **không tồn tại** trong DB Simba: `DMKHO_Get`, `DMKHO_Insert`, `DMKHO_Update`, `DMKHO_Delete`.
-DLL `INDMKHO.dll` → bảng **`InDmKho`** (21 dòng), SP `asINGetDMKHO` / `asINInsDMKHO` / `asINUpdDMKHO` / `asINDelDMKHO` (từ `sysDAOInfo`).
+Ảnh `indmkho-danh-muc-kho.webp`: 14 cột + **Mới · Sửa · Xoá · Đổi mã · In**.
+DLL `frmINDMKHO : frmDMView` **KHÔNG ẩn nút nào**; `frmINDMKHOEdit`:
+`txtMa_Kho.Enabled = false` khi Sửa.
+Component trước (task 100) chỉ **read-only** qua `mount()` + `IndmkhoQuery`.
+SP: `asINGetDMKHO`(3) → **cty 001 = 19 dòng**; `asINInsDMKHO`/`asINUpdDMKHO`(14),
+`asINDelDMKHO`(3); `asDoiMa` (`MA_KHO`/`INDMKHO`; sidmma incdfifo/incdvt/InCdVt13/
+inct/indmkho).
+🐛 **3 wrapper bug**: `AsINInsDMKHO`/`AsINUpdDMKHO`/`AsINDelDMKHO` truyền `pRet`
+dạng input → đổi thành output.
 
-Tên bảng đúng: **`InDmKho`** (21 dòng cty 001).
+Verify `/simba/in/dict/indmkho` → 200, 16 cột, **19 rows**, modal `Kho hàng [Mới]`
+11 label.

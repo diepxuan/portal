@@ -67,6 +67,9 @@ class AsDashExample
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashExample', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pTopSelect' => $paramObj->pTopSelect ?? null,
         ], $connection);
     }
 }

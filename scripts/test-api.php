@@ -133,6 +133,8 @@ $targets = [
     ['slug' => 'co.dict.codmpb',   'path' => 'co/dict/codmpb',   'minRows' => 2, 'write' => false, 'ma_cty' => '002'],
     // Vch master-detail: 29 phieu @001, key `stt_rec`, co sub-resource details.
     ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 29, 'write' => false, 'details' => true],
+    // Task 597: GL1 tim kiem nang cao - filter ngay_ct1 (29 -> 5).
+    ['slug' => 'gl.vch.glvchgl1',  'path' => 'gl/vch/glvchgl1',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2017-06-01'],
     // Rpt bao cao: 26 dong ca 2 cty, co columns dong.
     ['slug' => 'gl.rpt.gldmctgs',  'path' => 'gl/rpt/gldmctgs',  'minRows' => 26, 'write' => false, 'report' => true],
     // Fa rpt: ky hien tai 0 dong; ky 2020 @002 = 2 dong.
@@ -148,17 +150,47 @@ $targets = [
     ['slug' => 'so.rpt.sorptbcpt06', 'path' => 'so/rpt/sorptbcpt06', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Task 458: 15 alias bao cao (dung chung SP voi 10 base). Them 10 base + vai alias.
     ['slug' => 'gl.rpt.glrptbk01', 'path' => 'gl/rpt/glrptbk01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+
+    // Task 293: GLRptBCT02 bang ke hoa don ban ra (thue_suat numeric default 0).
+    ['slug' => 'gl.rpt.glrptbct02', 'path' => 'gl/rpt/glrptbct02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'gl.rpt.glrptth01', 'path' => 'gl/rpt/glrptth01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+
+    // Task 319: GLRptBCT04 to khai thue TNDN tam tinh.
+    // Task 490: GLRptF5BCPT04CT can danh sach TK (Fn_InList).
+    // Task 489: F5GLRptNKC06 so chi tiet tai khoan.
+    // Task 310: GLRptF5BCTC03CT can cap TK (Fn_InList).
+    // Task 488: F5ARRptBCCN02 F5 BCCN cong no.
+    // Task 308: GLRptF5BCTC02 bang can doi ke toan.
+    // Task 309: GLRptF5BCTC02CT so chi tiet chu T.
+    // Task 141: GLRptF5CTGS03 so cai chung tu ghi so.
+    // Task 312: GLRptF5CTGS02 chung tu ghi so.
+    // Task 311: GLRptF5CTGS01 so dang ky chung tu ghi so.
+    ['slug' => 'gl.rpt.glrptf5ctgs01', 'path' => 'gl/rpt/glrptf5ctgs01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'gl.rpt.glrptf5ctgs02', 'path' => 'gl/rpt/glrptf5ctgs02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'gl.rpt.glrptf5ctgs03', 'path' => 'gl/rpt/glrptf5ctgs03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'gl.rpt.glrptf5bctc02ct', 'path' => 'gl/rpt/glrptf5bctc02ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'gl.rpt.glrptf5bctc02', 'path' => 'gl/rpt/glrptf5bctc02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'gl.rpt.glrptf5bccn02', 'path' => 'gl/rpt/glrptf5bccn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'gl.rpt.glrptf5bctc03ct', 'path' => 'gl/rpt/glrptf5bctc03ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'tk=1111&tk_du=131&no_co=0'],
+    ['slug' => 'gl.rpt.glrptf5nkc06', 'path' => 'gl/rpt/glrptf5nkc06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'gl.rpt.glrptf5bcpt04ct', 'path' => 'gl/rpt/glrptf5bcpt04ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'nam=2026&thang1=1&thang2=12&tk=1111&tk_du=131&no_co=0'],
+    ['slug' => 'gl.rpt.glrptbct04', 'path' => 'gl/rpt/glrptbct04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'gl.rpt.glrptnkc04', 'path' => 'gl/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
     ['slug' => 'so.rpt.arrptbccn02', 'path' => 'so/rpt/arrptbccn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2024-01-01&ngay2=2026-12-31'],
     // arrptbccn05063026: kỳ 2024-2026 rất chậm (2m17s) -> dùng kỳ 2026 (~30s).
     ['slug' => 'so.rpt.arrptbccn05063026', 'path' => 'so/rpt/arrptbccn05063026', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'ca.rpt.glrptbk01', 'path' => 'ca/rpt/glrptbk01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
-    ['slug' => 'so.rpt.glrptnkc04', 'path' => 'so/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
+
+    // Task 615: TMNH06 so chi tiet tien vay - API moi (loc VND, ky 12/2026).
+    ['slug' => 'ca.rpt.carpttmnh06', 'path' => 'ca/rpt/carpttmnh06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-12-01&ngay_ct2=2026-12-31&loai_nt=VND'],
+
+    // Task 617: TMNH02 so tien gui ngan hang, mac dinh tk=112 (16 dong ky 12/2026).
+    ['slug' => 'ca.rpt.carpttmnh02', 'path' => 'ca/rpt/carpttmnh02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'tk=112&ngay_ct1=2026-12-01&ngay_ct2=2026-12-31'],    ['slug' => 'so.rpt.glrptnkc04', 'path' => 'so/rpt/glrptnkc04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2024-01-01&ngay_ct2=2026-12-31'],
     // Task 455/456/457: 7 base + vai alias
     ['slug' => 'in.rpt.inrptbkn04', 'path' => 'in/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'in.rpt.inrptbkx04', 'path' => 'in/rpt/inrptbkx04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
-    ['slug' => 'in.rpt.inrptthn02', 'path' => 'in/rpt/inrptthn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    // Task 616: THN02 val() null -> '' - phai co dong chi tiet (truoc chi 1 dong tong).
+    ['slug' => 'in.rpt.inrptthn02', 'path' => 'in/rpt/inrptthn02', 'minRows' => 5, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-12-01&ngay2=2026-12-31&tk_vt=1561&ma_nt=VND'],
     ['slug' => 'in.rpt.inrptthx02', 'path' => 'in/rpt/inrptthx02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'gl.rpt.glrptnkc05', 'path' => 'gl/rpt/glrptnkc05', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     ['slug' => 'co.rpt.inrptbkn04', 'path' => 'co/rpt/inrptbkn04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
@@ -185,9 +217,12 @@ $targets = [
     ['slug' => 'so.rpt.arrptbccn01sl', 'path' => 'so/rpt/arrptbccn01sl', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
     ['slug' => 'so.rpt.arrptbccn01063038', 'path' => 'so/rpt/arrptbccn01063038', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31&tk=131&ma_kh=1HIENNT'],
     // Task 027/028/030/040: bao cao/doc chi doc (CA vch + CO proc).
-    ['slug' => 'ca.vch.cavchca1', 'path' => 'ca/vch/cavchca1', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'ca.vch.cavchca2', 'path' => 'ca/vch/cavchca2', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'ca.vch.cavchca4', 'path' => 'ca/vch/cavchca4', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 608: CA1 them sub-resource details (CACT1).
+    ['slug' => 'ca.vch.cavchca1', 'path' => 'ca/vch/cavchca1', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
+    ['slug' => 'ca.vch.cavchca2', 'path' => 'ca/vch/cavchca2', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
+    ['slug' => 'ca.vch.cavchca4', 'path' => 'ca/vch/cavchca4', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true],
+    // Task 611: CA3 bao co - API moi (list ky 2026 + details CACT1).
+    ['slug' => 'ca.vch.cavchca3', 'path' => 'ca/vch/cavchca3', 'minRows' => 1, 'write' => false, 'report' => true, 'details' => true, 'stt_rec_key' => true, 'no_show' => true, 'query' => 'ngay_ct1=2026-01-01&ngay_ct2=2026-12-31'],
     // Codd1181011: bang rong (browser that 2 dong 'Khong co du lieu') -> minRows=0
     // va KHONG co columns (rows=0) -> report=false.
     ['slug' => 'co.proc.codd1181011', 'path' => 'co/proc/codd1181011', 'minRows' => 0, 'write' => false, 'list_only' => true],
@@ -214,9 +249,11 @@ $targets = [
     // Task 099: thong ke cap nhat chung tu (bang LogCt, 91907 dong, phan trang).
     ['slug' => 'si.vch.sirptlogct', 'path' => 'si/vch/sirptlogct', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     // Task 079: hoa don GTGT dau vao (bang Tain, 79 dong, 46 cot).
-    ['slug' => 'po.vch.potain', 'path' => 'po/vch/potain', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 079 + 589: POTaIn 79 dong; API da co show (stt_rec) + POST/DELETE.
+    ['slug' => 'po.vch.potain', 'path' => 'po/vch/potain', 'minRows' => 50, 'write' => false, 'report' => true, 'stt_rec_key' => true],
     // Task 061: hoa don dau ra (asGetTAOUT, 84952 dong, 39 cot, phan trang).
-    ['slug' => 'so.vch.sotaout', 'path' => 'so/vch/sotaout', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
+    // Task 061 + 588: SOTaOut 84.952 dong; API da co show (stt_rec) + POST/DELETE.
+    ['slug' => 'so.vch.sotaout', 'path' => 'so/vch/sotaout', 'minRows' => 50, 'write' => false, 'report' => true, 'stt_rec_key' => true],
     // Task 004: so du dau ky cong no KH (asARGetCDKH, 351 dong, 24 cot).
     ['slug' => 'so.proc.arcdkh', 'path' => 'so/proc/arcdkh', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'po.proc.arcdkh', 'path' => 'po/proc/arcdkh', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true],
@@ -239,19 +276,59 @@ $targets = [
     ['slug' => 'in.rpt.inrptctvt01142002', 'path' => 'in/rpt/inrptctvt01142002', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ma_vt=CUNHN16&ma_kho=KKCN&ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'in.rpt.inrptctvt01142029', 'path' => 'in/rpt/inrptctvt01142029', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ma_vt=CUNHN16&ma_kho=KKCN&ngay1=2026-01-01&ngay2=2026-12-31'],
     // Task 019: bang ke hoa don phai tra (58 dong ky 12/2026, 1560 dong ca nam).
+    // Task 078: PORptF5TH0 F5 tong hop mua hang.
+    // Task 203: SORptF5TH0 F5 tong hop ban hang.
+    // Task 494: SORptF5TH02 F5 tong hop ban hang theo ky.
+    // Task 493: INRptF5THX02 F5 tong hop hang xuat kho hai chi tieu.
+    // Task 492: INRptF5THN02 F5 tong hop hang nhap kho hai chi tieu.
+    // Task 057: SORptF5BCPT04 F5 doanh so theo NV/bo phan.
+    // Task 202: SORptF5BCPT06 F5 bao cao ban hang hai chi tieu.
+    ['slug' => 'so.rpt.sorptf5bcpt06', 'path' => 'so/rpt/sorptf5bcpt06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'so.rpt.sorptf5bcpt04', 'path' => 'so/rpt/sorptf5bcpt04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'in.rpt.inrptf5thn02', 'path' => 'in/rpt/inrptf5thn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'in.rpt.inrptf5thx02', 'path' => 'in/rpt/inrptf5thx02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'so.rpt.sorptf5th02', 'path' => 'so/rpt/sorptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'so.rpt.sorptf5th0', 'path' => 'so/rpt/sorptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    // Task 067: PORptBCPT03 mua hang hai chi tieu.
+    // Task 499: INRptF5CT01 F5 tong hop nhap/xuat.
+    // Task 498: ARRptF5BCCN F5 BCCN cong no.
+    // Task 497: SORptLaiLoHopDong F5 chi tiet lai lo theo hop dong.
+    // Task 496: SORptF5BCPT03 F5 chi tiet lai lo mat hang.
+    ['slug' => 'so.rpt.sorptf5bcpt03', 'path' => 'so/rpt/sorptf5bcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'so.rpt.sorptlailohopdong', 'path' => 'so/rpt/sorptlailohopdong', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'so.rpt.arrptf5bccn', 'path' => 'so/rpt/arrptf5bccn', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'in.rpt.inrptf5ct01', 'path' => 'in/rpt/inrptf5ct01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'po.rpt.porptbcpt03', 'path' => 'po/rpt/porptbcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
+    // Task 495: PORptF5TH02 F5 tong hop mua hang theo ky.
+    ['slug' => 'po.rpt.porptf5th02', 'path' => 'po/rpt/porptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'po.rpt.porptf5th0', 'path' => 'po/rpt/porptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.aprptbk01', 'path' => 'po/rpt/aprptbk01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
     ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 598: IN3 tim kiem nang cao - filter ngay_ct1 (22937 -> 1906).
+    ['slug' => 'in.vch.invchin3',  'path' => 'in/vch/invchin3',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2026-01-01'],
     // Vch master-detail phan trang: 4.128 dong, API mac dinh per_page=50.
     ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 606: SO3 hoa don ban hang (81021 dong) - API moi.
+    ['slug' => 'so.vch.sovchso3',  'path' => 'so/vch/sovchso3',  'minRows' => 5, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 596: SO4 tim kiem nang cao - filter ngay_ct1.
+    ['slug' => 'so.vch.sovchso4',  'path' => 'so/vch/sovchso4',  'minRows' => 50, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Vch master-detail: 26 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 26, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 595: PO5 tim kiem nang cao - filter ngay_ct1 (14 dong tu 2020).
+    ['slug' => 'po.vch.povchpo5',  'path' => 'po/vch/povchpo5',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Vch master-detail: 40 dong, khong phan trang.
     ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 40, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 594: PO4 tim kiem nang cao - filter ngay_ct1.
+    ['slug' => 'po.vch.povchpo4',  'path' => 'po/vch/povchpo4',  'minRows' => 1, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01'],
     // Task 484: hoa don MH nhap khau (PO7) - 2 dong (alias extends Povchpo3, MA_CT='PO7').
     ['slug' => 'po.vch.povchpo7',  'path' => 'po/vch/povchpo7',  'minRows' => 2, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 603: PO3 hoa don mua hang trong nuoc (4304 dong) - API moi (base cua PO7).
+    ['slug' => 'po.vch.povchpo3',  'path' => 'po/vch/povchpo3',  'minRows' => 50, 'write' => false, 'details' => true, 'stt_rec_key' => true],
     // Task 065: don dat hang mua PO1 (1 dong header, 2 dong chi tiet).
     ['slug' => 'po.vch.povchpo1',  'path' => 'po/vch/povchpo1',  'minRows' => 1, 'write' => false, 'details' => true, 'stt_rec_key' => true],
+    // Task 593: PO1 tim kiem nang cao (13 tieu chi) - test filter ngay + ma_kh.
+    ['slug' => 'po.vch.povchpo1',  'path' => 'po/vch/povchpo1',  'minRows' => 0, 'write' => false, 'list_only' => true, 'query' => 'ngay_ct1=2020-01-01&ma_kh=CCEVERON'],
     // Glcdtk: 112 dong (nam 2026), loc ?nam=
     ['slug' => 'gl.proc.glcdtk',   'path' => 'gl/proc/glcdtk',   'minRows' => 100, 'write' => false],
     // PROC ghi (SP INSERT/UPDATE) - CHI test GET preview, TUYET DOI khong POST.
@@ -309,6 +386,9 @@ $failures = 0;
 
 foreach ($targets as $t) {
     $url = "{$base}/api/v1/{$t['path']}";
+    // URL sạch (không kèm ?query) cho show/details/404 — tránh nối query rồi
+    // ghép /{key} thành URL sai (422).
+    $baseUrl = $url;
 
     // Mot so bao cao can tham so loc (vd ky 2020) -> target khai bao `query`.
     if (!empty($t['query'])) {
@@ -367,7 +447,17 @@ foreach ($targets as $t) {
 
     // ---- GET show (lấy bản ghi đầu tiên) ----
     if ($rows > 0 && empty($t['list_only'])) {
+        // Một số report (vd CA1) có dòng đầu stt_rec='' (dòng tổng/tiêu đề) ->
+        // chọn dòng đầu có ít nhất một candidate key không rỗng.
         $first = $json['data'][0];
+        $pickKey = static function (array $row, array $cands): ?string {
+            foreach ($cands as $c) {
+                if (isset($row[$c]) && '' !== (string) $row[$c]) {
+                    return (string) $row[$c];
+                }
+            }
+            return null;
+        };
 
         // Khoá theo convention: ma_kh / tk / ma_ku / ma_cp / ma_plkh+loai / ma_nhkh / ma_vt / ma_nhom / ma_spct
         $key = null;
@@ -386,10 +476,18 @@ foreach ($targets as $t) {
             'gl.vch.glvchgl1' => ['stt_rec'],
             'in.vch.invchin3' => ['stt_rec'],
             'so.vch.sovchso4' => ['stt_rec'],
+            'so.vch.sovchso3' => ['stt_rec'],
             'po.vch.povchpo5' => ['stt_rec'],
             'po.vch.povchpo4' => ['stt_rec'],
             'po.vch.povchpo7' => ['stt_rec'],
+            'ca.vch.cavchca1' => ['stt_rec'],
+            'ca.vch.cavchca2' => ['stt_rec'],
+            'ca.vch.cavchca4' => ['stt_rec'],
+            'ca.vch.cavchca3' => ['stt_rec'],
+            'po.vch.povchpo3' => ['stt_rec'],
             'po.vch.povchpo1' => ['stt_rec'],
+            'so.vch.sotaout'  => ['stt_rec'],
+            'po.vch.potain'   => ['stt_rec'],
             'gl.dict.gldmkc'  => ['id'],
             'co.vch.copb'     => ['id'],
             'co.dict.codmpb'  => ['id'],
@@ -407,6 +505,19 @@ foreach ($targets as $t) {
             }
         }
 
+        // Nếu dòng đầu không có key (vd report có dòng tổng), quét các dòng sau.
+        if (null === $key) {
+            foreach ($json['data'] as $rowCandidate) {
+                if (!is_array($rowCandidate)) { continue; }
+                $k = $pickKey($rowCandidate, $candidates);
+                if (null !== $k) {
+                    $first = $rowCandidate;
+                    $key = $k;
+                    break;
+                }
+            }
+        }
+
         // Cac danh muc co khoa composite dung field `key` do API tra:
         //   ardmplkh  -> {ma_plkh}-{loai}
         //   podmgiuama-> {ma_vt}::{ngay_ad}::{ma_nt}
@@ -414,8 +525,11 @@ foreach ($targets as $t) {
             $key = (string) $first['key'];
         }
 
-        if (null !== $key) {
-            [$code2, $body2, $time2] = apiCall('GET', $url . '/' . rawurlencode($key), $token, null, $tHeaders);
+        // Mot so man report chi co index + details, KHONG co route show/{id} (vd CA1).
+        $noShow = !empty($t['no_show']);
+
+        if (null !== $key && !$noShow) {
+            [$code2, $body2, $time2] = apiCall('GET', $baseUrl . '/' . rawurlencode($key), $token, null, $tHeaders);
             $ok2 = 200 === $code2;
 
             $results[] = [
@@ -435,7 +549,7 @@ foreach ($targets as $t) {
 
     // ---- Sub-resource details (master-detail) ----
     if (!empty($t['details']) && null !== $key) {
-        [$codeD, $bodyD, $timeD] = apiCall('GET', $url . '/' . rawurlencode($key) . '/details', $token, null, $tHeaders);
+        [$codeD, $bodyD, $timeD] = apiCall('GET', $baseUrl . '/' . rawurlencode($key) . '/details', $token, null, $tHeaders);
         $jsonD = json_decode($bodyD, true);
         $rowsD = \is_array($jsonD) ? \count($jsonD['data'] ?? []) : -1;
         $okD = 200 === $codeD && $rowsD > 0;
@@ -457,8 +571,7 @@ foreach ($targets as $t) {
     // ---- 404 cho mã không tồn tại ----
     // Bao cao list_only KHONG co route show -> bo qua check 404,
     // nhung VAN test 401 ben duoi.
-    if (empty($t['list_only'])) {
-        // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
+    if (empty($t['list_only']) && empty($t['no_show'])) {     // `ardmplkh` có khoá composite {ma_plkh}-{loai} -> key sai định dạng trả
         // 422 (invalid key), nên phải dùng key HỢP LỆ nhưng không tồn tại.
         $bogus = match ($t['slug']) {
             'so.dict.ardmplkh'   => 'ZZZNO-1',
@@ -467,7 +580,7 @@ foreach ($targets as $t) {
             'ca.dict.sidmtgnt'   => 'ZZZNO::2026-01-01',
             default              => '__KHONG_TON_TAI__',
         };
-        [$code3, , $time3] = apiCall('GET', $url . '/' . rawurlencode($bogus), $token, null, $tHeaders);
+        [$code3, , $time3] = apiCall('GET', $baseUrl . '/' . rawurlencode($bogus), $token, null, $tHeaders);
         $ok3 = 404 === $code3;
 
         $results[] = [

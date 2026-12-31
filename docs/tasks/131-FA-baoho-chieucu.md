@@ -80,9 +80,9 @@ class Baohochieurcu extends Component
 
 | SP Name | Mô tả |
 |---------|-------|
-| `asfaGetDmTs1` | Lay danh sach bao ho chieu cu |
-| `asfaInsDmTs1` | Them bao ho chieu cu |
-| `asfaUpdDmTs1` | Cap nhat bao ho chieu cu |
+| `FA_DGTS_Get` | Lay danh sach bao ho chieu cu |
+| `FA_DGTS_Insert` | Them bao ho chieu cu |
+| `FA_DGTS_Update` | Cap nhat bao ho chieu cu |
 
 ## Dependencies
 
@@ -112,9 +112,26 @@ class Baohochieurcu extends Component
 
 ---
 
-## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+## Cập nhật (2026-12-28 — task 568): SHELL_ONLY → DONE (component mới + CRUD + fix 2 wrapper)
 
-Spec cũ ghi các SP **không tồn tại** trong DB Simba: `FA_DGTS_Get`, `FA_DGTS_Insert`, `FA_DGTS_Update`.
-DLL `FADGTS.dll` (shared task 124) → `sysDictionaryComplexInfo` code_name `MA_TS1` menuid 20.10.05, table **`fadmts1`**, get_sp **`asfaGetDmTs1`** (1 param `@pMa_cty`) + `asfaInsDmTs1` / `asfaUpdDmTs1` / `asfaDelDmTs1`. **Không** phải `FA_DGTS_Get`.
+Trước: **SHELL_ONLY** — route `fa.vch.dgts-old` không tồn tại (ghi sai route cũ).
+Nay tạo mới `Fa\Vch\Fabhcc` + view (route tự sinh **`fa.vch.fabhcc`** theo
+metadata menuid 20.15.05).
 
-Tên bảng đúng: **`fadmts1`** (`sysDictionaryComplexInfo` code_name `MA_TS1`).
+🔑 DLL `FABHCC.dll/.../frmFABHCC.cs`: `frmFABHCC : frmDMView` — **ẩn**
+`cmdChgCode` + `cmdPrint` → **Mới · Sửa · Xoá** (KHÔNG Đổi mã, KHÔNG In).
+`frmFABHCCEdit` bind `ma_cc, so_ct, ngay_ct, ten_cc, dvt, so_luong, don_gia,
+ngay_giam, tk_cp, tk_cc, ma_bpsd, gt_da_kh, stt_rec`.
+
+🔑 SP (DLL DAO + `OBJECT_DEFINITION`; bảng **`FADMCC`** lọc `tg=0`):
+- `asFaGetBHCC` (1 `@pMa_cty`) → `select ... from Fadmcc where Ma_cty =
+  @pMa_cty and tg=0` → **cty 001 = 0 dòng**
+- `asFaGetBHCCInfo` (5) — số lượng còn lại
+- `asFaInsBHCC` (18), `asFaUpdBHCC` (10), `asFaDelBHCC` (4: `pMa_cty, pMa_cc,
+  pID, pRet`)
+- khoá **`(ma_cty, ma_cc, id)`**
+
+🐛 **2 wrapper bug đã fix**: `AsFaInsBHCC`, `AsFaDelBHCC` thiếu `pRet` output.
+
+Verify `/simba/fa/vch/fabhcc` → 200, 16 cột, 0 dòng, nút Mới, modal `Báo hỏng CCDC
+[Mới]` 12 label.
