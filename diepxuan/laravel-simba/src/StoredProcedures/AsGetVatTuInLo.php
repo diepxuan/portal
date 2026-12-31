@@ -25,7 +25,8 @@ class AsGetVatTuInLo
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetVatTuInLo', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pMa_vt' => $paramObj->pMa_vt ?? null,
         ], $connection);
     }
 }

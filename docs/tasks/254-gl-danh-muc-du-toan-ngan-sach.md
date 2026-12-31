@@ -1,5 +1,7 @@
 # Task 254: GLBudget
 
+- **API docs:** [api/558.md](../api/558.md) — CRUD GlBudget ngân sách 12 tháng (asGLIns/Upd/DelBudget) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -249,7 +251,7 @@ class Edit extends Component
 
 ## Portal implementation status
 
-- **Status:** DONE (2026-12-27) — component `Gl\Vch\Glbudget` + route `gl.vch.glbudget`, verify browser thật (200, 8 cột, **0 dòng** — đúng dữ liệu: `GlBudget` = 0 dòng). CRUD chưa port.
+- **Status:** BLOCKED (2026-12-21) — bang `GlBudget` **0 dong**
 - **Route:** `gl.vch.glbudget`
 
 
@@ -262,44 +264,25 @@ class Edit extends Component
 - Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
 - **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
 
+
 ---
 
-## Port component (2026-12-27) — task 254 → task 519 (BLOCKED → DONE)
+## Cập nhật (2026-12-28 — task 558): hết BLOCKED — đã port UI + CRUD
 
-### Đã làm
+Trước đây kết luận BLOCKED vì bảng `GlBudget` 0 dòng. Nhưng **menu metadata có
+route `gl.vch.glbudget`** mà **chưa có component** → thực chất là thiếu code, không
+phải chỉ thiếu dữ liệu.
 
-- Component `Gl\Vch\Glbudget` — đọc `asGLGetBudget` (**9 tham số** `@pMa_cty,
-  @pNam, @pStt_rec, @pMa_tk, @pMa_tk_du, @pMa_bp, @pMa_phi, @pMa_spct,
-  @pTtps_no_co`), chọn Năm (mặc định năm hiện tại) + filter `pMa_tk`
-- View `gl/vch/glbudget.blade.php` (**8 cột**): TK · Tên TK · TK đối ứng ·
-  Bộ phận · Mã phí · SPCT · Tổng năm
-- Route `gl.vch.glbudget` (menu `02.10.24`)
-- Task doc: Status **BLOCKED → DONE**
+Ảnh `glbudget-khai-bao-ke-hoach-ngan-sach.webp` + `...-moi.webp`: lưới ngang
+**TK | Tên TK | TK đ/ư | Mã BP | Mã phi | Mã SPCT | Tháng 01 ... Tháng 12** +
+**Mới/Sửa/Xoá/In** (**KHÔNG Đổi mã** — `frmGLBudget` ẩn `cmdChgCode`).
 
-### 🔑 Nguồn binding: `sysDAOInfo`
+SP (`sysDAOInfo` table `GLBUDGET`):
+- `asGLGetBudget` (9) — `LEFT JOIN gldmtk` (tk, tk_du), `sidmbp`, `sidmphi`,
+  `sidmspct` → cty 001 = **0 dòng**
+- `asGLInsBudget` / `asGLUpdBudget` (23: `pStt_rec, pMa_cty, pNam, pTk, pTk_du,
+  pTtps_no_co, pMa_bp, pMa_phi, pMa_spct, pUser, pT1..pT12, pRet`), `asGLDelBudget`(2)
 
-table `GLBUDGET` → get_sp **`asGLGetBudget`**, ins `asGLInsBudget`,
-upd `asGLUpdBudget`, del `asGLDelBudget`.
-
-### SP cột trả về (từ definition)
-
-stt_rec, ma_cty, nam, tk, ttps_no_co, ten_tk, tk_du, ten_tk_du, ma_bp, ten_bp,
-ma_phi, ten_phi, ma_spct, ten_spct, t1..t12, cuser, cdate, luser, ldate
-(`from glbudget g left join gldmtk ...`).
-
-### Dữ liệu thật (cty 001)
-
-| Tham số | Số dòng |
-|---|---:|
-| cty 001, năm 2026 | **0** |
-
-(`GlBudget` = 0 dòng.)
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
-
-```
-/simba/gl/vch/glbudget → 200
-component catalog::gl.vch.glbudget
-headers: # | TK | Tên TK | TK đối ứng | Bộ phận | Mã phí | SPCT | Tổng năm
-rows: 0 ("Không có kế hoạch ngân sách nào."), errorMessage=null
-```
+Nay `Gl\Vch\Glbudget` (Livewire CRUD) + view `gl/vch/glbudget.blade.php`.
+Verify `/simba/gl/vch/glbudget` → 200, **18 cột**, 0 dòng, nút Mới/In,
+modal `Kế hoạch ngân sách [Mới]` 19 label.

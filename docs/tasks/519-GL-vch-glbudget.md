@@ -1,5 +1,7 @@
 # Task 519: GL — Khai báo kế hoạch ngân sách (GLBudget)
 
+- **API docs:** [api/558.md](../api/558.md) — CRUD GlBudget ngân sách 12 tháng (asGLIns/Upd/DelBudget) (2026-12-28)
+
 ## Nhóm: GL (Sổ cái tổng hợp) — ngân sách
 
 ## Mục tiêu
