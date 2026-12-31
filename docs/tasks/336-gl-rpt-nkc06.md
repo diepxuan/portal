@@ -1,5 +1,7 @@
 # Task 336: GlRptNkc06
 
+- **API docs:** [api/336.md](../api/336.md) — READ-ONLY NKC06 (asGLRptNKC06) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
