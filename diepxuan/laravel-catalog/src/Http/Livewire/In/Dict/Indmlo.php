@@ -5,31 +5,36 @@ declare(strict_types=1);
 namespace Diepxuan\Catalog\Http\Livewire\In\Dict;
 
 use Diepxuan\Simba\StoredProcedures\AsDoiMa;
+use Diepxuan\Simba\StoredProcedures\AsINDelDMLO;
 use Diepxuan\Simba\StoredProcedures\AsINGetDMLO;
-use Diepxuan\Simba\StoredProcedures\ProcedureCaller;
-use Diepxuan\Simba\SModel\SModel;
+use Diepxuan\Simba\StoredProcedures\AsINInsDMLO;
+use Diepxuan\Simba\StoredProcedures\AsINUpdDMLO;
 use Illuminate\View\View;
 use Livewire\Component;
 
 /**
- * Task 106 + 548 — IN: Danh mục lô hàng `InDmLo` (menu 14.90.20).
+ * Task 106 + 580 — IN: Danh mục lô hàng `InDmLo` (menu 14.90.20).
  *
- * Ảnh SimbaERP (`indmlo-danh-muc-lo.webp`, `...-lo-hang-moi.webp`,
- * `...-doi-ma.webp`): lưới **9 cột** (Mã lô, Tên lô, Hạn dùng, Trạng thái, KSD,
- * Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) + **Mới/Sửa/Xoá/Đổi mã/In**.
+ * 🔑 Ảnh SimbaERP `indmlo-danh-muc-lo.webp`:
+ * lưới **9 cột** (Mã lô, Tên lô, Hạn dùng, Trạng thái, KSD, Ngày tạo, Người tạo,
+ * Ngày sửa cuối, Người sửa cuối) + **Mới · Sửa · Xoá · Đổi mã · In**.
+ * DLL `INDMLO.dll/.../frmINDMLO.cs`: `frmINDMLO : frmDMView` **KHÔNG ẩn nút nào**
+ * → Mới/Sửa/Xoá/Đổi mã/In. `frmINDMLOEdit` bind `Ma_Lo, Ten_Lo, Ksd` (Checked),
+ * `han_dung` (Value), `trang_thai`.
+ * Portal trước (task 106): read-only 5 cột.
  *
- * SP (sysDAOInfo table `INDMLO`):
+ * 🔑 SP (`sysDAOInfo` table `INDMLO`):
  *  - đọc **`asINGetDMLO`** (3 `@pMa_cty, @pMa_lo, @pStruct`) →
- *    `SELECT a.ma_cty, a.ma_lo, a.ten_lo, a.han_dung, a.trang_thai, a.ksd,
- *     a.cdate, a.cuser, a.ldate, a.luser FROM INDMLO ...` → **4 dòng cty 001**
- *  - `asINInsDMLO` (8), `asINUpdDMLO` (8), `asINDelDMLO` (3)
- *  - đổi mã: `asDoiMa` (`code_name='MA_LO'`, `table_name='INDMLO'`)
+ *    **cty 001 = 4 dòng** (CCAY, CDHCS, CDHT, CHAT)
+ *  - `asINInsDMLO` (8: `pMa_cty, pMa_lo, pTen_lo, pHan_dung, pTrang_thai, pKsd,
+ *    pLUser, pRet`), `asINUpdDMLO` (8), `asINDelDMLO` (3)
+ *  - đổi mã: `asDoiMa` (`code_name='MA_LO'`, `table_name='INDMLO'`); `sidmma`
+ *    MA_LO có `ApCt1.ma_lo`, `ApCt3.ma_lo`, `ApCt4.ma_lo`
+ *  - `han_dung` = SMALLDATETIME; dữ liệu thật `1900-01-01` (trống theo ảnh "/ /")
  */
 class Indmlo extends Component
 {
     public string $search = '';
-
-    public string $pMa_lo = '';
 
     public ?string $errorMessage = null;
 
@@ -74,7 +79,7 @@ class Indmlo extends Component
         $this->form = [
             'ma_lo' => (string) ($row['ma_lo'] ?? ''),
             'ten_lo' => (string) ($row['ten_lo'] ?? ''),
-            'han_dung' => isset($row['han_dung']) ? substr((string) $row['han_dung'], 0, 10) : '',
+            'han_dung' => $this->dateOnly($row['han_dung'] ?? null),
             'trang_thai' => (string) ($row['trang_thai'] ?? ''),
             'ksd' => (bool) ($row['ksd'] ?? false),
         ];
@@ -106,18 +111,23 @@ class Indmlo extends Component
             'pMa_cty' => $this->companyId(),
             'pMa_lo' => $maLo,
             'pTen_lo' => trim((string) $this->form['ten_lo']),
-            'pHan_dung' => (string) $this->form['han_dung'],
+            'pHan_dung' => '' !== trim((string) $this->form['han_dung']) ? $this->form['han_dung'] : null,
             'pTrang_thai' => trim((string) $this->form['trang_thai']),
             'pKsd' => (bool) $this->form['ksd'],
             'pLUser' => $this->lUser(),
         ];
 
         try {
-            $procedure = $this->isEditing ? 'asINUpdDMLO' : 'asINInsDMLO';
-            $this->callWriteProcedure($procedure, $payload);
+            $class = $this->isEditing ? AsINUpdDMLO::class : AsINInsDMLO::class;
+            $res = $class::call($payload);
+            $ret = is_array($res->first() ?? null) ? ($res->first()['pRet'] ?? 0) : ($res->first()->pRet ?? 0);
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Lỗi SP pRet={$ret}.");
+            }
+
             $this->statusMessage = $this->isEditing
-                ? "Đã cập nhật lô hàng {$maLo}."
-                : "Đã thêm lô hàng {$maLo}.";
+                ? "Đã cập nhật lô {$maLo}."
+                : "Đã thêm lô {$maLo}.";
             $this->showForm = false;
         } catch (\Throwable $e) {
             $this->errorMessage = $e->getMessage();
@@ -145,11 +155,16 @@ class Indmlo extends Component
         }
 
         try {
-            $this->callWriteProcedure('asINDelDMLO', [
+            $res = AsINDelDMLO::call([
                 'pMa_cty' => $this->companyId(),
                 'pMa_lo' => $this->deleteMaLo,
             ]);
-            $this->statusMessage = "Đã xóa lô hàng {$this->deleteMaLo}.";
+            $ret = $res->first()->pRet ?? 0;
+            if (0 !== (int) $ret) {
+                throw new \RuntimeException("Không thể xóa: lô đã sử dụng (pRet={$ret}).");
+            }
+
+            $this->statusMessage = "Đã xóa lô {$this->deleteMaLo}.";
             $this->deleteMaLo = null;
             $this->showDeleteConfirm = false;
             $this->showForm = false;
@@ -207,17 +222,10 @@ class Indmlo extends Component
 
     public function render(): View
     {
-        return view('catalog::in.dict.indmlo', [
-            'items' => $this->getItems(),
-        ])->layout('catalog::layouts.app');
-    }
-
-    protected function getItems()
-    {
         try {
             $rows = AsINGetDMLO::call([
                 'pMa_cty' => $this->companyId(),
-                'pMa_lo' => $this->pMa_lo,
+                'pMa_lo' => '',
                 'pStruct' => '0',
             ]);
             $this->errorMessage = null;
@@ -227,7 +235,7 @@ class Indmlo extends Component
             $this->errorMessage = 'Không tải được danh mục lô: '.$e->getMessage();
         }
 
-        $rows = collect($rows)->map(static fn ($item) => (object) [
+        $items = collect($rows)->map(static fn ($item) => (object) [
             'ma_lo' => $item->ma_lo ?? $item->MA_LO ?? '',
             'ten_lo' => $item->ten_lo ?? $item->TEN_LO ?? '',
             'han_dung' => $item->han_dung ?? $item->HAN_DUNG ?? null,
@@ -239,13 +247,16 @@ class Indmlo extends Component
             'luser' => $item->luser ?? $item->LUSER ?? '',
         ]);
 
-        $needle = '' !== $this->pMa_lo ? $this->pMa_lo : $this->search;
-        if ('' !== $needle) {
-            $s = mb_strtolower($needle);
-            return $rows->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_lo), $s) || str_contains(mb_strtolower((string) $it->ten_lo), $s))->values();
+        if ('' !== trim($this->search)) {
+            $s = mb_strtolower($this->search);
+            $items = $items->filter(static fn ($it) => str_contains(mb_strtolower((string) $it->ma_lo), $s)
+                || str_contains(mb_strtolower((string) $it->ten_lo), $s))->values();
         }
 
-        return $rows;
+        return view('catalog::in.dict.indmlo', [
+            'items' => $items,
+            'total' => $items->count(),
+        ])->layout('catalog::layouts.app');
     }
 
     /** @return array<string,mixed>|null */
@@ -259,7 +270,7 @@ class Indmlo extends Component
 
         foreach ($rows as $row) {
             $arr = (array) $row;
-            if ((string) ($arr['ma_lo'] ?? '') === $maLo) {
+            if ((string) ($arr['ma_lo'] ?? $arr['MA_LO'] ?? '') === $maLo) {
                 return $arr;
             }
         }
@@ -267,13 +278,16 @@ class Indmlo extends Component
         return null;
     }
 
-    /** @param array<string,mixed> $params */
-    private function callWriteProcedure(string $procedure, array $params): void
+    private function dateOnly(mixed $value): string
     {
-        $result = ProcedureCaller::call($procedure, $params, (new SModel())->getConnectionName());
-        $ret = $result->first()->pRet ?? null;
-        if (null !== $ret && 0 !== (int) $ret) {
-            throw new \RuntimeException("{$procedure} trả pRet={$ret}.");
+        if (null === $value || '' === (string) $value) {
+            return '';
+        }
+
+        try {
+            return \Illuminate\Support\Carbon::parse((string) $value)->format('Y-m-d');
+        } catch (\Throwable) {
+            return substr((string) $value, 0, 10);
         }
     }
 

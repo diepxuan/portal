@@ -1,5 +1,6 @@
-{{-- INDMLO — Lô hàng (task 106 + 548). Menu 14.90.20.
-     Ảnh SimbaERP: 9 cột + Mới/Sửa/Xoá/Đổi mã/In.
+{{-- INDMLO — Danh mục lô hàng (task 106 + 580). Menu 14.90.20.
+     Ảnh SimbaERP: 9 cột + Mới/Sửa/Xoá/Đổi mã/In. DLL frmINDMLO : frmDMView
+     KHÔNG ẩn nút nào; frmINDMLOEdit bind Ma_Lo, Ten_Lo, Ksd, han_dung, trang_thai.
      SP asINGetDMLO / asINInsDMLO / asINUpdDMLO / asINDelDMLO + asDoiMa. --}}
 <div class="in-dmlo-container w-full">
     <x-head-title>{{ 'Lô hàng - Hàng tồn kho' }}</x-head-title>
@@ -11,9 +12,9 @@
     </x-slot>
 
     <div class="mt-4 flex flex-wrap items-center gap-3">
-        <input type="text" wire:model.live.debounce.300ms="pMa_lo" placeholder="Mã / tên lô..."
+        <input type="text" wire:model.live.debounce.300ms="search" placeholder="Tìm theo mã, tên lô..."
             class="w-full max-w-md rounded-md border-gray-300 py-2 pl-3 pr-10 text-sm shadow-sm" />
-        <span class="text-xs text-gray-500">{{ $items->count() }} kết quả</span>
+        <span class="text-xs text-gray-500">{{ $total }} kết quả</span>
         <div class="ml-auto flex flex-wrap items-center gap-2">
             <button type="button" wire:click="openCreate"
                 class="rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">Mới</button>
@@ -30,7 +31,7 @@
         <div class="mt-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ $errorMessage }}</div>
     @endif
 
-    <div class="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="mt-4 overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
         <table class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>
@@ -53,7 +54,9 @@
                         <td class="border-b border-gray-100 px-3 py-2 text-gray-500">{{ $loop->iteration }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 font-mono text-xs">{{ $item->ma_lo }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-900">{{ $item->ten_lo }}</td>
-                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->han_dung ? \Illuminate\Support\Carbon::parse($item->han_dung)->format('d/m/Y') : '' }}</td>
+                        <td class="border-b border-gray-100 px-3 py-2 text-gray-600">
+                            {{ $item->han_dung && substr((string) $item->han_dung, 0, 10) !== '1900-01-01' ? \Illuminate\Support\Carbon::parse($item->han_dung)->format('d/m/Y') : '' }}
+                        </td>
                         <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->trang_thai }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-center">{{ $item->ksd ? 'x' : '' }}</td>
                         <td class="border-b border-gray-100 px-3 py-2 text-gray-600">{{ $item->cdate ? \Illuminate\Support\Carbon::parse($item->cdate)->format('d/m/Y') : '' }}</td>
@@ -96,8 +99,8 @@
                 </label>
                 <label class="block text-sm">
                     <span class="text-gray-600">Hạn dùng</span>
-                    <x-catalog::input-date wire:model="form.han_dung"
-                        class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm" />
+                    <input type="date" wire:model="form.han_dung"
+                        class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm" />
                 </label>
                 <label class="block text-sm">
                     <span class="text-gray-600">Trạng thái</span>
