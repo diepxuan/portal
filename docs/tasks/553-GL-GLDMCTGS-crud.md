@@ -1,5 +1,7 @@
 # Task 553: GLDMCTGS — Sửa sai **report → CRUD dictionary** + 13 cột theo ảnh SimbaERP
 
+- **API docs:** [api/472.md](../api/472.md) — CRUD GLDMCTGS (asGLIns/Upd/DelDMCTGS) (2026-12-28)
+
 ## Nhóm: GL — khai báo cách đánh chứng từ ghi sổ (menu 02.20.02)
 
 ## Mục tiêu
