@@ -203,6 +203,8 @@ final class RptReportsApiTest extends ApiTestCase
             'bảng kê CT mua hàng BK01' => ['Po', 'Rpt', 'Porptbk01', '071', []],
             // Task 344: thẻ giá thành GT01 (PR).
             'thẻ giá thành GT01' => ['Co', 'Rpt', 'Corptgt01', '344', []],
+            // Task 326: lưu chuyển tiền tệ BCTC04 (PR).
+            'lưu chuyển tiền tệ BCTC04' => ['Gl', 'Rpt', 'Glrptbctc04', '326', []],
         ];
     }
 
