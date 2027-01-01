@@ -1,5 +1,7 @@
 # Task 333: GlRptNkc03
 
+- **API docs:** [api/333.md](../api/333.md) — READ-ONLY NKC03 Glrptnkc03022508 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
