@@ -1,5 +1,7 @@
 # Task 504: CO — Cập nhật chi phí trả trước (CoDMCPTT)
 
+- **API docs:** [api/504.md](../api/504.md) — READ-ONLY CoDMCPTT (asCoGetDMCPTT) (2026-12-28)
+
 ## Nhóm: CO (Giá thành) — chứng từ
 
 ## Mục tiêu

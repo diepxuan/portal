@@ -361,3 +361,19 @@ header    : "Vào các hóa đơn GTGT đầu ra"
 total     : 84932 kết quả (hiển thị 500)
 dòng đầu  : 00005 | 2022-12-25 | Mai TB | 0.00 | 0.00
 ```
+
+
+---
+
+## Cập nhật (2026-12-28 — task 588): thêm Mới/Xoá + fix 2 wrapper
+
+`So\Vch\SotaoutEdit` (create/delete) + nút Mới/In + cột Xem/Xoá (task 588).
+SP: `asGetTAOUT`(4) → **cty 001 = 84.955 dòng** (SO3 84.929, PO5 26);
+`asInsTAOUT`(**37**), `asDelTAOUT`(3 — xoá **theo `stt_rec`**).
+⚠️ **`asUpdTAOUT` KHÔNG tồn tại** trong DB → chỉ Mới + Xoá (không có Sửa).
+🐛 **2 wrapper bug**: `AsInsTAOUT` (pRet dạng input), `AsDelTAOUT` (thiếu `pRet`).
+DLL `frmSOTaOut : frmDMView` **ẩn** `cmdSearch`, `cmdChgCode` → KHÔNG tìm kiếm,
+KHÔNG Đổi mã.
+Verify 3 route: list 200 (500 rows cap, Mới/In/Xem/Xoá), create 200
+(`Thêm hoá đơn GTGT đầu ra` 30 field), edit 200 (`Xem hoá đơn GTGT đầu ra`,
+2022-12-25/00005/Mai TB, btns Xoá/Huỷ bỏ).

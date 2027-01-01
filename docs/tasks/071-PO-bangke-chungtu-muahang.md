@@ -1,5 +1,7 @@
 # Task 071: PORptBK01
 
+- **API docs:** [api/071.md](../api/071.md) — READ-ONLY bảng kê CT mua hàng BK01 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
@@ -1083,3 +1085,89 @@ Unit test: **12 tests / 28 assertions PASS**.
 - `CatalogServiceTimerTest` có **9 error có sẵn trên `main`** — không liên quan
 
 Unit test: `SimbaNumberFormatTest` — **11 tests / 23 assertions PASS**.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `porptbk01-bang-ke-mua-hang.webp`: Mẫu báo cáo
+`1. Bảng kê hóa đơn mua hàng trong nước` | Tiêu đề `BẢNG KÊ HÓA ĐƠN MUA HÀNG TRONG NƯỚC`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026) | **Chứng từ số → Đến số**
+| **Loại phiếu** (`Hoá đơn mua hàng trong nước`) | **Mã NCC** | **P loại NCC1/2/3**
+| Mã hợp đồng | Nhóm hợp đồng | Hình thức TT | Mã kho | Mã lô | **Mã phí**
+| Mã SPCT | Mã vật tư | Mã nhóm vật tư | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 BUG: nhiều property `?string = null` → SP trả **0 dòng**
+
+| Payload | Số dòng (cty 001, kỳ 2026-01) |
+|---|---:|
+| tham số `null` | **0** |
+| `''` (đã sửa) | **232 dòng chi tiết / 43 phiếu** |
+
+→ Sửa thay thế: 24 property `?string = null` → `string = ''`; `pTrang_thai`,
+`pMa_nt`, `pMa_ct`, `pMa_kho`, `pMa_lo`, `pMa_httt`, `pMa_bp`, `pMa_spct`, `pMa_Phi`
+chuyển `string`.
+
+### Dữ liệu thật — Master-Detail hoạt động (cty 001, kỳ 2026-01)
+
+| Tầng | Số dòng | Số cột |
+|---|---:|---:|
+| **Master** (danh sách phiếu, RS2) | **43** | 14 |
+| **Detail** (chi tiết, RS1) | **232** | 16 |
+
+| Kỳ | Số dòng chi tiết |
+|---|---:|
+| 2026-12 | 48 |
+| **2026-01** | **232** |
+| cty 002 | 0 |
+
+→ Doc cũ ghi **"0 dòng (module PO không có dữ liệu)"** — SAI; bug `null` params.
+
+### Tham số SP — 29/29 khớp payload
+
+`@pMa_cty, @pNgay1, @pNgay2, @pTrang_thai, @pSoct1, @pSoct2, @pMa_kh, @pMa_nhkh,
+@pMa_vt, @pMa_nhvt, @pMa_kho, @pMa_vitri, @pMa_nvkd, @pMa_nt, @pMa_hd,
+@pMa_plkh1/2/3, @pMa_ct, @pMa_lo, @pMa_httt, @pMa_TT, @pMa_bp, @pMa_spct,
+@pMa_plvt1/2/3, @pMa_nhhd, @pMa_Phi`.
+
+### 🔑 5 menu cùng DLL — khác `sysReportInfo.par0`
+
+| Menu | Tên | Mẫu | `par0` |
+|---|---|---:|---|
+| **10.20.02** | Bảng kê mua hàng | 04 | **PO3** |
+| 10.20.35 | Bảng kê HĐ mua hàng nhập khẩu | 05 | **PO7** |
+| 10.20.38 | Bảng kê HĐ mua hàng dịch vụ | 06 | **PO6** |
+| 10.20.41 | Bảng kê phiếu chi phí mua hàng | 07 | **PO4** |
+| 10.20.44 | Bảng kê phiếu xuất trả lại NCC | 08 | **PO5** |
+
+→ 5 alias `Porptbk01102002/35/38/41/44` (đổi `?string $pMa_ct` → `string` tránh 500).
+
+### Giao diện theo ảnh (18 field)
+
+Mẫu báo cáo · Tiêu đề `BẢNG KÊ HÓA ĐƠN MUA HÀNG TRONG NƯỚC` · Kỳ báo cáo
+(`component.timer`) · **Chứng từ số → Đến số** · **Loại phiếu** (7 lựa chọn) ·
+**Mã NCC** · **P loại NCC1/2/3** · Mã hợp đồng · Nhóm hợp đồng · Hình thức TT ·
+Mã kho · Mã lô · **Mã phí** · Mã SPCT · Mã vật tư · Mã nhóm vật tư ·
+Mã ngoại tệ + radio VND/Ngoại tệ.
+
+→ Trước đây 18 label thô; thiếu Mẫu báo cáo / Tiêu đề / timer.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/po/rpt/porptbk01 → 200 (alias porptbk01102002)
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chứng từ số | Loại phiếu | Mã NCC
+  | P loại NCC1/2/3 | Mã hợp đồng | Nhóm hợp đồng | Hình thức TT | Mã kho
+  | Mã lô | Mã phí | Mã SPCT | Mã vật tư | Mã nhóm vật tư | Mã ngoại tệ
+  | VND | Ngoại tệ
+default pMa_ct=PO3, pMa_nt=VND
+submit kỳ 2026-01 → Master 43 phiếu / Detail 232 dòng, errorMessage=null
+```
+
+### Ghi chú
+
+- `usesDataSets() = true` → SP trả 2 rowset: RS1 = chi tiết, RS2 = danh sách phiếu.
+- Các field ảnh chưa hiện (`pTrang_thai`, `pMa_nhkh`, `pMa_vitri`, `pMa_nvkd`,
+  `pMa_TT`, `pMa_bp`, `pMa_plvt1/2/3`) giữ trong khối `hidden` để payload đủ 29.

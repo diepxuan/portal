@@ -1,5 +1,7 @@
 # Task 295: GLRptBCTCCDTF02
 
+- **API docs:** [api/295.md](../api/295.md) — READ-ONLY Chi tiết nguồn vốn đầu tư BCTCCDTf02 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -115,3 +117,57 @@ class CCDTF02ReportService
 | Page error | **0** |
 
 > Component **57 dòng** nhờ `AbstractReport`.
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbctccdtf02-chi-tiet-nguon-von-dau-tu-loc.webp`:
+Mẫu báo cáo `1. Chi tiết nguồn vốn đầu tư` | Tiêu đề `CHI TIẾT NGUỒN VỐN ĐẦU TƯ`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026) | **Tài khoản `441`** | **Mã SPCT**.
+
+### Tham số SP — khớp 5/5
+
+`asGLRptBCTCCDTf02`: `@pMa_cty, @Ngay_ct1, @Ngay_ct2, @pTk, @pMa_spct` = form gốc
+`LoadData()` (CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`, `txtMa_SPCT`).
+Form gốc `txtTk.Text = MyMenuInfo.par1` — mặc định **`441`** theo ảnh.
+
+### Giao diện theo ảnh (4 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `CHI TIẾT NGUỒN VỐN ĐẦU TƯ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan wire:model="pTk"`, mặc định **`441`** |
+| 5 | Mã SPCT | ✅ `pMa_spct` |
+
+→ Trước đây 2 label thô (`Từ ngày`, `Đến ngày`), chưa timer, `pTk` trống.
+
+### ⚠️ 0 dòng — chứng minh nguyên nhân
+
+| Bảng | Số dòng |
+|---|---:|
+| `glct` | 812.042 |
+| **`colk`** | **0** |
+| **`afdudautkspct`** | **KHÔNG TỒN TẠI** |
+
+→ Test 2026-01 tk=441, tk='' và 2026-12 tk=441 → đều 0 dòng. **Không phải bug code.**
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctccdtf02 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã SPCT
+default pTk=441, pNgay_ct1/2 từ timer
+submit kỳ 2026-01 → 0 dòng, "Chưa có dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- `afdudautkspct` **không tồn tại** trong DB — SP tham chiếu bảng danh mục
+  `afDuDauTuTkSpct` (chưa được tạo/đã đổi tên); `colk` (lũy kế) rỗng.
+- Cùng họ 0 dòng với các báo cáo đầu tư `BCTCCDTf03A` (task 296), `BCTCCDTb03`
+  (task 294 — có 1 dòng).
