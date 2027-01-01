@@ -1,5 +1,7 @@
 # Task 142: GLRptBCTCCDTF03B
 
+- **API docs:** [api/142.md](../api/142.md) — READ-ONLY Quyết toán đầu tư BCTCCDTf03B (2026-12-28)
+
 ## Nhom: GL (General Ledger - So cai tong hop)
 
 ## Muc tieu
