@@ -351,6 +351,41 @@ Route::prefix('catalog/in/danhmuc')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `in.dict.cdfifo` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `In\Proc\Incdfifo` + route `in.proc.incdfifo` (menu 14.10.23, type=6), verify browser thật (200, 9 cột, **0 dòng** — `InCdFifo` = 0 dòng cả 2 cty). CRUD chưa port.
 - **Route:** `in.dict.cdfifo`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+---
+
+## Port component (2026-12-27) — task 101 → task 529 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `In\Proc\Incdfifo` — đọc `asINGetCDFIFO` (**6 tham số** `@pMa_cty,
+  @pNam, @pMa_kho, @pMa_vt, @pStt_rec_nt, @pStt_rec0`), filter Năm/Mã kho/Mã VT
+- View `in/proc/incdfifo.blade.php` (**9 cột**): Số CT · Ngày CT · Mã kho ·
+  Mã VT · Tên vật tư · ĐVT · Số lượng · Tiền
+- Route `in.proc.incdfifo` (menu `14.10.23`, type=6)
+- Task doc: Status **SHELL_ONLY → DONE**
+
+### Dữ liệu thật (cty 001 & 002)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `InCdFifo` | **0** |
+| `asINGetCDFIFO` (cty 001, năm 2026) | **0** |
+| `asINGetCDFIFO` (cty 002, năm 2026) | **0** |
+
+### SP khác (tồn kho)
+
+`asINInsCDFIFO`, `asINUpdCDFIFO`, `asINDelCDFIFO`, `asINPostCDFIFO2CDVT`,
+`asInPostCDVT2CDFIFO`, `asINGetStt_rec04CDFIFO` — chưa port.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/in/proc/incdfifo → 200
+component catalog::in.proc.incdfifo
+headers: # | Số CT | Ngày CT | Mã kho | Mã VT | Tên vật tư | ĐVT | Số lượng | Tiền
+rows: 0 ("Không có dữ liệu tồn kho đầu kỳ NTXT."), errorMessage=null
+```

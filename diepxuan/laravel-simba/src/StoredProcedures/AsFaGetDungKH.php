@@ -26,7 +26,6 @@ class AsFaGetDungKH
 
         return ProcedureCaller::call('asFaGetDungKH', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
-            'pStruct' => $paramObj->pStruct ?? null,
         ], $connection);
     }
 }

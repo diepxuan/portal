@@ -38,7 +38,7 @@ class AsINUpdDMLO
             'pTrang_thai' => $paramObj->pTrang_thai ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 

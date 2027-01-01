@@ -251,5 +251,41 @@ Route::prefix('catalog/co')
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `task.342` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (2026-12-27) — component `Co\Proc\Colk` + route `co.proc.colk` (menu 18.10.14, type=6), verify browser thật (200, 8 cột, **0 dòng** — `CoLk` = 0 dòng). CRUD chưa port.
 - **Route:** `task.342`
+
+---
+
+## Port component (2026-12-27) — task 342 → task 532 (SHELL_ONLY → DONE)
+
+### Đã làm
+
+- Component `Co\Proc\Colk` — đọc **`asGetcolk`** (**6 tham số** `@pMa_cty, @pNam,
+  @pThang, @pMa_spct, @pTk, @pTk_du`), filter Năm/Tháng/Mã SPCT/TK
+- View `co/proc/colk.blade.php` (**8 cột**): Mã SPCT · TK · TK đối ứng ·
+  PS Nợ · PS Nợ NT · PS Có · PS Có NT
+- Route `co.proc.colk` (menu `18.10.14`, type=6)
+- Task doc: Status **SHELL_ONLY → DONE**
+
+### 🔑 Nguồn binding: `sysDAOInfo`
+
+table `COLK` → get_sp **`asGetcolk`**, ins `asinscolk`, upd `asupdcolk`,
+del `asdelcolk`.
+
+Form gốc `frmCoLk.GetData()` = (CompanyID, FinancialYear, **0**, "", "", "").
+
+### Dữ liệu thật (cty 001 & 002)
+
+| Nguồn | Số dòng |
+|---|---:|
+| `CoLk` | **0** |
+| `asGetcolk` (cty 001/002, 2026/0 và 2026/12) | **0** |
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/co/proc/colk → 200
+component catalog::co.proc.colk
+headers: # | Mã SPCT | TK | TK đối ứng | PS Nợ | PS Nợ NT | PS Có | PS Có NT
+rows: 0 ("Không có phát sinh lũy kế nào."), errorMessage=null
+```
