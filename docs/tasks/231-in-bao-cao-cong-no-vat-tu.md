@@ -1,5 +1,7 @@
 # Task 231: INRptCD01
 
+- **API docs:** [api/231.md](../api/231.md) — READ-ONLY nhập-xuất-tồn CD01 (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
