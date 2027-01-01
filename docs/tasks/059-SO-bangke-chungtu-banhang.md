@@ -1,5 +1,7 @@
 # Task 059: SORptBK02
 
+- **API docs:** [api/059.md](../api/059.md) — READ-ONLY bảng kê bán hàng nhóm BK02 (2026-12-28)
+
 ## Nhom: SO (Sales Order - Don hang ban)
 
 ## Muc tieu
