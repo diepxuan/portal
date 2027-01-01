@@ -1,5 +1,7 @@
 # Task 204: SO-Bao-Cao-Tong-Hop-Ban-Hang-02
 
+- **API docs:** [api/204.md](../api/204.md) — READ-ONLY tổng hợp bán hàng theo kỳ TH02 (2026-12-28)
+
 ## Nhom: SO (Sales Order - Don hang ban)
 
 ## Muc tieu

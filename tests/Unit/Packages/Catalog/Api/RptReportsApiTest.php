@@ -189,6 +189,8 @@ final class RptReportsApiTest extends ApiTestCase
             'tổng hợp chi phí mua hàng TH' => ['Po', 'Rpt', 'Porptth03', '072', []],
             // Task 059: bảng kê bán hàng nhóm BK02 (PR).
             'bảng kê bán hàng nhóm BK02' => ['So', 'Rpt', 'Sorptbk02', '059', []],
+            // Task 204: tổng hợp bán hàng theo kỳ TH02 (PR).
+            'tổng hợp bán hàng theo kỳ TH' => ['So', 'Rpt', 'Sorptth02', '204', []],
         ];
     }
 
