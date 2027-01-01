@@ -25,7 +25,9 @@ class AsGetLangTranslationInfoByControl
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetLangTranslationInfoByControl', [
-
+            'pControlName' => $paramObj->pControlName ?? null,
+            'pColumnName' => $paramObj->pColumnName ?? null,
+            'pLanguage' => $paramObj->pLanguage ?? null,
         ], $connection);
     }
 }
