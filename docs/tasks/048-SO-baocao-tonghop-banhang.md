@@ -1,5 +1,7 @@
 # Task 048: SORptTH01
 
+- **API docs:** [api/048.md](../api/048.md) — READ-ONLY tổng hợp bán hàng TH01 (2026-12-28)
+
 ## Nhom: SO (Sales Order - Don hang ban)
 
 ## Muc tieu
