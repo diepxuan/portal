@@ -1,5 +1,7 @@
 # Task 297: GLRptBCTCCDTF03C
 
+- **API docs:** [api/297.md](../api/297.md) — READ-ONLY Chi phí khác BCTCCDTf03C (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -192,3 +194,64 @@ Route::get('/catalog/gl/baocao/bctccdtf03c', [Bctccdtf03c::class, 'render'])
 ### ⚠️ 0 dòng
 
 Không có dữ liệu kỳ này. **Không phải bug code** — component + wrapper đều không lỗi.
+
+---
+
+## Rà soát form gốc + sửa bug (2026-12-26)
+
+### Form gốc decompiled — `frmGLRptBCTCCDTF03C.cs`
+
+- `lblTk.Text = "Tài khoản"`
+- `txtTk.Text = MyMenuInfo.par1` → menu **02.55.17** "Chi phí khác" có **`par1=241`**
+- `LoadData()` = CompanyID, `txtNgay1`, `txtNgay2`, `txtTk` (**4 tham số**)
+- Form gốc `Title = "frmGLRptBCTCCDTB02"` (kế thừa từ họ BCTCCDTB02)
+
+### 🔑 2 BUG ĐÃ SỬA: dữ liệu trùng lặp
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | Filter có **2 ô `pTk` trùng** | `wire:model="pTk"` xuất hiện **2 lần** → 2 input giống nhau |
+| 2 | `procedurePayload()` có **`pMa_cty` TRÙNG 2 lần** | key PHP bị ghi đè (dư 1 entry) |
+
+Thêm: thiếu **Mẫu báo cáo** / **Tiêu đề** / **timer**; `pTk` để `null`.
+
+### Tham số SP — khớp 4/4
+
+`asGLRptBCTCCDTf03C`: `@pMa_cty, @pNgay1, @pNgay2, @pTk` = `LoadData()`
+(CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`).
+
+### Giao diện theo form gốc (3 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `CHI PHÍ KHÁC` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Tài khoản** | ✅ `input-taikhoan wire:model="pTk"`, mặc định **`241`** (`par1`) |
+
+→ Trước đây 3 label thô (`pNgay1`, `pNgay2`, `pTk`) + 2 ô `pTk` trùng.
+
+### Dữ liệu thật (cty 001, kỳ 2026-01)
+
+| `pTk` | Số dòng |
+|---|---:|
+| **`241`** (`par1`, mặc định) | **1** (9 cột) |
+| `441` | 0 |
+| `''` (bỏ trống) | **75** |
+
+cty 002 `pTk=''` → 45 dòng.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctccdtf03c → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản
+default pTk=241, kỳ 2026-01-01..2026-01-31
+submit → "1 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- Tên menu là **"Chi phí khác"** (02.55.17), không phải F03C — `par1=241` khớp
+  SP (cùng 4 tham số như `BCTCCDTf03D`).
+- `pTk` là tiền tố tài khoản (`LIKE @pTk + '%'`); `241` gom toàn bộ TK 241x.

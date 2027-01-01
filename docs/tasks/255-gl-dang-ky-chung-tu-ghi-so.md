@@ -1,5 +1,7 @@
 # Task 255: GLDKCTGS
 
+- **API docs:** [api/255.md](../api/255.md) — GLDKCTGS list+register (asGLGetDMCTGS/asGLDKCTGS) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
