@@ -220,7 +220,7 @@ Route::prefix('catalog/po/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Po\Vch\Potain` (route `po.vch.potain`)
-- **API docs:** [api/079.md](../api/079.md) — READ-ONLY bảng Tain (2026-12-12)
+- **API docs:** [api/079.md](../api/079.md) — READ-ONLY + Mới (POST asInsTaIn) + Xoá (DELETE asDelTain) (2026-12-28) — READ-ONLY bảng Tain (2026-12-12)
 - **Route:** `po.dict.tain`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
 
@@ -248,3 +248,22 @@ dòng đầu  : HDMH00134 | 26E737 | 2026-04-11 | CCEVERON | Everon | nhập kho
 - `Tain` là bảng "hoá đơn GTGT đầu vào" (không phải PoPh4/PoPh5).
 - SP còn lại: `asCaVchCA2GetVATNK_TAIN`, `asCaVchCA2UpdateTAIN`, `asDelTain`,
   `asInsTaIn`, `asTaInsIn`, `asTaInsOut` (ghi dữ liệu — không gọi).
+
+
+---
+
+## Cập nhật (2026-12-28 — task 589): thêm Mới/Xem-Xoá + fix 2 wrapper
+
+`Po\Vch\PotainEdit` (create/delete) + nút Mới/In + cột Xem/Xoá (task 589).
+DLL `frmPOTaIn : frmDMComplexView` **ẩn** `cmdSearch`, `cmdChgCode` → KHÔNG tìm
+kiếm, KHÔNG Đổi mã; `cmdAdd/cmdEdit/cmdDel` visible.
+SP: `asGetTain`(2 — **bắt buộc `stt_rec`**), `asInsTaIn`(**42**), `asDelTain`(3 —
+xoá theo `stt_rec`); ⚠️ **KHÔNG có SP update** → chỉ Mới + Xem/Xoá.
+Dữ liệu thật cty 001: **Tain = 79 dòng** (PO3); dòng mới nhất
+`so_ct=HDMH00134 / so_ct0=26E737 / ngay_ct0=2026-04-11 / CCEVERON / Everon /
+Da Nang / t_tien=7.755.919 / thue_suat=8 / t_thue=620.474 / tk_thue_no=1331 /
+tk_du=331`.
+🐛 **2 wrapper bug**: `AsInsTaIn` (pRet dạng input), `AsDelTain` (thiếu `pRet`).
+Verify 3 route: list 200 (79 rows, Mới/In/Xem/Xoá), create 200 (`Thêm hoá đơn GTGT
+đầu vào` 43 field), edit 200 (`Xem hoá đơn GTGT đầu vào`, 2026-04-11/HDMH00134,
+btns Xoá/Huỷ bỏ).

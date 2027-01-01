@@ -25,7 +25,14 @@ class AsGLGetSample0Budget
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLGetSample0Budget', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pTk' => $paramObj->pTk ?? null,
+            'pLoai_ps' => $paramObj->pLoai_ps ?? null,
+            'pMa_bp' => $paramObj->pMa_bp ?? null,
+            'pMa_phi' => $paramObj->pMa_phi ?? null,
+            'pTk_du' => $paramObj->pTk_du ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pMa_spct' => $paramObj->pMa_spct ?? null,
         ], $connection);
     }
 }

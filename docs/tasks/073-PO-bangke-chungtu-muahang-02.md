@@ -1,5 +1,7 @@
 # Task 073: PORptBK02
 
+- **API docs:** [api/073.md](../api/073.md) — READ-ONLY bảng kê CT mua hàng BK02 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
@@ -1047,3 +1049,91 @@ Unit test: **12 tests / 28 assertions PASS**.
 - `CatalogServiceTimerTest` có **9 error có sẵn trên `main`** — không liên quan
 
 Unit test: `SimbaNumberFormatTest` — **11 tests / 23 assertions PASS**.
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `porptbk02-nhom-theo-chi-tieu.webp`: Mẫu báo cáo
+`1. Bảng kê hóa đơn mua hàng trong nước nhóm theo chỉ tiêu` | Tiêu đề
+`BẢNG KÊ HÓA ĐƠN MUA HÀNG TRONG NƯỚC NHÓM THEO CHỈ TIÊU`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026) | **Chứng từ số → Đến số**
+| **Loại phiếu** (`Hoá đơn mua hàng trong nước`) | **Nhóm theo** (`Nhà cung cấp`)
+| Mã nhà cung cấp | P loại NCC1/2/3 | Mã hợp đồng | Nhóm hợp đồng | Hình thức TT
+| Mã Kho | Mã lô | **Mã phí** | Mã SPCT | Mã vật tư | Mã nhóm vật tư
+| Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 BUG ĐÃ SỬA: `pGroupType` + nhiều property `null`
+
+| Trước | Sau |
+|---|---|
+| `pGroupType = ''`, filter bind **text** | **combo 10 lựa chọn**, mặc định **`MA_KH`** (Nhà cung cấp — theo ảnh) |
+| nhiều property `?string = null` | `string = ''` → SP trả **249 dòng / 40 cột** (kỳ 01/2026) |
+| thiếu Mẫu báo cáo / Tiêu đề | thêm `pMau` `01` + `pTieu_de` |
+| alias `?string $pMa_ct` | `string` (tránh PHP fatal 500) |
+
+### 🔑 `@pGroupType` — **10 lựa chọn** (form gốc `cboNhom_theo`)
+
+| Key | Nhãn |
+|---|---|
+| `MA_KH` | **Nhà cung cấp** (key lịch sử `MA_KH` dùng cho NCC ở PO) |
+| `MA_BP` | Bộ phận |
+| `MA_HD` | Hợp đồng |
+| `MA_HTTT` | Hình thức thanh toán |
+| `MA_VT` | Vật tư |
+| `MA_KHO` | Kho |
+| `MA_LO` | Lô |
+| `MA_PHI` | Phí |
+| `STT_REC` | Chứng từ |
+| `MA_SPCT` | Sản phẩm công trình |
+
+→ khớp chính xác `CASE @pGroupType WHEN ...` trong SP `asPORptBK02`.
+
+### Tham số SP — 29/29 khớp payload
+
+`@pMa_cty, @pNgay1, @pNgay2, @pTrang_thai, @pMa_kh, @pMa_nhkh, @pMa_vt,
+@pMa_nhvt, @pMa_kho, @pMa_bp, @pMa_nt, @pMa_hd, @pSoct1, @pSoct2, @pMa_plkh1/2/3,
+@pGroupType, @pMa_ct, @pMa_nhhd, @pMa_plvt1/2/3, @pMa_vitri, @pMa_lo, @pMa_httt,
+@pMa_TT, @pMa_spct, @pMa_Phi`.
+
+### Dữ liệu thật (cty 001, kỳ 2026-01)
+
+| `pMa_ct` | `pGroupType` | Số dòng |
+|---|---|---:|
+| **PO3** | **MA_KH** | **249** (40 cột) |
+| PO3 | MA_KH | 249 |
+| PO3 | STT_REC | 275 (→ cap 300) |
+| PO3 | `''` | 249 |
+
+### Giao diện theo ảnh (18 field hiển thị)
+
+Mẫu báo cáo · Tiêu đề · Kỳ báo cáo (`component.timer`) · **Chứng từ số → Đến số**
+· **Loại phiếu** (7 lựa chọn) · **Nhóm theo** (10 lựa chọn) · **Mã nhà cung cấp**
+· P loại NCC1/2/3 · Mã hợp đồng · Nhóm hợp đồng · Hình thức TT · Mã Kho ·
+Mã lô · **Mã phí** · Mã SPCT · Mã vật tư · Mã nhóm vật tư · Mã ngoại tệ +
+radio VND/Ngoại tệ.
+
+→ Trước đây 17 label thô; thiếu Mẫu báo cáo / Tiêu đề / timer / combo.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/po/rpt/porptbk02 → 200 (alias porptbk02102005)
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chứng từ số | Loại phiếu
+  | Nhóm theo | Mã nhà cung cấp | P loại NCC1/2/3 | Mã hợp đồng
+  | Nhóm hợp đồng | Hình thức TT | Mã Kho | Mã lô | Mã phí | Mã SPCT
+  | Mã vật tư | Mã nhóm vật tư | Mã ngoại tệ | VND | Ngoại tệ
+default pGroupType=MA_KH, pMa_ct=PO3
+submit kỳ 2026-01 → "249 dòng dữ liệu", errorMessage=null
+5 alias ...102005/47/50/53/56 → 200 (PO3/PO7/PO6/PO4/PO5)
+```
+
+### Ghi chú
+
+- Ảnh có ô **Mã phí** → SP param `@pMa_Phi`; form gốc `txtMaPhi` ✓
+- 5 alias cùng DLL: 10.20.05 PO3 · 10.20.47 PO7 · 10.20.50 PO6 · 10.20.53 PO4
+  · 10.20.56 PO5 (đã đổi `?string` → `string` để tránh 500).
+- `pMa_kh` mang tên "khách hàng" trong SP nhưng ở PO là **nhà cung cấp** —
+  nhãn Portal ghi đúng "Mã nhà cung cấp" theo ảnh + form gốc.

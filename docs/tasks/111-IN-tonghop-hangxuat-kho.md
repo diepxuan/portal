@@ -207,3 +207,92 @@ trong `simba-docs/decompiled/asia/<DLL>/` để lấy **đúng tham số form th
 | Page error | **0** |
 
 > Component 21 tham số, ~105 dòng nhờ `AbstractReport`.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa 3 bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `inrptthx01-tong-hop-hang-xuat-loc.webp`:
+Mẫu báo cáo `1. Tổng hợp hàng xuất kho` | Tiêu đề `TỔNG HỢP HÀNG XUẤT KHO`
+| Kỳ báo cáo (tháng 11 + 01/11–30/11/2026) | **Loại phiếu xuất** (`Tất cả`)
+| **Chứng từ số → đến số** | **Mã khách hàng** | **Mã vật tư** | **Nhóm vật tư**
+| **Tài khoản VT** | **Tài khoản đ/ư** | **Mã bộ phận** | **Mã hợp đồng**
+| **Mã dạng N/X** | **Mã kho nhập** | **Mã kho xuất** | **Mã lô**
+| ☑ **Tính phát sinh điều chuyển**.
+
+### ⚠️ 3 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **payload 23 key, SP chỉ 21** | `pMa_phi` + `pMa_spct` **bị comment out** trong SP (`--@pMa_phi NVARCHAR(20)=''`, `--@pMa_spct NVARCHAR(20)=''`) → key thừa, đã **bỏ** khỏi `procedurePayload()` |
+| 2 | **`pPSDC` mặc định `''`** | phải **`'1'`** — ảnh tick + `ChkPsdc.Checked = true` + SP `@pPSDC NVARCHAR(8) = '1'`. **`'1'` → 291 dòng**, `''` → 205 |
+| 3 | **`pNgay1`/`pNgay2 = null`** → **0 dòng** | `string = ''` + `syncTimer()` |
+
+**Đã sửa:** thêm `pMau`, `pTieu_de` = `TỔNG HỢP HÀNG XUẤT KHO`,
+`component.timer` + `syncTimer()`; filter 13 ô → **19 field** theo ảnh.
+
+### 🔑 `@pLoai_px` — 5 phiếu + Tất cả (`asGetVoucherInfoByNXT @pNxt='2'`)
+
+| Key | Nhãn |
+|---|---|
+| `""` | Tất cả |
+| `IN2` | Phiếu xuất kho |
+| `IN3` | Phiếu xuất điều chuyển kho |
+| `IN5` | Phiếu xuất công cụ dụng cụ |
+| `PO5` | Phiếu xuất trả lại nhà cung cấp |
+| `SO3` | Hoá đơn bán hàng |
+
+Form gốc `cboLoai_px.DataSource = Environment.GetDanhSachChungTuXuat()`.
+
+### 🔑 Tham số SP — 21/21 (khớp payload sau khi bỏ 2 key)
+
+`@pMa_cty, @pNgay1, @pNgay2, @pCtu1, @pCtu2, @pLoai_px, @pMa_kh, @pMa_Hd,
+@pMa_nx, @pMa_kho_xuat, @pMa_kho_nhap, @pMa_lo, @pMa_vt, @pNhom_VT, @pTK_VT,
+@pMa_bp, @pPSDC, @pMa_NT, @pTk_Du, @pNgoai_te, @pDVT`.
+
+### 🔑 Ý nghĩa & giá trị
+
+- `@pPSDC` — SP comment: `-- 0: không tính phát sinh điều chuyển; 1: có tính`
+- `@pDVT` — SP comment: `--0 chứng từ / 1 kho / 2 mua / 3 bán`
+- `@pNgoai_te` — form gốc `LoadData()`: `optVND.Checked` → `"0"`, `optNt.Checked` → `"1"`
+- `@pMa_NT` / `@pTk_Du` — SP comment `-- Không dùng` (vẫn truyền đúng params)
+
+### Dữ liệu thật (cty 001, kỳ 2026-11)
+
+| Payload | Số dòng |
+|---|---:|
+| `pPSDC='1'` (mặc định mới) | **291 dòng / 14 cột** |
+| `pPSDC=''` | 205 |
+| `pMa_vt='WRG4565C'` | 4 |
+| `pNgay = null` | **0** |
+
+### Giao diện theo ảnh (19 field)
+
+Mẫu báo cáo · Tiêu đề `TỔNG HỢP HÀNG XUẤT KHO` · Kỳ báo cáo (`component.timer`) ·
+**Loại phiếu xuất** (6) · **Chứng từ số → đến số** · **Mã khách hàng** ·
+**Mã vật tư** · **Nhóm vật tư** · **Tài khoản VT** · **Tài khoản đ/ư** ·
+**Mã bộ phận** · **Mã hợp đồng** · **Mã dạng N/X** · **Mã kho nhập** ·
+**Mã kho xuất** · **Mã lô** · ☑ **Tính phát sinh điều chuyển**
+
+→ Trước đây 13 ô (`wire:model`), thiếu Mẫu báo cáo / Tiêu đề / timer /
+Loại phiếu xuất / Nhóm vật tư / Mã dạng NX / Tài khoản đ/ư / PSDC.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/in/rpt/inrptthx01 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Loại phiếu xuất
+  | Chứng từ số | Mã khách hàng | Mã vật tư | Nhóm vật tư | Tài khoản VT
+  | Tài khoản đ/ư | Mã bộ phận | Mã hợp đồng | Mã dạng N/X | Mã kho nhập
+  | Mã kho xuất | Mã lô | PS điều chuyển | Tính phát sinh điều chuyển
+default: pPSDC='1', pDVT='0', pMa_NT=VND, pNgoai_te=0
+submit kỳ 2026-11 → "291 dòng dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- 3 menu cùng SP: 14.20.23 · 18.20.23 · 20.30.17 (đều "Tổng hợp hàng xuất").
+- `pMa_phi` / `pMa_spct` vẫn giữ property (payload không gửi) — tương thích
+  nếu SP sau này bật lại.
