@@ -1,5 +1,7 @@
 # Task 298: GLRptBCTCCDTF03D
 
+- **API docs:** [api/298.md](../api/298.md) — READ-ONLY Chi phí bán quản lý dự án BCTCCDTf03D (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
