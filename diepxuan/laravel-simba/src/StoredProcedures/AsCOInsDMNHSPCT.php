@@ -25,6 +25,7 @@ class AsCOInsDMNHSPCT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOInsDMNHSPCT', [
+            'pMa_cty'    => $paramObj->pMa_cty ?? null,
             'pma_nhspct' => $paramObj->pma_nhspct ?? null,
             'pten_nhspct' => $paramObj->pten_nhspct ?? null,
             'pCap' => $paramObj->pCap ?? null,
@@ -33,7 +34,8 @@ class AsCOInsDMNHSPCT
             'pGhi_chu' => $paramObj->pGhi_chu ?? null,
             'pCong_sl' => $paramObj->pCong_sl ?? null,
             'pKsd' => $paramObj->pKsd ?? null,
-            'pLUser' => $paramObj->pLUser ?? null
+            'pLUser' => $paramObj->pLUser ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

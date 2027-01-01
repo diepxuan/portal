@@ -72,6 +72,9 @@ class AsDelDashParameter
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelDashParameter', [
+            'pDashID' => $paramObj->pDashID ?? null,
+            'pUsername' => $paramObj->pUsername ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
