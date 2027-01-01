@@ -1,5 +1,7 @@
 # Task 306: GLRptCTGS05
 
+- **API docs:** [api/306.md](../api/306.md) — READ-ONLY bảng kê CT ghi sổ CTGS05 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -173,3 +175,67 @@ Route::get('/catalog/gl/baocao/ctgs05', [Ctgs05::class, 'render'])
 | Livewire component | `catalog::gl.rpt.glrptctgs05` render thật |
 | Dữ liệu | **1 dòng / 29 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + form gốc + nâng cấp UI (2026-12-26)
+
+### Nguồn đối chiếu
+
+- Ảnh `simba-docs/images/asia/gl/reports/glrptctgs05-bang-ke-chung-tu-ghi-so-loc.webp`
+  + `-ket-qua.webp`
+- Form gốc `simba-docs/decompiled/asia/GLRptCTGS05.dll/AsiaErp.UserInterface/frmGLRptCTGS05.cs`
+  (`LoadData()` — 24 tham số đúng thứ tự SP)
+
+### Giao diện theo ảnh + form gốc (22 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG KÊ CHỨNG TỪ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Chứng từ số → đến số | ✅ `pso_ct1` / `pso_ct2` |
+| 5 | **Ngày lô** (dải ngày) | ✅ `pngay_lo1` / `pngay_lo2` |
+| 6 | Số lô → đến số | ✅ `pso_lo1` / `pso_lo2` |
+| 7 | Tài khoản | ✅ `input-taikhoan`, mặc định **`331`** (ảnh) |
+| 8 | Tài khoản đ/ư | ✅ `input-taikhoan wire:model="ptk_du"` |
+| 9-13 | Mã khách hàng · Nhóm KH · P.loại KH1/2/3 | ✅ `input-khachhang` + `pnhom_kh` + `pma_plkh1..3` |
+| 14-17 | Mã bộ phận · Mã phí · Mã hợp đồng · **Mã khế ước** | ✅ `input-bophan` · `pma_phi` · `pma_hd` · `pma_ku` |
+| 18-19 | Mã SPCT · **Mã Ct** | ✅ `pma_spct` · `pma_ct` |
+| 20 | **Diễn giải** | ✅ `pdien_giai` |
+| 21 | Mã ngoại tệ + radio | ✅ `pma_nt` + `pLoaiNt` |
+
+→ Trước đây 22 label thô (`pngay_ct1`, `pma_plkh1`, `ptk`…); nay đúng nhãn ảnh.
+
+### 🔑 Đồng bộ Ngày lô theo kỳ báo cáo
+
+`syncTimer()` set `pngay_ct1/ct2` từ timer, và nếu `pngay_lo1/lo2` trống thì gán
+bằng kỳ báo cáo (form gốc mặc định Ngày lô = tháng của kỳ).
+
+### Dữ liệu thật (cty 001, kỳ 2026-12, `ptk='331'`)
+
+| `pngay_lo1/2` | Số dòng |
+|---|---:|
+| trống | **23** (29 cột) |
+| 2026-12-01..2026-12-31 | **1** (chỉ dòng "Tổng cộng" — đúng ảnh kết quả) |
+
+→ Khớp ảnh `-ket-qua.webp` (chỉ 1 dòng Tổng cộng). Trước đây component để `null`
+hết → 1 dòng.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptctgs05 → HTTP 200
+labels (22): Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chứng từ số | Ngày lô | Số lô
+  | Tài khoản | Tài khoản đ/ư | Mã khách hàng | Nhóm KH | P.loại KH1..3
+  | Mã bộ phận | Mã phí | Mã hợp đồng | Mã khế ước | Mã SPCT | Mã Ct
+  | Diễn giải | Mã ngoại tệ | VND | Ngoại tệ
+default ptk=331, ngày lô = kỳ 2026-12
+submit kỳ 2026-12-01..2026-12-31 → "1 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- Wrapper `AsGLRptCTGS05` đã đủ 24 tham số, component payload cũng đủ → chỉ thiếu UI.
+- Đây là bug **binding không tồn tại** không có ở report này (label thô, không phải
+  binding sai).
