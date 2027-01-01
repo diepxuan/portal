@@ -41,7 +41,8 @@ class AsSOGetPH3
 
         return ProcedureCaller::call('asSOGetPH3', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
-            'pStt_rec' => $paramObj->pStt_rec ?? null
+            'pStt_rec' => $paramObj->pStt_rec ?? null,
+            'pMa_ct' => $paramObj->pMa_ct ?? null,
         ], $connection);
     }
 

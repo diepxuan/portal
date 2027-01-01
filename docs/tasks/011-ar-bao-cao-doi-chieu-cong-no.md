@@ -1,6 +1,7 @@
 # Task 011: ARRptBCCN05
 
 - **Status:** DONE (component) — `So\Rpt\Arrptbccn05063026` + route `so.rpt.arrptbccn05063026`, verify browser 2026-11-25: 1 dòng / 20 cột
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Arrptbccn05063026 (2026-12-28)
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
 
@@ -378,7 +379,13 @@ Route::prefix('catalog/ar/baocao')
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route shell/read-only report)\n- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor\n- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route shell/read-only report)
+- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor
+- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.
+
 
 
 ## Portal implementation (2026-11-25)
@@ -395,3 +402,84 @@ Route::prefix('catalog/ar/baocao')
 | Livewire component | `catalog::so.rpt.arrptbccn05063026` render thật |
 | Submit | **1 dòng / 20 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `arrptbccn05-bien-ban-doi-chieu-cong-no-tong-hop-loc.webp`:
+Mẫu báo cáo `1. Biên bản đối chiếu công nợ - mẫu tổng hợp`
+| Tiêu đề `BIÊN BẢN ĐỐI CHIẾU CÔNG NỢ`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Ngày đối chiếu** `25/12/2026` | **Tài khoản** | **Mã khách hàng** `2CUCHX`
+| Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### ⚠️ BUG: 6 property `?string = null` → SP trả **1 dòng rỗng**
+
+| Payload | Số dòng (cty 001, kỳ 2026-12) |
+|---|---:|
+| tham số `null` | **1** |
+| `''` | **360** |
+| `pMa_kh='2CUCHX'` | **2** (header + tổng) |
+
+**Đã sửa:** 6 property → `string = ''`; thêm `pMau`, `pTieu_de`,
+**`pNgay_dc`** (Ngày đối chiếu), `pLoaiNt`, `component.timer` + `syncTimer()`.
+
+### 🔑 `Ngày đối chiếu` — **UI-only** (không phải tham số SP)
+
+SP `asARRptBCCN05` chỉ có **6 tham số**: `@pMa_cty, @pNgay1, @pNgay2, @pTk,
+@pMa_kh, @pMa_nt` = `LoadData()` (CompanyID, `txtNgay1`, `txtNgay2`, `txtMa_Tk`,
+`txtMa_Kh`, `txtMa_Nt`).
+Form gốc `LoadDataToCry()` (Crystal) cũng chỉ 6 tham số → **không có ngày đối
+chiếu**; `txtNgay_dc` chỉ hiển thị/in tiêu đề biên bản. Portal giữ `pNgay_dc`
+**UI-only** (không truyền vào SP).
+
+### Tham số SP — 6/6
+
+`@pMa_cty, @pNgay1, @pNgay2, @pTk, @pMa_kh, @pMa_nt` — khớp wrapper + payload.
+
+### 4 menu cùng DLL — cùng SP `asARRptBCCN05`
+
+| Menu | Tên | `ma_mau` |
+|---|---|---:|
+| **06.30.26** | Biên bản đối chiếu công nợ — mẫu **tổng hợp** | 01 |
+| 06.30.50 | Biên bản đối chiếu công nợ — mẫu **chi tiết** | 02 |
+| 10.30.26 | (module PO) mẫu tổng hợp | 01 |
+| 10.30.50 | (module PO) mẫu chi tiết | 02 |
+
+(`sysReportInfo` cả 4 menu đều `sp = asARRptBCCN05`.)
+
+### Giao diện theo ảnh (4 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BIÊN BẢN ĐỐI CHIẾU CÔNG NỢ` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Ngày đối chiếu** | ✅ `pNgay_dc` (**UI-only**) |
+| 5 | Tài khoản | ✅ `input-taikhoan wire:model="pTk"` |
+| 6 | Mã khách hàng | ✅ `input-khachhang wire:model="pMa_kh"` |
+| 7 | Mã ngoại tệ + radio | ✅ `pMa_nt` + `pLoaiNt` |
+
+→ Trước đây 5 label thô (`Từ ngày`, `Đến ngày`, `pTk`, `pMa_kh`, `pMa_nt`).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/so/rpt/arrptbccn05063026 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Ngày đối chiếu
+  | Tài khoản | Mã khách hàng | Mã ngoại tệ | VND | Ngoại tệ
+default: pNgay_dc=2026-12-26, pTk='', pMa_kh='', pMa_nt=''
+submit kỳ 2026-12, pMa_kh=2CUCHX → "2 dòng dữ liệu", errorMessage=null
+/simba/so/rpt/arrptbccn05063050 → 200 (mẫu chi tiết)
+/simba/po/rpt/arrptbccn05103026 → 200 · /po/rpt/arrptbccn05103050 → 200
+```
+
+### Ghi chú
+
+- Alias PO `Arrptbccn05103026/50` kế thừa `So\Rpt\Arrptbccn05063026`.
+- Tên menu 06.30.50 là **mẫu chi tiết** nhưng dùng cùng SP 6 tham số; khác
+  `ma_mau` (02).
+- `pMa_nt=''` + `pLoaiNt` radio chỉ UI (SP dùng `@pMa_nt`).
