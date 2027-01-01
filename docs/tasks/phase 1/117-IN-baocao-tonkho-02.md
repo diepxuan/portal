@@ -1,5 +1,7 @@
 # Task 117: INRptCD02
 
+- **API docs:** [api/117.md](../api/117.md) — READ-ONLY báo cáo tồn kho CD02 (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
