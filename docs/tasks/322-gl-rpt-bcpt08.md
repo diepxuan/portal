@@ -1,5 +1,7 @@
 # Task 322: GlRptBcpt08
 
+- **API docs:** [api/322.md](../api/322.md) — READ-ONLY phân tích chỉ tiêu TC BCPT08 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
