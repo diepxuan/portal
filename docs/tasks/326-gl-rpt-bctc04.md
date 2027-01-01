@@ -1,5 +1,7 @@
 # Task 326: GlRptBctc04
 
+- **API docs:** [api/326.md](../api/326.md) — READ-ONLY lưu chuyển tiền tệ BCTC04 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -181,3 +183,72 @@ có giá trị cụ thể đúng với cấu hình công ty. Em đã thử để
 | Livewire component | `catalog::gl.rpt.glrptbctc04` render thật |
 | Dữ liệu | **0 dòng** |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + tìm ra nguyên nhân 0 dòng (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbctc04-luu-chuyen-tien-te-truc-tiep-loc.webp`:
+Mẫu báo cáo `1. Báo cáo lưu chuyển tiền tệ (pp trực tiếp)`
+| Tiêu đề `BÁO CÁO LƯU CHUYỂN TIỀN TỆ`
+| **Kỳ báo cáo** (tháng 1 + 01/01–31/01/2026)
+| **Kỳ trước** (tháng 1 + 01/01–31/01/2025)
+| Mã ngoại tệ + radio VND/Ngoại tệ | nút `Thực hiện` + `KB Công thức`.
+
+### 🔑 ĐÃ TÌM RA NGUYÊN NHÂN "0 DÒNG / >180s" — **`pQd_cdkt` để `null`**
+
+Form gốc `frmGlRptBctc04.cs` `LoadData()` dòng 431:
+`arrayList.Add(CompanyInformations.Qd_cdkt)` → **bắt buộc** truyền
+`syscompany.qd_cdkt` của công ty (cty 001 = **`48`**; `glmaubctc04.so_qd` = 48/200).
+
+| `pQd_cdkt` | Kết quả |
+|---|---|
+| `null` / `''` | **0 dòng trong 0s** (không phải chậm!) |
+| **`'48'`** (syscompany) | **30 dòng / 20 cột** — **~89s** |
+| `'200'` | 30 dòng — **~94s** |
+
+→ **Đã sửa:** `pQd_cdkt` lấy `\CatalogService::company()->qd_cdkt` khi trống
+(như engine .NET lấy `CompanyInformations.Qd_cdkt`).
+
+### ⚠️ HIỆU NĂNG
+
+SP `asGLRptBCTC04` thực sự chạy **~89–94s** mỗi kỳ (test 2026-01) — **vẫn chậm**,
+chỉ không phải "0 dòng". Cần tối ưu SP ở task riêng (tables `gldmtk` 311 +
+`glct` 812.042 + `glcdtk` 1.225, `glmaubctc04` 120).
+
+### Tham số SP — 8/8
+
+`@pMa_Cty, @pQd_cdkt, @pNgay_Ct1, @pNgay_Ct2, @pNgay_Ct01, @pNgay_Ct02, @pMau, @pMa_nt`.
+
+### Giao diện theo ảnh (5 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BÁO CÁO LƯU CHUYỂN TIỀN TỆ` |
+| 3 | **Kỳ báo cáo** | ✅ `pNgay_Ct1` / `pNgay_Ct2` (`component.timer`) |
+| 4 | **Kỳ trước** | ✅ `pNgay_Ct01` / `pNgay_Ct02` (mặc định năm trước cùng tháng) |
+| 5 | Mã ngoại tệ | ✅ `pMa_nt` + radio VND/Ngoại tệ |
+
+→ Trước đây 7 label thô (`pQd_cdkt`, `pNgay_Ct1/2`, `pNgay_Ct01/02`, `pMau`, `pMa_nt`)
+và thiếu timer / Kỳ trước riêng.
+
+### Ghi chú thêm
+
+- `pQd_cdkt` chuyển `?string = null` → `string = ''` (7 property).
+- Giữ `pQd_cdkt` lấy từ `syscompany` — không để người dùng nhập tay (đúng ảnh:
+  không có ô nhập qd_cdkt).
+- `KB Công thức` (cmdBS) chưa port (như BCTC02/03).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbctc04 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Kỳ trước
+  | Mã ngoại tệ | VND | Ngoại tệ
+default: pQd_cdkt=48 (syscompany), pNgay_Ct1/2=2026-01-01..2026-01-31,
+  pNgay_Ct01/02=2025-01-01..2025-01-31
+submit → "30 dòng dữ liệu", errorMessage=null (SP chạy ~89s)
+```

@@ -9,7 +9,7 @@ use Diepxuan\Simba\StoredProcedures\AsINRptBK01;
 use Illuminate\Support\Collection;
 
 /**
- * Báo cáo `Inrptbk01` — READ-ONLY (task 107).
+ * Báo cáo `Inrptbk01` — READ-ONLY (task 092).
  * Web `In\Rpt\Inrptbk01` (AbstractReport), SP `AsINRptBK01` (5 tham số).
  */
 final class Inrptbk01Query

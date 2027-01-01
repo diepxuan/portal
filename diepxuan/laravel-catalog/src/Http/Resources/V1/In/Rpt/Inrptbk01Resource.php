@@ -15,7 +15,7 @@ namespace Diepxuan\Catalog\Http\Resources\V1\In\Rpt;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** Resource `Inrptbk01` — cột động từ SP (pass-through, task 107). */
+/** Resource `Inrptbk01` — cột động từ SP (pass-through, task 092). */
 final class Inrptbk01Resource extends JsonResource
 {
     /**

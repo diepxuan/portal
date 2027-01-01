@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * API báo cáo `Inrptbk01` — READ-ONLY (task 107).
+ * API báo cáo `Inrptbk01` — READ-ONLY (task 092).
  * Endpoint: GET /api/v1/in/rpt/inrptbk01
  */
 class Inrptbk01Controller
