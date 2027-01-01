@@ -1,5 +1,7 @@
 # Task 295: GLRptBCTCCDTF02
 
+- **API docs:** [api/295.md](../api/295.md) — READ-ONLY Chi tiết nguồn vốn đầu tư BCTCCDTf02 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
