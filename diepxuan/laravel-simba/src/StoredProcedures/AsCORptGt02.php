@@ -29,7 +29,7 @@ class AsCORptGt02
             'pNgay1' => $paramObj->pNgay1 ?? null,
             'pNgay2' => $paramObj->pNgay2 ?? null,
             'pMa_SPCT' => $paramObj->pMa_SPCT ?? null,
-            'pTk154' => $paramObj->pTk154 ?? null
+            'pTk154' => $paramObj->pTk154 ?? ''
         ], $connection);
     }
 }

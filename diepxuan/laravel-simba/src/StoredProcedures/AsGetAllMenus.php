@@ -90,6 +90,7 @@ class AsGetAllMenus
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetAllMenus', [
+            'pLanguage' => $paramObj->pLanguage ?? null,
         ], $connection);
     }
 }

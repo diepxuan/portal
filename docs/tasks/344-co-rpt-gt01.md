@@ -1,5 +1,7 @@
 # Task 344: CO - Bao cao Gia thanh 01 (CORptGt01)
 
+- **API docs:** [api/344.md](../api/344.md) — READ-ONLY thẻ giá thành GT01 (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
@@ -220,36 +222,59 @@ Route::prefix('catalog/co')
 
 ---
 
-## Rà soát ảnh SimbaERP (2026-12-27) — task 521
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
 
-Ảnh: `simba-docs/images/asia/co/reports/corptgt01-the-gia-thanh-loc.webp` +
-form gốc `frmCORptGt01.cs`.
+Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/co/reports/corptgt01-the-gia-thanh-*.webp`
+với UI Portal.
 
-### 🔑 Phát hiện
+### Ảnh SimbaERP đối chiếu
 
-1. **Thiếu Mẫu báo cáo + Tiêu đề** — ảnh có "Mẫu báo cáo: 1. Thẻ giá thành" +
-   "Tiêu đề: THẾ GIÁ THÀNH" (form gốc `cboMau_bc`, `txtTieu_De`).
-2. **Field chết `pTk`**: filter view có `wire:model="pTk"` nhưng component
-   **KHÔNG có property `pTk`** → gõ vào không có tác dụng gì.
-   → SP param thật là **`@pTk154`** (form gốc `txtTk`, default "154").
-3. **`pCt_vt` sai kiểu**: ảnh là **checkbox "Chi tiết theo VT"** (form gốc
-   `chkCt_vt.Checked`), view cũ để **textbox**.
-4. Nhãn đều là **tên tham số thô** (`pNgay1`, `pMa_SPCT`, `pTk`, `pCt_vt`).
-5. **Wrapper `AsCORptGt01` thiếu `pTk154`** (SP có **6 tham số**, wrapper gửi 5).
-6. `LoadData()` = (CompanyID, txtNgay1, txtNgay2, txtMA_SPCT, txtTk, chkCt_vt.Checked).
+Ảnh `corptgt01-the-gia-thanh-loc.webp`:
+Mẫu báo cáo `1. Thẻ giá thành` | Tiêu đề `THẺ GIÁ THÀNH`
+| Kỳ báo cáo (Cả năm + 01/01/2026–31/12/2026) | **Tài khoản `154`**
+| Mã SPCT | **Chi tiết theo VT** (checkbox) | nút `Thực hiện`.
 
-### Đã sửa
+### 🔑 BUG ĐÃ SỬA: wrapper thiếu `pTk154`, filter bind sai tên `pTk`
 
-- Wrapper: thêm `pTk154`
-- Component: `pTk154` (default **154**), `pCt_vt` bool, `pMau`, `pTieu_de`,
-  `initialiseFilters()` (kỳ = cả năm)
-- View: nhãn tiếng Việt theo ảnh (Mẫu báo cáo · Tiêu đề · Kỳ báo cáo ·
-  Tài khoản · Mã SPCT · Chi tiết theo VT)
+SP `asCORptGt01` **6 tham số**: `pMa_cty, pNgay1, pNgay2, pMa_spct, pTk154, pCt_vt`.
 
-### Verify browser thật (2026-12-27, cty 001)
+| Vấn đề | Chi tiết |
+|---|---|
+| Wrapper `AsCORptGt01` | gửi **5/6** — **thiếu `pTk154`** → không lọc được TK 154 |
+| Filter view | bind `wire:model="pTk"` — property **không tồn tại** |
+| Tên tham số SP | là **`@pTk154`** (không phải `pTk`) — truyền `pTk` → `@pTk is not a parameter` |
+
+**Đã sửa:** wrapper gửi `pTk154`, component khai báo `pTk154` (mặc định **154**
+theo ảnh), view đổi sang `pTk154`.
+
+### Giao diện theo ảnh
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `THẺ GIÁ THÀNH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | Tài khoản | ✅ `input-taikhoan wire:model="pTk154"`, mặc định **`154`** |
+| 5 | Mã SPCT | ✅ `pMa_SPCT` |
+| 6 | Chi tiết theo VT | ✅ checkbox `pCt_vt` (0/1) |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
 
 ```
-/simba/co/rpt/corptgt01 → 200
+/simba/co/rpt/corptgt01 → HTTP 200
 labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã SPCT | Chi tiết theo VT
-pTk154: 154, pNgay1: 2026-01-01, pNgay2: 2026-12-31, pCt_vt: false, errorMessage: null
+default pTk154=154, kỳ 2026-01-01..2026-12-31 → "6 dòng dữ liệu"
+pCt_vt=1 → "6 dòng dữ liệu" (không lỗi)
 ```
+
+### Đối chiếu §2.8.2
+
+Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
+header, cột `#`, format `vi-VN`, xuất Excel, empty state, `errorMessage`.
+Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset); đa tiền tệ (báo cáo
+giá thành chỉ VND).
+
+### Ghi chú
+
+- Bug **wrapper thiếu tham số** lần thứ 2 (sau `AsGLRptTH01` task 144).
+- `pTk154` kiểu NVARCHAR(20) chứ không phải BIT.
