@@ -191,7 +191,7 @@ class AsInsTAOUT
             'pMa_hd'       => $paramObj->pMa_hd ?? null,
             'pGhi_chu'     => $paramObj->pGhi_chu ?? null,
             'pLUser'       => $paramObj->pLUser ?? null,
-            'pRet'         => $paramObj->pRet ?? null,
+            'pRet'         => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 

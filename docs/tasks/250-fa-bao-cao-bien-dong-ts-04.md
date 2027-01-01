@@ -1,5 +1,7 @@
 # Task 250: FARptBCTS04
 
+- **API docs:** [api/250.md](../api/250.md) — READ-ONLY biến động TSCĐ 04 (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -168,3 +170,81 @@ class BienDongTaisan04 extends Component
 | Livewire component | `catalog::fa.rpt.farptbcts04` render thật |
 | Dữ liệu | **0 dòng** |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + sửa bug (2026-12-26)
+
+FA module **chưa có ảnh** trong `simba-docs/images/` → đối chiếu **form gốc**
+`simba-docs/decompiled/asia/FARptBCTS04.dll/.../frmFARptBCTS04.cs`.
+
+### 🔑 BUG ĐÃ SỬA: filter bind **3 property KHÔNG tồn tại** (`pGroup1/2/3`)
+
+Component cũ chỉ có **12 property** — thiếu `pGroup1`, `pGroup2`, `pGroup3`,
+trong khi filter có 3 ô `wire:model="pGroup1/2/3"` → **3 ô nhập vô dụng** (bug
+im lặng).
+
+Form gốc `LoadData()` gửi **13 tham số**:
+`CompanyID, txtNgay1, txtNgay2, txtMa_ts, txtMa_Nhts1/2/3, txtMa_BPSD,
+txtMa_Phi, txtMa_SPCT, cap1, cap2, cap3`.
+
+`cap1/2/3` lấy từ 3 combo `cboNhom_cap1/2/3` — **7 lựa chọn**:
+
+| Key | Nhãn |
+|---|---|
+| `""` | (Không nhóm) |
+| `Ma_bpsd` | Bộ phận sử dụng |
+| `ma_phi` | Phí |
+| `ma_spct` | Sản phẩm công trình |
+| `ma_nhts1` | Nhóm tài sản 1 |
+| `ma_nhts2` | Nhóm tài sản 2 |
+| `ma_nhts3` | Nhóm tài sản 3 |
+
+SP `asFARptBCTS04` nhận `@pGroup1/2/3 NVARCHAR(50)` và
+`CASE @pGroup1 WHEN 'Ma_bpsd' THEN Ma_bpsd WHEN 'ma_phi' THEN ma_phi ...`.
+
+→ **Đã sửa:** thêm 3 property; filter thành 3 combo 7 lựa chọn.
+
+### Giao diện theo form gốc (13 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BIẾN ĐỘNG TÀI SẢN CỐ ĐỊNH` |
+| 3 | Kỳ báo cáo (từ ngày → đến ngày) | ✅ `pNgay_dk` / `pNgay_ck` |
+| 4-6 | **Nhóm cấp 1/2/3** | ✅ select `pGroup1/2/3` (7 lựa chọn) |
+| 7 | Mã TS | ✅ `pMa_ts` |
+| 8-10 | Mã nhóm TS1/2/3 | ✅ `pMa_Nhts1/2/3` |
+| 11 | Mã BPSD | ✅ `pMa_bpsd` |
+| 12 | Mã phí | ✅ `pMa_phi` |
+| 13 | Mã SPCT | ✅ `pMa_spct` |
+| — | radio VND/Ngoại tệ | ✅ `pLoaiNt` (chỉ UI) |
+
+### Dữ liệu thật
+
+| Cty | Kỳ | Số dòng |
+|---|---|---:|
+| **001** | 2026 (mặc định) | **0** (không có TSCĐ — doc cũ) |
+| **002** | 2020-01-01..2026-12-31 | **2** |
+
+Test 4 tổ hợp `pGroup1/2/3` (trống / `Ma_bpsd` / `ma_nhts1-3` / `null`) ở cty 001
+đều 0 dòng — đúng vì cty 001 không có TSCĐ.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/fa/rpt/farptbcts04 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Nhóm cấp 1 | Nhóm cấp 2 | Nhóm cấp 3
+  | Mã TS | Mã nhóm TS1 | Mã nhóm TS2 | Mã nhóm TS3 | Mã BPSD | Mã phí | Mã SPCT
+  | Loại tiền | VND | Ngoại tệ
+default: pGroup1/2/3 = '' (3 combo 7 lựa chọn), pNgay_dk/ck từ timer
+submit → 0 dòng, "Chưa có dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- Form gốc `txtMa_Nt` bị `Enabled = false`; radio `optVND`/`optNt` chỉ UI —
+  không truyền vào SP.
+- Bug **binding không tồn tại** thứ 19? — xem task 490 (audit trước không bắt
+  được vì filter này có `pGroup1/2/3` **cho phép** nhưng component thiếu → là
+  loại lỗi "thiếu property").
