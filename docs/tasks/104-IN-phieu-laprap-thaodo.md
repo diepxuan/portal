@@ -1,5 +1,7 @@
 # Task 104: INVchIN6
 
+- **API docs:** [api/104.md](../api/104.md) — READ-ONLY IN6 master-detail (asINFilt6/asINGetCT6D) (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
