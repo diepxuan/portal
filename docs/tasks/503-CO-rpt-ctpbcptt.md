@@ -1,5 +1,7 @@
 # Task 503: CO — Bảng tính phân bổ chi phí trả trước (CoRptCTPBCPTT)
 
+- **API docs:** [api/503.md](../api/503.md) — READ-ONLY bảng tính phân bổ CP trả trước (2026-12-28)
+
 ## Nhóm: CO (Giá thành)
 
 ## Mục tiêu
