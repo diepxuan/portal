@@ -1,5 +1,7 @@
 # Task 107: INRptBK01
 
+- **API docs:** [api/107.md](../api/107.md) — READ-ONLY bảng kê CT tồn kho BK01 (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
