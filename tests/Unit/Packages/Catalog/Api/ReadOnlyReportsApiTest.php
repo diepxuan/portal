@@ -47,6 +47,8 @@ final class ReadOnlyReportsApiTest extends ApiTestCase
             'phát sinh lũy kế COLK' => ['Co', 'Proc', 'Colk', '532'],
             // Task 504: danh muc chi phi tra truoc CoDMCPTT (read-only)
             'chi phí trả trước DMCPTT' => ['Co', 'Vch', 'Codmcptt171502', '504'],
+            // Task 505: ngung phan bo chi phi tra truoc (pThoi_kh=1)
+            'ngừng phân bổ CPTT' => ['Co', 'Vch', 'Congungkhcptt171508', '505'],
             // Task 529: nhap ton kho dau ky NTXT INCDFIFO (read-only)
             'tồn đầu kỳ NTXT' => ['In', 'Proc', 'Incdfifo', '529'],
             // Task 483: kết chuyển tự động (2 menu GL + CO, cùng DLL)
