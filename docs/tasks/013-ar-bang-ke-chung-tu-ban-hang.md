@@ -1,5 +1,7 @@
 # Task 013: ARRptBK01
 
+- **API docs:** [api/013.md](../api/013.md) — READ-ONLY bảng kê HĐ phải thu BK01 (2026-12-28)
+
 - **Status:** DONE (component) — `So\Rpt\Arrptbk01` + route `so.rpt.arrptbk01`, verify browser 2026-11-25: 0 dòng
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
