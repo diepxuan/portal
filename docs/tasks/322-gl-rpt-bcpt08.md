@@ -1,5 +1,7 @@
 # Task 322: GlRptBcpt08
 
+- **API docs:** [api/322.md](../api/322.md) — READ-ONLY phân tích chỉ tiêu TC BCPT08 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -180,55 +182,53 @@ Route::get('/catalog/gl/baocao/bcpt08', [Bcpt08::class, 'render'])
 
 ---
 
-## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 322
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
 
-### Ảnh đối chiếu
+### Ảnh SimbaERP đối chiếu
 
-`simba-docs/images/asia/gl/reports/glrptbcpt08-phan-tich-chi-tieu-tai-chinh-{loc,ket-qua,chi-tieu}.webp`
-+ form gốc `frmGlRptBcpt08.cs`.
+Ảnh `glrptbcpt08-phan-tich-chi-tieu-tai-chinh-loc.webp`:
+Mẫu báo cáo `1. Báo cáo phân tích chỉ tiêu tài chính`
+| Tiêu đề `BÁO CÁO PHÂN TÍCH CHỈ TIÊU TÀI CHÍNH`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026) | nút `Thực hiện` + `KB Công thức`.
 
-### Form gốc (ảnh) — 3 field
+### Tham số SP — khớp 3/3
 
-| # | Nhãn ảnh | Default | Ghi chú |
-|---:|---|---|---|
-| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
-| 2 | **Tiêu đề** | "BÁO CÁO PHÂN TÍCH CHỈ TIÊU TÀI CHÍNH" | `txtTieu_De` |
-| 3 | **Kỳ báo cáo** | 01/01→31/01/2026 | tháng + cặp ngày |
+`asGLRptBCPT08` (3 tham số): `@pma_cty, @pNgay1, @pNgay2` = form gốc `LoadData()`
+(CompanyID, `txtNgay1`, `txtNgay2`).
 
-+ nút **KB Công thức** (cmdBS — chưa port).
+### Giao diện theo ảnh (3 field)
 
-### 🔑 2 BUG ĐÃ SỬA
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BÁO CÁO PHÂN TÍCH CHỈ TIÊU TÀI CHÍNH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| — | nút `KB Công thức` | ❌ chưa port (như BCTC02/03) |
 
-| # | Bug | Chi tiết |
-|---:|---|---|
-| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
-| 2 | **Filter dùng tên tham số thô** (`pNgay1`, `pNgay2`) | đổi sang **nhãn tiếng Việt theo ảnh** |
+→ Trước đây 2 label thô (`pNgay1`, `pNgay2`) + chưa có timer.
 
-+ thêm default ngày đầu/cuối tháng, `submit()` cap 300.
+### ⚠️ 0 dòng — chứng minh nguyên nhân
 
-### ⚠️ LẠ THƯỜNG: form gốc gửi 5 tham số, SP chỉ 3
+SP đọc `glmaubctc06` + **`glfinreportdata`**:
 
-`LoadData()` gửi (CompanyID, `txtNgay1`, `txtNgay2`, `ma_mau`, `txtMa_Nt`) — **5**;
-SP `asGLRptBCPT08` khai báo **3** (`@pma_cty, @pNgay1, @pNgay2`).
-→ Form .NET cũng sẽ lỗi "too many arguments" nếu gọi SP hiện tại; Portal giữ
-đúng 3 tham số SP thật.
+| Bảng | Số dòng |
+|---|---:|
+| `glmaubctc06` | 64 |
+| **`glfinreportdata`** | **0** |
 
-### 🎯 2 menu cùng DLL → 2 URL
+→ Bảng số liệu tài chính **rỗng** → báo cáo luôn 0 dòng (test 2026-01, 2026-12,
+2025, cty 001/002 đều 0). **Không phải bug code.**
 
-- `02.60.02` → `/simba/gl/rpt/glrptbcpt08` → component
-  `catalog::gl.rpt.glrptbcpt08026002` (alias kế thừa `Glrptbcpt08`)
-- `02.60.23` → `/simba/gl/rpt/glrptbcpt08026023` → component riêng alias
-
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
 
 ```
-/simba/gl/rpt/glrptbcpt08 → 200
-component catalog::gl.rpt.glrptbcpt08026002
-labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo
-default: pNgay1=2026-12-01, pNgay2=2026-12-31
-submit → 0 dòng, errorMessage=null
-
-/simba/gl/rpt/glrptbcpt08026023 → 200
-component catalog::gl.rpt.glrptbcpt08026023
-labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo
+/simba/gl/rpt/glrptbcpt08 → HTTP 200 (alias catalog::gl.rpt.glrptbcpt08026002)
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian
+default pNgay1=2026-12-01, pNgay2=2026-12-31 (timer)
+submit kỳ 2026-01 → 0 dòng, "Chưa có dữ liệu", errorMessage=null
 ```
+
+### Ghi chú
+
+- Cùng nguyên nhân 0 dòng với **task 289** (`GLRptBCPT03`) — `glfinreportdata` rỗng.
+- `KB Công thức` (cmdBS) chưa port.
