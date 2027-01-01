@@ -147,6 +147,22 @@ Route::get('/xoa-but-toan-ts-gl', [Xoabuttoantsgl::class, 'render'])
 
 ## Portal implementation status
 
-- **Status:** SHELL_ONLY — route `fa.transfer.delts2gl` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
+- **Status:** DONE (component) — route da ton tai (auto-registration) + component Livewire (xem cập nhật 2026-12-27 cuối file).
 - **Route:** `fa.transfer.delts2gl`
 - **Note:** Không execute side-effect khi chưa audit payload.
+
+---
+
+## 2026-12-27 — cập nhật trạng thái (SHELL_ONLY → DONE)
+
+Task doc này vẫn ghi **SHELL_ONLY** từ audit cũ, nhưng **component đã tồn tại**
+từ trước (audit lại ngày 2026-12-27):
+
+- **Menu:** `20.10.38` — active
+- **Route:** `fa.vch.fadelts2gl` — đã đăng ký (auto-registration)
+- **Component:** `Fadelts2gl`
+- **Verify browser thật (cty 001):** `/simba/fa/vch/fadelts2gl` → **200**, Livewire component
+  `catalog::fa.vch.fadelts2gl` — tức là `Fadelts2gl` đã render.
+
+→ **Status: DONE (component)** — không còn là shell rỗng.
+(Sửa ở task 527 — audit `SHELL_ONLY` vs component thực tế.)

@@ -1,5 +1,7 @@
 # Task 098: SIDMHD
 
+- **API docs:** [api/098.md](../api/098.md) — CRUD SiDmHd cho SO/PO/IN (asSIIns/Upd/DelDMHD) (2026-12-28)
+
 ## Nhom: SI (System Integration - He thong)
 
 ## Muc tieu
@@ -331,3 +333,31 @@ Route::prefix('catalog/si/danhmuc')
 - Menu active: `06.90.32` (SO), `10.90.08` (PO), `14.90.26` (IN) — "Hợp đồng"
 - Luu y: KHONG nham voi `SiDmNhHd` (nhom hop dong — 4 dong cty 002, task 084 da DONE).
 - Cho Sep: nhap du lieu hop dong cho cty 001/002.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 570): BLOCKED → DONE (component mới + CRUD + aliases PO/IN)
+
+Trước: **BLOCKED** — bảng `SiDmHd` rỗng (0 dòng cả 2 cty). Nhưng metadata của
+**3 menu active** (`06.90.32` so.dict.sidmhd, `10.90.08` po.dict.sidmhd,
+`14.90.26` in.dict.sidmhd) đều có route mà **chưa có component** → thiếu code.
+
+Ảnh `sidmhd-hop-dong.webp` + `...-moi.webp`: **Loại HĐ, Mã HĐ, Số HĐ, Tên HĐ, Mã KH,
+Ngày HĐ, Ngày hết hạn, Nội dung, Giá trị...** + **Mới · Sửa · Xoá · Đổi mã · In**.
+DLL `frmSIDMHD : frmDMView` **KHÔNG ẩn nút nào** → có cả Đổi mã.
+
+🔑 SP (`sysDAOInfo` table `SIDMHD`):
+- `asSIGetDMHD` (3 `@pMa_cty, @pMa_hd, @pStruct`) → `LEFT JOIN ardmkh` + `sidmnhhd`,
+  `ten_loai = CASE loai 1='Bán' 2='Mua'` → **0 dòng cả 2 cty**
+- `asSIInsDMHD` (16), `asSIUpdDMHD` (16), `asSIDelDMHD` (3)
+- đổi mã: `asDoiMa` (`code_name='MA_HD'`, `table_name='SIDMHD'`); `sidmma` MA_HD có
+  `sidmhd.ma_hd`, `apct1/3/4.ma_hd`
+- khoá **`(ma_cty, ma_hd)`**
+
+Nay `So\Dict\Sidmhd` + alias `Po\Dict\Sidmhd` + `In\Dict\Sidmhd` + view
+`so/dict/sidmhd.blade.php`.
+
+Verify 3 route → 200, 16 cột, 0 dòng, nút Mới/In, modal `Hợp đồng [Mới]` 13 label.
+
+⚠️ Menu `90.10.17` (si.vch.sidmhd) **active=0** — chờ Sếp bật.
