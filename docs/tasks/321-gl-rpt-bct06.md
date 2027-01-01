@@ -1,5 +1,7 @@
 # Task 321: GlRptBCT06
 
+- **API docs:** [api/321.md](../api/321.md) — READ-ONLY BCT06 (asGLRptBCT06) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -176,3 +178,61 @@ Wrapper **4 tham số**: `pMa_Cty`, `pNgay1`, `pNgay2`, `pMau` (khớp procedure
 | Số field | **3** |
 | Submit | SP gọi thành công, không `errorMessage` |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbct06-phu-luc-kqhd-sxkd-loc.webp`:
+Mẫu báo cáo `1. Phụ lục kết quả hoạt động sản xuất kinh doanh`
+| Tiêu đề `PHỤ LỤC KẾT QUẢ HOẠT ĐỘNG SẢN XUẤT KINH DOANH`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | nút `Thực hiện` + `KB Công thức`.
+
+### 🔑 BUG ĐÃ SỬA: `pMau` kiểu **`int = 0`** (sai)
+
+SP `@pMau CHAR(3) = '01'` → phải truyền **chuỗi `'01'`**, không phải số.
+
+| Payload | Số dòng (cty 001, kỳ 2026-12) |
+|---|---:|
+| `pMau = 0` (int — code cũ) | **0** |
+| `pMau = ''` | **0** |
+| **`pMau = '01'`** | **20 dòng / 11 cột** |
+
+**Đã sửa:** `pMau` `int` → `string '01'`; `pNgay1`/`pNgay2` `?string = null` →
+`string = ''`; thêm `pTieu_de`, `component.timer` + `syncTimer()`.
+
+→ SP `asGLRptBCT06` **không** báo lỗi SQL khi `pNgay = null` (khác `BCT05` —
+bảng tạm `TaTndn03` của BCT05 có cột `ngay1` NOT NULL); nhưng vẫn nên truyền kỳ.
+
+### Tham số SP — 4/4
+
+`@pMa_Cty, @pNgay1, @pNgay2, @pMau CHAR(3)='01'` — khớp wrapper + component.
+
+### Giao diện theo ảnh (3 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `'01'` (chuỗi CHAR(3)) |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `PHỤ LỤC KẾT QUẢ HOẠT ĐỘNG SẢN XUẤT KINH DOANH` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| — | nút `KB Công thức` | ❌ chưa port (như BCTC02/03/BCT04/BCT05) |
+
+→ Trước đây 3 label thô (`pMau`, `pNgay1`, `pNgay2`).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/gl/rpt/glrptbct06 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian
+default: pMau='01', pNgay1/2 = 2026-12-01..2026-12-31
+submit → "20 dòng dữ liệu", errorMessage=null, KHÔNG 500
+```
+
+### Ghi chú
+
+- **3 báo cáo cùng họ** `GLRptBCT04/05/06` đều: `@pMau CHAR(3)='01'` (phải là
+  chuỗi, không phải int); BCT04 & BCT05 có bảng tạm với cột `ngay1` NOT NULL →
+  `pNgay = null` gây **SQL ERROR**.
+- `pMau=''` → 0 dòng.
