@@ -219,6 +219,8 @@ final class RptReportsApiTest extends ApiTestCase
             'Chi phí khác BCTCCDTf03C' => ['Gl', 'Rpt', 'Glrptbctccdtf03c', '297', []],
             // Task 142: Quyết toán đầu tư BCTCCDTf03B (PR).
             'Quyết toán đầu tư BCTCCDTf03' => ['Gl', 'Rpt', 'Glrptbctccdtf03b', '142', []],
+            // Task 139: report Glrptbctccdtb02 (PR).
+            'report Glrptbctccdtb02' => ['Gl', 'Rpt', 'Glrptbctccdtb02', '139', []],
         ];
     }
 
