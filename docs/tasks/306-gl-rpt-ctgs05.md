@@ -1,5 +1,7 @@
 # Task 306: GLRptCTGS05
 
+- **API docs:** [api/306.md](../api/306.md) — READ-ONLY bảng kê CT ghi sổ CTGS05 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
