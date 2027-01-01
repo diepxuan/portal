@@ -70,6 +70,8 @@ class AsDelDictionaryInfo
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelDictionaryInfo', [
+            'pCode_name' => $paramObj->pCode_name ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

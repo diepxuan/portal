@@ -209,7 +209,7 @@ class AsInsTaIn
             'pMa_lo'        => $paramObj->pMa_lo ?? null,
             'pVAT_NK'       => $paramObj->pVAT_NK ?? null,
             'pStt_rec_pc'   => $paramObj->pStt_rec_pc ?? null,
-            'pRet'          => $paramObj->pRet ?? null,
+            'pRet'          => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 
