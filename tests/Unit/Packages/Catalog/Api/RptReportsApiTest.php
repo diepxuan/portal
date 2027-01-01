@@ -229,6 +229,8 @@ final class RptReportsApiTest extends ApiTestCase
             'report Glrptbctccdtf03d' => ['Gl', 'Rpt', 'Glrptbctccdtf03d', '298', []],
             // Task 107: report Inrptbk01 (PR).
             'report Inrptbk01' => ['In', 'Rpt', 'Inrptbk01', '107', []],
+            // Task 337: Sổ chữ T NKC07 (PR).
+            'Sổ chữ T NKC07' => ['Gl', 'Rpt', 'Glrptnkc07', '337', []],
         ];
     }
 
