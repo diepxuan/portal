@@ -209,6 +209,8 @@ final class RptReportsApiTest extends ApiTestCase
             'nhập-xuất-tồn CD01' => ['In', 'Rpt', 'Inrptcd01', '231', []],
             // Task 117: báo cáo tồn kho CD02 (PR).
             'báo cáo tồn kho CD02' => ['In', 'Rpt', 'Inrptcd02', '117', []],
+            // Task 322: phân tích chỉ tiêu TC BCPT08 (PR).
+            'phân tích chỉ tiêu TC BCPT08' => ['Gl', 'Rpt', 'Glrptbcpt08', '322', []],
         ];
     }
 
