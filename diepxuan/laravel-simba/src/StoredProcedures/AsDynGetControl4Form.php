@@ -25,7 +25,8 @@ class AsDynGetControl4Form
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDynGetControl4Form', [
-
+            'sp_name' => $paramObj->sp_name ?? null,
+            'str' => ['type' => 'NVARCHAR(1000)', 'output' => true],
         ], $connection);
     }
 }
