@@ -1,5 +1,7 @@
 # Task 344: CO - Bao cao Gia thanh 01 (CORptGt01)
 
+- **API docs:** [api/344.md](../api/344.md) — READ-ONLY thẻ giá thành GT01 (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
