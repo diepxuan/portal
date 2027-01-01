@@ -81,13 +81,13 @@ Ngay tao: 2026-05-03
 
 | SP Name | Mô tả |
 |---------|-------|
-| `AR4PH_Get` | Lấy danh sách chứng từ AR4 |
-| `AR4PH_Insert` | Thêm chứng từ AR4 header |
-| `AR4PH_Update` | Cập nhật chứng từ AR4 header |
-| `AR4PH_Delete` | Xóa chứng từ AR4 header |
-| `AR4CT_Insert` | Thêm dòng chi tiết AR4 |
-| `AR4CT_Update` | Cập nhật dòng chi tiết AR4 |
-| `AR4CT_Delete` | Xóa dòng chi tiết AR4 |
+| `asARFilt4` | Lấy danh sách chứng từ AR4 |
+| `asARInsPH4` | Thêm chứng từ AR4 header |
+| `asARUpdPH4` | Cập nhật chứng từ AR4 header |
+| `asARDelPH4` | Xóa chứng từ AR4 header |
+| `asARInsCT4` | Thêm dòng chi tiết AR4 |
+| `asARUpdCT4` | Cập nhật dòng chi tiết AR4 |
+| `asARDelCT4` | Xóa dòng chi tiết AR4 |
 
 ## Business Logic
 
@@ -150,3 +150,11 @@ Route::resource('ar-vch-ar4', ArVchAR4Controller::class);
 - **Status:** SHELL_ONLY — route `task.shell.016` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `task.shell.016`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại**: `AR4PH_Get`, `AR4PH_Insert`, `AR4PH_Update`, `AR4PH_Delete`, `AR4CT_Insert`, `AR4CT_Update`, `AR4CT_Delete`.
+DLL `ARVchAR4.dll` → bảng `ArPh4`/`ArCt4`; SP list **`asARFilt4`** (2 param), header `asARGetPH4`/`asARInsPH4`/`asARUpdPH4`/`asARDelPH4`, detail `asARGetCT4`/`asARInsCT4`/`asARUpdCT4`/`asARDelCT4` (từ `sysDAOInfo` ARPH4/ARCT4 + `sys.procedures`).

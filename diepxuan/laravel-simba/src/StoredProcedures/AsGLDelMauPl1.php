@@ -25,7 +25,11 @@ class AsGLDelMauPl1
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGLDelMauPl1', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pQd_cdkt' => $paramObj->pQd_cdkt ?? null,
+            'pMau' => $paramObj->pMau ?? null,
+            'pMa_so' => $paramObj->pMa_so ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
