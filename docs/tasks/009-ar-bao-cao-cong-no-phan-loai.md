@@ -1,6 +1,7 @@
 # Task 009: ARRptBCCN02
 
 - **Status:** DONE (component) — `So\Rpt\Arrptbccn02` + route `so.rpt.arrptbccn02`, verify browser 2026-11-25: **1 dòng / 25 cột**
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Arrptbccn02 (2026-12-28)
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
 
@@ -332,7 +333,13 @@ Route::prefix('catalog/ar/baocao')
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route shell/read-only report)\n- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor\n- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route shell/read-only report)
+- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor
+- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.
+
 
 
 ## Portal implementation (2026-11-25)
@@ -373,3 +380,51 @@ Nhưng khi kiểm tra `simba-docs/data/sysMenu.md`:
 | 316 | GLRptTMBCTC | 02.50.20 | ✅ `gl.rpt.glrpttmbctc` |
 | 078 | PORptF5TH0 | 10.80.05 | ? |
 | 141, 308-312 | GLRptF5* | 02.80.x | ❌ không có route |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 009
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/ar/reports/arrptbccn02-bang-can-doi-phat-sinh-cong-no-loc.webp`
+(+ `-loc-da-chon-tk-kh.webp`, `-ket-qua.webp`).
+
+### Form gốc (ảnh) — 10 field
+
+| # | Nhãn ảnh | Ghi chú |
+|---:|---|---|
+| 1 | **Mẫu báo cáo** | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "BẢNG CÂN ĐỐI PHÁT SINH CÔNG NỢ MỘT TÀI KHOẢN" |
+| 3 | **Kỳ báo cáo** | combo tháng + cặp ngày `01/12/2026 - 31/12/2026` |
+| 4 | **Tài khoản** | default `131` |
+| 5 | **Mã khách hàng** | |
+| 6-8 | **P Loại KH 1 / 2 / 3** | `pMa_plkh1..3` |
+| 9 | **Thứ tự phân loại** | **3 ô nhỏ** (`pGroup1/2/3`), default `0` |
+| 10 | **Mã ngoại tệ** | + radio VND/Ngoại tệ; default `VND` |
+
+### 🔑 3 BUG ĐÃ SỬA (theo ảnh)
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | component trước không có 2 field này → thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (pNgay1, pMa_kh, pGroup1…) | đổi hết sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **2 field `pSysMsg1`/`pSysMsg2` KHÔNG tồn tại trong SP** | SP `asARRptBCCN02` chỉ **12 tham số** (`@pMa_cty, @pNgay1, @pNgay2, @pTk, @pMa_kh, @pMa_plkh1..3, @pMa_nt, @pGroup1..3`) → **bỏ 2 field thừa** khỏi filter |
+
+### Default mới (theo SP + ảnh)
+
+`initialiseFilters()`: `pNgay1` = đầu tháng, `pNgay2` = cuối tháng, `pTk = '131'`,
+`pMa_nt = 'VND'`, `pGroup1/2/3 = '0'` (đúng default SP & ảnh).
+
+### Thêm `submit()` cap 300 dòng (nhất quán các report khác).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/rpt/arrptbccn02 → 200
+component catalog::so.rpt.arrptbccn02
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã khách hàng
+  | P loại KH 1 | P loại KH 2 | P loại KH 3 | Thứ tự phân loại | Mã ngoại tệ
+default: pTk=131, pMa_nt=VND
+submit → "1 dòng dữ liệu", errorMessage=null
+```

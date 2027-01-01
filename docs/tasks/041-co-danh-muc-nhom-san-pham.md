@@ -1,5 +1,7 @@
 # Task 041: CO - Danh muc nhom san pham
 
+- **API docs:** [api/560.md](../api/560.md) — CRUD CoDmNhspct nhóm công trình (asCOIns/Upd/DelDMNHSPCT) (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
@@ -89,3 +91,33 @@ class NhomsanphamCongtrinh extends Component
 - **Status:** SHELL_ONLY — route `co.dict.codmnhspct` ton tai nhung la `SimbaPage` shell (chua co Livewire component). Chua co man hinh CRUD.
 - **Route:** `co.dict.codmnhspct` (truoc ghi sai la `co.dmnhspct`)
 - **Source:** SimbaDictionaryRegistry / SimbaRouteRegistry.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 560): SHELL_ONLY → DONE (component mới + CRUD + fix 4 wrapper)
+
+Trước: **SHELL_ONLY** — metadata `co.dict.codmnhspct` có nhưng **không có route,
+không có component**. Nay tạo mới `Co\Dict\Codmnhspct` + view + route tự sinh.
+
+Ảnh `codmnhspct-nhom-cong-trinh.webp` + `...-moi.webp`: **12 cột** (Mã nhóm, Tên
+nhóm, Cấp, Nhóm mẹ, STT nhóm, Tên nhóm SPCT, Ghi chú, KSD, Ngày tạo, Người tạo,
+Ngày sửa, Người sửa) + **Mới/Sửa/Xoá/Đổi mã/In** — DLL `frmCODMNHSPCT :
+frmDMView` không ẩn nút nào.
+
+SP (`sysDAOInfo` table `CODMNHSPCT`):
+- `asCOGetDMNHSPCT` (3) — `SPACE((cap-1)*3)+ten_nhspct AS ten_nhspct_view`,
+  `LEFT JOIN codmnhspct b` (nhóm mẹ) → cty 001 = **0 dòng**
+- `asCOInsDMNHSPCT` (11), `asCOUpdDMNHSPCT` (11), `asCODelDMNHSPCT` (3,
+  `afChkExistsCodeDict` → **pRet=50004** nếu đã dùng, xong còn `asUpdateLevel2Tree`)
+- đổi mã: `asDoiMa` (`MA_NHSPCT` / `CODMNHSPCT`); `sidmma` MA_NHSPCT có
+  `codmnhspct.ma_nhspct`, `codmspct.ma_nhspct`
+
+🐛 **4 wrapper bug đã fix trong task này**:
+- `AsCOGetDMNHSPCT::call()` truyền **`[]`** (mất cả 3 param)
+- `AsCOUpdDMNHSPCT::call()` truyền **`[]`** (mất cả 11 param)
+- `AsCOInsDMNHSPCT::call()` **thiếu `pMa_cty`** + thiếu `pRet` output
+- `AsCODelDMNHSPCT::call()` thiếu `pRet` output
+
+Verify `/simba/co/dict/codmnhspct` → 200, 13 cột, 0 dòng, nút Mới/In,
+modal `Nhóm công trình [Mới]` 8 label.

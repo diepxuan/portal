@@ -191,7 +191,7 @@ Route::prefix('catalog/si/danhmuc')
 ## Portal implementation status
 
 - **Status:** DONE (2026-12-21) — component `Ca\Dict\Sidmnt` (route `ca.dict.sidmnt`)
-- **API docs:** [api/479.md](../api/479.md) — READ-ONLY (component lam o task 479, PR #548) (2026-12-12)
+- **API docs:** [api/479.md](../api/479.md) — CRUD SIDmNt ngoại tệ (asSIIns/Upd/DelDMNT) (2026-12-28)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
@@ -207,3 +207,47 @@ Route::prefix('catalog/si/danhmuc')
 - Browser `/simba/ca/dict/sidmnt`: HTTP 200, component `catalog::ca.dict.sidmnt`
   - 7 kết quả, dòng đầu `CAD / Dollar Canada / x`
   - header: "Ngoại tệ"
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 087
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/si/sidmnt-danh-muc-ngoai-te.webp`.
+
+### Danh sách (ảnh) — 8 cột
+
+| Cột ảnh | Portal trước | Sau |
+|---|---|---|
+| Mã ntệ | ✅ | ✅ |
+| Tên ngoại tệ | ✅ | ✅ |
+| KSD | ✅ | ✅ |
+| **Ngày tạo** | ❌ | ✅ |
+| **Người tạo** | ❌ | ✅ |
+| **Ngày sửa cuối** | ❌ | ✅ |
+| **Người sửa cuối** | ❌ | ✅ |
+| **ma_cty** | ❌ | ✅ |
+
+### 🔑 BUG ĐÃ SỬA: thiếu 4 cột audit + ma_cty
+
+SP `asSIGetDMNT` **đã trả đủ 8 cột** (`ma_cty, ma_nt, ten_nt, ksd, cdate, cuser,
+ldate, luser`) — **7 dòng** cty 001; component `Sidmnt` chỉ map 3 field
+`ma_nt/ten_nt/ksd` → view thiếu **5 cột**. Đã map thêm + thêm cột (format ngày
+`d/m/Y`), `colspan` 4→9.
+
+### Form gốc (ảnh) — ghi nhận chưa port
+
+Ảnh có nút **Mới/Sửa/Xoá/In/Thoát** + ô tìm → **CRUD chưa port** (task 087 read-only).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/ca/dict/sidmnt → 200
+headers: # | Mã NT | Tên ngoại tệ | KSD | Ngày tạo | Người tạo | Ngày sửa cuối
+  | Người sửa cuối | ma_cty
+firstRow: CAD | Dollar Canada | x | 20/06/2012 | LOANNT | 24/10/2018
+  | TRANTHIOANH | 001   ← KHỚP ẢNH (ảnh: CAD / Dollar Canada / KSD x /
+                           20/06/2012 / LOANNT / 24/10/2018 / TRANTHIOANH / 001)
+rows: 8 (7 dữ liệu + 1)
+```

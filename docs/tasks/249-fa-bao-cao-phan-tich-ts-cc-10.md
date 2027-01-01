@@ -1,5 +1,7 @@
 # Task 249: FARptBCPT10
 
+- **API docs:** [api/249.md](../api/249.md) — READ-ONLY phân tích TSCĐ 10 (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -149,3 +151,70 @@ class PhanTichTsCc10 extends Component
 | Livewire component | `catalog::fa.rpt.farptbcpt10` render thật |
 | Dữ liệu | **1 dòng / 27 cột** |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + nâng cấp UI (2026-12-26)
+
+FA module **chưa có ảnh** → đối chiếu **form gốc** `frmFARptBCPT10.cs`.
+
+### Tham số SP — khớp 9/9
+
+| SP `asFARptBCPT10` (9) | Form gốc `LoadData()` |
+|---|---|
+| `@pMa_Cty` | CompanyID |
+| `@pNgay_dk` / `@pNgay_ck` | `txtNgay1` / `txtNgay2` |
+| `@pMa_bpsd` | `txtMa_BPSD` |
+| `@pMa_cc` | `txtMa_cc` |
+| `@pMa_phi` | `txtMa_phi` |
+| `@pMa_spct` | `txtMa_spct` |
+| `@pTk_PB` | `txtTK_PB` ("TK phân bổ") |
+| `@PTk_CP` | `txtTK_CP` ("TK chi phí") |
+
+→ Component + wrapper đã khớp 9 tham số.
+
+### Giao diện theo form gốc (8 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BÁO CÁO PHÂN TÍCH TSCĐ VÀ CCDC` |
+| 3 | Kỳ báo cáo (dải ngày) | ✅ `pNgay_dk` / `pNgay_ck` + `syncTimer()` |
+| 4 | **Mã BPSD** | ✅ `pMa_bpsd` |
+| 5 | **Mã công cụ** | ✅ `pMa_cc` |
+| 6 | **Mã phí** | ✅ `pMa_phi` |
+| 7 | **Mã SPCT** | ✅ `pMa_spct` |
+| 8-9 | **TK phân bổ** · **TK chi phí** | ✅ `input-taikhoan` `pTk_PB` / `PTk_CP` |
+
+→ Trước đây 8 label thô (`pMa_spct`, `pMa_bpsd`, `pMa_phi`, `pNgay_dk`,
+`pNgay_ck`, `pMa_cc`, `pTk_PB`, `PTk_CP`).
+
+### 🔑 Combo "Theo nhóm" — form gốc **Visible = false**
+
+Form gốc có `cboTheo_nhom` (**3 lựa chọn**: BP sử dụng · Mã phí · Mã SPCT)
+nhưng `lblTheo_nhom.Visible = false` và **KHÔNG** gửi trong `LoadData()` →
+Portal **giữ ẩn** (đúng form gốc).
+
+### Dữ liệu thật
+
+| Cty | Kỳ | Số dòng |
+|---|---|---:|
+| **001** | 2026 | **1** (27 cột) |
+| 001 | 2020–2026 | 1 |
+| 002 | 2026 | 1 |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/fa/rpt/farptbcpt10 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Mã BPSD | Mã công cụ | Mã phí
+  | Mã SPCT | TK phân bổ | TK chi phí
+default pNgay_dk=2026-12-01, pNgay_ck=2026-12-31 (timer)
+submit kỳ 2026 → "1 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- Field "Theo nhóm" **không có** trong SP params (chỉ 9 tham số trên) — xác nhận
+  form gốc không dùng.
+- `PTk_CP` giữ nguyên tên property cũ (hoa) — SP param là `@PTk_CP`.

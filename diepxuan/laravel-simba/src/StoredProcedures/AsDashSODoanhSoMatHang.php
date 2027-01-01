@@ -25,7 +25,9 @@ class AsDashSODoanhSoMatHang
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashSODoanhSoMatHang', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pTOP' => $paramObj->pTOP ?? null,
         ], $connection);
     }
 }
