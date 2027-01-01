@@ -54,7 +54,12 @@ class AsSORptBCPT03
             'pHang_ban' => $paramObj->pHang_ban ?? null,
             'pTra_lai' => $paramObj->pTra_lai ?? null,
             'pMa_nt' => $paramObj->pMa_nt ?? null,
-            'pTkCP_BH' => $paramObj->pTkCP_BH ?? null
+            'pTkCP_BH' => $paramObj->pTkCP_BH ?? null,
+            'pTkCP_QL' => $paramObj->pTkCP_QL ?? null,
+            'pPsNc_BH' => $paramObj->pPsNc_BH ?? null,
+            'pPsNc_QL' => $paramObj->pPsNc_QL ?? null,
+            'pTKCP_BH_DU' => $paramObj->pTKCP_BH_DU ?? null,
+            'pTKCP_QL_DU' => $paramObj->pTKCP_QL_DU ?? null
         ], $connection);
     }
 

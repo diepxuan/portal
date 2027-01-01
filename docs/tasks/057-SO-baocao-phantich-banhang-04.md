@@ -394,6 +394,8 @@ Route::prefix('catalog/so/reports')
 ## Portal implementation status
 
 - **Status:** DONE (component) — `So\Rpt\Sorptbcpt04062023` + route `so.rpt.sorptbcpt04062023`, verify browser 2026-11-25: **0 dòng**
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Sorptbcpt04062023 (2026-12-28)
+- **API docs (F5):** [api/057.md](../api/057.md) — READ-ONLY Sorptf5bcpt04 (asSORptF5BCPT04) (2026-12-28)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
@@ -418,50 +420,80 @@ Module SO không có dữ liệu kỳ này. **Không phải bug code.**
 
 ---
 
-## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 054 (SORptBCPT04)
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
 
-### Ảnh đối chiếu
+### Ảnh SimbaERP đối chiếu
 
-`simba-docs/images/asia/so/reports/sorptbcpt04-doanh-so-bo-phan-ban-hang-{loc,ket-qua}.webp`
-(+ `-doanh-so-nhan-vien-ban-hang-*`) + form gốc `frmSORptBCPT04.cs`.
+Ảnh `sorptbcpt04-doanh-so-bo-phan-ban-hang-loc.webp`: Mẫu báo cáo
+`1. Báo cáo doanh số theo bộ phận bán hàng` | Tiêu đề
+`BÁO CÁO DOANH SỐ THEO BỘ PHẬN BÁN HÀNG` | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| Mã khách hàng | P loại KH1/2/3 | Mã hợp đồng | Nhóm hợp đồng | Mã vật tư
+| Nhóm vật tư | Mã bộ phận | Mã NVKD | Hình thức TT | Mã kho | Mã lô | Mã SPCT
+| **Trừ ☑ Hàng bán trả lại** | Mã ngoại tệ + radio VND/Ngoại tệ.
 
-### Form gốc (ảnh) — 18 field
+### 🔑 BUG ĐÃ SỬA: 27 property để `null` → SP trả **0 dòng**
 
-| Nhãn ảnh | Ghi chú |
-|---|---|
-| **Mẫu báo cáo** · **Tiêu đề** ("BÁO CÁO DOANH SỐ THEO BỘ PHẬN BÁN HÀNG") · **Kỳ báo cáo** | 01/12→31/12/2026 |
-| Mã khách hàng · P.loại KH 1/2/3 | |
-| Mã hợp đồng · Nhóm hợp đồng | |
-| Mã vật tư · Nhóm vật tư · P.loại VT 1/2/3 | |
-| Mã bộ phận · Mã NVKD · Hình thức TT | |
-| Mã kho · Mã lô · Mã SPCT (`pMa_vitri`) | |
-| **Trừ: Hàng bán trả lại** (checkbox) | `ChkTra_lai` |
-| **Mã ngoại tệ** | VND / Ngoại tệ (radio) |
+| `pType` | Số dòng (cty 001, kỳ 2026-12) |
+|---|---:|
+| **`'02'`** (theo **nhân viên** — menu 06.20.86) | **112** (27 cột) |
+| **`''`** (theo **bộ phận** — menu 06.20.23) | **184** (27 cột) |
+| tham số `null` | **0** |
 
-### 🔑 3 BUG ĐÃ SỬA
+### 🔑 `@pType NVARCHAR(3) = '02'` — phân biệt 2 menu
 
-| # | Bug | Chi tiết |
-|---:|---|---|
-| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
-| 2 | **Filter dùng tên tham số thô** (27 field) | đổi sang **nhãn tiếng Việt theo ảnh** (22 field) |
-| 3 | **`pTra_lai` là textbox** | ảnh: checkbox "Trừ: Hàng bán trả lại" (`ChkTra_lai`) → đổi sang **checkbox** |
+SP `CASE @pType WHEN '02' THEN 'a.ma_nvkd, d.ten_nvkd' ELSE 'a.ma_bp, d.ten_bp'`:
 
-+ default `pMa_NT='VND'`, ngày đầu/cuối tháng; `submit()` cap 300 dòng.
+| Menu | Tên | `sysReportInfo.par0` |
+|---|---|---|
+| **06.20.23** | Báo cáo doanh số theo bộ phận bán hàng | `''` |
+| **06.20.86** | Báo cáo doanh số theo nhân viên bán hàng | **`'02'`** |
 
-### Ghi chú: SP 28 tham số, ảnh chỉ hiện 18 field
+→ Alias `Sorptbcpt04062086` override **`pType = '02'`** + tiêu đề
+`BÁO CÁO DOANH SỐ THEO NHÂN VIÊN BÁN HÀNG` (trước đây **kế thừa rỗng** → cùng
+91 dòng bộ phận, sai menu).
 
-Component + wrapper đều **đúng 28**; ảnh không hiện `pkhuyen_mai`, `pTra_ck`,
-`pHang_ban`, `pMa_TT`, `pType` → Portal dùng default SP cho các param này.
+### Giao diện theo ảnh (22 field)
 
-### Bằng chứng verify browser thật (2026-12-27, cty 001)
+Mẫu báo cáo · Tiêu đề · Kỳ báo cáo (`component.timer`) · Mã khách hàng ·
+P loại KH1/2/3 · Mã hợp đồng · Nhóm hợp đồng · Mã vật tư · Nhóm vật tư ·
+Mã bộ phận · Mã NVKD · Hình thức TT · Mã kho · Mã lô · Mã SPCT ·
+**Trừ ☑ Hàng bán trả lại** (`pHang_ban` mặc định `'1'` theo ảnh) ·
+Mã ngoại tệ + radio VND/Ngoại tệ.
+
+→ Trước đây 26 label thô; thiếu Mẫu báo cáo / Tiêu đề / timer / checkbox.
+
+### ⚠️ `Mã SPCT` — UI-only
+
+Ảnh có ô **Mã SPCT** nhưng SP `asSORptBCPT04` **không có** `@pMa_spct`
+(`INFORMATION_SCHEMA.PARAMETERS` 28 tham số, không có `pMa_spct`) → Portal
+**giữ hiển thị nhưng readonly, không truyền**.
+
+### Tham số SP — 28/28
+
+`@pMa_cty, @pNgay1, @pNgay2, @pMa_kh, @pMa_nhkh, @pMa_vt, @pMa_nhvt, @pMa_kho,
+@pMa_Bp, @pMa_Nvkd, @pMa_Hd, @pMa_NhHd, @pMa_plvt1/2/3, @pkhuyen_mai, @pTra_ck,
+@pHang_ban, @pTra_lai, @pMa_NT, @pMa_plkh1/2/3, @pMa_httt, @pMa_TT, @pMa_vitri,
+@pMa_lo, @pType` = `LoadData()` (CompanyID, `txtNgay1/2`, `txtMa_Kh`, `txtMa_NhKh`,
+`txtMa_vt`, `txtMa_nhvt`, `txtMa_kho`, `txtMa_Bp`, `txtMa_Nvkd`, `txtMa_hd`,
+`txtMa_nhhd`, `txtMa_plvt1/2/3`, `ChkKhuyen_mai`, `ChkTra_ck`, `ChkHang_ban`,
+`ChkTra_lai`, `txtMa_Nt`, `txtMa_Plkh1/2/3`, `txtMA_HTTT`, `txtMA_DKTT`,
+`txtMa_vitri`, `txtMaLo`, `cboMau_bc.SelectedValue`).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
 
 ```
 /simba/so/rpt/sorptbcpt04062023 → 200
-component catalog::so.rpt.sorptbcpt04062023
-labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Mã khách hàng | P.loại KH 1
-  | P.loại KH 2 | P.loại KH 3 | Mã hợp đồng | Nhóm hợp đồng | Mã vật tư
-  | Nhóm vật tư | P.loại VT 1 | P.loại VT 2 | P.loại VT 3 | Mã bộ phận
-  | Mã NVKD | Hình thức TT | Mã kho | Mã lô | Mã SPCT | Trừ | Mã ngoại tệ
-default: pNgay1=2026-12-01, pMa_NT=VND
-submit → 0 dòng, errorMessage=null
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Mã khách hàng | P loại KH1/2/3
+  | Mã hợp đồng | Nhóm hợp đồng | Mã vật tư | Nhóm vật tư | Mã bộ phận
+  | Mã NVKD | Hình thức TT | Mã kho | Mã lô | Mã SPCT | Trừ | Hàng bán trả lại
+  | Mã ngoại tệ | VND | Ngoại tệ
+default pType='', pHang_ban='1' (tick như ảnh)
+submit kỳ 2026-12 → "184 dòng dữ liệu", errorMessage=null
+/simba/so/rpt/sorptbcpt04062086 → 200, pType='02',
+  tiêu đề "BÁO CÁO DOANH SỐ THEO NHÂN VIÊN BÁN HÀNG", "112 dòng dữ liệu"
 ```
+
+### Ghi chú
+
+- `pHang_ban` mặc định `'1'` (tick sẵn theo ảnh `ChkHang_ban`).
+- 2 menu cùng DLL khác nhau ở `pType` — xem `sysReportInfo.par0`.

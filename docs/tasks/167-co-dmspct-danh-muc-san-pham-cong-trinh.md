@@ -265,3 +265,20 @@ Base `Co\Dict\Codmspct` + alias `In\Dict\Codmspct` / `Co\Dict\Codmspct189002` /
 | `/simba/co/dict/codmspct189005` | 200 | `catalog::co.dict.codmspct189005` | 19 |
 
 Header: "Sản phẩm / công trình", dòng đầu `EBBM1820EST24035 / Bộ chăn bốn mùa EST24035 180x200`
+
+
+---
+
+## Cập nhật (2026-12-27 — task 545): bổ sung 4 cột + nút In theo ảnh SimbaERP
+
+Đối chiếu ảnh `codmspct-san-pham-danh-sach.webp`: lưới 8 cột (Mã SPCT, Tên SPCT,
+ĐVT, Ngày tạo, Người tạo, Ngày sửa cuối, Người sửa cuối) + nút **In / Thoát**
+(không có Mới/Sửa/Xoá — đúng là danh sách chỉ đọc).
+
+Portal trước: 7 cột (thiếu 4 cột ngày/người) + không có nút In.
+Nay thêm 4 cột (Ngày tạo/Người tạo/Ngày sửa cuối/Người sửa cuối) + nút `In`.
+
+`asCOGetDMSPCT` trả thêm `cdate, cuser, ldate, luser` (đã có trong SELECT).
+
+Verify 3 route: 200, 11 cột (# + 8 + Mã nhóm/Tên nhóm/SP), nút `In`;
+18.90.02 = 19 dòng (sản phẩm), 18.90.05 = 0 dòng (công trình cty 001).

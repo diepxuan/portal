@@ -25,7 +25,7 @@ class AsGetLangSysMessageResX
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetLangSysMessageResX', [
-
+            'pLanguage' => $paramObj->pLanguage ?? null,
         ], $connection);
     }
 }
