@@ -233,6 +233,8 @@ final class RptReportsApiTest extends ApiTestCase
             'Sổ chữ T NKC07' => ['Gl', 'Rpt', 'Glrptnkc07', '337', []],
             // Task 503: bảng tính phân bổ CP trả trước (PR).
             'bảng tính phân bổ CP trả trư' => ['Co', 'Rpt', 'Corptctpbcptt176008', '503', []],
+            // Task 333: report Glrptnkc03022508 (PR).
+            'report Glrptnkc03022508' => ['Gl', 'Rpt', 'Glrptnkc03022508', '333', []],
         ];
     }
 
