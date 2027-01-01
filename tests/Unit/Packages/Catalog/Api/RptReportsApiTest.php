@@ -201,8 +201,26 @@ final class RptReportsApiTest extends ApiTestCase
             'bảng kê CT bán hàng BK01' => ['So', 'Rpt', 'Sorptbk01', '201', []],
             // Task 071: bảng kê CT mua hàng BK01 (PR).
             'bảng kê CT mua hàng BK01' => ['Po', 'Rpt', 'Porptbk01', '071', []],
-            // Task 345: bảng tính giá thành GT02 (PR).
-            'bảng tính giá thành GT02' => ['Co', 'Rpt', 'Corptgt02', '345', []],
+            // Task 344: thẻ giá thành GT01 (PR).
+            'thẻ giá thành GT01' => ['Co', 'Rpt', 'Corptgt01', '344', []],
+            // Task 326: lưu chuyển tiền tệ BCTC04 (PR).
+            'lưu chuyển tiền tệ BCTC04' => ['Gl', 'Rpt', 'Glrptbctc04', '326', []],
+            // Task 231: nhập-xuất-tồn CD01 (PR).
+            'nhập-xuất-tồn CD01' => ['In', 'Rpt', 'Inrptcd01', '231', []],
+            // Task 117: báo cáo tồn kho CD02 (PR).
+            'báo cáo tồn kho CD02' => ['In', 'Rpt', 'Inrptcd02', '117', []],
+            // Task 322: phân tích chỉ tiêu TC BCPT08 (PR).
+            'phân tích chỉ tiêu TC BCPT08' => ['Gl', 'Rpt', 'Glrptbcpt08', '322', []],
+            // Task 296: Thực hiện đầu tư theo dự án BCTCCDTf03A (PR).
+            'Thực hiện đầu tư theo dự án ' => ['Gl', 'Rpt', 'Glrptbctccdtf03a', '296', []],
+            // Task 295: Chi tiết nguồn vốn đầu tư BCTCCDTf02 (PR).
+            'Chi tiết nguồn vốn đầu tư BC' => ['Gl', 'Rpt', 'Glrptbctccdtf02', '295', []],
+            // Task 297: Chi phí khác BCTCCDTf03C (PR).
+            'Chi phí khác BCTCCDTf03C' => ['Gl', 'Rpt', 'Glrptbctccdtf03c', '297', []],
+            // Task 142: Quyết toán đầu tư BCTCCDTf03B (PR).
+            'Quyết toán đầu tư BCTCCDTf03' => ['Gl', 'Rpt', 'Glrptbctccdtf03b', '142', []],
+            // Task 139: report Glrptbctccdtb02 (PR).
+            'report Glrptbctccdtb02' => ['Gl', 'Rpt', 'Glrptbctccdtb02', '139', []],
         ];
     }
 
