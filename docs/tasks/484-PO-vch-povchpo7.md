@@ -71,3 +71,22 @@ click "Thực hiện" → tab "Kết quả" → 2 dòng dữ liệu
   phải đặt timer custom 2021–2022.
 - `sysMenu.par1/par2` = `04.10.05` / `04.10.11` (không dùng cho PO7).
 - Task 80 (`PO-don-dat-hang-mua`) và 217 (`PO-hoa-don-mua-dich-vu`) cùng nhóm.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 607): lưới chi tiết 23 cột theo ảnh
+
+Ảnh `po7-hoa-don-mua-hang-nhap-khau.webp` có 21 cột chi tiết (bộ cột CNY +
+NK/TTĐB): `Mã hàng, Tên hàng, Đvt, Kho, Tồn, Số lượng, Đơn giá CNY, Thành tiền CNY,
+Chi phí CNY, %NK, Thuế NK CNY, %TTĐB, Thuế TTĐB CNY, %VAT, VAT CNY, Đơn giá VND,
+Tiền VND, CP VND, Thuế NK VND, Thuế TTĐB VND, VAT VND`.
+Portal trước dùng view PO3 (10 cột NT).
+`Povchpo3` render thêm `$maCt`; view shared dùng `@if ($maCt === 'PO7')` →
+PO7 có 23 cột, PO3 giữ nguyên 10 cột.
+`normalizePoDetail` thêm 14 field (`ton_kho, gia0, tien0, cp, cp_nt, ts_nk,
+thue_nk_nt, thue_nk, ts_ttdb, thue_ttdb_nt, thue_ttdb, ts_gtgt, thue_gtgt, ma_nt`).
+Verify browser (năm 2022 + Cả năm): detailRow `CTQL212 / Chiếu trúc quế lâm loại
+2 12 / Chiếc / KCC / tồn 1 / 128,00 / 90,00 / 11.520,00 / ... / 328.050,00 /
+41.990.400,00`.
+⚠️ PO7 **không có chứng từ kỳ 12/2026** (chỉ 2021-11-03 và 2022-06-30).

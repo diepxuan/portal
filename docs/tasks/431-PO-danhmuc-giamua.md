@@ -146,3 +146,24 @@ Doc cũ ghi **13.849 dòng**; **thực tế 13.858 dòng** (cty 001).
 - `ten_vt`/`dvt` có giá trị NULL với dữ liệu cũ (2018) — do LEFT JOIN `InDmVt`,
   hiển thị rỗng là đúng.
 - Component có `WithPagination` + `resetPage()` khi đổi filter.
+
+
+---
+
+## Cập nhật (2026-12-28 — task 574): bổ sung CRUD (Mới/Sửa/Xoá)
+
+Task 431 trước đã DONE nhưng component **read-only** (7 cột + phân trang 50/trang).
+`PodmgiamuaQuery` (tầng API) đã có `create/update/delete` qua SP gốc → UI chưa dùng.
+
+🔑 SP (`sysDAOInfo` table `PODMGIAMUA`):
+- `asPOGetDmGiaMua` (1) → **13.881 dòng cty 001** (đo lại 2026-12-28) / 12 dòng cty 002
+- `asPOInsDmGiaMua` (7), `asPOUpdDmGiaMua` (7), `asPODelDmGiaMua` (5) — wrapper
+  `PodmgiamuaQuery` gọi bộ này; DB còn bộ tên `asPO*DMGIAMUA` cùng chữ ký
+- **PK phức hợp 4 cột**: `(ma_cty, ma_vt, ngay_ad, ma_nt)` → sửa/xoá cần đủ
+  3 thành phần `ma_vt`, `ngay_ad`, `ma_nt` (route/URL kiểu `{ma_vt}::{ngay}::{ma_nt}`)
+- ⚠️ `PODMGIAMUA.dll` **KHÔNG có decompiled** → không có bằng chứng nút ẩn/hiện
+  → port **Mới · Sửa · Xoá** (không Đổi mã, không In) — ghi rõ.
+
+Nay `Po\Dict\Podmgiamua` CRUD (dùng `PodmgiamuaQuery`) + view modal.
+Verify `/simba/po/dict/podmgiamua` → 200, 7 cột, **13.881 kết quả** (50 dòng/trang),
+nút Mới/Sửa/Xoá, modal `Giá mua [Sửa]` 4 label.

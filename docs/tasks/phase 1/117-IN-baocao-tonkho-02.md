@@ -1,5 +1,7 @@
 # Task 117: INRptCD02
 
+- **API docs:** [api/117.md](../api/117.md) — READ-ONLY báo cáo tồn kho CD02 (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
@@ -127,3 +129,66 @@ Ly do:
 - Khong tao bang/SP/field moi.
 - Khong dung ten SP cu `SP_IN_CD02_GET`; ten dung tu Simba docs la `asINRptCD02`.
 - Wrapper SP van chap nhan alias legacy `pMa_Cty`, nhung call chuan chi truyen `pMa_cty` cung 12 tham so con lai.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `inrptcd02-bao-cao-ton-kho-loc.webp`: Mẫu báo cáo
+`1. Báo cáo tồn kho (in giá trị)` | Tiêu đề `BÁO CÁO TỒN KHO ĐẦU KỲ`
+| **Tồn** (radio Đầu kỳ / Cuối kỳ) | **Ngày** `26/12/2026` | Mã kho | Mã vật tư
+| Nhóm vật tư | Mã TKVT | Mã lô | **Đơn vị tính** (`Đơn vị tính kho`)
+| ☐ **Tồn nhỏ hơn mức tối thiểu** | ☐ **Tồn lớn hơn mức tối đa**.
+
+### ⚠️ BUG: nhiều property `?string = null` → SP trả **1 dòng** (rỗng)
+
+| Payload | Số dòng (cty 001, 2026-12-26) |
+|---|---:|
+| tham số `null` | **1** (không có dữ liệu thật) |
+| `''` (đã sửa) | **2115 dòng / 23 cột** |
+
+**Đã sửa:** `pMa_vt`, `pMa_kho`, `pMa_vitri`, `pMa_nhvt`, `pMa_lo`, `pNgay`,
+`pTk_vt`, `pDVT` → `string = ''`; thêm `pMau`, `pTieu_de`; `pNgay` mặc định
+today khi rỗng (`'' === pNgay`, không dùng `??=`).
+
+### Dữ liệu thật (cty 001, 2026-12-26)
+
+| Điều kiện | Số dòng |
+|---|---:|
+| mặc định (Đầu kỳ, TK vốn 1561) | **2115** (23 cột) |
+| `pDVT=1` / `pDVT=2` | 2115 |
+| `pNgoai_te=1` | 2115 |
+| `pMa_vt=RNW9F1620` | 5 |
+| `pQuaToiThieu=1` | 666 |
+| `pQuaToiDa=1` | 1728 |
+| `pTk_vt=156` | 2115 |
+
+### Giao diện theo ảnh (12 field)
+
+Mẫu báo cáo · Tiêu đề `BÁO CÁO TỒN KHO ĐẦU KỲ` · **Tồn** (radio Đầu kỳ `1` /
+Cuối kỳ `0`) · **Ngày** · Mã kho (`input-indmkho`) · Mã vật tư (`input-indmvt`) ·
+Nhóm vật tư (`input-indmnhvt`) · **Mã TKVT** (`input-taikhoan`) · Mã lô ·
+**Đơn vị tính** (3 lựa chọn) · ☐ Tồn nhỏ hơn mức tối thiểu ·
+☐ Tồn lớn hơn mức tối đa.
+
+→ Trước đây dùng `x-input-switch` cho 3 giá trị Boolean (Tồn/Đ/Ư, ngoại tệ)
+và thứ tự field khác ảnh.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/in/rpt/inrptcd02 → 200 (alias inrptcd02142011)
+labels: Mẫu báo cáo | Tiêu đề | Tồn | Đầu kỳ | Cuối kỳ | Ngày | Mã kho
+  | Mã vật tư | Nhóm vật tư | Mã TKVT | Mã lô | Đơn vị tính
+  | Tồn nhỏ hơn mức tối thiểu | Tồn lớn hơn mức tối đa
+default: pNgay=2026-12-26, pDk_Ck=1 (Đầu kỳ), pTk_vt=1561, pDVT=0
+submit → "2,115 dòng dữ liệu", errorMessage=null
+```
+
+### Ghi chú
+
+- `pDk_Ck` là radio 2 giá trị (`1` Đầu kỳ / `0` Cuối kỳ); SP dùng
+  `@pDk_Ck` để chọn kỳ.
+- `pMa_vitri` (Mã vị trí) ảnh chưa hiện → giữ hidden để payload đủ 13 tham số.
