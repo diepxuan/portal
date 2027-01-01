@@ -63,7 +63,7 @@ class AsPOUpdPH5
             'pPost2in' => $paramObj->pPost2in ?? null,
             'pMa_gd' => $paramObj->pMa_gd ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 
