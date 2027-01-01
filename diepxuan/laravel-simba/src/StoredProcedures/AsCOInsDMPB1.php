@@ -25,7 +25,11 @@ class AsCOInsDMPB1
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOInsDMPB1', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pId' => $paramObj->pId ?? null,
+            'pTk_nhan_pb' => $paramObj->pTk_nhan_pb ?? null,
+            'pModuleId' => $paramObj->pModuleId ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

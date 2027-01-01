@@ -9,41 +9,56 @@ use Diepxuan\Simba\StoredProcedures\AsGLRptNKC07;
 use Illuminate\Contracts\View\View;
 
 /**
- * Sổ chữ T của một tài khoản (GLRptNKC07, menu 02.25.23).
+ * Task 337 — GL: Sổ chữ T của một tài khoản (GLRptNKC07).
  *
- * Giao diện SimbaERP (ảnh `glrptnkc07-so-chi-tiet-cua-mot-tai-khoan-loc.webp`):
- *   Mẫu báo cáo `1. Sổ chữ T của một tài khoản`
- *   | Tiêu đề `SỔ CHỮ T CỦA MỘT TÀI KHOẢN`
- *   | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
- *   | Tài khoản `331` | Mã ngoại tệ + radio VND/Ngoại tệ
+ * 🔑 RÀ SOÁT ẢNH `glrptnkc07-so-chi-tiet-cua-mot-tai-khoan-loc.webp` + form gốc
+ * `frmGlRptNkc07.cs`:
+ *   1. **Thiếu Mẫu báo cáo + Tiêu đề** ("SỔ CHỮ T CỦA MỘT TÀI KHOẢN").
+ *   2. Nhãn tiếng Việt: ảnh ghi **Kỳ báo cáo** (tháng + 01/12→31/12),
+ *      **Tài khoản** (default **331**), **Mã ngoại tệ** + radio VND/Ngoại tệ.
+ *   3. 🔑 **`Tài khoản` BẮT BUỘC** — `ValidData()` = `ChkEmtyTextBox(txtTk)`.
+ *   4. Filter có field **`pNhom_tk`** nhưng SP chỉ **5 tham số** (không có
+ *      pNhom_tk) → bỏ khỏi filter.
  *
- * ⚠️ KHÔNG có field "Nhóm TK" — SP `asGLRptNKC07` chỉ có **5 tham số**:
- * `pMa_Cty`, `Ngay_ct1`, `Ngay_ct2`, `pTk`, `pMa_nt`.
- * `@pNhom_tk` đã bị **comment trong SP** (`--@pNhom_tk nvarchar(1)`), dù
- * `procedures.md` vẫn ghi. Filter cũ bind `wire:model="pNhom_tk"` vào property
- * KHÔNG tồn tại → nhập liệu mất hút (Livewire bỏ qua), không lỗi 500.
- *
- * SP 5 tham số — wrapper + payload + UI khớp.
+ * SP `asGLRptNKC07` — **5 tham số**: `@pMa_Cty, @Ngay_ct1, @Ngay_ct2, @pTk,
+ * @pMa_nt`.
+ * `LoadData()` = (CompanyID, txtNgay1, txtNgay2, txtTk, txtMa_Nt).
  */
 class Glrptnkc07 extends AbstractReport
 {
-    public string $Ngay_ct1 = '';
+    public ?string $Ngay_ct1 = null;
 
-    public string $Ngay_ct2 = '';
+    public ?string $Ngay_ct2 = null;
 
-    /** Tài khoản — mặc định 331 theo ảnh SimbaERP. */
-    public string $pTk = '331';
+    public ?string $pTk = null;
 
-    public string $pMa_nt = '';
+    public ?string $pMa_nt = null;
 
-    /** Mẫu báo cáo (sysReportInfo.ma_mau). */
+    /** Mẫu báo cáo (cboMau_bc). */
     public string $pMau = '01';
 
-    /** Tiêu đề báo cáo — theo ảnh SimbaERP. */
+    /** Tiêu đề báo cáo (txtTieu_De). */
     public string $pTieu_de = 'SỔ CHỮ T CỦA MỘT TÀI KHOẢN';
 
-    /** Radio chọn loại tiền: 'VND' hoặc 'NT' — điều khiển ô Mã ngoại tệ. */
-    public string $pLoaiNt = 'VND';
+    protected function initialiseFilters(): void
+    {
+        $this->Ngay_ct1 ??= now()->startOfMonth()->toDateString();
+        $this->Ngay_ct2 ??= now()->endOfMonth()->toDateString();
+        $this->pTk ??= '331';
+        $this->pMa_nt ??= 'VND';
+    }
+
+    /**
+     * Form gốc ValidData(): Tài khoản BẮT BUỘC (ChkEmtyTextBox(txtTk)).
+     */
+    protected function validateReport(): void
+    {
+        $this->validate([
+            'pTk' => ['required', 'string', 'max:20'],
+        ], [
+            'pTk.required' => 'Phải nhập Tài khoản.',
+        ]);
+    }
 
     protected function spClass(): string
     {
@@ -59,33 +74,20 @@ class Glrptnkc07 extends AbstractReport
             'pMa_Cty' => (string) \CatalogService::company()->id,
             'Ngay_ct1' => $this->Ngay_ct1,
             'Ngay_ct2' => $this->Ngay_ct2,
-            'pTk' => trim($this->pTk),
-            'pMa_nt' => trim($this->pMa_nt),
+            'pTk' => $this->pTk,
+            'pMa_nt' => $this->pMa_nt,
         ];
     }
 
-    public function mount(?string $module = null, ?string $kind = null, ?string $slug = null): void
-    {
-        parent::mount($module, $kind, $slug);
-
-        $this->syncTimer();
-    }
-
     /**
-     * Dong bo ky bao cao tu bo chon ky (component.timer).
+     * Gioi han 300 dong (nhat quan cac report khac).
      */
-    private function syncTimer(): void
+    public function submit(): void
     {
-        $timer = \CatalogService::timer();
+        parent::submit();
 
-        $this->Ngay_ct1 = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
-        $this->Ngay_ct2 = (string) ($timer['to'] ?? now()->toDateString());
-    }
-
-    public function updatedPLoaiNt(string $value): void
-    {
-        if ('VND' === $value) {
-            $this->pMa_nt = '';
+        if (count($this->rows) > 300) {
+            $this->rows = array_slice($this->rows, 0, 300);
         }
     }
 

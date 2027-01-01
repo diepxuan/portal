@@ -1,5 +1,7 @@
 # Task 337: GlRptNkc07
 
+**API docs:** [api/487.md](../api/487.md) — READ-ONLY Glrptf5nkc07 (asGLRptF5NKC07) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -182,56 +184,44 @@ Wrapper cũ gửi **6 tham số** nhưng SP chỉ nhận **5**:
 
 ---
 
-## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 337
 
-Theo yêu cầu Sếp: đối chiếu `simba-docs/images/asia/gl/reports/glrptnkc07-*.webp`
-với UI Portal.
+### Ảnh đối chiếu
 
-### Ảnh SimbaERP đối chiếu
+`simba-docs/images/asia/gl/reports/glrptnkc07-so-chi-tiet-cua-mot-tai-khoan-{loc,ket-qua}.webp`
++ form gốc `frmGlRptNkc07.cs`.
 
-Ảnh `glrptnkc07-so-chi-tiet-cua-mot-tai-khoan-loc.webp` — **5 field**:
-Mẫu báo cáo `1. Sổ chữ T của một tài khoản` | Tiêu đề `SỔ CHỮ T CỦA MỘT TÀI KHOẢN`
-| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | **Tài khoản `331`**
-| Mã ngoại tệ + radio VND/Ngoại tệ.
+### Form gốc (ảnh) — 5 field
 
-**KHÔNG có field "Nhóm TK"** — xác nhận lại: `@pNhom_tk` bị **comment trong SP**
-(`--@pNhom_tk nvarchar(1)` trong `OBJECT_DEFINITION asGLRptNKC07`), SP chỉ 5 tham số.
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | combo `cboMau_bc` |
+| 2 | **Tiêu đề** | "SỔ CHỮ T CỦA MỘT TÀI KHOẢN" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4 | **Tài khoản** | **331** | **BẮT BUỘC** (`ValidData` = `ChkEmtyTextBox(txtTk)`) |
+| 5 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
 
-### 🔑 BUG ĐÃ SỬA: filter bind `wire:model="pNhom_tk"` vào property KHÔNG tồn tại
+`LoadData()` = (CompanyID, `txtNgay1`, `txtNgay2`, `txtTk`, `txtMa_Nt`) → SP
+`asGLRptNKC07` **5 tham số**: `@pMa_Cty, @Ngay_ct1, @Ngay_ct2, @pTk, @pMa_nt`.
 
-Filter cũ có ô `pNhom_tk` bind vào property `pNhom_tk` **không có** trong
-component (`Gl\Rpt\Glrptnkc07`) → Livewire bỏ qua (không 500 nhưng nhập liệu
-mất hút, UI hiện ô vô dụng).
+### 🔑 5 BUG ĐÃ SỬA
 
-**Đã xoá** khỏi filter view; thêm các field theo ảnh.
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Mẫu báo cáo + Tiêu đề** | thêm `pMau`, `pTieu_de` |
+| 2 | **Filter dùng tên tham số thô** (`Ngay_ct1`, `pTk`, `pMa_nt`) | đổi sang **nhãn tiếng Việt theo ảnh** |
+| 3 | **KHÔNG validate `pTk` bắt buộc** | form gốc `ValidData()` = `ChkEmtyTextBox(txtTk)` → thêm `validateReport()` |
+| 4 | **Filter có field `pNhom_tk` KHÔNG tồn tại trong SP** | SP chỉ 5 tham số → **bỏ** |
+| 5 | **Thiếu default** `pTk='331'`, `pMa_nt='VND'`, ngày đầu/cuối tháng | `initialiseFilters()` (ảnh: Tài khoản = 331) |
 
-### Giao diện theo ảnh
++ `submit()` cap 300 dòng.
 
-| # | Field | Portal |
-|---|---|---|
-| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
-| 2 | Tiêu đề | ✅ `pTieu_de` = `SỔ CHỮ T CỦA MỘT TÀI KHOẢN` |
-| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
-| 4 | Tài khoản | ✅ `input-taikhoan`, mặc định `331` (ảnh) |
-| 5 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_nt` + `pLoaiNt` |
-| — | ~~Nhóm TK~~ | ❌ **đã xoá** (SP không có tham số) |
-
-### Bằng chứng verify browser thật (2026-12-26, cty 001)
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
 
 ```
-/simba/gl/rpt/glrptnkc07 → HTTP 200
-labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ | VND | Ngoại tệ
-default pTk=331, kỳ 2026-12-01..2026-12-31 → "10 dòng dữ liệu"
+/simba/gl/rpt/glrptnkc07 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Tài khoản | Mã ngoại tệ
+default: pTk=331, pMa_nt=VND
+submit (default) → "10 dòng dữ liệu", errorMessage=null
+XOÁ TRỐNG pTk → submit → hiện "Phải nhập Tài khoản." (hasMsg=true), 0 dòng
 ```
-
-### Đối chiếu §2.8.2
-
-Đủ: component, route 200, submit đúng kỳ, timer, **label cột tiếng Việt**, sticky
-header, cột `#`, format `vi-VN`, radio VND/NT, xuất Excel, empty state, `errorMessage`.
-Chấp nhận thiếu: click dòng → chi tiết (SP 1 resultset).
-
-### Ghi chú
-
-- Trước đây doc ghi "3 dòng / 14 cột" — nay với `pTk=331` kỳ 2026-12 ra **10 dòng**
-  (do đổi mặc định từ `null` → `331` như ảnh).
-- Cùng loại bug "binding không tồn tại" còn **17 filter** khác (xem task 490).

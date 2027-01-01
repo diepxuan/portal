@@ -1,5 +1,7 @@
 # Task 120: FARptBCTS07
 
+- **API docs:** [api/120.md](../api/120.md) — READ-ONLY tình hình TSCĐ 07 (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -180,3 +182,73 @@ Route::get('/bao-cao-bien-dong-07', [Baocaobiendong07::class, 'render'])
 | Livewire component | `catalog::fa.rpt.farptbcts07` render thật |
 | Submit | **1 dòng**, không lỗi |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + nâng cấp UI (2026-12-26)
+
+FA module **chưa có ảnh** → đối chiếu **form gốc** `frmFARptBCTS07.cs`
+(decompiled).
+
+### Tham số SP — khớp (12/12)
+
+| SP `asFARptBCTS07` (12) | Form gốc `LoadData()` |
+|---|---|
+| `@pMa_Cty` | CompanyID |
+| `@pNgay_ck` | `txtNgay` ("Tại ngày") |
+| `@pMa_ts` | `txtMa_TS` |
+| `@pMa_Nhts1/2/3` | `txtMa_nhts1/2/3` |
+| `@pMa_bpsd` | `txtMa_Bp` |
+| `@pMa_phi` | `txtMa_Phi` |
+| `@pMa_spct` | `txtMa_Spct` |
+| `@pGroup1/2/3` | `cap1/cap2/cap3` (3 combo) |
+
+### 🔑 Giá trị `pGroup1/2/3` — combo **7 lựa chọn** (form gốc)
+
+| Key | Nhãn |
+|---|---|
+| `""` | (Không nhóm) |
+| `Ma_bpsd` | Bộ phận sử dụng |
+| `ma_phi` | Phí |
+| `ma_spct` | Sản phẩm công trình |
+| `ma_nhts1/2/3` | Nhóm tài sản 1/2/3 |
+
+→ Trước đây filter bind `pGroup1/2/3` dạng text thô; nay đúng combo.
+
+### Giao diện theo form gốc (13 field + 3 combo)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `TÌNH HÌNH TÀI SẢN CỐ ĐỊNH` |
+| 3 | **Tại ngày** | ✅ `pNgay_ck` (từ timer) |
+| 4 | Mã tài sản | ✅ `pMa_ts` |
+| 5-7 | Mã nhóm TS1/2/3 | ✅ `pMa_Nhts1/2/3` |
+| 8-10 | Mã BPSD · Mã phí · Mã SPCT | ✅ `pMa_bpsd` · `pMa_phi` · `pMa_spct` |
+| 11-13 | **Nhóm cấp 1/2/3** | ✅ select 7 lựa chọn `pGroup1/2/3` |
+| — | Loại tiền | ✅ `pLoaiNt` (chỉ UI) |
+
+### Dữ liệu thật (cty 001, kỳ 2026-12)
+
+| Cty | Số dòng |
+|---|---:|
+| **001** | **1** (48 cột) |
+| **002** | 2 |
+
+Test `pGroup1/2/3` = `''` và `Ma_bpsd/ma_nhts1/ma_nhts2` → đều 1 dòng (cty 001).
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/fa/rpt/farptbcts07 → HTTP 200
+labels: Mẫu báo cáo | Tiêu đề | Tại ngày | Mã tài sản | Mã nhóm TS1 | Mã nhóm TS2
+  | Mã nhóm TS3 | Mã BPSD | Mã phí | Mã SPCT | Nhóm cấp 1 | Nhóm cấp 2
+  | Nhóm cấp 3 | Loại tiền | VND | Ngoại tệ
+default pNgay_ck=2026-12-31
+submit kỳ 2026-12-31 → "1 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- Wrapper `AsFARptBCTS07` + component đã đủ 12 tham số — chỉ thiếu nhãn + combo.
+- `pGroup1/2/3` là **key** (`Ma_bpsd`…), không phải tên cột (`ma_bpsd`).
