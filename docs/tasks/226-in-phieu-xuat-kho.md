@@ -1,5 +1,7 @@
 # Task 226: INVchIN2
 
+- **API docs:** [api/226.md](../api/226.md) — READ-ONLY IN2 master-detail (asINFilt2/asINGetCT2) (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu

@@ -53,6 +53,8 @@ final class VchMasterDetailApiTest extends ApiTestCase
             'hoá đơn dịch vụ SO5'         => ['So', 'Vch', 'Sovchso5', '507', 'stt_rec', []],
             // Task 103: phieu nhap kho IN1 (read-only master-detail)
             'phiếu nhập kho IN1'          => ['In', 'Vch', 'Invchin1', '103', 'stt_rec', []],
+            // Task 226: phieu xuat kho IN2 (read-only master-detail)
+            'phiếu xuất kho IN2'          => ['In', 'Vch', 'Invchin2', '226', 'stt_rec', []],
             // Task 508: AR4 phieu bu tru cong no (read-only)
             'bù trừ công nợ AR4'          => ['So', 'Vch', 'Arvchar4', '508', 'stt_rec', []],
             // Task 509: AP4 phieu bu tru cong no phai tra (read-only)
