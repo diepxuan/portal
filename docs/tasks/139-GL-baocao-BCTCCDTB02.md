@@ -1,5 +1,7 @@
 # Task 139: GLRptBCTCCDTB02
 
+- **API docs:** [api/139.md](../api/139.md) — READ-ONLY BCTC chi tiết B02 BCTCCDTb02 (2026-12-28)
+
 ## Nhom: GL (General Ledger - So cai tong hop)
 
 ## Muc tieu
