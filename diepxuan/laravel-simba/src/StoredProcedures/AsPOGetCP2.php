@@ -67,6 +67,7 @@ class AsPOGetCP2 extends StoredProcedure
      */
     public static function call(array $params): Collection
     {
+        $paramObj = ParamHelper::fromArray($params);
         return parent::call(array_merge([
             'pMa_cty'  => \Diepxuan\Simba\Support\RequiredCompany::from($paramObj->pMa_cty ?? null, 'AsPOGetCP2'),
             'pStt_rec' => $paramObj->pStt_rec ?? null,

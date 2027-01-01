@@ -45,3 +45,75 @@ Port báo cáo **Sổ chi tiết công nợ nhiều khách hàng / nhiều nhà 
 - **Phát hiện quan trọng:** SP báo `The active result for the query contains no fields`
   khi gọi bằng raw `EXEC` → nguyên nhân là **thiếu `SET NOCOUNT ON`**, KHÔNG phải SP bug.
   Wrapper `ProcedureCaller::call()` tự thêm `SET NOCOUNT ON` → chạy bình thường.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-27)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `arrptbccn01a-so-chi-tiet-cong-no-nhieu-khach-hang-loc.webp` (menu 06.30.17):
+Mẫu báo cáo `1. Sổ chi tiết công nợ nhiều khách hàng (in liên tục)`
+| Tiêu đề `SỔ CHI TIẾT CÔNG NỢ NHIỀU KHÁCH HÀNG`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Tài khoản `131`** | **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+### 🔑 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **`Tk` mặc định `''`** | ảnh `Tài khoản 131` → **`'131'`**. Form gốc `ValidData()`: `txtTk.Text.Trim().Length == 0` → `return false` → **bắt buộc nhập Tài khoản** |
+| 2 | **`pNgay1`/`pNgay2` = `null`** → SP **0 dòng** | → `string ''` + `component.timer` + `syncTimer()` |
+| 3 | **filter có ô `Mã khách hàng / NCC`** | form gốc `LoadData()` gửi **`""` cố định** cho `ma_kh` (không có ô nhập) → **ẩn** (hidden), payload đủ 6 tham số |
+| 4 | **4 alias thiếu `pMau`** | theo `sysReportInfo.ma_mau`: **06.30.17 = 01** · **06.30.41 = 02 (in liên tục)** · **10.30.14 = 01** · **10.30.27 = 02 (in liên tục)** |
+| 5 | **thiếu Mẫu báo cáo / Tiêu đề / timer / radio VND-Ngoại tệ** | ảnh có đủ |
+
+**Đã sửa:** `Tk='131'`, `pMau='01'` (base) + per-alias, `pTieu_de` =
+`SỔ CHI TIẾT CÔNG NỢ NHIỀU KHÁCH HÀNG`, `pLoaiNt` radio + `updatedPLoaiNt`,
+`component.timer` + `syncTimer()`, `Tài khoản` → `input-taikhoan`, filter 4 ô
+→ **5 field**.
+
+### Tham số SP — 6/6
+
+`@ma_cty, @Ngay1, @Ngay2, @Tk, @ma_kh, @ma_nt` = `LoadData()` (CompanyID,
+`txtNgay1`, `txtNgay2`, `txtTk`, **`""`**, `txtMa_Nt`).
+
+### 🔑 2 mẫu báo cáo (`ma_mau`)
+
+| Menu | Tên | `ma_mau` |
+|---|---|---:|
+| 06.30.17 / 10.30.14 | Sổ chi tiết công nợ nhiều khách hàng/NCC | **01** |
+| 06.30.41 / 10.30.27 | ... **(in liên tục)** | **02** |
+
+`pMau` **UI-only** — SP `asARRptBCCN01a` chỉ 6 tham số (không có `@pMau`).
+
+### Dữ liệu thật (cty 001)
+
+| `Tk` | Kỳ | Số dòng |
+|---|---|---:|
+| **131** | 2026-12 | **310 / 17 cột** |
+| 131 | 2026-01..12 | 373 |
+| `''` | 2026-12 | 360 |
+| 131 | `null` | **0** |
+
+### Giao diện theo ảnh (5 field)
+
+Mẫu báo cáo · Tiêu đề `SỔ CHI TIẾT CÔNG NỢ NHIỀU KHÁCH HÀNG` · Kỳ báo cáo
+(`component.timer`) · **Tài khoản `131`** (`input-taikhoan`) · **Mã ngoại tệ** +
+radio VND/Ngoại tệ
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/rpt/arrptbccn01a063017 → 200
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Tài khoản
+  | Mã ngoại tệ | VND | Ngoại tệ
+default: Tk=131, pMau=01, kỳ 2026-12-01..2026-12-31
+submit → "310 dòng dữ liệu", errorMessage=null
+alias 06.30.41 pMau=02 · po.10.30.14 pMau=01 · po.10.30.27 pMau=02 — tất cả 200
+```
+
+### Ghi chú
+
+- `Tài khoản` **bắt buộc** (form gốc `ValidData` return false nếu trống).
+- `ma_nt` mặc định `''` (radio VND) — SP trả 310 dòng với cả `'VND'` và `''`.

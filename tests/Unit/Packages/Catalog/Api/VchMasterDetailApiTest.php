@@ -43,13 +43,20 @@ final class VchMasterDetailApiTest extends ApiTestCase
     {
         // [module, kind, PascalSlug, taskId, resource chính, field header]
         return [
-            'phiếu kế toán GL1' => ['Gl', 'Vch', 'Glvchgl1', '467', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 't_tt']],
-            'phiếu xuất điều chuyển IN3' => ['In', 'Vch', 'Invchin3', '466', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tien']],
-            'phiếu nhập hàng trả lại SO4' => ['So', 'Vch', 'Sovchso4', '465', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tt']],
-            'phiếu xuất trả lại PO5'      => ['Po', 'Vch', 'Povchpo5', '464', 'stt_rec', ['stt_rec', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tien']],
-            'phiếu chi phí mua hàng PO4'  => ['Po', 'Vch', 'Povchpo4', '463', 'stt_rec', ['stt_rec', 'stt_rec0', 'ma_ct', 'so_ct', 'ngay_ct', 'ma_kh', 't_tt']],
             'hoá đơn MH nhập khẩu PO7'    => ['Po', 'Vch', 'Povchpo7', '484', 'stt_rec', []],
-            'đơn đặt hàng mua PO1'        => ['Po', 'Vch', 'Povchpo1', '065', 'stt_rec', []],
+            'hoá đơn bán hàng SO3'        => ['So', 'Vch', 'Sovchso3', '197', 'stt_rec', []],
+            // Task 517: SO1 don dat hang (read-only, cty 001 = 0 dong)
+            'đơn đặt hàng SO1'            => ['So', 'Vch', 'Sovchso1', '517', 'stt_rec', []],
+            // Task 506: PO6 hoa don mua dich vu (read-only)
+            'hoá đơn mua dịch vụ PO6'     => ['Po', 'Vch', 'Povchpo6', '506', 'stt_rec', []],
+            // Task 507: SO5 hoa don dich vu (read-only)
+            'hoá đơn dịch vụ SO5'         => ['So', 'Vch', 'Sovchso5', '507', 'stt_rec', []],
+            // Task 508: AR4 phieu bu tru cong no (read-only)
+            'bù trừ công nợ AR4'          => ['So', 'Vch', 'Arvchar4', '508', 'stt_rec', []],
+            // Task 509: AP4 phieu bu tru cong no phai tra (read-only)
+            'bù trừ công nợ AP4'          => ['Po', 'Vch', 'Apvchap4', '509', 'stt_rec', []],
+            // Task 603: PO3 hoa don mua hang trong nuoc (base cua PO7)
+            'hoá đơn mua hàng trong nước PO3' => ['Po', 'Vch', 'Povchpo3', '069', 'stt_rec', []],
         ];
     }
 

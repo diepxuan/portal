@@ -28,6 +28,7 @@ class AsFaDelBHCC
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_cc' => $paramObj->pMa_cc ?? null,
             'pID' => $paramObj->pID ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
