@@ -1,5 +1,7 @@
 # Task 228: INVchIN5
 
+- **API docs:** [api/228.md](../api/228.md) — READ-ONLY IN5 master-detail (asINFilt5/asINGetCt5) (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
