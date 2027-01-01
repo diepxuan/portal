@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Status:** DONE (2026-12-21) — component `So\Dict\Sidmbp` + alias `Po\Dict\Sidmbp`, `Gl\Dict\Sidmbp` (3 route)
-- **API docs:** [api/430.md](../api/430.md) — READ-ONLY 6 endpoint (2026-12-12)
+- **API docs:** [api/430.md](../api/430.md) — CRUD SIDmBp 3 module SO/PO/GL (asSIIns/Upd/DelDMBP) (2026-12-28)
 - **DLL:** `SIDMBP.dll` (không có decompiled — suy từ bảng + SP)
 - **Bảng:** `SiDmBp`
 - **Routes:** 3 route cùng DLL, khác `menuid`:
@@ -185,3 +185,52 @@ SP `asSIGetDMBP` trả đúng **7 dòng** (khớp bảng).
 - 3 menu dùng chung DLL `SIDMBP` → route auto-register là
   `{module}.dict.sidmbp` (không có suffix menuid vì 3 module khác nhau).
 - Bảng `SiDmBp`: cty 001 = 7, cty 002 = 4.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 430
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/si/sidmbp-danh-muc-bo-phan.webp`,
+`sidmbp-danh-muc-bo-phan-moi.webp`, `sidmbp-danh-muc-bo-phan-sua.webp`.
+
+### Danh sách (ảnh) — 7 cột
+
+| Cột ảnh | Portal trước | Sau |
+|---|---|---|
+| Mã bộ phận | ✅ | ✅ |
+| Tên bộ phận | ✅ | ✅ |
+| KSD | ✅ | ✅ |
+| **Ngày tạo** | ❌ | ✅ |
+| **Người tạo** | ❌ | ✅ |
+| **Ngày sửa cuối** | ❌ | ✅ |
+| **Người sửa cuối** | ❌ | ✅ |
+
+### 🔑 BUG ĐÃ SỬA
+
+**Thiếu 4 cột audit** — SP `asSIGetDMBP` **đã trả đủ** `cdate, cuser, ldate, luser`
+nhưng component `Sidmbp` chỉ map 3 field `ma_bp/ten_bp/ksd` → view chỉ hiện 3 cột.
+Đã map thêm 4 field + thêm 4 cột (format ngày `d/m/Y`).
+
+### Form gốc (ảnh "Mới") — ghi nhận chưa port
+
+Ảnh form `SIDmBp [Mới]` có: **Mã bộ phận** · **Tên bộ phận** · checkbox
+**Không sử dụng** + nút **Nhận**/**Huỷ bỏ**; danh sách có nút **Mới/Sửa/Xoá/Đổi mã/
+In/Thoát** + ô tìm (Tên + combo + input + Tìm).
+
+→ **Chức năng thêm/sửa/xoá chưa port** (task 430 hiện read-only). Đây là
+**khoảng trống còn lại** — cần các SP insert/update/delete SIDmBp
+(xem `asSIGetDMBP` chỉ là SP đọc). Ghi nhận cho đợt sau.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/dict/sidmbp → 200
+headers: # | Mã BP | Tên bộ phận | KSD | Ngày tạo | Người tạo | Ngày sửa cuối
+  | Người sửa cuối
+firstRow: K1 | k2 kho cua hang | (KSD trống) | 01/08/2019 | XUANPHAN |
+  07/12/2020 | XUANPHAN       ← KHỚP ẢNH (ảnh: K1 / k2 kho cua hang /
+                                01/08/2019 / XUANPHAN / 07/12/2020 / XUANPHAN)
+rows: 8 (7 dữ liệu + 1 header/audit)
+```
