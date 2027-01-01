@@ -71,6 +71,8 @@ class AsDashGLSoSanhKH_TT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashGLSoSanhKH_TT', [
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
         ], $connection);
     }
 }
