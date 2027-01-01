@@ -48,10 +48,10 @@ Quan ly so du dau ky phieu chi phan cap - thong tin tien PC, da thanh toan.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `CADPC_Get` | Lấy danh sách công nợ đầu kỳ PC |
-| `CADPC_Insert` | Thêm công nợ đầu kỳ PC |
-| `CADPC_Update` | Cập nhật công nợ đầu kỳ PC |
-| `CADPC_Delete` | Xóa công nợ đầu kỳ PC |
+| `—` | Lấy danh sách công nợ đầu kỳ PC |
+| `—` | Thêm công nợ đầu kỳ PC |
+| `—` | Cập nhật công nợ đầu kỳ PC |
+| `—` | Xóa công nợ đầu kỳ PC |
 
 ## Business Logic
 
@@ -102,3 +102,11 @@ class Congnophancap extends Component
 - **Status:** SHELL_ONLY — route `task.shell.023` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `task.shell.023`
 - **Note:** Process/voucher/report shell; write/transfer blocked until payload audit.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại**: `CADPC_Get`, `CADPC_Insert`, `CADPC_Update`, `CADPC_Delete`.
+DLL `CACDPC.dll` (menu 04.10.20 **active=0**): **KHÔNG có bảng `CaDpC`/DAO entry** trong DB hiện tại → SP `CADPC_*` không tồn tại. Cần kiểm tra khi bật menu (chờ Sếp).

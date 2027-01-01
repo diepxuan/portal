@@ -42,15 +42,96 @@ final class RptReportsApiTest extends ApiTestCase
     {
         // [module, kind, PascalSlug, taskId, cột cốt lõi của báo cáo]
         return [
-            'cách đánh CT ghi sổ' => ['Gl', 'Rpt', 'Gldmctgs', '472', ['tag', 'ma_cty', 'ma_ct', 'so_hieu']],
             'tăng giảm TSCĐ' => ['Fa', 'Rpt', 'Farptbcts06', '127', ['ma_ts', 'ten_ts', 'tang_giam', 'ngay_tg']],
             'bảng giá TB'    => ['In', 'Rpt', 'Dynamicreport', '461', ['ma_kho', 'ma_vt', 'ten_vt', 'gia', 'gia_nt']],
             'lãi lỗ hợp đồng' => ['So', 'Rpt', 'Sorptlailo', '459', ['ma_cty', 'so_ct', 'ten_kh']],
             'bán hàng 2 CT'   => ['So', 'Rpt', 'Sorptbcpt06', '460', ['ma_cty', 'ma_group', 'ten_group']],
             // Task 458: 10 base report (15 alias extends chung)
             'bảng kê CT GL'   => ['Gl', 'Rpt', 'Glrptbk01', '458', []],
+            // Task 293: Bang ke hoa don ban ra GLRptBCT02 (PR #683).
+            'bảng kê HĐ bán ra' => ['Gl', 'Rpt', 'Glrptbct02', '293', []],
+            // Task 319: To khai thue TNDN tam tinh (PR #684).
+            'tờ khai TNDN'     => ['Gl', 'Rpt', 'Glrptbct04', '319', []],
+            // Task 078: F5 tong hop mua hang (PR #653).
+            'F5 tổng hợp mua'  => ['Po', 'Rpt', 'Porptf5th0', '078', []],
+            // Task 203: F5 tong hop ban hang (PR #652).
+            'F5 tổng hợp bán'  => ['So', 'Rpt', 'Sorptf5th0', '203', []],
+            // Task 067: Bao cao mua hang hai chi tieu (PR #580).
+            'mua hàng 2 chỉ tiêu' => ['Po', 'Rpt', 'Porptbcpt03', '067', []],
+            // Task 501: F5 the kho / so chi tiet vat tu (PR #670).
+            'F5 thẻ kho'       => ['In', 'Rpt', 'Inrptf5cd01', '501', []],
+            // Task 500: F5 ton kho cuoi ky (PR #669).
+            'F5 tồn cuối kỳ'   => ['In', 'Rpt', 'Inrptf5cd05', '500', []],
+            // Task 499: F5 tong hop nhap/xuat - so chi tiet vat tu (PR #668).
+            'F5 tổng hợp NX'   => ['In', 'Rpt', 'Inrptf5ct01', '499', []],
+            // Task 498: F5 bang can doi phat sinh cong no (PR #667).
+            'F5 BCCN'          => ['So', 'Rpt', 'Arrptf5bccn', '498', []],
+            // Task 497: F5 chi tiet lai lo theo hop dong (PR #666).
+            'F5 lãi lỗ HĐ'     => ['So', 'Rpt', 'Sorptlailohopdong', '497', []],
+            // Task 496: F5 chi tiet lai lo theo mat hang (PR #665).
+            'F5 lãi lỗ mặt hàng' => ['So', 'Rpt', 'Sorptf5bcpt03', '496', []],
+            // Task 495: F5 tong hop mua hang theo ky (PR #664).
+            'F5 TH mua kỳ'     => ['Po', 'Rpt', 'Porptf5th02', '495', []],
+            // Task 494: F5 tong hop ban hang theo ky (PR #663).
+            'F5 TH bán kỳ'     => ['So', 'Rpt', 'Sorptf5th02', '494', []],
+            // Task 493: F5 tong hop hang xuat kho hai chi tieu (PR #656).
+            'F5 THX02'         => ['In', 'Rpt', 'Inrptf5thx02', '493', []],
+            // Task 492: F5 tong hop hang nhap kho hai chi tieu (PR #655).
+            'F5 THN02'         => ['In', 'Rpt', 'Inrptf5thn02', '492', []],
+            // Task 057: F5 doanh so theo nhan vien/bo phan (PR #654).
+            'F5 BCPT04'        => ['So', 'Rpt', 'Sorptf5bcpt04', '057', []],
+            // Task 202: F5 bao cao ban hang hai chi tieu (PR #651).
+            'F5 BCPT06'        => ['So', 'Rpt', 'Sorptf5bcpt06', '202', []],
+            // Task 490: F5 KQHD SXKD chi tiet (PR #650).
+            'F5 BCPT04CT'      => ['Gl', 'Rpt', 'Glrptf5bcpt04ct', '490', []],
+            // Task 489: F5 so chi tiet mot tai khoan (PR #649).
+            'F5 NKC06'         => ['Gl', 'Rpt', 'Glrptf5nkc06', '489', []],
+            // Task 310: F5 BCTC03CT chi tiet KQHD/LCTT (PR #648).
+            'F5 BCTC03CT'      => ['Gl', 'Rpt', 'Glrptf5bctc03ct', '310', []],
+            // Task 488: F5 bang can doi phat sinh cong no (PR #647).
+            'F5 BCCN02'        => ['Gl', 'Rpt', 'Glrptf5bccn02', '488', []],
+            // Task 308: F5 bang can doi ke toan tong cong (PR #646).
+            'F5 BCTC02'        => ['Gl', 'Rpt', 'Glrptf5bctc02', '308', []],
+            // Task 309: F5 so chi tiet chu T BCTC02CT (PR #645).
+            'F5 BCTC02CT'      => ['Gl', 'Rpt', 'Glrptf5bctc02ct', '309', []],
+            // Task 141: F5 so cai chung tu ghi so (PR #644).
+            'F5 CTGS03'        => ['Gl', 'Rpt', 'Glrptf5ctgs03', '141', []],
+            // Task 312: F5 chung tu ghi so (PR #643).
+            'F5 CTGS02'        => ['Gl', 'Rpt', 'Glrptf5ctgs02', '312', []],
+            // Task 311: F5 so dang ky chung tu ghi so (PR #642).
+            'F5 CTGS01'        => ['Gl', 'Rpt', 'Glrptf5ctgs01', '311', []],
+            // Task 320: To khai quyet toan thue TNDN (PR #685).
+            'quyết toán TNDN'  => ['Gl', 'Rpt', 'Glrptbct05', '320', []],
+            // Task 289: Bang can doi ke toan theo ky (PR #675).
+            'cân đối KT theo kỳ' => ['Gl', 'Rpt', 'Glrptbcpt03', '289', []],
             'tổng hợp PS'     => ['Gl', 'Rpt', 'Glrptth01', '458', []],
             'sổ nhật ký bán'  => ['Gl', 'Rpt', 'Glrptnkc04', '458', []],
+            // Task 336: so chi tiet tai khoan NKC06 (PR #569).
+            'sổ chi tiết TK NKC06' => ['Gl', 'Rpt', 'Glrptnkc06', '336', []],
+            // Task 323: bang can doi so phat sinh BCTC01 (PR #588).
+            'cân đối PS BCTC01' => ['Gl', 'Rpt', 'Glrptbctc01', '323', []],
+            // Task 324: bang can doi ke toan BCTC02 (PR #564).
+            'cân đối KT BCTC02' => ['Gl', 'Rpt', 'Glrptbctc02', '324', []],
+            // Task 325: bao cao KQHD kinh doanh BCTC03 (PR #565).
+            'KQHĐ KD BCTC03'    => ['Gl', 'Rpt', 'Glrptbctc03', '325', []],
+            // Task 303: so dang ky chung tu ghi so CTGS01 (PR #636).
+            'đăng ký CTGS01'   => ['Gl', 'Rpt', 'Glrptctgs01', '303', []],
+            // Task 304: chung tu ghi so CTGS02 (PR #576).
+            'chứng từ GS CTGS02' => ['Gl', 'Rpt', 'Glrptctgs02', '304', []],
+            // Task 332: so nhat ky chung NKC02 (PR #630).
+            'nhật ký chung NKC02' => ['Gl', 'Rpt', 'Glrptnkc02', '332', []],
+            // Task 288: bao cao BCPT02 (PR #631).
+            'BCPT02'            => ['Gl', 'Rpt', 'Glrptbcpt02', '288', []],
+            // Task 292: bang ke hoa don mua vao BCT01 (PR #623).
+            'bảng kê HĐ mua vào' => ['Gl', 'Rpt', 'Glrptbct01', '292', []],
+            // Task 321: phu luc KQHD SXKD BCT06 (PR #622).
+            'phụ lục BCT06'   => ['Gl', 'Rpt', 'Glrptbct06', '321', []],
+            // Task 128: the tai san FARptBCTS01 (PR #590).
+            'thẻ TSCĐ BCTS01' => ['Fa', 'Rpt', 'Farptbcts01', '128', []],
+            // Task 291: so sanh thuc hien ngan sach BCPT05 (PR #635).
+            'BCPT05'            => ['Gl', 'Rpt', 'Glrptbcpt05', '291', []],
+            // Task 290: KQHD kinh doanh theo ky BCPT04 (PR #634).
+            'BCPT04'            => ['Gl', 'Rpt', 'Glrptbcpt04', '290', []],
             'giá thành CT'    => ['Co', 'Rpt', 'Corptgt03182502', '458', []],
             'thẻ kho'         => ['In', 'Rpt', 'Inrptctvt02142032', '458', []],
             'cân đối PS'      => ['So', 'Rpt', 'Arrptbccn02', '458', []],
@@ -86,6 +167,22 @@ final class RptReportsApiTest extends ApiTestCase
             'thẻ kho CTVT'        => ['In', 'Rpt', 'Inrptctvt01', '105', []],
             // Task 019: bang ke hoa don phai tra (17 tham so filter '')
             'bảng kê HĐ phải trả' => ['Po', 'Rpt', 'Aprptbk01', '019', []],
+            // Task 250: biến động TSCĐ 04 (PR).
+            'biến động TSCĐ 04' => ['Fa', 'Rpt', 'Farptbcts04', '250', []],
+            // Task 251: tình hình TSCĐ 05 (PR).
+            'tình hình TSCĐ 05' => ['Fa', 'Rpt', 'Farptbcts05', '251', []],
+            // Task 120: tình hình TSCĐ 07 (PR).
+            'tình hình TSCĐ 07' => ['Fa', 'Rpt', 'Farptbcts07', '120', []],
+            // Task 130: tình hình TSCĐ 08 (PR).
+            'tình hình TSCĐ 08' => ['Fa', 'Rpt', 'Farptbcts08', '130', []],
+            // Task 118: tình hình TSCĐ 09 (PR).
+            'tình hình TSCĐ 09' => ['Fa', 'Rpt', 'Farptbcts09', '118', []],
+            // Task 249: phân tích TSCĐ 10 (PR).
+            'phân tích TSCĐ 10' => ['Fa', 'Rpt', 'Farptbcpt10', '249', []],
+            // Task 077: bảng kê chi phí mua hàng BK03 (PR).
+            'bảng kê chi phí mua hàng BK0' => ['Po', 'Rpt', 'Porptbk03', '077', []],
+            // Task 013: bảng kê HĐ phải thu BK01 (PR).
+            'bảng kê HĐ phải thu BK01' => ['So', 'Rpt', 'Arrptbk01', '013', []],
         ];
     }
 

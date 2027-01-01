@@ -1,5 +1,7 @@
 # Task 290: GLRptBCPT04
 
+- **API docs:** [api/290.md](../api/290.md) — READ-ONLY BCPT04 (asGLRptBCPT04) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -120,3 +122,81 @@ Nhãn UI lấy từ `lbl*.Text`: "Kỳ này", "Từ tháng", "đến tháng", "M
 | Số dòng | **0** — công ty 001 không có dữ liệu kế toán |
 
 > Component chỉ **59 dòng** nhờ kế thừa `AbstractReport` (so với ~250 dòng nếu viết độc lập).
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-27)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `glrptbcpt04-kqhd-kinh-doanh-theo-ky-loc.webp` (menu 02.60.11):
+Mẫu báo cáo `1. Báo cáo kết quả hoạt động kinh doanh theo kỳ`
+| Tiêu đề `BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH THEO KỲ`
+| **Từ tháng → đến tháng** (1 → 1) | **Quý / Tháng** (`Theo quý`)
+| **Mã bộ phận** | nút `Thực hiện`.
+
+⚠️ Ảnh **KHÔNG có ô "Năm"** — form gốc lấy `SystemInformations.FinancialYear`
+(chọn năm làm việc ở thanh trên cùng toàn cục).
+
+### 🔑 BUG: `pMau = ''` → SP trả **0 dòng**
+
+| Payload | Số dòng / cột |
+|---|---:|
+| **`pMau=''`** (code cũ) | **0** |
+| **`pMau='01'`** (đúng `sysReportInfo.ma_mau`) + tháng 1..12 | **164 dòng / 20 cột** |
+| `pMau='01'` quý (`pQuyThang=1`) tháng 1..12 | 164 |
+| `pMau='01'` tháng (`pQuyThang=2`) tháng 1..12 | 492 |
+| tháng 1..1 | 41 |
+
+**Đã sửa:** `pMau` `''` → **`'01'`** (mau 01 của `sysReportInfo` menu 02.60.11).
+
+### Sửa khác (theo ảnh)
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | thiếu **Mẫu báo cáo** | thêm `pMau` input `01` |
+| 2 | thiếu **Tiêu đề** | thêm `pTieu_de` = `BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH THEO KỲ` |
+| 3 | **"Năm" hiển thị** nhưng ảnh không có | ẩn `pNam` (hidden) — vẫn gửi payload (form gốc `FinancialYear`) |
+| 4 | 2 dòng "Từ tháng"/"Đến tháng" | gộp 1 dòng **Từ tháng → đến tháng** như ảnh |
+| 5 | nhãn **Kỳ báo cáo** | ảnh dùng **`Quý / Tháng`** → đổi nhãn |
+
+### 🔑 `@pQuyThang` — 2 lựa chọn (form gốc `cboQuy_Thang`)
+
+| Giá trị | Nhãn |
+|---|---|
+| **`1`** | Theo **quý** (`"Theo quý"`) |
+| `2` | Theo **tháng** (`"Theo tháng"`) |
+
+Form gốc `LoadData()`: `pQuyThang = cboQuy_Thang.SelectedIndex + 1` — đúng
+khớp `QUY_THANG_OPTIONS = ['1' => 'Theo quý', '2' => 'Theo tháng']`.
+
+### Tham số SP — 7/7
+
+`@pMa_Cty, @pNam, @pThang1, @pThang2, @pQuyThang, @pMau, @pMa_bp` = `LoadData()`
+(CompanyID, `FinancialYear`, `cboThang1.Text`, `cboThang2.Text`,
+`cboQuy_Thang.SelectedIndex+1`, `MyReportInfo.ma_mau`, `txtMa_bp`).
+
+### Giao diện theo ảnh (5 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` |
+| 3 | **Từ tháng → đến tháng** | ✅ 2 select 1 dòng |
+| 4 | **Quý / Tháng** | ✅ `pQuyThang` (2) |
+| 5 | **Mã bộ phận** | ✅ `pMa_bp` |
+| — | Năm | hidden (ảnh không có) |
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbcpt04 → 200
+labels: Mẫu báo cáo | Tiêu đề | Từ tháng | Quý / Tháng | Mã bộ phận
+default: pMau=01, pQuyThang=1, pThang1=1, pThang2=12, pNam=2026
+submit tháng 1..12 → "164 dòng dữ liệu", errorMessage=null (TRƯỚC: 0 dòng)
+```
+
+### Ghi chú
+
+- Trước đây `pMau=''` → báo cáo luôn **0 dòng** ở mọi kỳ.
+- Ảnh có "Mẫu báo cáo" với 1 lựa chọn `1. Báo cáo kết quả hoạt động kinh doanh theo kỳ`.
