@@ -117,3 +117,17 @@ Sau khi đã fix:
 - Route khai báo tay hiện còn **2** (đã giảm mạnh so với 37 lúc đầu)
 - Không còn case sai thật sự (2 case còn lại là route đặc thù: `si.vch.year`
   không có menu, `si.vch.sigroupinfo.rights` có tham số `{group}`)
+
+---
+
+## Cập nhật 2026-12-27 — `so.vch.sovchso1` đã có component đúng (task 517)
+
+Trước đây route `so.vch.sovchso1` trỏ sai `Hoadonbanhang`, đã comment → shell
+SimbaPage (component chưa có). Nay **port component đúng** `So\Vch\Sovchso1`
+cho menu `06.10.02` "Đơn đặt hàng" (auto-registration).
+
+- SP danh sách `asSoFilt1` (2 param) / chi tiết `asSOGetCT1` (3 param)
+- `SoPh1` = 0 dòng (cty 001); `soct` chỉ có SO3/SO4 → **0 dòng**
+- Verify browser thật: `/simba/so/vch/sovchso1` → 200, component
+  `catalog::so.vch.sovchso1`, 9 cột, 0 dòng
+- Task doc: `docs/tasks/517-SO-vch-sovchso1.md`

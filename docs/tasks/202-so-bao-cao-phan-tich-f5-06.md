@@ -1,3 +1,5 @@
+**API docs:** [api/202.md](../api/202.md) — READ-ONLY asSORptF5BCPT06 (2026-12-28)
+
 # Task 202: SO-Bao-Cao-Phan-Tich-F5-06
 
 ## Nhom: SO (Sales Order - Don hang ban)
@@ -382,3 +384,77 @@ Route::prefix('catalog/so')
 - **Status:** SHELL_ONLY — route `so.rpt F5 shell` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `so.rpt F5 shell`
 - **Note:** Voucher/report/dictionary route shell; write execute chỉ mở khi payload audit đủ.
+
+---
+
+## Port màn hình F5 — SORptF5BCPT06 (menu 06.80.05) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `So\Rpt\Sorptf5bcpt06` + route `so.rpt.sorptf5bcpt06`,
+  verify browser thật 2026-12-27 (**466 dòng / 23 cột** → cap 300)
+- **Menu:** `06.80.05` — "F5 - Báo cáo bán hàng hai chỉ tiêu"
+- **DLL:** `SORptF5BCPT06.dll` — `frmSORptF5BCPT06 : frmDrilldownReport`
+- **SP:** `asSORptF5BCPT06` — **23 tham số**
+
+### 🔑 Menu F5 `sysMenu.type = ''` → không tự sinh route
+
+```php
+'06.80.05' => [
+    'route_name'  => 'so.rpt.sorptf5bcpt06',
+    'url'         => '/simba/so/rpt/sorptf5bcpt06',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### 🔑 CHECKBOX LOGIC trong SP — CỰC KỲ QUAN TRỌNG
+
+SP có logic tự xử lý checkbox:
+
+```sql
+IF @pHang_ban = ''      SET @pHang_ban = '0'
+IF @pKhuyen_mai = ''    SET @pKhuyen_mai = '0'
+IF @pTra_Ck = ''        SET @pTra_Ck = '0'
+IF cả 3 = '1'  → SET cả 3 = ''
+IF cả 3 = '0'  → SET cả 3 = '-1'   -- KHÔNG LẤY GÌ → 0 DÒNG
+...
+AND (a.khuyen_mai LIKE @pkhuyen_mai + '%' OR a.Tra_ck LIKE @pTra_ck + '%')
+AND a.Tra_lai LIKE @pTra_lai + '%'
+```
+
+| Tham số | Giá trị | Kết quả |
+|---|---|---|
+| `pHang_ban`/`pkhuyen_mai`/`pTra_ck` | `'1'` cả 3 | SP set `''` → **lấy tất cả** |
+| cả 3 `''` hoặc `'0'` | — | SP set `'-1'` → **0 dòng** |
+| `pTra_lai` | `'1'` | SP set `'0'` → **KHÔNG** lấy hàng trả lại |
+| `pTra_lai` | `'0'` | SP set `''` → **lấy hết** |
+| `pTra_lai` | `''` | SP: chỉ '1'/'0' mới đổi → LIKE `''` → 0 dòng |
+
+→ Portal đặt mặc định `pHang_ban=pkhuyen_mai=pTra_ck='1'`, `pTra_lai='0'`.
+
+### Dữ liệu thật (cty 001, kỳ 2026-12)
+
+| Combos | Số dòng / cột |
+|---|---:|
+| 3 checkbox = `'1'`, `pTra_lai='0'` | **466 / 23** → cap 300 |
+| `pHang_ban='1'` + 2 kia `'0'`, `pTra_lai='0'` | 466 |
+| `pkhuyen_mai='1'` + 2 kia `'0'` | 0 |
+| `pTra_lai=''` | **0** |
+
+### Giao diện (21 field)
+
+Tiêu đề · Kỳ báo cáo (`component.timer` + `syncTimer`) · Mã chứng từ · Mã khách
+hàng · Nhóm khách hàng · P.loại KH 1/2/3 · Mã vật tư · Nhóm vật tư · TK vật tư ·
+Mã kho · Mã bộ phận · Mã nhân viên KD · Mã hợp đồng · Mã hình thức TT · Mã ngoại
+tệ · Theo ĐVT · **Hàng bán / Khuyến mại / Trả chiết khấu / Hàng trả lại**
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/rpt/sorptf5bcpt06 → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Mã chứng từ | Mã khách hàng
+  | Nhóm khách hàng | P.loại KH 1 | P.loại KH 2 | P.loại KH 3 | Mã vật tư
+  | Nhóm vật tư | TK vật tư … (21 field)
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "300 dòng dữ liệu" (cap từ 466), errorMessage=null
+```

@@ -57,10 +57,10 @@ Quan ly danh muc khe uoc vay - thong tin khe uoc, lai suat, ky thanh toan.
 
 | SP Name | Mô tả |
 |---------|-------|
-| `DMKU_Get` | Lấy danh sách khế ước |
-| `DMKU_Insert` | Thêm khế ước |
-| `DMKU_Update` | Cập nhật khế ước |
-| `DMKU_Delete` | Xóa khế ước |
+| `asCAGetDMKU` | Lấy danh sách khế ước |
+| `asCAInsDMKU` | Thêm khế ước |
+| `asCAUpdDMKU` | Cập nhật khế ước |
+| `asCADelDMKU` | Xóa khế ước |
 
 ## Business Logic
 
@@ -106,3 +106,13 @@ class Danhmucheuoc extends Component
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại** trong DB Simba: `DMKU_Get`, `DMKU_Insert`, `DMKU_Update`, `DMKU_Delete`.
+DLL `CADMKU.dll` → bảng **`CaDmKu`**, SP `asCAGetDMKU` / `asCAInsDMKU` / `asCAUpdDMKU` / `asCADelDMKU` (từ `sysDAOInfo`).
+
+Tên bảng đúng: **`CaDmKu`**.
