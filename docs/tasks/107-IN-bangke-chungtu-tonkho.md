@@ -1,5 +1,7 @@
 # Task 107: INRptBK01
 
+- **API docs:** [api/107.md](../api/107.md) — READ-ONLY bảng kê CT tồn kho BK01 (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
@@ -200,3 +202,75 @@ SQLSTATE[42000]: Procedure or function asINRptBK01 has too many arguments specif
 | Submit năm 2026/2025/2024/2010 | ✅ **không lỗi** (sau fix wrapper) |
 | Số dòng | 0 — công ty 001 không có dữ liệu tồn kho kỳ này |
 | Page error | **0** |
+
+---
+
+## Rà soát form gốc + sửa bug (2026-12-27)
+
+### ⚠️ Ghi chú ảnh trong simba-docs bị gắn nhãn sai
+
+Hai ảnh `inrptbk01-nhap-xuat-ton-loc.webp` / `...-ket-qua.webp` trong
+`simba-docs/images/asia/in/reports/` (README + `INRptBK01.md`) **thực chất là
+`INRptCD01`** (mẫu "Nhập xuất tồn: Số lượng và giá trị - cộng theo nhóm", menu
+14.20.08) — đã xử lý ở **task 231 / PR #629**. `INRptBK01` thật (menu 14.20.26
+"Thông tin tính giá NTXT") **không có ảnh** → rà theo **form gốc**
+`frmINRptBK01.cs`.
+
+### Form gốc `frmINRptBK01` — controls thực sự hiển thị
+
+| Control | Nhãn | Hiển thị |
+|---|---|---|
+| `cboMau_bc` | Mẫu báo cáo | ✅ |
+| `txtTieu_De` | Tiêu đề | ✅ |
+| `txtYear` | **Năm** | ✅ |
+| `txtMonth` | **Tháng** | ✅ |
+| `txtMa_vt` | **Mã vật tư** | ✅ |
+| `txtMa_kho` | **Mã kho** | ✅ |
+| `txtNgay1`/`txtNgay2` | — | ❌ `Visible = false` |
+| `cboKyBc`/`lblKyBc` | — | ❌ `Visible = false` |
+| `txtMa_Nt`/`lblMa_nt` | — | ❌ `Visible = false` |
+
+→ **KHÔNG** có ô "Mã ngoại tệ" hay khoảng ngày trên form — Portal giữ đúng Năm +
+Tháng + Mã vật tư + Mã kho (trước đây đúng field nhưng thiếu Mẫu báo cáo/Tiêu đề).
+
+### 🔑 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **`pNam` mặc định `null`** | `initialiseFilters()` `$this->pNam ??= (int) now()->year`; validate `min:1990 max:2100` (form gốc `txtYear.Text = "0"` + `ValidData` yêu cầu `>= 0`) |
+| 2 | **`pThang` mặc định `1`** không đúng tháng hiện tại | → `(int) now()->month` (`ValidData`: `1 <= tháng <= 12`) |
+| 3 | **thiếu Mẫu báo cáo / Tiêu đề** | form gốc có `cboMau_bc` + `txtTieu_De`; đã thêm `pMau = '01'`, `pTieu_de = 'BẢNG KÊ CHỨNG TỪ TỒN KHO'` |
+
+**Đã sửa:** thêm `pMau`, `pTieu_de`; filter thêm 2 field này, bỏ 2 heading thừa;
+`Mẫu báo cáo` → `Tiêu đề` → `Năm` → `Tháng` → `Mã vật tư` → `Mã kho` (đúng form gốc).
+
+### Tham số SP — 5/5
+
+`@pma_cty, @pNam, @pThang, @pMa_vt, @pMa_kho` = `LoadData()` (CompanyID,
+`txtYear`, `txtMonth`, `txtMa_vt`, `txtMa_kho`).
+
+### ⚠️ Dữ liệu thật: **0 dòng** — bảng `LogFifo` TRỐNG
+
+SP `asINRptBK01` select từ **`LogFifo`** (`where ma_cty=@pma_cty and nam=@pNam and
+thang=@pThang and ma_vt=@pMa_vt and ma_kho=@pMa_kho`) — bảng **0 dòng** → **0 dòng**
+mọi năm/tháng (đúng dữ liệu, KHÔNG phải lỗi). Test `2026/12`, `2026/0`, `0/0`,
+`2026/11`, `2026/12 + vt/kho` → tất cả 0 dòng.
+
+### Giao diện (6 field)
+
+Mẫu báo cáo · Tiêu đề `BẢNG KÊ CHỨNG TỪ TỒN KHO` · **Năm** · **Tháng** ·
+**Mã vật tư** (`input-indmvt`) · **Mã kho** (`input-indmkho`)
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/in/rpt/inrptbk01 → 200
+labels: Mẫu báo cáo | Tiêu đề | Năm | Tháng | Mã vật tư | Mã kho
+default: pNam=2026, pThang=12, pMau=01
+submit (2026/12) → 0 dòng, errorMessage=null, KHÔNG 500
+```
+
+### Ghi chú
+
+- Phân biệt với `INRptCD01` (menu 14.20.08 — Nhập xuất tồn) — **khác DLL/SP**.
+- `sysReportInfo` menu 14.20.26: `ma_mau=01`, `spname=asINRptBK01`.

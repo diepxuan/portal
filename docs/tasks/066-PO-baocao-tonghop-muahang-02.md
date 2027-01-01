@@ -1,5 +1,7 @@
 # Task 066: PORptTH02
 
+- **API docs:** [api/066.md](../api/066.md) — READ-ONLY tổng hợp mua hàng theo kỳ TH02 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
@@ -399,3 +401,82 @@ Wrapper cũ thừa 4 tham số: `par`, `par1`, `pSoLoai`, `pSoQuy`
 Công ty 001 không có dữ liệu mua hàng (PO) ở mọi kỳ đã thử.
 
 **Không phải bug code** — wrapper đã fix đúng, submit không lỗi.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `porptth02-tong-hop-theo-ky.webp`: Mẫu báo cáo
+`1. Tổng hợp hóa đơn mua hàng trong nước theo kỳ` | Tiêu đề
+`TỔNG HỢP HÓA ĐƠN MUA HÀNG TRONG NƯỚC THEO KỲ` | **Loại** (`Theo tháng`)
+| **Loại phiếu** (`Hoá đơn mua hàng trong nước`) | **Từ tháng `1`** | **Năm `2026`**
+| **Số kỳ `1`** | **Mã ngoại tệ** + radio VND/Ngoại tệ.
+
+### ⚠️ BUG: 7 property để `null` → SP trả **0 dòng**
+
+| `pLoai` | `pMa_ct` | Số dòng (cty 001, 2026) |
+|---|---|---:|
+| THANG | **PO3** (ảnh) | **232** (22 cột) |
+| QUY | PO3 | 380 |
+| NAM | PO3 | **1245 → cap 300** |
+| THANG | PO2 (không tồn tại trong `asSIGetDmSo_ct`) | 0 |
+| THANG | PO4/PO5/PO6/PO7 | 0 (cty 001 không có dữ liệu) |
+
+### Tham số SP — 8/8
+
+`asPORptTH02`: `@pma_cty, @pLoai NVARCHAR(5), @pMa_ct NVARCHAR(10),
+@pThang INT, @pNam INT, @pSo_ky INT, @pMa_nt NVARCHAR(3)='VND', @pIs_nt BIT=0`.
+
+| `@pLoai` | Ý nghĩa |
+|---|---|
+| `THANG` | Theo tháng |
+| `QUY` | Theo quý |
+| `NAM` | Theo năm |
+
+`@pMa_nt` mặc định **`VND`** (SP default + ảnh).
+
+### 🔑 5 menu cùng DLL — khác `sysReportInfo.par0`
+
+| Menu | Mẫu | `par0` (loại phiếu) | Tên |
+|---|---:|---|---|
+| 10.20.11 | 04 | **PO3** | HĐ mua hàng trong nước |
+| 10.20.11 | 05 | **PO7** | HĐ nhập khẩu |
+| 10.20.11 | 06 | **PO6** | HĐ dịch vụ |
+| 10.20.11 | 07 | **PO4** | Phiếu nhập chi phí |
+| 10.20.11 | 08 | **PO5** | Phiếu xuất trả lại NCC |
+
+→ 5 alias `Porptth02102011/71/74/77/80` đã set `pMa_ct` tương ứng; thêm menu
+10.20.71/74/77/80 cùng route.
+
+`asSIGetDmSo_ct @pPhan_he='PO'` → **6 giá trị**: PO1 (Đơn hàng mua) · PO3 (HĐ
+mua hàng trong nước) · PO4 (Phiếu nhập chi phí) · PO5 (Phiếu xuất trả lại NCC)
+· PO6 (HĐ mua dịch vụ) · PO7 (HĐ mua hàng nhập khẩu).
+
+### Giao diện theo ảnh (8 field)
+
+Mẫu báo cáo · Tiêu đề `TỔNG HỢP HÓA ĐƠN MUA HÀNG TRONG NƯỚC THEO KỲ` ·
+**Loại** (THANG/QUY/NAM) · **Loại phiếu** (6 PO + Tất cả) · **Từ tháng `1`** ·
+**Năm `2026`** · **Số kỳ `1`** · **Mã ngoại tệ** `VND` + radio VND/Ngoại tệ.
+
+→ Trước đây 6 label thô (`pLoai`, `pMa_ct`, `pThang`, `pNam`, `pSo_ky`, `pMa_nt`)
+và thiếu Mẫu báo cáo / Tiêu đề.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/po/rpt/porptth02 → 200 (alias porptth02102011)
+labels: Mẫu báo cáo | Tiêu đề | Loại | Loại phiếu | Từ tháng | Số kỳ
+  | Mã ngoại tệ | VND | Ngoại tệ
+default: pLoai=THANG, pMa_ct=PO3, pThang=1, pNam=2026, pSo_ky=1, pMa_nt=VND
+submit tháng 1/2026 → "232 dòng dữ liệu", errorMessage=null
+/po/rpt/porptth02102071 → 200 (PO7) · ...102074 → 200 (PO6)
+/po/rpt/porptth02102077 → 200 (PO4) · ...102080 → 200 (PO5)
+```
+
+### Ghi chú
+
+- 4 alias PO7/PO6/PO4/PO5 trả 0 dòng ở cty 001 vì **không có dữ liệu** các loại
+  phiếu đó (không phải lỗi code) — pMa_ct đúng.
+- `pNam` mặc định năm hiện tại (ảnh 2026).
