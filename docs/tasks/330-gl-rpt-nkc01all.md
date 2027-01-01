@@ -1,5 +1,7 @@
 # Task 330: GlRptNKC01All
 
+- **API docs:** [api/330.md](../api/330.md) — READ-ONLY Sổ cái NKC01All (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
