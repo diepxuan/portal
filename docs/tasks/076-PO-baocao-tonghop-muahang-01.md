@@ -1,5 +1,7 @@
 # Task 076: PORptTH01
 
+- **API docs:** [api/076.md](../api/076.md) — READ-ONLY tổng hợp mua hàng TH01 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
@@ -401,3 +403,77 @@ Sau ~9 vòng là ra bộ tham số đúng. **Nhanh hơn nhiều so với đoán.
 ### ⚠️ 0 dòng — module PO không có dữ liệu
 
 Nhất quán với các task PO khác. **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + form gốc + sửa bug (2026-12-26)
+
+### Nguồn đối chiếu
+
+- Ảnh `simba-docs/images/asia/po/reports/porptth01-tong-hop-mua-hang.webp`
+- Form gốc `simba-docs/decompiled/asia/PORptTH01.dll/AsiaERP.UserInterface/frmPORptTH01.cs`
+  (`LoadData()` dòng 2381 — 25 tham số đúng thứ tự SP)
+
+### 🔑 BUG ĐÃ SỬA: wrapper gửi **13/25**, component tên sai 22 property
+
+SP `asPORptTH01` có **25 tham số**:
+
+```
+@pMa_cty, @pNgay1, @pNgay2, @pMa_kh, @pMa_nhkh, @pMa_plkh1, @pMa_plkh2,
+@pMa_plkh3, @pMa_hd, @pMa_kho, @pMa_vitri, @pMa_vt, @pMa_nhvt, @pMa_NT,
+@pMa_ct, @pTrang_thai, @pMa_nhhd, @pMa_plvt1, @pMa_plvt2, @pMa_plvt3,
+@pMa_lo, @pMa_Phi, @pMa_httt, @pMa_TT, @pMa_spct
+```
+
+| Vấn đề | Chi tiết |
+|---|---|
+| Wrapper `AsPORptTH01` | gửi **13/25** — thiếu `pMa_kh, pMa_nhkh, pMa_plkh1..3, pMa_vitri, pMa_nhvt, pMa_ct, pTrang_thai, pMa_lo, pMa_Phi, pMa_httt, pMa_TT` |
+| Component props | 17 property **tên sai**: `pMa_ncc` (SP: `pMa_kh`), `pPl_ncc1` (`pMa_plkh1`), `pMa_nh_vt` (`pMa_nhvt`), `pMA_HTTT` (`pMa_httt`)… |
+| Filter bind | 22 property **không tồn tại** (bug im lặng) |
+
+→ **Đã sửa:** wrapper gửi đủ 25 (nhận cả tên cũ lẫn tên SP); component khai báo
+đủ 22 property đúng tên SP; payload gửi đủ 25 tham số.
+
+### Giao diện theo ảnh + form gốc (22 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `04` (sysReportInfo menu 10.20.08) |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `TỔNG HỢP HÓA ĐƠN MUA HÀNG TRONG NƯỚC` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4 | **Loại phiếu** | ✅ select `pMa_ct` (Tất cả / PO1–PO6); form gốc `cboLoaiPhieu` |
+| 5 | Mã nhà cung cấp | ✅ `input-khachhang mode="nhacungcap"` |
+| 6-8 | P loại NCC1/2/3 | ✅ `pMa_plkh1/2/3` |
+| 9-10 | Mã hợp đồng · Nhóm hợp đồng | ✅ `pMa_hd` · `pMa_nhhd` |
+| 11 | Hình thức TT | ✅ `input-httt module-id="PO"` |
+| 12 | **Điều khoản TT** | ✅ `pMa_TT` (form gốc `lblDkTT`) |
+| 13-14 | Mã kho · Mã lô | ✅ `input-indmkho` · `pMa_lo` |
+| 15 | **Mã vị trí** | ✅ `pMa_vitri` (form gốc `lblMa_vitri`) |
+| 16-17 | Mã phí · Mã SPCT | ✅ `pMa_Phi` · `pMa_spct` |
+| 18-19 | Mã vật tư · Mã nhóm vật tư | ✅ `input-indmvt` · `input-indmnhvt` |
+| 20 | Mã ngoại tệ + radio VND/NT | ✅ `pMa_Nt` + `pLoaiNt` |
+
+### 🔑 BUG PHỤ: alias class 500 — `Type of ...::$pMa_ct must be string`
+
+Alias `Porptth01102008/…` (5 file) redeclare `public ?string $pMa_ct` trong khi
+base class khai báo `public string $pMa_ct` → **PHP fatal** (trang 500, không phải
+bug DB). Đã đổi `pMa_ct`/`pMau` sang `?string` trong base class; alias cũng khai
+báo `pMau` (04..08) đúng `sysReportInfo.ma_mau`.
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/po/rpt/porptth01 → HTTP 200 (comp catalog::po.rpt.porptth01102008,
+                                     pMa_ct=PO3 từ alias, pMau=04)
+labels (22): Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Loại phiếu | Mã nhà cung cấp
+  | P loại NCC1..3 | Mã hợp đồng | Nhóm hợp đồng | Hình thức TT | Điều khoản TT
+  | Mã kho | Mã lô | Mã vị trí | Mã phí | Mã SPCT | Mã vật tư | Mã nhóm vật tư
+  | Mã ngoại tệ | VND | Ngoại tệ
+submit kỳ 2026-01-01..2026-01-31 → "164 dòng dữ liệu"
+```
+
+### Ghi chú
+
+- Trước đây doc ghi 0 dòng (do wrapper thiếu tham số + chọn kỳ không có dữ liệu).
+- Bug wrapper thiếu tham số thứ 7 (sau `AsGLRptTH01`, `AsCORptGt01/02/03`,
+  `AsGLRptBCTCCDTf03A`, `AsPORptBCPT03`).
