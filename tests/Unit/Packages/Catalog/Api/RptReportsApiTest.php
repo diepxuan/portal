@@ -211,8 +211,16 @@ final class RptReportsApiTest extends ApiTestCase
             'báo cáo tồn kho CD02' => ['In', 'Rpt', 'Inrptcd02', '117', []],
             // Task 322: phân tích chỉ tiêu TC BCPT08 (PR).
             'phân tích chỉ tiêu TC BCPT08' => ['Gl', 'Rpt', 'Glrptbcpt08', '322', []],
-            // Task 294: Thực hiện đầu tư BCTCCDTb03 (PR).
-            'Thực hiện đầu tư BCTCCDTb03' => ['Gl', 'Rpt', 'Glrptbctccdtb03', '294', []],
+            // Task 296: Thực hiện đầu tư theo dự án BCTCCDTf03A (PR).
+            'Thực hiện đầu tư theo dự án ' => ['Gl', 'Rpt', 'Glrptbctccdtf03a', '296', []],
+            // Task 295: Chi tiết nguồn vốn đầu tư BCTCCDTf02 (PR).
+            'Chi tiết nguồn vốn đầu tư BC' => ['Gl', 'Rpt', 'Glrptbctccdtf02', '295', []],
+            // Task 297: Chi phí khác BCTCCDTf03C (PR).
+            'Chi phí khác BCTCCDTf03C' => ['Gl', 'Rpt', 'Glrptbctccdtf03c', '297', []],
+            // Task 142: Quyết toán đầu tư BCTCCDTf03B (PR).
+            'Quyết toán đầu tư BCTCCDTf03' => ['Gl', 'Rpt', 'Glrptbctccdtf03b', '142', []],
+            // Task 139: report Glrptbctccdtb02 (PR).
+            'report Glrptbctccdtb02' => ['Gl', 'Rpt', 'Glrptbctccdtb02', '139', []],
         ];
     }
 
