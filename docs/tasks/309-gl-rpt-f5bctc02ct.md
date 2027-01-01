@@ -1,3 +1,5 @@
+**API docs:** [api/309.md](../api/309.md) — READ-ONLY asGLRptF5BCTC02CT (2026-12-28)
+
 # Task 309: GLRptF5BCTC02CT
 
 ## Nhom: GL (So cai tong hop)
@@ -162,3 +164,51 @@ Route::get('/catalog/gl/baocao/f5bctc02ct', [F5bctc02ct::class, 'render'])
 
 - **Status:** SHELL_ONLY — route `gl.task.309` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `gl.task.309`
+
+---
+
+## Port màn hình F5 — GLRptF5BCTC02CT (menu 02.80.14) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Gl\Rpt\Glrptf5bctc02ct` + route `gl.rpt.glrptf5bctc02ct`,
+  verify browser thật 2026-12-27 (**10 dòng / 8 cột**)
+- **Menu:** `02.80.14` — "F5 - Bảng cân đối kế toán - Sổ chi tiết chữ T một tài khoản"
+- **DLL:** `GLRptF5BCTC02CT.dll` — `frmGLRptF5BCTC02CT : frmDrilldownReport`
+- **SP:** `asGLRptF5BCTC02CT` — **4 tham số**
+
+### 🔑 Menu F5 có `sysMenu.type = ''` → không tự sinh route
+
+```php
+'02.80.14' => [
+    'route_name'  => 'gl.rpt.glrptf5bctc02ct',
+    'url'         => '/simba/gl/rpt/glrptf5bctc02ct',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### Tham số SP — 4/4 (wrapper đã đủ)
+
+`@pma_cty, @pTk, @pNgay1, @pNgay2` — ⚠️ **`pma_cty`** chữ thường `cty` (đúng chính tả SP).
+
+### Dữ liệu thật (cty 001, kỳ 2026-12)
+
+| `pTk` | Số dòng / cột |
+|---|---:|
+| **`''`** | **10 / 8** |
+
+### Giao diện (4 field)
+
+Tiêu đề `BẢNG CÂN ĐỐI KẾ TOÁN - SỔ CHI TIẾT CHỮ T MỘT TÀI KHOẢN` ·
+Kỳ báo cáo (`component.timer` + `syncTimer`) · Tài khoản (`input-taikhoan`)
+
+Form gốc là **drilldown** (`frmDrilldownReport`) → Portal dựng filter từ 4 tham số SP.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptf5bctc02ct → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Tài khoản
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "10 dòng dữ liệu", errorMessage=null, KHÔNG 500
+```
