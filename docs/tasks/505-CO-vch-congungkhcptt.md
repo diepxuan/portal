@@ -1,5 +1,7 @@
 # Task 505: CO — Ngừng phân bổ chi phí trả trước (CoNgungKHCPTT)
 
+- **API docs:** [api/505.md](../api/505.md) — READ-ONLY CoNgungKHCPTT (asCoGetDMCPTT pThoi_kh=1) (2026-12-28)
+
 ## Nhóm: CO (Giá thành) — chứng từ
 
 ## Mục tiêu

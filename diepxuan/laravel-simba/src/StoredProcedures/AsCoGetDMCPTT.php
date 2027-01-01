@@ -27,7 +27,7 @@ class AsCoGetDMCPTT
         return ProcedureCaller::call('asCoGetDMCPTT', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_cptt' => $paramObj->pMa_cptt ?? null,
-            'pThoi_kh' => $paramObj->pThoi_kh ?? null
+            'pThoi_kh' => $paramObj->pThoi_kh ?? null,
         ], $connection);
     }
 }

@@ -1,5 +1,7 @@
 # Task 013: ARRptBK01
 
+- **API docs:** [api/013.md](../api/013.md) — READ-ONLY bảng kê HĐ phải thu BK01 (2026-12-28)
+
 - **Status:** DONE (component) — `So\Rpt\Arrptbk01` + route `so.rpt.arrptbk01`, verify browser 2026-11-25: 0 dòng
 
 ## Nhom: AR (Accounts Receivable - Cong no phai thu)
@@ -376,7 +378,13 @@ Route::prefix('catalog/ar/baocao')
 ## Audit Status
 - **Ngày audit:** 2026-05-10
 - **Kết quả:** PENDING — spec đầy đủ, chưa implement
-\n## Portal implementation status\n\n- **Status:** DONE (route shell/read-only report)\n- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor\n- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.\n
+
+## Portal implementation status
+
+- **Status:** DONE (route shell/read-only report)
+- **Source:** SimbaReportRegistry / SimbaRouteRegistry, sysReportInfo-backed route anchor
+- **Note:** Report shell hiển thị metadata và chưa execute SP khi chưa đối chiếu đủ tham số/payload/side effect.
+
 
 
 ## Portal implementation (2026-11-25)
@@ -399,3 +407,65 @@ Route::prefix('catalog/ar/baocao')
 Không có dữ liệu với công ty 001 ở mọi kỳ đã thử (2026, 2024, 2020, dải 2000-2030).
 
 **Không phải bug code** — component + wrapper đúng, submit không lỗi.
+
+---
+
+## Rà soát ảnh SimbaERP + nâng cấp UI (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `arrptbk01-bang-ke-hoa-don-phai-thu-loc.webp` — **19 field**:
+Mẫu báo cáo `1. Bảng kê hoá đơn phải thu` | Tiêu đề `BẢNG KÊ HOÁ ĐƠN PHẢI THU`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
+| **Chứng từ số → đến số** | Mã khách hàng
+| **P.Loại KH1** | **P.Loại KH2** | **P.Loại KH3**
+| Mã vật tư | Nhóm vật tư | Mã kho | Mã lô | Mã bộ phận | Mã hợp đồng
+| Mã phí | Mã SPCT | **Mã NVKD** | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 BUG ĐÃ SỬA: filter bind `wire:model="pTk"` — property KHÔNG tồn tại
+
+SP `asARRptBK01` **19 tham số** — **KHÔNG có `@pTk`**:
+
+```
+pMa_cty, pNgay1, pNgay2, pMa_kh, pMa_vt, pMa_nhvt, pMa_kho, pMa_lo, pMa_bp,
+pMa_hd, pMa_phi, pMa_spct, pMa_nvkd, pMa_nt, pSoct1, pSoct2,
+pMa_plkh1, pMa_plkh2, pMa_plkh3
+```
+
+→ Ô "Tài khoản" trong filter cũ **vô dụng** (property không tồn tại) → **đã xoá**.
+
+### Giao diện theo ảnh (19 field)
+
+| # | Field | Portal |
+|---|---|---|
+| 1 | Mẫu báo cáo | ✅ `pMau` = `01` |
+| 2 | Tiêu đề | ✅ `pTieu_de` = `BẢNG KÊ HOÁ ĐƠN PHẢI THU` |
+| 3 | Kỳ báo cáo | ✅ `component.timer` + `syncTimer()` |
+| 4-5 | Chứng từ số → đến số | ✅ `pSoct1` / `pSoct2` |
+| 6 | Mã khách hàng | ✅ `input-khachhang` |
+| 7-9 | P.Loại KH1/2/3 | ✅ `pMa_plkh1/2/3` |
+| 10 | Mã vật tư | ✅ `input-indmvt` |
+| 11 | Nhóm vật tư | ✅ `input-indmnhvt` |
+| 12 | Mã kho | ✅ `input-indmkho` |
+| 13 | Mã lô | ✅ `pMa_lo` |
+| 14 | Mã bộ phận | ✅ `input-bophan` |
+| 15 | Mã hợp đồng | ✅ `pMa_hd` |
+| 16 | Mã phí | ✅ `pMa_phi` |
+| 17 | Mã SPCT | ✅ `pMa_spct` |
+| 18 | **Mã NVKD** | ✅ `pMa_nvkd` |
+| 19 | Mã ngoại tệ + radio | ✅ `pMa_nt` + `pLoaiNt` |
+| — | ~~Tài khoản~~ | ❌ **đã xoá** (SP không có tham số) |
+
+### Dữ liệu thật (cty 001, kỳ 2026-12)
+
+| | |
+|---|---:|
+| SP trả về | **604 dòng / 38 cột** (1s) |
+| Hiển thị (cắt 300) | **300 dòng** |
+
+→ Trước đây doc ghi "0 dòng" — với `pNgay1/pNgay2` kỳ 2026-12 ra **604 dòng**.
+
+### Ghi chú
+
+- Thêm `submit()` cắt 300 dòng (604 dòng quá lớn cho Livewire snapshot).
+- Đây là bug **binding không tồn tại** thứ 7 (task 490, PR #576 bổ sung).

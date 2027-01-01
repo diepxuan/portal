@@ -45,7 +45,7 @@ class AsGetMaPlvt1ByMaVt
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetMaPlvt1ByMaVt', [
-
+            'pMa_vt' => $paramObj->pMa_vt ?? null,
         ], $connection);
     }
 }

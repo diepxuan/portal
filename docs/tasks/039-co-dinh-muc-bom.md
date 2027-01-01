@@ -50,13 +50,13 @@ Quan ly dinh muc nguyen vat lieu theo cau truc san pham (Bill of Materials).
 
 | SP Name | Mô tả |
 |---------|-------|
-| `DMBOMPH_Get` | Lấy danh sách BOM |
-| `DMBOMPH_Insert` | Thêm BOM header |
-| `DMBOMPH_Update` | Cập nhật BOM header |
-| `DMBOMPH_Delete` | Xóa BOM header |
-| `DMBOMCT_Insert` | Thêm dòng vật tư |
-| `DMBOMCT_Update` | Cập nhật dòng vật tư |
-| `DMBOMCT_Delete` | Xóa dòng vật tư |
+| `asCOGetDMCoBomPH` | Lấy danh sách BOM |
+| `asCOInsDMCoBomPH` | Thêm BOM header |
+| `asCOUpdDMCoBomPH` | Cập nhật BOM header |
+| `asCODelDMCoBomPH` | Xóa BOM header |
+| `asCOInsDMCoBomCT` | Thêm dòng vật tư |
+| `asCOUpdDMCoBomCT` | Cập nhật dòng vật tư |
+| `asCODelDMCoBomCT` | Xóa dòng vật tư |
 
 ## Business Logic
 
@@ -124,3 +124,13 @@ class Dinhmuclom extends Component
 > Doc này ghi `SHELL_ONLY` từ trước, nhưng component **đã được port** ở đợt
 > trước (scan cũ bỏ sót vì DLL ghi dạng bảng `| **DLL** |`). Đã verify lại và
 > cập nhật DONE.
+
+
+---
+
+## 🔑 SỬA TÊN BẢNG/SP BỊA (2026-12-27 — task 535)
+
+Spec cũ ghi các SP **không tồn tại** trong DB Simba: `DMBOMPH_Get`, `DMBOMPH_Insert`, `DMBOMPH_Update`, `DMBOMPH_Delete`, `DMBOMCT_Insert`, `DMBOMCT_Update`, `DMBOMCT_Delete`.
+DLL `CODMBOM.dll` → bảng **`CoDmBomPh`** (9 dòng)/**`CoDmBomCt`** (25 dòng), SP `asCOGetDMCoBomPH` / `asCOInsDMCoBomPH` / `asCOUpdDMCoBomPH` / `asCODelDMCoBomPH` + `...CT` (cùng pattern, từ `sysDAOInfo`+`sys.procedures`).
+
+Tên bảng đúng: **`CoDmBomPh`** (9 dòng) / **`CoDmBomCt`** (25 dòng).
