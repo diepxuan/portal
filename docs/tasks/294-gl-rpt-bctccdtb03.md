@@ -1,5 +1,7 @@
 # Task 294: GLRptBCTCCDTB03
 
+- **API docs:** [api/294.md](../api/294.md) — READ-ONLY Thực hiện đầu tư BCTCCDTb03 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
