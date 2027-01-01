@@ -27,6 +27,7 @@ class AsFaDelDMLDTG
         return ProcedureCaller::call('asFaDelDMLDTG', [
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pMa_ldtg' => $paramObj->pMa_ldtg ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }

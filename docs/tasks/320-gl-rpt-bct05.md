@@ -1,5 +1,7 @@
 # Task 320: GlRptBCT05
 
+**API docs:** [api/320.md](../api/320.md) — READ-ONLY list asGLRptBCT05 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -176,3 +178,40 @@ Wrapper **4 tham số**: `pMa_Cty`, `pNgay1`, `pNgay2`, `pMau` (khớp procedure
 | Số field | **3** |
 | Submit | SP gọi thành công, không `errorMessage` |
 | Page error | **0** |
+
+---
+
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 320
+
+### Ảnh đối chiếu
+
+`simba-docs/images/asia/gl/reports/glrptbct05-to-khai-quyet-toan-thue-tndn-{loc,ket-qua,chi-tieu}.webp`.
+
+### Form gốc (ảnh) — 3 field
+
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | `cboMau_bc` |
+| 2 | **Tiêu đề** | "TỜ KHAI QUYẾT TOÁN THUẾ THU NHẬP DOANH NGHIỆP" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+
++ nút **KB Công thức** (cmdBS — chưa port).
+
+### 🔑 2 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **Thiếu Tiêu đề** | thêm `pTieu_de` |
+| 2 | **Nhãn "Từ ngày"/"Đến ngày"** | ảnh ghi **"Kỳ báo cáo"** (tháng + cặp ngày) → đổi nhãn |
+
++ default `pNgay1`/`pNgay2` (đầu/cuối tháng), `submit()` cap 300 dòng.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/rpt/glrptbct05 → 200
+component catalog::gl.rpt.glrptbct05
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → 0 dòng, errorMessage=null
+```
