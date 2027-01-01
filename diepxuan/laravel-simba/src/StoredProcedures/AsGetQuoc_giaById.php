@@ -25,7 +25,7 @@ class AsGetQuoc_giaById
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asGetQuoc_giaById', [
-
+            'pMa_qg' => $paramObj->pMa_qg ?? null,
         ], $connection);
     }
 }
