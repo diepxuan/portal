@@ -215,8 +215,10 @@ final class RptReportsApiTest extends ApiTestCase
             'Thực hiện đầu tư theo dự án ' => ['Gl', 'Rpt', 'Glrptbctccdtf03a', '296', []],
             // Task 295: Chi tiết nguồn vốn đầu tư BCTCCDTf02 (PR).
             'Chi tiết nguồn vốn đầu tư BC' => ['Gl', 'Rpt', 'Glrptbctccdtf02', '295', []],
-            // Task 139: BCTC chi tiết B02 BCTCCDTb02 (PR).
-            'BCTC chi tiết B02 BCTCCDTb02' => ['Gl', 'Rpt', 'Glrptbctccdtb02', '139', []],
+            // Task 297: Chi phí khác BCTCCDTf03C (PR).
+            'Chi phí khác BCTCCDTf03C' => ['Gl', 'Rpt', 'Glrptbctccdtf03c', '297', []],
+            // Task 142: Quyết toán đầu tư BCTCCDTf03B (PR).
+            'Quyết toán đầu tư BCTCCDTf03' => ['Gl', 'Rpt', 'Glrptbctccdtf03b', '142', []],
         ];
     }
 
