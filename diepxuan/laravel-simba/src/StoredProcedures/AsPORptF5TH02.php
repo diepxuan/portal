@@ -33,7 +33,6 @@ class AsPORptF5TH02
             'pSo_ky'  => $paramObj->pSo_ky ?? null,
             'pMa_nt'  => $paramObj->pMa_nt ?? null,
             'pMa_vt'  => $paramObj->pMa_vt ?? null,
-            'pKy'  => $paramObj->pKy ?? null,
         ], $connection);
     }
 }
