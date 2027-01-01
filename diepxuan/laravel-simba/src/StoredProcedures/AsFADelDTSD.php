@@ -29,6 +29,7 @@ class AsFADelDTSD
             'pMa_ts' => $paramObj->pMa_ts ?? null,
             'pNgay' => $paramObj->pNgay ?? null,
             'pLoai_dt' => $paramObj->pLoai_dt ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
