@@ -399,6 +399,7 @@ Route::prefix('catalog/so/reports')
 ## Portal implementation status
 
 - **Status:** DONE (component) — `So\Rpt\Sorptbcpt03062020` + route `so.rpt.sorptbcpt03062020`, verify browser 2026-11-25: **0 dòng**, không lỗi
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY Sorptbcpt03062020 (2026-12-28)
 - **Source:** `docs/project/simba-router-menu-matrix.md`, `SimbaRouteRegistry` / registry tương ứng.
 - **Note:** Không code lại route đã có; execute SP/write vẫn chỉ mở khi metadata payload đã audit đủ.
 
@@ -457,67 +458,65 @@ Trong 3 vòng trước, em chỉ kiểm tra error message của SP mà không `p
 
 ---
 
-## Rà soát ảnh SimbaERP + form gốc + sửa bug (2026-12-26)
+## Rà soát ảnh SimbaERP + sửa UI (2026-12-27) — task 054
 
-### Nguồn đối chiếu
+### Ảnh đối chiếu
 
-- Ảnh `simba-docs/images/asia/so/reports/sorptbcpt03-chi-tiet-lai-lo-mat-hang-loc.webp`
-- Form gốc `simba-docs/decompiled/asia/SORptBCPT03.dll/AsiaErp.UserInterface/frmSORptBCPT03.cs`
-  (`LoadData()` — 29 tham số đúng thứ tự SP)
+`simba-docs/images/asia/so/reports/sorptbcpt03-chi-tiet-lai-lo-mat-hang-{loc,ket-qua}.webp`
++ form gốc `frmSORptBCPT03.cs`.
 
-### 🔑 BUG ĐÃ SỬA: wrapper gửi **24/29**, thiếu 5 tham số + 8 property không tồn tại
+### Form gốc (ảnh) — 26 field
 
-SP `asSORptBCPT03` có **29 tham số**:
+| # | Nhãn ảnh | Default | Ghi chú |
+|---:|---|---|---|
+| 1 | **Mẫu báo cáo** | 01 | `cboMau_bc` |
+| 2 | **Tiêu đề** | "BÁO CÁO CHI TIẾT LÃI LỖ THEO MẶT HÀNG" | `txtTieu_De` |
+| 3 | **Kỳ báo cáo** | 01/12→31/12/2026 | tháng + cặp ngày |
+| 4-5 | **Khách hàng / Nhóm KH** | | `txtMa_Kh`, `txtMa_NhKh` |
+| 6-8 | **P.Loại 1/2/3** | | `txtMa_plkh1..3` |
+| 9-10 | **Hợp đồng / Nhóm hợp đồng** | | `txtMa_hd`, `txtMa_nhhd` |
+| 11-15 | **Mã vật tư / Nhóm vật tư / P.Loại VT1/2/3** | | `txtMa_vt`, `txtMa_nhvt`, `txtMa_plvt1..3` |
+| 16-18 | **Mã kho / Mã bộ phận / Mã NVKD** | | `txtMa_kho`, `txtMa_Bp`, `txtMa_Nvkd` |
+| 19 | **TK CP bán hàng + Nợ/Có** | **641** | `txtTk_BH` + `chkNC_BH` |
+| 20 | **TK DU** | | `txtTK_CPBH_DU` |
+| 21 | **TK CP QLDN + Nợ/Có** | **642** | `txtTK_QL` + `chkNc_QL` |
+| 22 | **TK DU** | | `txtTK_QKDN_DU` |
+| 23 | **Trừ: Hàng bán trả lại** | ☑ | checkbox `ChkTra_lai` |
+| 24 | **Mã ngoại tệ** | VND | + radio VND/Ngoại tệ |
+
+### 🔑 BUG LỚN: WRAPPER + COMPONENT THIẾU **5 THAM SỐ**
+
+| Lớp | SP (`asSORptBCPT03`, 29 param) | Trước | Sau |
+|---|---|---|---|
+| `AsSORptBCPT03::call()` | **29** | **24** ❌ | **29** ✅ |
+| `AsSORptBCPT03::callWithParams()` | 29 | 29 ✅ | 29 ✅ |
+| Component payload | 29 | **24** ❌ | **29** ✅ |
+
+Thiếu 5: **`pTkCP_QL`, `pPsNc_BH`, `pPsNc_QL`, `pTKCP_BH_DU`, `pTKCP_QL_DU`**.
+
+### 🔑 6 FIELD KHÔNG TỒN TẠI TRONG SP — đã BỎ khỏi filter
+
+`pSysMsg1`, `pSysMsg2`, `ParamDefines`, `pKhuyen_mai`, `pTong_Dt`, `p641`, `p642`
+(7 field thực tế: pSysMsg1/2, ParamDefines, pKhuyen_mai, pTong_Dt, p641, p642 —
+chỉ tồn tại ở `callWithParams` signature cũ, không có trong SP).
+
+### 🔑 Nhãn tiếng Việt theo ảnh + thêm Mẫu báo cáo / Tiêu đề / default
+
+- 26 field nhãn tiếng Việt (trước toàn tên tham số thô)
+- **Radio Nợ/Có** cho `pPsNc_BH` / `pPsNc_QL` (form gốc `chkNC_BH`, `chkNc_QL`)
+- **Checkbox** "Trừ: Hàng bán trả lại" cho `pTra_lai` (trước là textbox)
+- Default `pTkCP_BH='641'`, `pTkCP_QL='642'`, `pMa_nt='VND'`, ngày đầu/cuối tháng
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
 
 ```
-@pMa_cty, @pNgay1, @pNgay2, @pMa_kh, @pMa_nhkh, @pMa_vt, @pMa_nhvt, @pMa_kho,
-@pMa_bp, @pMa_nvkd, @pMa_hd, @pMa_nhhd, @pMa_plkh1..3, @pMa_plvt1..3,
-@pkhuyen_mai, @pTra_ck, @pHang_ban, @pTra_lai, @pMa_nt,
-@pTkCP_BH, @pTkCP_QL, @pPsNc_BH, @pPsNc_QL, @pTKCP_BH_DU, @pTKCP_QL_DU
+/simba/so/rpt/sorptbcpt03062020 → 200
+component catalog::so.rpt.sorptbcpt03062020
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Khách hàng | Nhóm KH | P.Loại 1
+  | P.Loại 2 | P.Loại 3 | Hợp đồng | Nhóm hợp đồng | Mã vật tư | Nhóm vật tư
+  | P.Loại VT1 | P.Loại VT2 | P.Loại VT3 | Mã kho | Mã bộ phận | Mã NVKD
+  | TK CP bán hàng | Nợ | Có | TK DU (CP bán hàng) | TK CP QLDN | Nợ | Có
+  | TK DU (CP QLDN) | Trừ | Mã ngoại tệ
+default: pTkCP_BH=641, pTkCP_QL=642
+submit → 0 dòng, errorMessage=null (KHÔNG còn "too many arguments")
 ```
-
-| Vấn đề | Chi tiết |
-|---|---|
-| Wrapper `AsSORptBCPT03` | gửi **24/29** — thiếu `pTkCP_QL, pPsNc_BH, pPsNc_QL, pTKCP_BH_DU, pTKCP_QL_DU` |
-| Component props | 24 property — thiếu 5 (TK QL, 2 cờ Nợ/Có, 2 TK DƯ) |
-| Filter bind | **8 property không tồn tại**: `pTkCP_QL`, `pPsNc_BH`, `pPsNc_QL`, `pTKCP_BH_DU`, `pTKCP_QL_DU`, `pSysMsg1`, `pSysMsg2`, `ParamDefines`, `pKhuyen_mai`, `pTong_Dt`, `p641`, `p642` |
-
-→ **Đã sửa:** wrapper gửi đủ 29; component khai báo đủ 29 property; payload gửi
-đủ; xoá `pSysMsg1/2`, `ParamDefines`, `pKhuyen_mai`, `pTong_Dt`, `p641`, `p642`
-(không phải tham số SP hoặc trùng tên).
-
-### 🔑 Checkbox BIT & radio Nợ/Có (form gốc)
-
-| Field | Form gốc | Portal |
-|---|---|---|
-| Khuyến mãi / Trả chứng khoán / Hàng bán / Hàng bán trả lại | `ChkKhuyen_mai.Checked`… | ✅ 4 checkbox `pkhuyen_mai`, `pTra_ck`, `pHang_ban`, `pTra_lai` (0/1) |
-| Cờ Nợ/Có cho 2 TK chi phí | `rbCP_No`/`rbCP_CO`/`rbDT_No`/`rbDS_Co` | ✅ radio `pPsNc_BH` (1=Nợ, 0=Có), `pPsNc_QL` |
-| TK CP bán hàng / QLDN | `txtTk_BH`/`txtTK_QL` | ✅ mặc định `641` / `642` (ảnh) |
-| 2 TK DƯ | `txtTK_CPBH_DU`/`txtTK_QKDN_DU` | ✅ `pTKCP_BH_DU` / `pTKCP_QL_DU` |
-
-### Giao diện theo ảnh (22 label)
-
-Mẫu báo cáo · Tiêu đề `BÁO CÁO CHI TIẾT LÃI LỖ THEO MẶT HÀNG` · Kỳ báo cáo ·
-Khách hàng · P.Loại 1/2/3 · Hợp đồng · Nhóm hợp đồng · Mã vật tư · Nhóm vật tư ·
-Mã kho · Mã bộ phận · Mã NVKD · **TK CP bán hàng 641** + radio Nợ/Có · TK DƯ ·
-**TK CP QLDN 642** + radio Nợ/Có · TK DƯ · **Trừ** (4 checkbox) · Mã ngoại tệ +
-radio VND/Ngoại tệ.
-
-### Bằng chứng verify browser thật (2026-12-26, cty 001)
-
-```
-/simba/so/rpt/sorptbcpt03062020 → HTTP 200
-labels (22): Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Khách hàng | P.Loại 1..3
-  | Hợp đồng | Nhóm hợp đồng | Mã vật tư | Nhóm vật tư | Mã kho | Mã bộ phận
-  | Mã NVKD | TK CP bán hàng | Nợ | Có | TK DƯ | TK CP QLDN | Nợ | Có | TK DƯ
-  | Trừ | Hàng bán trả lại | Trả chứng khoán | Khuyến mãi | Hàng bán
-  | Mã ngoại tệ | VND | Ngoại tệ
-default: pTkCP_BH=641, pTkCP_QL=642, pPsNc_BH=0
-submit kỳ 2026-12-01..2026-12-31 → "145 dòng dữ liệu"
-```
-
-### Ghi chú
-
-- Đây là bug **binding không tồn tại** cuối cùng trong đợt (task 490).
-- Doc cũ ghi "24 tham số" — **SP thật 29 tham số**.
-- Bug wrapper thiếu tham số thứ 9.

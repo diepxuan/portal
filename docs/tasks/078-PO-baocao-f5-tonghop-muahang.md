@@ -1,5 +1,7 @@
 # Task 078: PORptF5TH0
 
+**API docs:** [api/078.md](../api/078.md) — READ-ONLY asPORptF5TH0 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
@@ -373,3 +375,55 @@ Route::prefix('catalog/po/report')
 - **Status:** SHELL_ONLY — route `simba.report/po dynamic F5` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `simba.report/po dynamic F5`
 - **Note:** Shell/voucher route đã có; không execute write ngoài payload đã audit.
+
+---
+
+## Port màn hình F5 — PORptF5TH0 (menu 10.80.05) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Po\Rpt\Porptf5th0` + route `po.rpt.porptf5th0`,
+  verify browser thật 2026-12-27 (**48 dòng / 20 cột**)
+- **Menu:** `10.80.05` — "F5 - Các báo cáo tổng hợp cho phân hệ mua hàng"
+- **DLL:** `PORptF5TH0.dll` — `frmPORptF5TH0 : frmDrilldownReport`
+- **SP:** `asPORptF5TH0` — **25 tham số**
+
+### 🔑 Menu F5 `sysMenu.type = ''` → không tự sinh route
+
+```php
+'10.80.05' => [
+    'route_name'  => 'po.rpt.porptf5th0',
+    'url'         => '/simba/po/rpt/porptf5th0',
+    'source_type' => self::TYPE_REPORT,
+],
+```
+
+### Tham số SP — 25/25 (wrapper đã đủ)
+
+`@pMa_cty, @pNgay1, @pNgay2, @pMa_ct, @pMa_kh, @pMa_nhkh, @pMa_plkh1,
+@pMa_plkh2, @pMa_plkh3, @pMa_vt, @pMa_nhvt, @pTk_vt, @pMa_plvt1, @pMa_plvt2,
+@pMa_plvt3, @pMa_kho, @pMa_Bp, @pMa_Nvkd, @pMa_Hd, @pMa_nhhd, @pMa_Httt,
+@pMa_vitri, @pMa_nt, @pTrang_thai, @pMa_TT`
+
+### Dữ liệu thật (cty 001, kỳ 2026-12)
+
+| Payload | Số dòng / cột |
+|---|---:|
+| base (tất cả `''`) | **48 / 20** |
+
+### Giao diện (23 field)
+
+Tiêu đề · Kỳ báo cáo (`component.timer` + `syncTimer`) · Mã chứng từ · Mã khách
+hàng · Nhóm khách hàng · P.loại KH 1/2/3 · Mã vật tư · Nhóm vật tư · TK vật tư ·
+P.loại VT 1/2/3 · Mã kho · Mã bộ phận · Mã nhân viên KD · Mã hợp đồng · Mã nhóm
+HĐ · Mã hình thức TT · Mã vị trí · Mã ngoại tệ · Trạng thái · Mã thanh toán
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/po/rpt/porptf5th0 → 200
+labels: Tiêu đề | Kỳ báo cáo | Chọn thời gian | Mã chứng từ | Mã khách hàng
+  | Nhóm khách hàng | P.loại KH 1..3 | Mã vật tư | Nhóm vật tư | TK vật tư …
+default: pNgay1=2026-12-01, pNgay2=2026-12-31
+submit → "48 dòng dữ liệu", errorMessage=null, KHÔNG 500
+```

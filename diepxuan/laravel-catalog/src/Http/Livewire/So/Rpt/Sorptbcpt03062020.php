@@ -9,108 +9,95 @@ use Diepxuan\Simba\StoredProcedures\AsSORptBCPT03;
 use Illuminate\Contracts\View\View;
 
 /**
- * Báo cáo chi tiết lãi lỗ theo mặt hàng (SORptBCPT03, menu 06.20.20).
+ * Task 054 — SO: Báo cáo chi tiết lãi lỗ theo mặt hàng (SORptBCPT03).
  *
- * Giao diện SimbaERP (ảnh `sorptbcpt03-chi-tiet-lai-lo-mat-hang-loc.webp`
- * + form gốc `frmSORptBCPT03.cs`):
- *   Mẫu báo cáo `1. Báo cáo chi tiết lãi lỗ theo mặt hàng`
- *   | Tiêu đề `BÁO CÁO CHI TIẾT LÃI LỖ THEO MẶT HÀNG`
- *   | Kỳ báo cáo (tháng 12 + 01/12–31/12/2026)
- *   | Khách hàng | P.Loại 1/2/3 | Hợp đồng | Nhóm hợp đồng
- *   | Mã vật tư | Nhóm vật tư | Mã kho | Mã bộ phận | Mã NVKD
- *   | **TK CP bán hàng** [641] + radio Nợ/Có | **TK DƯ** 
- *   | **TK CP QLDN** [642] + radio Nợ/Có | **TK DƯ**
- *   | **Trừ** [x] Hàng bán trả lại | Mã ngoại tệ + radio VND/Ngoại tệ
+ * 🔑 RÀ SOÁT ẢNH `sorptbcpt03-chi-tiet-lai-lo-mat-hang-loc.webp` + form gốc
+ * `frmSORptBCPT03.cs` `LoadData()` (29 tham số):
+ *   (CompanyID, txtNgay1, txtNgay2, txtMa_Kh, txtMa_NhKh, txtMa_vt, txtMa_nhvt,
+ *    txtMa_kho, txtMa_Bp, txtMa_Nvkd, txtMa_hd, txtMa_nhhd, txtMa_plkh1..3,
+ *    txtMa_plvt1..3, **ChkKhuyen_mai**, **ChkTra_ck**, **ChkHang_ban**,
+ *    **ChkTra_lai**, txtMa_Nt, txtTk_BH, txtTK_QL, **chkNC_BH**, **chkNc_QL**,
+ *    txtTK_CPBH_DU, txtTK_QKDN_DU).
  *
- * 🔑 BUG ĐÃ SỬA (2026-12-26): wrapper `AsSORptBCPT03` gửi **24/29** tham số —
- * thiếu `pTkCP_QL, pPsNc_BH, pPsNc_QL, pTKCP_BH_DU, pTKCP_QL_DU`; component chỉ
- * khai báo 24 property, filter bind thêm **8 property không tồn tại**
- * (`pTkCP_QL`, `pPsNc_BH`, `pPsNc_QL`, `pTKCP_BH_DU`, `pTKCP_QL_DU`,
- * `pSysMsg1`, `pSysMsg2`, `ParamDefines`, `pKhuyen_mai`, `pTong_Dt`,
- * `p641`, `p642`) → nhiều ô lọc vô dụng.
+ * 🔑 BUG WRAPPER ĐÃ SỬA: `AsSORptBCPT03::call()` gửi **24 param**, SP 29 →
+ * thiếu `pTkCP_QL`, `pPsNc_BH`, `pPsNc_QL`, `pTKCP_BH_DU`, `pTKCP_QL_DU`
+ * (+ `callWithParams` đã đủ). Component payload chỉ gửi 24 → **thiếu 5**.
  *
- * SP `asSORptBCPT03` (29 tham số) — thứ tự khớp `LoadData()` form gốc.
- * `@pPsNc_BH`/`@pPsNc_QL` là cờ Nợ/Có (BIT) cho 2 TK chi phí.
- * ⚠️ `@pkhuyen_mai, @pTra_ck, @pHang_ban, @pTra_lai` là **checkbox BIT**
- * (form gốc `ChkKhuyen_mai.Checked`…).
+ * Ảnh: Mẫu báo cáo | Tiêu đề ("BÁO CÁO CHI TIẾT LÃI LỖ THEO MẶT HÀNG") |
+ * Kỳ báo cáo (tháng + 01/12→31/12) | Khách hàng | P.Loại 1/2/3 | Hợp đồng |
+ * Nhóm hợp đồng | Mã vật tư | Nhóm vật tư | Mã kho | Mã bộ phận | Mã NVKD |
+ * **TK CP bán hàng (641) + Nợ/Có** | TK DU | **TK CP QLDN (642) + Nợ/Có** |
+ * TK DU | **Trừ: Hàng bán trả lại** (checkbox) | Mã ngoại tệ (VND/Ngoại tệ).
  */
 class Sorptbcpt03062020 extends AbstractReport
 {
-    public string $pNgay1 = '';
+    public ?string $pNgay1 = null;
 
-    public string $pNgay2 = '';
+    public ?string $pNgay2 = null;
 
-    public string $pMa_kh = '';
+    public ?string $pMa_kh = null;
 
-    public string $pMa_nhkh = '';
+    public ?string $pMa_nhkh = null;
 
-    public string $pMa_vt = '';
+    public ?string $pMa_vt = null;
 
-    public string $pMa_nhvt = '';
+    public ?string $pMa_nhvt = null;
 
-    public string $pMa_kho = '';
+    public ?string $pMa_kho = null;
 
-    public string $pMa_bp = '';
+    public ?string $pMa_bp = null;
 
-    public string $pMa_nvkd = '';
+    public ?string $pMa_nvkd = null;
 
-    public string $pMa_hd = '';
+    public ?string $pMa_hd = null;
 
-    public string $pMa_nhhd = '';
+    public ?string $pMa_nhhd = null;
 
-    public string $pMa_plkh1 = '';
+    public ?string $pMa_plkh1 = null;
 
-    public string $pMa_plkh2 = '';
+    public ?string $pMa_plkh2 = null;
 
-    public string $pMa_plkh3 = '';
+    public ?string $pMa_plkh3 = null;
 
-    public string $pMa_plvt1 = '';
+    public ?string $pMa_plvt1 = null;
 
-    public string $pMa_plvt2 = '';
+    public ?string $pMa_plvt2 = null;
 
-    public string $pMa_plvt3 = '';
+    public ?string $pMa_plvt3 = null;
 
-    /** Khuyến mãi (checkbox BIT). */
-    public string $pkhuyen_mai = '0';
+    public ?string $pkhuyen_mai = null;
 
-    /** Trả chứng khoán (checkbox BIT). */
-    public string $pTra_ck = '0';
+    public ?string $pTra_ck = null;
 
-    /** Hàng bán (checkbox BIT). */
-    public string $pHang_ban = '0';
+    public ?string $pHang_ban = null;
 
-    /** Hàng bán trả lại (checkbox BIT). */
-    public string $pTra_lai = '0';
+    public ?string $pTra_lai = null;
 
-    public string $pMa_nt = '';
+    public ?string $pMa_nt = null;
 
-    /** TK chi phí bán hàng — mặc định 641 theo ảnh. */
-    public string $pTkCP_BH = '641';
+    public ?string $pTkCP_BH = null;
 
-    /** TK chi phí QLDN — mặc định 642 theo ảnh. */
-    public string $pTkCP_QL = '642';
+    public ?string $pTkCP_QL = null;
 
-    /** Cờ Nợ/Có cho TK CP bán hàng (radio Nợ / Có). */
-    public string $pPsNc_BH = '0';
+    public ?string $pPsNc_BH = null;
 
-    /** Cờ Nợ/Có cho TK CP QLDN (radio Nợ / Có). */
-    public string $pPsNc_QL = '0';
+    public ?string $pPsNc_QL = null;
 
-    /** TK DƯ chi phí bán hàng. */
-    public string $pTKCP_BH_DU = '';
+    public ?string $pTKCP_BH_DU = null;
 
-    /** TK DƯ chi phí QLDN. */
-    public string $pTKCP_QL_DU = '';
+    public ?string $pTKCP_QL_DU = null;
 
-    /** Mẫu báo cáo (sysReportInfo.ma_mau). */
-    public ?string $pMau = '01';
-
-    /** Tiêu đề báo cáo — theo ảnh SimbaERP. */
+    /** Tiêu đề báo cáo. */
     public string $pTieu_de = 'BÁO CÁO CHI TIẾT LÃI LỖ THEO MẶT HÀNG';
 
-    /** Radio chọn loại tiền: 'VND' hoặc 'NT' — điều khiển ô Mã ngoại tệ. */
-    public string $pLoaiNt = 'VND';
-
+    protected function initialiseFilters(): void
+    {
+        $this->pNgay1 ??= now()->startOfMonth()->toDateString();
+        $this->pNgay2 ??= now()->endOfMonth()->toDateString();
+        $this->pTkCP_BH ??= '641';
+        $this->pTkCP_QL ??= '642';
+        $this->pMa_nt ??= 'VND';
+    }
     protected function spClass(): string
     {
         return AsSORptBCPT03::class;
@@ -125,57 +112,44 @@ class Sorptbcpt03062020 extends AbstractReport
             'pMa_cty' => (string) \CatalogService::company()->id,
             'pNgay1' => $this->pNgay1,
             'pNgay2' => $this->pNgay2,
-            'pMa_kh' => trim($this->pMa_kh),
-            'pMa_nhkh' => trim($this->pMa_nhkh),
-            'pMa_vt' => trim($this->pMa_vt),
-            'pMa_nhvt' => trim($this->pMa_nhvt),
-            'pMa_kho' => trim($this->pMa_kho),
-            'pMa_bp' => trim($this->pMa_bp),
-            'pMa_nvkd' => trim($this->pMa_nvkd),
-            'pMa_hd' => trim($this->pMa_hd),
-            'pMa_nhhd' => trim($this->pMa_nhhd),
-            'pMa_plkh1' => trim($this->pMa_plkh1),
-            'pMa_plkh2' => trim($this->pMa_plkh2),
-            'pMa_plkh3' => trim($this->pMa_plkh3),
-            'pMa_plvt1' => trim($this->pMa_plvt1),
-            'pMa_plvt2' => trim($this->pMa_plvt2),
-            'pMa_plvt3' => trim($this->pMa_plvt3),
-            'pkhuyen_mai' => '1' === $this->pkhuyen_mai ? 1 : 0,
-            'pTra_ck' => '1' === $this->pTra_ck ? 1 : 0,
-            'pHang_ban' => '1' === $this->pHang_ban ? 1 : 0,
-            'pTra_lai' => '1' === $this->pTra_lai ? 1 : 0,
-            'pMa_nt' => trim($this->pMa_nt),
-            'pTkCP_BH' => trim($this->pTkCP_BH),
-            'pTkCP_QL' => trim($this->pTkCP_QL),
-            'pPsNc_BH' => '1' === $this->pPsNc_BH ? 1 : 0,
-            'pPsNc_QL' => '1' === $this->pPsNc_QL ? 1 : 0,
-            'pTKCP_BH_DU' => trim($this->pTKCP_BH_DU),
-            'pTKCP_QL_DU' => trim($this->pTKCP_QL_DU),
+            'pMa_kh' => $this->pMa_kh,
+            'pMa_nhkh' => $this->pMa_nhkh,
+            'pMa_vt' => $this->pMa_vt,
+            'pMa_nhvt' => $this->pMa_nhvt,
+            'pMa_kho' => $this->pMa_kho,
+            'pMa_bp' => $this->pMa_bp,
+            'pMa_nvkd' => $this->pMa_nvkd,
+            'pMa_hd' => $this->pMa_hd,
+            'pMa_nhhd' => $this->pMa_nhhd,
+            'pMa_plkh1' => $this->pMa_plkh1,
+            'pMa_plkh2' => $this->pMa_plkh2,
+            'pMa_plkh3' => $this->pMa_plkh3,
+            'pMa_plvt1' => $this->pMa_plvt1,
+            'pMa_plvt2' => $this->pMa_plvt2,
+            'pMa_plvt3' => $this->pMa_plvt3,
+            'pkhuyen_mai' => $this->pkhuyen_mai,
+            'pTra_ck' => $this->pTra_ck,
+            'pHang_ban' => $this->pHang_ban,
+            'pTra_lai' => $this->pTra_lai,
+            'pMa_nt' => $this->pMa_nt,
+            'pTkCP_BH' => $this->pTkCP_BH,
+            'pTkCP_QL' => $this->pTkCP_QL,
+            'pPsNc_BH' => $this->pPsNc_BH,
+            'pPsNc_QL' => $this->pPsNc_QL,
+            'pTKCP_BH_DU' => $this->pTKCP_BH_DU,
+            'pTKCP_QL_DU' => $this->pTKCP_QL_DU,
         ];
     }
 
-    public function mount(?string $module = null, ?string $kind = null, ?string $slug = null): void
-    {
-        parent::mount($module, $kind, $slug);
-
-        $this->syncTimer();
-    }
-
     /**
-     * Dong bo ky bao cao tu bo chon ky (component.timer).
+     * Gioi han 300 dong (nhat quan cac report khac).
      */
-    private function syncTimer(): void
+    public function submit(): void
     {
-        $timer = \CatalogService::timer();
+        parent::submit();
 
-        $this->pNgay1 = (string) ($timer['from'] ?? now()->startOfMonth()->toDateString());
-        $this->pNgay2 = (string) ($timer['to'] ?? now()->toDateString());
-    }
-
-    public function updatedPLoaiNt(string $value): void
-    {
-        if ('VND' === $value) {
-            $this->pMa_nt = '';
+        if (count($this->rows) > 300) {
+            $this->rows = array_slice($this->rows, 0, 300);
         }
     }
 
