@@ -229,14 +229,10 @@ final class RptReportsApiTest extends ApiTestCase
             'report Glrptbctccdtf03d' => ['Gl', 'Rpt', 'Glrptbctccdtf03d', '298', []],
             // Task 107: report Inrptbk01 (PR).
             'report Inrptbk01' => ['In', 'Rpt', 'Inrptbk01', '107', []],
-            // Task 333: NKC03 Glrptnkc03022508 (PR).
-            'NKC03 Glrptnkc03022508' => ['Gl', 'Rpt', 'Glrptnkc03022508', '333', []],
-            // Task 334: NKC03 Glrptnkc03022511 (PR).
-            'NKC03 Glrptnkc03022511' => ['Gl', 'Rpt', 'Glrptnkc03022511', '334', []],
-            // Task 333: NKC03 Glrptnkc03042008 (PR).
-            'NKC03 Glrptnkc03042008' => ['Ca', 'Rpt', 'Glrptnkc03042008', '333', []],
-            // Task 334: NKC03 Glrptnkc03042011 (PR).
-            'NKC03 Glrptnkc03042011' => ['Ca', 'Rpt', 'Glrptnkc03042011', '334', []],
+            // Task 337: Sổ chữ T NKC07 (PR).
+            'Sổ chữ T NKC07' => ['Gl', 'Rpt', 'Glrptnkc07', '337', []],
+            // Task 503: bảng tính phân bổ CP trả trước (PR).
+            'bảng tính phân bổ CP trả trư' => ['Co', 'Rpt', 'Corptctpbcptt176008', '503', []],
         ];
     }
 
