@@ -1,5 +1,7 @@
 # Task 201: SO - Bảng kê chứng từ bán hàng 01
 
+- **API docs:** [api/201.md](../api/201.md) — READ-ONLY bảng kê CT bán hàng BK01 (2026-12-28)
+
 ## Nhóm: SO (Sales Order - Đơn hàng bán)
 
 ## Mục tiêu
