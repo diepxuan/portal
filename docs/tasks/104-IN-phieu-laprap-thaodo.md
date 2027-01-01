@@ -1,5 +1,7 @@
 # Task 104: INVchIN6
 
+- **API docs:** [api/104.md](../api/104.md) — READ-ONLY IN6 master-detail (asINFilt6/asINGetCT6D) (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
@@ -390,3 +392,43 @@ Route::prefix('catalog/in')
 - **Status:** SHELL_ONLY — route `in.vch.in6` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `in.vch.in6`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+---
+
+## Port màn hình — INVchIN6 (menu 14.10.14) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `In\Vch\Invchin6` + route `in.vch.invchin6`,
+  verify browser thật 2026-12-27 (**0 kết quả — INPH6 trống**)
+- **Menu:** `14.10.14` — "Phiếu tháo dỡ lắp ráp" (`type = 1`)
+
+### 🔑 Tham số SP — KHÁC các phiếu IN khác
+
+| SP | Tham số | Ghi chú |
+|---|---|---|
+| `asINFilt6` | `@pKeyPh, @pKeyCtM, @pKeyCtD` | **3 tham số** (asINFilt1/2/3/5 chỉ 2: pKeyPh + pKeyCt) |
+| `asINGetCT6M` | `@pMa_cty, @pStt_rec` | 2 tham số |
+| `asINGetCT6D` | `@pMa_cty, @pStt_rec` | 2 tham số |
+
+⚠️ Wrapper `AsINFilt6::call()` **pass-through `$params`** (không map từng key) →
+phải truyền đúng tên `pKeyCtM` / `pKeyCtD` (nếu chỉ truyền `pKeyCt` sẽ SQL
+"expects parameter '@pKeyCtM'").
+
+### ⚠️ Dữ liệu thật: **INPH6 rỗng (0 dòng)**
+
+`InPh6` = 0, `InCt6M` = 0, `InCt6d` = 0 → lưới rỗng là **đúng dữ liệu**.
+
+### Giao diện
+
+Pattern `Invchin3` (task 466) / `Invchin1` (task 103): header (Mã đối tượng +
+Tìm kiếm + số kết quả) + lưới chứng từ 8 cột + lưới chi tiết 7 cột.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/in/vch/invchin6 → 200
+component catalog::in.vch.invchin6
+errorMessage = null, KHÔNG 500
+"0 kết quả (hiển thị 0)"
+```

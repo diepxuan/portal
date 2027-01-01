@@ -237,6 +237,8 @@ final class RptReportsApiTest extends ApiTestCase
             'report Glrptnkc03022508' => ['Gl', 'Rpt', 'Glrptnkc03022508', '333', []],
             // Task 330: report Glrptnkc01all (PR).
             'report Glrptnkc01all' => ['Gl', 'Rpt', 'Glrptnkc01all', '330', []],
+            // Task 104: report Invchin6 (PR).
+            'report Invchin6' => ['In', 'Rpt', 'Invchin6', '104', []],
         ];
     }
 
