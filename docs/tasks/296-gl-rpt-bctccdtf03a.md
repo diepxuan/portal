@@ -1,5 +1,7 @@
 # Task 296: GLRptBCTCCDTF03A
 
+- **API docs:** [api/296.md](../api/296.md) — READ-ONLY Thực hiện đầu tư theo dự án BCTCCDTf03A (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
