@@ -1,5 +1,7 @@
 # Task 255: GLDKCTGS
 
+- **API docs:** [api/255.md](../api/255.md) — GLDKCTGS list+register (asGLGetDMCTGS/asGLDKCTGS) (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
@@ -182,3 +184,65 @@ resources/views/catalog/gl/chungtughiso/
 
 - **Status:** SHELL_ONLY — route `gl.task.255` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `gl.rpt.gldkctgs`
+
+---
+
+## Port màn hình — GLDKCTGS (menu 02.20.05) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `Gl\Vch\Gldkctgs` + route `gl.vch.gldkctgs`,
+  verify browser thật 2026-12-27 (**26 chứng từ / 14 cột**)
+- **Menu:** `02.20.05` — "Đăng ký chứng từ ghi sổ" (`sysMenu.type = 4`!)
+
+### 🔑 PHÁT HIỆN: menu `type = 4` (REPORT) nhưng là màn hình CHỨNG TỪ
+
+`02.20.05` có `sysMenu.type='4'` (REPORT) → `SimbaMenuRouteMetadata.sourceTypeFor()`
+trả `TYPE_REPORT` → route `gl.rpt.gldkctgs`, **KHÔNG** tự sinh `gl.vch.*`, và
+`sysReportInfo` của menu này **rỗng** (`metadata_missing: report_info`) → **404**.
+
+**Cách giải quyết:** thêm `MENU_ROUTE_OVERRIDES['02.20.05']`:
+
+```php
+'02.20.05' => [
+    'route_name'  => 'gl.vch.gldkctgs',
+    'url'         => '/simba/gl/vch/gldkctgs',
+    'source_type' => self::TYPE_VOUCHER,
+],
+```
+
+### SP nguồn (từ `MsSqlGLDKCTGSDAO.cs` + `frmGLDKCTGS.cs`)
+
+| SP | Tham số | Ghi chú |
+|---|---|---|
+| **`asGLGetDMCTGS`** | `@pMa_cty, @pMa_ct` | `GetData()` — đọc **`GlDmCtgs`** |
+| **`asGLDKCTGS`** | 9 tham số `@pMa_cty, @pThang, @pNam, @pMa_ct, @pTk, @pTen_ctgs, @pSo_hieu, @pNgay, @pRet` (OUTPUT) | `DangKyCTGS()` — đăng ký từng dòng |
+
+⚠️ Task doc cũ ghi sai tên SP (`asGLGetDMDKyCTGS`, `asGLDkyCTGS` — **không tồn
+tại** trong DB). Tên thật: `asGLGetDMCTGS` / `asGLDKCTGS`.
+
+### Dữ liệu thật (cty 001)
+
+| Bảng / SP | Số dòng |
+|---|---:|
+| `GlDmCtgs` | **52** |
+| `GlDmCtgsResx` | 136 |
+| `GlCtGs` | **0** (chưa đăng ký) |
+| `asGLGetDMCTGS @pMa_cty='001', @pMa_ct=''` | **26 dòng / 14 cột** |
+
+Cột: `tag, ma_cty, ma_ct, tk, ten_tk, ten_ctgs, so_hieu, ngay, stt, ksd, cuser,
+cdate, luser, ldate`.
+
+### Giao diện (theo form gốc `frmGLDKCTGS`)
+
+Kỳ báo cáo (`pKy_bc`) · Từ ngày / Đến ngày (`pNgay1`, `pNgay2`) · Tìm kiếm
+(`pSearch`) · tổng số chứng từ · bảng 6 cột: **Chọn** (checkbox `tag`),
+Mã CT, TK, Tên chứng từ ghi sổ, Số hiệu, Ngày · nút **Đăng Ký** (`wire:click="dangKy"`).
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/gl/vch/gldkctgs → 200
+title: "Đăng ký chứng từ ghi sổ [SimbaERP]"
+container .gl-gldkctgs-container present, 27 <tr> (26 chứng từ + header)
+```

@@ -1,5 +1,7 @@
 # Task 228: INVchIN5
 
+- **API docs:** [api/228.md](../api/228.md) — READ-ONLY IN5 master-detail (asINFilt5/asINGetCt5) (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
@@ -385,3 +387,40 @@ Route::prefix('catalog/in/chungtu')
 - **Status:** SHELL_ONLY — route `in.vch.in4` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `in.vch.in4`
 - **Note:** Shell/voucher; write blocked until payload audit.
+
+---
+
+## Port màn hình — INVchIN5 (menu 14.10.11) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `In\Vch\Invchin5` + route `in.vch.invchin5`,
+  verify browser thật 2026-12-27 (**0 kết quả — INPH5 trống**)
+- **Menu:** `14.10.11` — "Phiếu xuất công cụ dụng cụ" (`type = 1`)
+- **DLL:** `INVchIN5.dll`
+
+### SP nguồn
+
+| SP | Tham số | Bảng |
+|---|---|---|
+| `asINFilt5` | `@pKeyPh, @pKeyCt` | **`INPH5`** |
+| `asINGetCt5` | `@pMa_cty, @pStt_rec` (**2 tham số**, KHÔNG `pStruct`) | **`InCt5`** |
+
+### ⚠️ Dữ liệu thật: **INPH5 rỗng (0 dòng)**
+
+`InPh5` = 0, `InCt5` = 0 → lưới rỗng là **đúng dữ liệu** (nhóm IN1/IN2/IN5/IN6
+đều trống, chỉ IN3 có data — task 466).
+
+### Giao diện
+
+Pattern `Invchin3` (task 466): header (Mã đối tượng + Tìm kiếm + số kết quả) +
+lưới chứng từ 8 cột + lưới chi tiết 7 cột.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/in/vch/invchin5 → 200
+component catalog::in.vch.invchin5
+errorMessage = null, KHÔNG 500
+"0 kết quả (hiển thị 0)"
+```

@@ -1,5 +1,7 @@
 # Task 103: INVchIN1
 
+- **API docs:** [api/103.md](../api/103.md) — READ-ONLY IN1 master-detail (asINFilt1/asINGetCT1) (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
@@ -402,3 +404,58 @@ Route::prefix('catalog/in')
 - **Status:** SHELL_ONLY — route `in.vch.in1` KHONG ton tai trong `route:list`. Chua co man hinh CRUD; can port Livewire component.
 - **Route:** `in.vch.in1`
 - **Note:** Route đã có hoặc shell metadata; write/transfer execute chỉ mở khi payload/side effect được audit.
+
+---
+
+## Port màn hình — INVchIN1 (menu 14.10.02) (2026-12-27)
+
+### Trạng thái mới
+
+- **Status:** DONE — component `In\Vch\Invchin1` + route `in.vch.invchin1`,
+  verify browser thật 2026-12-27 (**0 kết quả — INPH1 trống**)
+- **Menu:** `14.10.02` — "Phiếu nhập kho" (`type = 1`)
+- **DLL:** `INVchIN1.dll` — `AsiaErp.UserInterface.frmINVchIN1`
+
+### 🔑 SP nguồn
+
+| SP | Tham số | Bảng |
+|---|---|---|
+| `asINFilt1` | `@pKeyPh, @pKeyCt` (đoạn SQL WHERE) | **`INPH1`** |
+| `asINGetCT1` | `@pMa_cty, @pStt_rec, @pStruct` (mặc định `'0'`) | **`INCT1`** |
+
+### ⚠️ Dữ liệu thật: **INPH1 rỗng (0 dòng)**
+
+| Bảng | Số dòng |
+|---|---:|
+| **`InPh1`** | **0** |
+| `InPh2` | 0 |
+| `InPh5` | 0 |
+| `InPh6` | 0 |
+| `InCt1`/`InCt2`/`InCt5`/`InCt6d`/`InCt6m` | **0** |
+| `InPh3` (INVchIN3 — task 466) | 22.936 |
+| `InCt3` | 715.148 |
+
+→ Chỉ chứng từ **IN3** có dữ liệu; **IN1/IN2/IN5/IN6 đều trống** → màn hình
+INVchIN1 hiển thị "0 kết quả" là **đúng dữ liệu**, không phải lỗi.
+
+### 🔑 BUG ĐÃ SỬA khi port: `asINFilt1` KHÔNG có cột `so_hd`
+
+`asINFilt3` (INVchIN3) có `so_hd`, nhưng `asINFilt1` (INPH1) **không có** cột này
+→ tìm kiếm theo `so_hd` sẽ SQL error 207. Đã đổi filter search sang
+`so_ct / ma_kh / dien_giai`.
+
+### Giao diện (master-detail, theo pattern `Invchin3` task 466)
+
+Header: Mã đối tượng (`pMa_kh`) · Tìm kiếm (`pSearch`) · số kết quả.
+Lưới chứng từ 8 cột: `#`, Số CT, Ngày CT, Mã KH, Tên, Diễn giải, Số lượng,
+Tổng tiền. Lưới chi tiết 7 cột: `#`, Mã VT, Tên vật tư, ĐVT, Số lượng, Đơn giá,
+Thành tiền.
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/in/vch/invchin1 → 200
+component catalog::in.vch.invchin1
+errorMessage = null, KHÔNG 500
+"0 kết quả (hiển thị 0)" + "Không tìm thấy phiếu nhập kho nào."
+```
