@@ -165,13 +165,13 @@ $targets = [
     // Task 141: GLRptF5CTGS03 so cai chung tu ghi so.
     // Task 312: GLRptF5CTGS02 chung tu ghi so.
     // Task 311: GLRptF5CTGS01 so dang ky chung tu ghi so.
-    ['slug' => 'gl.rpt.glrptf5ctgs01', 'path' => 'gl/rpt/glrptf5ctgs01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'gl.rpt.glrptf5ctgs02', 'path' => 'gl/rpt/glrptf5ctgs02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'gl.rpt.glrptf5ctgs03', 'path' => 'gl/rpt/glrptf5ctgs03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'gl.rpt.glrptf5bctc02ct', 'path' => 'gl/rpt/glrptf5bctc02ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'gl.rpt.glrptf5bctc02', 'path' => 'gl/rpt/glrptf5bctc02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'gl.rpt.glrptf5bccn02', 'path' => 'gl/rpt/glrptf5bccn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'gl.rpt.glrptf5bctc03ct', 'path' => 'gl/rpt/glrptf5bctc03ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'tk=1111&tk_du=131&no_co=0'],
+    ['slug' => 'gl.rpt.glrptf5ctgs01', 'path' => 'gl/rpt/glrptf5ctgs01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptf5ctgs02', 'path' => 'gl/rpt/glrptf5ctgs02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptf5ctgs03', 'path' => 'gl/rpt/glrptf5ctgs03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptf5bctc02ct', 'path' => 'gl/rpt/glrptf5bctc02ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31&tk=1111&tk_du=131&no_co=0'],
+    ['slug' => 'gl.rpt.glrptf5bctc02', 'path' => 'gl/rpt/glrptf5bctc02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptf5bccn02', 'path' => 'gl/rpt/glrptf5bccn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31'],
+    ['slug' => 'gl.rpt.glrptf5bctc03ct', 'path' => 'gl/rpt/glrptf5bctc03ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31&tk=1111&tk_du=131&no_co=0'],
     ['slug' => 'gl.rpt.glrptf5nkc06', 'path' => 'gl/rpt/glrptf5nkc06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'gl.rpt.glrptf5bcpt04ct', 'path' => 'gl/rpt/glrptf5bcpt04ct', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'nam=2026&thang1=1&thang2=12&tk=1111&tk_du=131&no_co=0'],
     ['slug' => 'gl.rpt.glrptbct04', 'path' => 'gl/rpt/glrptbct04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
@@ -283,24 +283,24 @@ $targets = [
     // Task 492: INRptF5THN02 F5 tong hop hang nhap kho hai chi tieu.
     // Task 057: SORptF5BCPT04 F5 doanh so theo NV/bo phan.
     // Task 202: SORptF5BCPT06 F5 bao cao ban hang hai chi tieu.
-    ['slug' => 'so.rpt.sorptf5bcpt06', 'path' => 'so/rpt/sorptf5bcpt06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'so.rpt.sorptf5bcpt04', 'path' => 'so/rpt/sorptf5bcpt04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'in.rpt.inrptf5thn02', 'path' => 'in/rpt/inrptf5thn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'in.rpt.inrptf5thx02', 'path' => 'in/rpt/inrptf5thx02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'so.rpt.sorptf5th02', 'path' => 'so/rpt/sorptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'so.rpt.sorptf5bcpt06', 'path' => 'so/rpt/sorptf5bcpt06', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-11-01&ngay2=2026-12-31'],
+    ['slug' => 'so.rpt.sorptf5bcpt04', 'path' => 'so/rpt/sorptf5bcpt04', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-11-01&ngay2=2026-12-31'],
+    ['slug' => 'in.rpt.inrptf5thn02', 'path' => 'in/rpt/inrptf5thn02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31'],
+    ['slug' => 'in.rpt.inrptf5thx02', 'path' => 'in/rpt/inrptf5thx02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-11-01&ngay2=2026-12-31'],
+    ['slug' => 'so.rpt.sorptf5th02', 'path' => 'so/rpt/sorptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'thang=12&nam=2026&so_ky=1&loai=THANG&ma_nt=VND&is_nt=0'],
     ['slug' => 'so.rpt.sorptf5th0', 'path' => 'so/rpt/sorptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Task 067: PORptBCPT03 mua hang hai chi tieu.
     // Task 499: INRptF5CT01 F5 tong hop nhap/xuat.
     // Task 498: ARRptF5BCCN F5 BCCN cong no.
     // Task 497: SORptLaiLoHopDong F5 chi tiet lai lo theo hop dong.
     // Task 496: SORptF5BCPT03 F5 chi tiet lai lo mat hang.
-    ['slug' => 'so.rpt.sorptf5bcpt03', 'path' => 'so/rpt/sorptf5bcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'so.rpt.sorptf5bcpt03', 'path' => 'so/rpt/sorptf5bcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2025-01-01&ngay2=2026-12-31'],
     ['slug' => 'so.rpt.sorptlailohopdong', 'path' => 'so/rpt/sorptlailohopdong', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
     ['slug' => 'so.rpt.arrptf5bccn', 'path' => 'so/rpt/arrptf5bccn', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
-    ['slug' => 'in.rpt.inrptf5ct01', 'path' => 'in/rpt/inrptf5ct01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'in.rpt.inrptf5ct01', 'path' => 'in/rpt/inrptf5ct01', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-11-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.porptbcpt03', 'path' => 'po/rpt/porptbcpt03', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Task 495: PORptF5TH02 F5 tong hop mua hang theo ky.
-    ['slug' => 'po.rpt.porptf5th02', 'path' => 'po/rpt/porptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true],
+    ['slug' => 'po.rpt.porptf5th02', 'path' => 'po/rpt/porptf5th02', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'thang=12&nam=2026&so_ky=1&loai=THANG&ma_nt=VND&is_nt=0'],
     ['slug' => 'po.rpt.porptf5th0', 'path' => 'po/rpt/porptf5th0', 'minRows' => 1, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     ['slug' => 'po.rpt.aprptbk01', 'path' => 'po/rpt/aprptbk01', 'minRows' => 50, 'write' => false, 'report' => true, 'list_only' => true, 'query' => 'ngay1=2026-01-01&ngay2=2026-12-31'],
     // Vch master-detail phan trang: 22.910 dong, API mac dinh per_page=50.
