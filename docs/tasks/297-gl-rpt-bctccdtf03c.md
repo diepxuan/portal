@@ -1,5 +1,7 @@
 # Task 297: GLRptBCTCCDTF03C
 
+- **API docs:** [api/297.md](../api/297.md) — READ-ONLY Chi phí khác BCTCCDTf03C (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
