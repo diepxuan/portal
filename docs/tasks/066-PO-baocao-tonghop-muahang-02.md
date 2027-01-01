@@ -1,5 +1,7 @@
 # Task 066: PORptTH02
 
+- **API docs:** [api/066.md](../api/066.md) — READ-ONLY tổng hợp mua hàng theo kỳ TH02 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
