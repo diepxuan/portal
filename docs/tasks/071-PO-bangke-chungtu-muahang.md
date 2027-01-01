@@ -1,5 +1,7 @@
 # Task 071: PORptBK01
 
+- **API docs:** [api/071.md](../api/071.md) — READ-ONLY bảng kê CT mua hàng BK01 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu
