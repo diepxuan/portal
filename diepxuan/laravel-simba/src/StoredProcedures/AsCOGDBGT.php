@@ -25,7 +25,10 @@ class AsCOGDBGT
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCOGDBGT', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNgay1' => $paramObj->pNgay1 ?? null,
+            'pNgay2' => $paramObj->pNgay2 ?? null,
+            'pTk154' => $paramObj->pTk154 ?? null,
         ], $connection);
     }
 }
