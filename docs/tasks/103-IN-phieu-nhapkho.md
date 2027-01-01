@@ -1,5 +1,7 @@
 # Task 103: INVchIN1
 
+- **API docs:** [api/103.md](../api/103.md) — READ-ONLY IN1 master-detail (asINFilt1/asINGetCT1) (2026-12-28)
+
 ## Nhom: IN (Inventory - Ton kho)
 
 ## Muc tieu
