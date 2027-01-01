@@ -1,5 +1,7 @@
 # Task 072: PORptTH03
 
+- **API docs:** [api/072.md](../api/072.md) — READ-ONLY tổng hợp chi phí mua hàng TH03 (2026-12-28)
+
 ## Nhom: PO (Purchase Order - Don hang mua)
 
 ## Muc tieu

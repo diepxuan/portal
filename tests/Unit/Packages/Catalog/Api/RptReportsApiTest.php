@@ -181,6 +181,8 @@ final class RptReportsApiTest extends ApiTestCase
             'phân tích TSCĐ 10' => ['Fa', 'Rpt', 'Farptbcpt10', '249', []],
             // Task 077: bảng kê chi phí mua hàng BK03 (PR).
             'bảng kê chi phí mua hàng BK0' => ['Po', 'Rpt', 'Porptbk03', '077', []],
+            // Task 072: tổng hợp chi phí mua hàng TH03 (PR).
+            'tổng hợp chi phí mua hàng TH' => ['Po', 'Rpt', 'Porptth03', '072', []],
         ];
     }
 
