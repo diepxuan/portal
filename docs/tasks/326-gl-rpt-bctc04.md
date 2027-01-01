@@ -1,5 +1,7 @@
 # Task 326: GlRptBctc04
 
+- **API docs:** [api/326.md](../api/326.md) — READ-ONLY lưu chuyển tiền tệ BCTC04 (2026-12-28)
+
 ## Nhom: GL (So cai tong hop)
 
 ## Muc tieu
