@@ -1,5 +1,7 @@
 # Task 345: CO - Bao cao Gia thanh 02 (CORptGt02)
 
+- **API docs:** [api/345.md](../api/345.md) — READ-ONLY bảng tính giá thành GT02 (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
