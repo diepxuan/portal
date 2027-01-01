@@ -203,8 +203,10 @@ final class RptReportsApiTest extends ApiTestCase
             'bảng kê CT mua hàng BK01' => ['Po', 'Rpt', 'Porptbk01', '071', []],
             // Task 344: thẻ giá thành GT01 (PR).
             'thẻ giá thành GT01' => ['Co', 'Rpt', 'Corptgt01', '344', []],
-            // Task 117: báo cáo tồn kho CD02 (PR).
-            'báo cáo tồn kho CD02' => ['In', 'Rpt', 'Inrptcd02', '117', []],
+            // Task 326: lưu chuyển tiền tệ BCTC04 (PR).
+            'lưu chuyển tiền tệ BCTC04' => ['Gl', 'Rpt', 'Glrptbctc04', '326', []],
+            // Task 231: nhập-xuất-tồn CD01 (PR).
+            'nhập-xuất-tồn CD01' => ['In', 'Rpt', 'Inrptcd01', '231', []],
         ];
     }
 
