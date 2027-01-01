@@ -28,8 +28,13 @@ class AsGLRptBCTCCDTf03A
             'pMa_cty' => $paramObj->pMa_cty ?? null,
             'pNgay1' => $paramObj->pNgay1 ?? null,
             'pNgay2' => $paramObj->pNgay2 ?? null,
-            'pTk_Khac' => $paramObj->pTk_Khac ?? null,
-            'pMa_SPCT' => $paramObj->pMa_SPCT ?? null
+            'pTk_xl' => $paramObj->pTk_xl ?? $paramObj->pTk_xaylap ?? '',
+            'pTk_tb' => $paramObj->pTk_tb ?? $paramObj->pTk_Thietbi ?? '',
+            'pTk_bt' => $paramObj->pTk_bt ?? $paramObj->pTk_boithuong ?? '',
+            'pTk_ql' => $paramObj->pTk_ql ?? $paramObj->pTk_QLDA ?? '',
+            'pTk_tv' => $paramObj->pTk_tv ?? $paramObj->pTk_TuVan ?? '',
+            'pTk_khac' => $paramObj->pTk_khac ?? $paramObj->pTk_Khac ?? '',
+            'pMa_spct' => $paramObj->pMa_spct ?? $paramObj->pMa_SPCT ?? ''
         ], $connection);
     }
 }

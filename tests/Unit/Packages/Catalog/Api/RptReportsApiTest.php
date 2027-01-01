@@ -211,6 +211,8 @@ final class RptReportsApiTest extends ApiTestCase
             'báo cáo tồn kho CD02' => ['In', 'Rpt', 'Inrptcd02', '117', []],
             // Task 322: phân tích chỉ tiêu TC BCPT08 (PR).
             'phân tích chỉ tiêu TC BCPT08' => ['Gl', 'Rpt', 'Glrptbcpt08', '322', []],
+            // Task 296: Thực hiện đầu tư theo dự án BCTCCDTf03A (PR).
+            'Thực hiện đầu tư theo dự án ' => ['Gl', 'Rpt', 'Glrptbctccdtf03a', '296', []],
         ];
     }
 
