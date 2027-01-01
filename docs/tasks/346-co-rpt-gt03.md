@@ -1,5 +1,7 @@
 # Task 346: CO - Bao cao Gia thanh 03 (CORptGt03)
 
+- **API docs:** [api/458.md](../api/458.md) — READ-ONLY CORptGt03 variant 182502 (asCORptGt03) (2026-12-28)
+
 ## Thong tin co ban
 
 | Thuoc tinh | Gia tri |
