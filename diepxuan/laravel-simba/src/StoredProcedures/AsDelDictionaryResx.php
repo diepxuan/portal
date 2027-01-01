@@ -72,6 +72,9 @@ class AsDelDictionaryResx
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDelDictionaryResx', [
+            'pCode_name' => $paramObj->pCode_name ?? null,
+            'pLanguage' => $paramObj->pLanguage ?? null,
+            'pRet' => ['type' => 'INT', 'output' => true],
         ], $connection);
     }
 }
