@@ -200,7 +200,7 @@ abstract class AbstractReport extends Component
 
         try {
             $sp = $this->spClass();
-            $payload = $this->procedurePayload();
+            $payload = $this->normalizePayload($this->procedurePayload());
 
             // Bao cao Master-Detail: SP tra 2 result set (phieu + chi tiet).
             if ($this->usesDataSets() && method_exists($sp, 'callWithDataSets')) {
@@ -236,6 +236,33 @@ abstract class AbstractReport extends Component
 
         $this->clearSelectedRow();
         $this->dispatch('switch-tab', 'content');
+    }
+
+    /**
+     * Chuan hoa tham so gui SP.
+     *
+     * Task 616: SP report SimbaERP loc theo mau `(@p = '' OR col = @p)`
+     * (xem asINRptTHN02/asINRptTHN01...). Khi component khai bao property
+     * `?string ... = null` va chua nhap, payload gui NULL; bieu thuc
+     * `NULL = ''` ra UNKNOWN -> SP loai toan bo dong chi tiet, chi con dong
+     * tong `#..._TC`/`#..._DDK`. Mac dinh cua Simba la chuoi rong '' = "tat ca",
+     * nen chuyen moi gia tri null thanh '' truoc khi goi SP.
+     *
+     * Luu y: chi null -> ''; khong doi 0/false/'' hay cac gia tri da co.
+     * Cac tham so ngay la required + date nen sau validate khong con null.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    protected function normalizePayload(array $payload): array
+    {
+        foreach ($payload as $key => $value) {
+            if (null === $value) {
+                $payload[$key] = '';
+            }
+        }
+
+        return $payload;
     }
 
     /**
@@ -782,7 +809,7 @@ abstract class AbstractReport extends Component
             return $row;
         }
 
-        $translated = self::SYS_MESSAGES[$message] ?? null;
+        $translated = self::SYS_MESSAGES[$message] ?? self::sysMessageFromDb($message);
 
         if (null === $translated) {
             return $row;
@@ -795,6 +822,41 @@ abstract class AbstractReport extends Component
         }
 
         return $row;
+    }
+
+    /**
+     * Tra nhan tieng Viet cua message `#...` tu bang `sysLangSysMessageResx`.
+     *
+     * Truoc day chi map cung 4 key trong SYS_MESSAGES -> cac key khac (vd
+     * `#GLRpt_DD` = "Dư đầu", `#GLRpt_CSPS` = "Cộng số phát sinh") hien thi
+     * nguyen key tho tren UI. Nay doc them bang resx (co cache static) de
+     * phu het cac key SimbaERP dinh nghia.
+     */
+    protected static function sysMessageFromDb(string $message): ?string
+    {
+        static $cache = null;
+
+        if (null === $cache) {
+            $cache = [];
+
+            try {
+                $rows = \Illuminate\Support\Facades\DB::connection('sqlsrv')
+                    ->table('sysLangSysMessageResx')
+                    ->where('language', 'vi-VN')
+                    ->get(['ID', 'value']);
+                foreach ($rows as $row) {
+                    $id = (string) ($row->ID ?? '');
+                    $value = (string) ($row->value ?? '');
+                    if ('' !== $id && '' !== $value) {
+                        $cache[$id] = $value;
+                    }
+                }
+            } catch (\Throwable) {
+                $cache = [];
+            }
+        }
+
+        return $cache[$message] ?? null;
     }
 
     protected function spShortName(): string

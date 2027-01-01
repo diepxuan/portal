@@ -25,7 +25,10 @@ class AsDashINThanhPhamNhapKho
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asDashINThanhPhamNhapKho', [
-
+            'pMa_cty' => $paramObj->pMa_cty ?? null,
+            'pNam' => $paramObj->pNam ?? null,
+            'pHien_KT' => $paramObj->pHien_KT ?? null,
+            'pHien_LK' => $paramObj->pHien_LK ?? null,
         ], $connection);
     }
 }
