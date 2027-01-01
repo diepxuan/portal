@@ -1,5 +1,7 @@
 # Task 241: FADMCC
 
+- **API docs:** [api/567.md](../api/567.md) — CRUD FaDmcc sổ CCDC (asFAIns/Upd/DelDMCC) (2026-12-28)
+
 ## Nhom: FA (Fixed Assets - Tai san co dinh)
 
 ## Muc tieu
@@ -192,3 +194,27 @@ class CongcuEdit extends Component
 - SP wrapper co san nhung tra **0 dong** khi dung cty 001 (cong ty portal dang chay)
 - Khong the verify "hien thi dung N dong" theo §2.7 (du lieu rong / khac cty)
 - **Cho Sep**: nhap du lieu cho cty 001, hoac xac nhan doi sang cty 002
+
+
+---
+
+## Cập nhật (2026-12-28 — task 567): hết BLOCKED — đã port UI + CRUD + fix 3 wrapper
+
+Task 241 để **BLOCKED** vì bảng `FaDmCc` 0 dòng (cả 2 cty). Nhưng metadata menu
+`20.15.02` đã có route `fa.vch.fadmcc` mà **chưa có component** → thiếu code.
+
+🔑 DLL `FADMCC.dll/.../frmFADMCC.cs`: `frmFADMCC : frmDMComplexView` — **ẩn**
+`cmdChgCode` + `cmdPrint` → **Mới · Sửa · Xoá** (KHÔNG Đổi mã, KHÔNG In).
+`frmFADMCCEdit` bind 20 field (`ma_cc, so_ct, ngay_ct, ten_cc, dvt, so_luong,
+don_gia, ng_gia, gt_da_kh, gt_cl, so_ky, kh_ky, ngay_bdkh, ngay_gt_cl, tk_cc,
+tk_cp, ma_bpsd, ma_spct, ma_phi, sua_kh`).
+
+🔑 SP (`sysDAOInfo` table **`FADMCC`**):
+- `asFaGetDMCC` (2 `@pMa_cty, @pMa_cc`) → **0 dòng cả 2 cty**
+- `asFaInsDMCC` (26), `asFaUpdDMCC` (29 — thêm `pStt_rec0, pModuleid, pID`)
+- `asFaDelDMCC` (4: `pMa_cty, pMa_cc, pStt_rec, pRet`); DLL xoá còn gọi
+  `asFaCheckMaCcExists(stt_rec, ma_cc, 1)` trước
+
+🐛 **3 wrapper bug đã fix**: `AsFaInsDMCC`, `AsFaUpdDMCC`, `AsFaDelDMCC` thiếu `pRet`.
+
+Verify `/simba/fa/vch/fadmcc` → 200, 16 cột, 0 dòng, nút Mới, modal `Sổ CCDC [Mới]` 21 label.

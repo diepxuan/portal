@@ -85,7 +85,7 @@ class AsSOUpdPH4
             'pPost2gl' => $paramObj->pPost2gl ?? null,
             'pPost2in' => $paramObj->pPost2in ?? null,
             'pLUser' => $paramObj->pLUser ?? null,
-            'pRet' => $paramObj->pRet ?? null
+            'pRet' => ['type' => 'INT', 'output' => true]
         ], $connection);
     }
 

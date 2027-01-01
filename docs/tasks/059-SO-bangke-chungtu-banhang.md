@@ -1,5 +1,7 @@
 # Task 059: SORptBK02
 
+- **API docs:** [api/059.md](../api/059.md) — READ-ONLY bảng kê bán hàng nhóm BK02 (2026-12-28)
+
 ## Nhom: SO (Sales Order - Don hang ban)
 
 ## Muc tieu
@@ -413,3 +415,77 @@ Wrapper gốc có `pSysMsg1`, `ParamDefines` + biến thể trùng tên (khác h
 ### ⚠️ 0 dòng — module SO không có dữ liệu kỳ này
 
 Nhất quán với các báo cáo SO/AR khác. **Không phải bug code.**
+
+---
+
+## Rà soát ảnh SimbaERP + sửa 4 bug (2026-12-26)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `sorptbk02-bang-ke-ban-hang-nhom-chi-tieu-loc.webp`:
+Mẫu báo cáo `1. Bảng kê hóa đơn bán hàng nhóm theo chỉ tiêu`
+| Tiêu đề `BẢNG KÊ HÓA ĐƠN DỊCH VỤ NHÓM THEO CHỈ TIÊU`
+| Kỳ báo cáo (tháng 12 + 01/12–31/12/2026) | Ctừ từ số / đến số
+| **Nhóm theo** (combo) | **Loại phiếu** | Mã khách hàng | P.loại KH1/2/3
+| Mã hợp đồng | Nhóm hợp đồng | Mã vật tư | Mã nhóm vật tư | Mã bộ phận
+| Mã NVKD | Hình thức TT | Mã kho | Mã lô | Mã SPCT | Mã ngoại tệ + radio VND/Ngoại tệ.
+
+### 🔑 4 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **`procedurePayload()` gửi `ParamDefines`** | **KHÔNG phải tham số** của `asSORptBK02` (29 input) |
+| 2 | **Tất cả 27 property để `null`** | SP trả **0 dòng** khi param `NULL`; `''` → **555 dòng** (bug pattern đã biết) |
+| 3 | `pGroupType` để `null`, filter bind **text** | SP default `'MA_KH'`; form gốc `cboNhom_theo` **10 lựa chọn** |
+| 4 | Alias `Sorptbk02062005/59/62` khai `?string $pMa_ct` | cha đổi sang `string` → PHP **fatal type mismatch (500)** |
+
+Thêm: thiếu **Mẫu báo cáo** / **Tiêu đề** / **timer**; 28 label thô.
+
+**Đã sửa:** xoá `ParamDefines`; 27 prop → `string ... = ''`; `pGroupType`
+default `'MA_KH'` + combo 10 lựa chọn; 3 alias → `string $pMa_ct`;
+thêm `pMau`/`pTieu_de`/`syncTimer()`; cap **300 dòng** (SP trả 563).
+
+### 🔑 `@pGroupType` — **10 lựa chọn** (form gốc `cboNhom_theo`)
+
+`pGroupType NVARCHAR(128) = 'MA_KH'` — `CASE @pGroupType WHEN ...` trong SP:
+
+| Key | Nhãn |
+|---|---|
+| `MA_KH` | Khách hàng |
+| `MA_BP` | Bộ phận |
+| `MA_HD` | Hợp đồng |
+| `MA_HTTT` | Hình thức thanh toán |
+| `MA_NVKD` | Nhân viên kinh doanh |
+| `MA_SPCT` | Sản phẩm công trình |
+| `MA_VT` | Vật tư |
+| `MA_KHO` | Kho |
+| `MA_LO` | Lô |
+| `STT_REC` | Chứng từ |
+
+### Dữ liệu thật (cty 001, kỳ 2026-12)
+
+| Mẫu | `pMa_ct` | Số dòng |
+|---|---|---:|
+| 03 (06.20.05) | **SO3** | **555 → cap 300** |
+| 04 (06.20.59) | **SO4** | **13** |
+| 05 (06.20.62) | **SO5** | 0 |
+
+### Bằng chứng verify browser thật (2026-12-26, cty 001)
+
+```
+/simba/so/rpt/sorptbk02 → 200 (267ms), pGroupType=MA_KH, ParamDefines KHÔNG còn
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Ctừ từ số | Nhóm theo | Loại phiếu
+  | Mã khách hàng | P. loại KH1 | P.loại KH2 | P.loại KH3 | Mã hợp đồng
+  | Nhóm hợp đồng | Mã vật tư | Mã nhóm vật tư | Mã bộ phận | Mã NVKD
+  | Hình thức TT | Mã kho | Mã lô | Mã SPCT | Mã ngoại tệ | VND | Ngoại tệ
+submit kỳ 2026-12 → "300 dòng dữ liệu", errorMessage=null
+/simba/so/rpt/sorptbk02062059 → 200, pMa_ct=SO4, "13 dòng dữ liệu"
+/simba/so/rpt/sorptbk02062062 → 200, pMa_ct=SO5, 0 dòng
+```
+
+### Ghi chú
+
+- Trước đây 0 dòng vì tất cả property `null` → SP `ISNULL(@pMa_kh,'')` khiến
+  điều kiện `like NULL` không ra dòng.
+- Các field form gốc có nhưng ảnh chưa hiện (`pMa_nhkh`, `pMa_vitri`, `pTk_plvt1/2/3`,
+  `pMa_TT`, `pTrang_thai`) giữ trong khối `<div class="hidden">` để payload đủ.

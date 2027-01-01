@@ -25,7 +25,8 @@ class AsCreateCompanySys
         $connection = (new SModel())->getConnectionName();
 
         return ProcedureCaller::call('asCreateCompanySys', [
-
+            'pMa_cty_cu' => $paramObj->pMa_cty_cu ?? null,
+            'pMa_cty_moi' => $paramObj->pMa_cty_moi ?? null,
         ], $connection);
     }
 }

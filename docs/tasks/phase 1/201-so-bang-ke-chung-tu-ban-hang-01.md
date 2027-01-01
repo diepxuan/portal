@@ -1,5 +1,7 @@
 # Task 201: SO - Bảng kê chứng từ bán hàng 01
 
+- **API docs:** [api/201.md](../api/201.md) — READ-ONLY bảng kê CT bán hàng BK01 (2026-12-28)
+
 ## Nhóm: SO (Sales Order - Đơn hàng bán)
 
 ## Mục tiêu
@@ -289,3 +291,74 @@ URL thực tế:
     `simba-docs` khi có nguồn SQL gốc.
 - **Source:** `simba-docs/data/sysReportInfo.md` (asSORptBK01), `simba-docs/decompiled/asia/SORptBK01.dll` (frmSORptBK01.cs), `simba-docs/procedures/SO/procedures.md` (asSIGetDmSo_ct).
 - **Note:** Chưa verify với dữ liệu thực trên SQL Server; cần chạy E2E sau khi có session/login và database Simba.
+
+---
+
+## Rà soát ảnh SimbaERP + sửa bug (2026-12-27)
+
+### Ảnh SimbaERP đối chiếu
+
+Ảnh `sorptbk01-bang-ke-ban-hang-loc.webp` (menu 06.20.02):
+Mẫu báo cáo `1. Bảng kê hóa đơn bán hàng`
+| Tiêu đề `BẢNG KÊ HÓA ĐƠN BÁN HÀNG`
+| Kỳ báo cáo (tháng 1 + 01/01–31/01/2026)
+| **Chứng từ số → đến số** | **Loại phiếu** (`Hóa đơn bán hàng`)
+| **Mã khách hàng** | **P.loại KH1/2/3** | **Mã hợp đồng** | **Nhóm hợp đồng**
+| **Mã vật tư** | **Nhóm vật tư** | **Mã bộ phận** | **Mã NVKD**
+| **Hình thức TT** | **Mã SPCT** | **Mã kho** | **Mã lô**
+| **Mã ngoại tệ** + radio VND/Ngoại tệ | nút `Thực hiện`.
+
+### 🔑 BUG ĐÃ SỬA
+
+| # | Bug | Chi tiết |
+|---:|---|---|
+| 1 | **`pMa_ct` mặc định `''`** | Form gốc `cboLoaiPhieu.SelectedValue = MyReportInfo.par0` → menu 06.20.02 `par0 = SO3` (**Hóa đơn bán hàng**) → đặt **`'SO3'`** (alias 06.20.53 = SO4, 06.20.56 = SO5 — đã có sẵn) |
+| 2 | **`pTieu_de` chữ thường** | `'Bảng kê chứng từ bán hàng'` → ảnh dùng **`'BẢNG KÊ HÓA ĐƠN BÁN HÀNG'`** |
+| 3 | **thiếu Mẫu báo cáo** | thêm `pMau` = `'03'` (mau 03 của 06.20.02; alias 06.20.53 = 04, 06.20.56 = 05) |
+| 4 | **thiếu radio VND/Ngoại tệ** | thêm `pLoaiNt` + `updatedPLoaiNt` |
+| 5 | **7 field thừa trên UI** | Trong form gốc các field sau **`Visible = false`**: **Trạng thái**, **Nhóm KH**, **P.loại VT1/2/3**, **Mã vị trí**, **Điều khoản TT** → chuyển sang hidden (payload vẫn đủ 28 tham số) |
+| 6 | **nhãn sai + 2 field tách rời** | "Số chứng từ từ/đến" (2 dòng) → **1 dòng "Chứng từ số → đến số"**; "Phân loại 1/2/3" → **P.loại KH1/2/3**; "Kho" → **Mã kho**; "Vị trí" ẩn; "Hình thức thanh toán" → **Hình thức TT**; "Nhân viên kinh doanh" → **Mã NVKD**; "Sản phẩm chi tiết" → **Mã SPCT**; "Mã khách hàng" dùng `input-khachhang`; "Điều khoản thanh toán" ẩn |
+
+**Đã sửa:** bổ sung section Mẫu báo cáo / Tiêu đề / Kỳ báo cáo first, đúng thứ tự ảnh
+(22 field hiển thị + 7 hidden).
+
+### Tham số SP — 28/28 (đúng thứ tự form gốc)
+
+`@pMa_cty, @pNgay1, @pNgay2, @pMa_ct, @pTrang_thai, @pMa_kh, @pMa_nhkh, @pMa_vt,
+@pMa_nhvt, @pMa_kho, @pMa_lo, @pMa_vitri, @pMa_httt, @pMa_TT, @pMa_bp, @pMa_nvkd,
+@pMa_spct, @pMa_hd, @pMa_nhhd, @pMa_nt, @pSoct1, @pSoct2, @pMa_plkh1, @pMa_plkh2,
+@pMa_plkh3, @pMa_plvt1, @pMa_plvt2, @pMa_plvt3`.
+
+⚠️ Thứ tự `LoadData()` của form gốc khác thứ tự tham số SP (vd `pMa_ct` thứ 4 trong
+SP nhưng 3 trong LoadData) — payload Portal dùng **tên** nên không lỗi; đã giữ đúng
+tên tham số SP.
+
+⚠️ Form gốc gửi `""` cố định cho **`pTrang_thai`** (không có ô nhập — `txtTrang_thai`
+không tồn tại). Portal vẫn giữ property hidden.
+
+### Dữ liệu thật (cty 001)
+
+```
+/simba/so/rpt/sorptbk01 → 200 (alias sorptbk01062002)
+pMa_ct=SO3, pMau=03, pTieu_de='BẢNG KÊ HÓA ĐƠN BÁN HÀNG'
+kỳ 2026-01 → hasData=true, errorMessage=null (Master-Detail 2 dataset)
+```
+
+### Bằng chứng verify browser thật (2026-12-27, cty 001)
+
+```
+/simba/so/rpt/sorptbk01 → 200
+default: pMa_ct=SO3, pMau=03, pLoaiNt=VND
+labels: Mẫu báo cáo | Tiêu đề | Kỳ báo cáo | Chọn thời gian | Chứng từ số
+  | Loại phiếu | Mã khách hàng | P.loại KH1 | P.loại KH2 | P.loại KH3
+  | Mã hợp đồng | Nhóm hợp đồng | Mã vật tư | Nhóm vật tư | Mã bộ phận
+  | Mã NVKD | Hình thức TT | Mã SPCT | Mã kho | Mã lô | Mã ngoại tệ
+  | VND | Ngoại tệ
+submit kỳ 2026-01 → hasData=true, errorMessage=null, KHÔNG 500
+```
+
+### Ghi chú
+
+- 3 menu cùng DLL: 06.20.02 (mau 03 = SO3) · 06.20.53 (mau 04 = SO4) ·
+  06.20.56 (mau 05 = SO5) — `pMa_ct` per-alias đã đúng.
+- `pMau` **UI-only** (SP `asSORptBK01` không có `@pMau`).
